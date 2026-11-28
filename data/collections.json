@@ -1366,5 +1366,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/killzone-3-collection.webp"
+  },
+  {
+    "name": "Ratchet & Clank: A Crack in Time",
+    "slug": "ratchet-clank-a-crack-in-time",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/ratchet-clank-a-crack-in-time-collection.webp"
   }
 ]
