@@ -93608,5 +93608,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5024-e8fd171818e19e9c.webp",
     "date_added": "2026-11-28"
+  },
+  {
+    "id": 5025,
+    "title": "Shining Force Neo PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Anyelou/ShiningForceNeo-Recomp",
+    "video_link": "",
+    "platform": "PlayStation 2",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "Shining Force",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5025-0d249d822486d161.webp",
+    "date_added": "2026-11-28"
   }
 ]
