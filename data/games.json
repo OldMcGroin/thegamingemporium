@@ -93717,6 +93717,13 @@
         "classification": "downloadable",
         "verification": "manual",
         "evidence_url": ""
+      },
+      {
+        "id": "xbox-series-x-s",
+        "label": "Xbox Series X|S",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
       }
     ],
     "hidden": false,
