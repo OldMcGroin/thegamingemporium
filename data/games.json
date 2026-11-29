@@ -94174,5 +94174,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5044-a4eed425e3f2e2bb.webp",
     "date_added": "2026-11-29"
+  },
+  {
+    "id": 5046,
+    "title": "FIFA 10 Recompilation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Chrs2324/FIFA10Recomp",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "sports",
+    "genre2": "",
+    "series": "FIFA",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5046-c00fbbf49f9502c4.webp",
+    "date_added": "2026-11-29"
   }
 ]
