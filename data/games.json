@@ -93934,5 +93934,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5036-b1a2b10833c578d9.webp",
     "date_added": "2026-11-29"
+  },
+  {
+    "id": 5037,
+    "title": "C-12: Final Resistance PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/spartaque12/c12-recomp",
+    "video_link": "",
+    "platform": "PlayStation",
+    "genre1": "third-person-shooter",
+    "genre2": "action",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5037-bf002e2b714b4e88.webp",
+    "date_added": "2026-11-29"
   }
 ]
