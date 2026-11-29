@@ -1373,5 +1373,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/ratchet-clank-a-crack-in-time-collection.webp"
+  },
+  {
+    "name": "Need for Speed: Carbon",
+    "slug": "need-for-speed-carbon",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/need-for-speed-carbon-collection.webp"
   }
 ]
