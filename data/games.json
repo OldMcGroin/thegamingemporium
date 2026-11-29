@@ -94201,5 +94201,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5046-c00fbbf49f9502c4.webp",
     "date_added": "2026-11-29"
+  },
+  {
+    "id": 5047,
+    "title": "Super Street Fighter 2 Turbo DOS Recompilation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/kingpinzero/SSF2T-DOS-Edition-Remastered",
+    "video_link": "",
+    "platform": "DOS",
+    "genre1": "fighting",
+    "genre2": "",
+    "series": "Street Fighter",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5047-0a773652bcbc83e3.webp",
+    "date_added": "2026-11-29"
   }
 ]
