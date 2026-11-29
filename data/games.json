@@ -94101,5 +94101,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5039-66d19e6b437451f8.webp",
     "date_added": "2026-11-29"
+  },
+  {
+    "id": 5043,
+    "title": "Need for Speed: Carbon Collector's Edition PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Cioscos/nfs-carbon-ce-recomp",
+    "video_link": "https://youtu.be/XYG_Nuu8-ck?is=PWf8YFS7hmm_KHNt",
+    "platform": "Xbox 360",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "Need For Speed",
+    "collection": "need-for-speed-carbon",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5043-576376e9539f4868.webp",
+    "date_added": "2026-11-29"
   }
 ]
