@@ -93761,5 +93761,39 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5030-ec4fed0add6921fb.webp",
     "date_added": "2026-11-29"
+  },
+  {
+    "id": 5031,
+    "title": "Kid Icarus: Uprising PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/patricksmill/UprisingHack",
+    "video_link": "",
+    "platform": "Nintendo 3DS",
+    "genre1": "third-person-shooter",
+    "genre2": "rail-shooter",
+    "series": "Kid Icarus",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5031-a2a2d17790cfdc5a.webp",
+    "date_added": "2026-11-29"
   }
 ]
