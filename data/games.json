@@ -93742,5 +93742,24 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5029-2975d8eb4db5c6f4.webp",
     "date_added": "2026-11-29"
+  },
+  {
+    "id": 5030,
+    "title": "Gears of War Nintendo Switch Port",
+    "category": "console-ports",
+    "link": "https://github.com/StevensND/gears-nx",
+    "video_link": "",
+    "platform": "",
+    "genre1": "third-person-shooter",
+    "genre2": "action",
+    "series": "Gears Of War",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5030-ec4fed0add6921fb.webp",
+    "date_added": "2026-11-29"
   }
 ]
