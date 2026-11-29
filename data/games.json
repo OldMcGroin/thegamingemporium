@@ -94053,5 +94053,53 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5042-92fb4f87f3723797.webp",
     "date_added": "2026-11-29"
+  },
+  {
+    "id": 5039,
+    "title": "Sonic CD TimeFlash PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/awkto/sonic-cd-timeflash",
+    "video_link": "",
+    "platform": "Sega Mega CD",
+    "genre1": "platformer",
+    "genre2": "",
+    "series": "Sonic the Hedgehog",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "browser",
+        "label": "Browser",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5039-66d19e6b437451f8.webp",
+    "date_added": "2026-11-29"
   }
 ]
