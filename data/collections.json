@@ -1380,5 +1380,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/need-for-speed-carbon-collection.webp"
+  },
+  {
+    "name": "Condemned 2: Bloodshot",
+    "slug": "condemned-2-bloodshot",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/condemned-2-bloodshot-collection.webp"
   }
 ]
