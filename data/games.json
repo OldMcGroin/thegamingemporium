@@ -94859,5 +94859,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5070-a3dfdfc5a5f6bdfb.webp",
     "date_added": "2026-12-01"
+  },
+  {
+    "id": 5071,
+    "title": "Dragon Quest 9: Sentinels of the Starry Skies PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/recompsmith/Dragon-Quest-IX-Modern",
+    "video_link": "",
+    "platform": "Nintendo DS",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "Dragon Quest",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5071-45cf9d127d11ff17.webp",
+    "date_added": "2026-12-01"
   }
 ]
