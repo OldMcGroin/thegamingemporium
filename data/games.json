@@ -95096,5 +95096,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5078-11dee5d7737d76bb.webp",
     "date_added": "2026-12-01"
+  },
+  {
+    "id": 5079,
+    "title": "Mario Super Sluggers Windows Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Cobalt246/mss-recomp-windows",
+    "video_link": "",
+    "platform": "Wii",
+    "genre1": "sports",
+    "genre2": "",
+    "series": "Super Mario",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5079-d6296e426087eab8.webp",
+    "date_added": "2026-12-01"
   }
 ]
