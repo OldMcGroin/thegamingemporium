@@ -95242,5 +95242,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5084-34b6e45ac5076c6b.webp",
     "date_added": "2026-12-01"
+  },
+  {
+    "id": 5085,
+    "title": "Fallout: New Vegas MacOS Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/bmbowdish/fnv-mac",
+    "video_link": "https://github.com/bmbowdish/fnv-mac/releases/tag/release",
+    "platform": "Windows",
+    "genre1": "rpg",
+    "genre2": "first-person-shooter",
+    "series": "Fallout",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5085-06b175e3632dc2fd.webp",
+    "date_added": "2026-12-01"
   }
 ]
