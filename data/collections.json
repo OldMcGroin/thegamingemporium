@@ -1387,5 +1387,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/condemned-2-bloodshot-collection.webp"
+  },
+  {
+    "name": "Dark Cloud",
+    "slug": "dark-cloud",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/dark-cloud-collection.webp"
   }
 ]
