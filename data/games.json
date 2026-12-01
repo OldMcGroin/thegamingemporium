@@ -94577,5 +94577,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5060-c963e7340cb51315.webp",
     "date_added": "2026-12-01"
+  },
+  {
+    "id": 5061,
+    "title": "Super Mario Maker 2 PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/sometimes-steve/smm2-dx",
+    "video_link": "",
+    "platform": "Nintendo Switch",
+    "genre1": "level-builder",
+    "genre2": "platformer",
+    "series": "Super Mario",
+    "collection": "super-mario-maker-2",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5061-a21937b190573ad7.webp",
+    "date_added": "2026-12-01"
   }
 ]
