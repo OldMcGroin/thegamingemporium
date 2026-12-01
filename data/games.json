@@ -94652,5 +94652,53 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5063-73f3c66f8f887a24.webp",
     "date_added": "2026-12-01"
+  },
+  {
+    "id": 5064,
+    "title": "Hitman: Blood Money PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/RobiasTheTieper/open-blood-money",
+    "video_link": "",
+    "platform": "PlayStation 2",
+    "genre1": "stealth",
+    "genre2": "action",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5064-a79c7e9d8c64b11d.webp",
+    "date_added": "2026-12-01"
   }
 ]
