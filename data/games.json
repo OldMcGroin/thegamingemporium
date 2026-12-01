@@ -94719,5 +94719,39 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5065-c88c2db9e0aae0f9.webp",
     "date_added": "2026-12-01"
+  },
+  {
+    "id": 5066,
+    "title": "Yu-Gi-Oh! The Falsebound Kingdom PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/ImSoHM02/Yu-Gi-Oh---The-Falsebound-Kingdom-PC",
+    "video_link": "",
+    "platform": "GameCube",
+    "genre1": "strategy",
+    "genre2": "rpg",
+    "series": "Yu-Gi-Oh!",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5066-0550544902de5417.webp",
+    "date_added": "2026-12-01"
   }
 ]
