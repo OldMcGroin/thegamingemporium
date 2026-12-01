@@ -94444,5 +94444,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5055-e8caef23defb96e7.webp",
     "date_added": "2026-12-01"
+  },
+  {
+    "id": 5056,
+    "title": "Pikmin 4 PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/TheDemandingNinja/Pluckomp",
+    "video_link": "",
+    "platform": "Nintendo Switch",
+    "genre1": "strategy",
+    "genre2": "",
+    "series": "Pikmin",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5056-589d6d6c32d1a9e7.webp",
+    "date_added": "2026-12-01"
   }
 ]
