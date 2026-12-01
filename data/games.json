@@ -94228,5 +94228,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5047-0a773652bcbc83e3.webp",
     "date_added": "2026-11-29"
+  },
+  {
+    "id": 5048,
+    "title": "Tony Hawk's American Wasteland Linux Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/yishirou-01/wasteland-recomp",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "sports",
+    "genre2": "",
+    "series": "Tony Hawk",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5048-239387761c772d64.webp",
+    "date_added": "2026-12-01"
   }
 ]
