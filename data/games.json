@@ -94498,5 +94498,46 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5057-dce4c70124de3575.webp",
     "date_added": "2026-12-01"
+  },
+  {
+    "id": 5058,
+    "title": "Anno 1602 Reimplementation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/x4rd4s/open1602",
+    "video_link": "",
+    "platform": "GOG",
+    "genre1": "strategy",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5058-df35d442d70d1859.webp",
+    "date_added": "2026-12-01"
   }
 ]
