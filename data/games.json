@@ -94398,5 +94398,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5053-26f0d52e52fc3279.webp",
     "date_added": "2026-12-01"
+  },
+  {
+    "id": 5054,
+    "title": "Unreal Championship 2: The Liandri Conflict Linux Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/linuxopt/uc2-linux",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "first-person-shooter",
+    "genre2": "third-person-shooter",
+    "series": "Unreal",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5054-04e4f5d37490d332.webp",
+    "date_added": "2026-12-01"
   }
 ]
