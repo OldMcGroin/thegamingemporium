@@ -36573,7 +36573,9 @@
         "verification": "verified",
         "evidence_url": "https://github.com/psxrestore/Condemned2Recomp/releases/download/0.6.1/condemned2recompV0.6.1_windows.zip"
       }
-    ]
+    ],
+    "collection": "condemned-2-bloodshot",
+    "show_in_recent": true
   },
   {
     "id": 2605,
