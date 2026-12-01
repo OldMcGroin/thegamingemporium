@@ -45677,7 +45677,9 @@
         "verification": "verified",
         "evidence_url": "https://github.com/Red-tv141/DC2-PS2RECOMP/releases/tag/0.9.2"
       }
-    ]
+    ],
+    "collection": "dark-cloud",
+    "show_in_recent": true
   },
   {
     "id": 3102,
