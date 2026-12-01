@@ -94471,5 +94471,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5056-589d6d6c32d1a9e7.webp",
     "date_added": "2026-12-01"
+  },
+  {
+    "id": 5057,
+    "title": "Halo 5: Guardians PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/r2109732-coder/guardians",
+    "video_link": "",
+    "platform": "Xbox One",
+    "genre1": "first-person-shooter",
+    "genre2": "",
+    "series": "Halo",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5057-dce4c70124de3575.webp",
+    "date_added": "2026-12-01"
   }
 ]
