@@ -64281,7 +64281,9 @@
         "verification": "verified",
         "evidence_url": "https://github.com/smm2recomp/smm2recomp/releases/download/v0.7.16/SMM2Recomp-windows-x86_64.zip"
       }
-    ]
+    ],
+    "series": "Super Mario",
+    "show_in_recent": true
   },
   {
     "id": 3996,
