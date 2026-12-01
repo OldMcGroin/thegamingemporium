@@ -95015,5 +95015,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5075-1d771327a4180f14.webp",
     "date_added": "2026-12-01"
+  },
+  {
+    "id": 5076,
+    "title": "COGBox for Linux",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/deadlynch/COGBox-linux",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "third-person-shooter",
+    "genre2": "action",
+    "series": "Gears Of War",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5076-e592eeb4b0451bd2.webp",
+    "date_added": "2026-12-01"
   }
 ]
