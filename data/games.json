@@ -95177,5 +95177,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5081-85d77b812dc61c88.webp",
     "date_added": "2026-12-01"
+  },
+  {
+    "id": 5082,
+    "title": "Deja Vu PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/rages4calm/deja-vu-reimagined",
+    "video_link": "",
+    "platform": "NES",
+    "genre1": "adventure",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5082-a958de7ea492abc0.webp",
+    "date_added": "2026-12-01"
   }
 ]
