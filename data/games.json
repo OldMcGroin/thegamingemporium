@@ -94425,5 +94425,24 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5054-04e4f5d37490d332.webp",
     "date_added": "2026-12-01"
+  },
+  {
+    "id": 5055,
+    "title": "Donkey Kong Bananza PlayStation 5 Port",
+    "category": "console-ports",
+    "link": "https://github.com/Cloudiny/dkb-ps5-recomp",
+    "video_link": "",
+    "platform": "",
+    "genre1": "platformer",
+    "genre2": "action",
+    "series": "Donkey Kong",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5055-e8caef23defb96e7.webp",
+    "date_added": "2026-12-01"
   }
 ]
