@@ -94325,5 +94325,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5050-50c0d262e2676f62.webp",
     "date_added": "2026-12-01"
+  },
+  {
+    "id": 5051,
+    "title": "Wrath Unleashed PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Sonny0720/WrathRecompiled",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "strategy",
+    "genre2": "action",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5051-f7353e8fa28ec27a.webp",
+    "date_added": "2026-12-01"
   }
 ]
