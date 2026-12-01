@@ -94289,5 +94289,39 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5049-d1af05bf1c30b5fc.webp",
     "date_added": "2026-12-01"
+  },
+  {
+    "id": 5050,
+    "title": "Condemned 2: Bloodshot PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/linkssy2/Condemned-2-Bloodshot-Bloodier-Edition",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "action",
+    "genre2": "survival-horror",
+    "series": "Condemned",
+    "collection": "condemned-2-bloodshot",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5050-50c0d262e2676f62.webp",
+    "date_added": "2026-12-01"
   }
 ]
