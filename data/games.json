@@ -95069,5 +95069,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5077-859afac2637bf9be.webp",
     "date_added": "2026-12-01"
+  },
+  {
+    "id": 5078,
+    "title": "Koudelka, Shadow Hearts, Shadow Hearts: Covenant and Shadow Hearts: From the New World Launcher",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/NfgOdin/Shadow-Hearts-Nocturne",
+    "video_link": "",
+    "platform": "PlayStation 2",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5078-11dee5d7737d76bb.webp",
+    "date_added": "2026-12-01"
   }
 ]
