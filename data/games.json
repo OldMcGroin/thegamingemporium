@@ -94625,5 +94625,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5062-0fe19fc262ecb93b.webp",
     "date_added": "2026-12-01"
+  },
+  {
+    "id": 5063,
+    "title": "Perfect Dark Zero PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/PDZRestored/PerfectDarkZeroRestored",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "first-person-shooter",
+    "genre2": "",
+    "series": "Perfect Dark",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5063-73f3c66f8f887a24.webp",
+    "date_added": "2026-12-01"
   }
 ]
