@@ -95042,5 +95042,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5076-e592eeb4b0451bd2.webp",
     "date_added": "2026-12-01"
+  },
+  {
+    "id": 5077,
+    "title": "Ring Fit Adventure PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://radicle.network/nodes/iris.radicle.network/rad%3Az4FRkA5XddnK9joFuV57c6Akua4po",
+    "video_link": "",
+    "platform": "Nintendo Switch",
+    "genre1": "fitness",
+    "genre2": "rpg",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5077-859afac2637bf9be.webp",
+    "date_added": "2026-12-01"
   }
 ]
