@@ -94922,5 +94922,60 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5072-1f860397a279ea24.webp",
     "date_added": "2026-12-01"
+  },
+  {
+    "id": 5073,
+    "title": "Pokemon Ruby, Sapphire, Emerald, FireRed, LeafGreen, Diamond, Pearl, Platinum, HeartGold, SoulSilver, Black, White, Black 2 and White 2, X, Y, Omega Ruby, Alpha Sapphire, Ultra Sun and Ultra Moon Launcher ",
+    "category": "decompilations-recompilations",
+    "link": "https://fulldex.co.uk/",
+    "video_link": "",
+    "platform": "Nintendo DS",
+    "genre1": "rpg",
+    "genre2": "creature-collector",
+    "series": "Pokemon",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "nintendo-switch",
+        "label": "Nintendo Switch",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5073-45b4314edc2f9f75.webp",
+    "date_added": "2026-12-01"
   }
 ]
