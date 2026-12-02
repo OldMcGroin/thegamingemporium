@@ -95571,5 +95571,39 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5099-25cfc2331cbc1d3f.webp",
     "date_added": "2026-12-02"
+  },
+  {
+    "id": 5100,
+    "title": "Kirby and the Forgotten Land Nintendo Switch 2 Edition + Star-Crossed World PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/mario-ttide/Inhale",
+    "video_link": "",
+    "platform": "Nintendo Switch 2",
+    "genre1": "platformer",
+    "genre2": "adventure",
+    "series": "Kirby",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5100-85c959eef2d507b6.webp",
+    "date_added": "2026-12-02"
   }
 ]
