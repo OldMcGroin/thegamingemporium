@@ -95605,5 +95605,39 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5100-85c959eef2d507b6.webp",
     "date_added": "2026-12-02"
+  },
+  {
+    "id": 5101,
+    "title": "Time Crisis 2, Time Crisis 3 and Crisis Zone PC Ports",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/projectedan/CrisisLauncher",
+    "video_link": "",
+    "platform": "PlayStation 2",
+    "genre1": "light-gun-shooter",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5101-a8a4c78582784d03.webp",
+    "date_added": "2026-12-02"
   }
 ]
