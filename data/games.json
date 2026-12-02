@@ -52072,34 +52072,6 @@
     ]
   },
   {
-    "id": 3354,
-    "title": "Wii Party Recompilation",
-    "category": "decompilations-recompilations",
-    "platform": "Wii",
-    "link": "https://arelkair.dev/work/wii-party-recomp",
-    "genre1": "party-game",
-    "genre2": "",
-    "series": "Wii Party",
-    "video_link": "",
-    "date_added": "2026-09-30",
-    "release_platforms": [
-      {
-        "id": "linux",
-        "label": "Linux",
-        "classification": "downloadable",
-        "verification": "verified",
-        "evidence_url": "https://github.com/arelkair/wiiparty-recomp/releases/download/v0.1.20-alpha/wiipartyrecomp-launcher-x86_64.AppImage"
-      },
-      {
-        "id": "windows",
-        "label": "Windows",
-        "classification": "downloadable",
-        "verification": "verified",
-        "evidence_url": "https://github.com/arelkair/wiiparty-recomp/releases/download/v0.1.20-alpha/wiipartyrecomp-offline-windows.zip"
-      }
-    ]
-  },
-  {
     "id": 3355,
     "title": "Infinity Blade 3 PC Port",
     "category": "console-to-pc-port",
