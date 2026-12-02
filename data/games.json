@@ -95544,5 +95544,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5098-4551c4907f381aa8.webp",
     "date_added": "2026-12-02"
+  },
+  {
+    "id": 5099,
+    "title": "Everybody's Tennis PC Port 2",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/simonizer2409/EverybodysTennis-Recomp",
+    "video_link": "",
+    "platform": "PSP",
+    "genre1": "sports",
+    "genre2": "",
+    "series": "",
+    "collection": "everybody-s-tennis",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5099-25cfc2331cbc1d3f.webp",
+    "date_added": "2026-12-02"
   }
 ]
