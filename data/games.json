@@ -95423,5 +95423,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5094-183e62ff00c29264.webp",
     "date_added": "2026-12-02"
+  },
+  {
+    "id": 5095,
+    "title": "Persona 2: Innocent Sin and Persona 2: Eternal Punishment PC Ports",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Saumayd/Persona2-PSP-Recomp",
+    "video_link": "",
+    "platform": "PSP",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "Persona",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5095-efc1aababef8937c.webp",
+    "date_added": "2026-12-02"
   }
 ]
