@@ -82821,46 +82821,6 @@
     ]
   },
   {
-    "id": 4650,
-    "title": "Dead or Alive 2 Ultimate Recompilation 2",
-    "category": "decompilations-recompilations",
-    "link": "https://github.com/Moonalesca/doa2u-re",
-    "video_link": "",
-    "platform": "Xbox",
-    "genre1": "fighting",
-    "genre2": "",
-    "series": "Dead or Alive",
-    "collection": "dead-or-alive-2",
-    "ai_usage": "",
-    "weight": "",
-    "hidden": false,
-    "image": "/Images/Games/manager-4650-9443443a795b0dd4.webp",
-    "date_added": "2026-11-13",
-    "release_platforms": [
-      {
-        "id": "linux",
-        "label": "Linux",
-        "classification": "source",
-        "verification": "verified",
-        "evidence_url": "https://github.com/Moonalesca/doa2u-re/blob/HEAD/docs/building.md"
-      },
-      {
-        "id": "macos",
-        "label": "macOS",
-        "classification": "source",
-        "verification": "verified",
-        "evidence_url": "https://github.com/Moonalesca/doa2u-re#readme"
-      },
-      {
-        "id": "windows",
-        "label": "Windows",
-        "classification": "source",
-        "verification": "verified",
-        "evidence_url": "https://github.com/Moonalesca/doa2u-re/releases/download/v0.4.0-Alpha-Moonalesca.1/DOA2U-0.4.0-Alpha-Moonalesca.1.zip"
-      }
-    ]
-  },
-  {
     "id": 4652,
     "title": "Astro Bot PC Port",
     "category": "decompilations-recompilations",
