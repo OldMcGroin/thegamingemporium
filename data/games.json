@@ -95469,5 +95469,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5096-747a44d43315b837.webp",
     "date_added": "2026-12-02"
+  },
+  {
+    "id": 5097,
+    "title": "UEFA EURO 2008 Online PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://nobkonline.com/euro2008/how-to-play/",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "sports",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5097-db26b939d7234d75.webp",
+    "date_added": "2026-12-02"
   }
 ]
