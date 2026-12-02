@@ -95658,5 +95658,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5102-ddaec5e5b0091dcc.webp",
     "date_added": "2026-12-02"
+  },
+  {
+    "id": 5103,
+    "title": "Dark Souls MacOS Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/timboat/dark-souls-ps3-recomp",
+    "video_link": "",
+    "platform": "PlayStation 3",
+    "genre1": "rpg",
+    "genre2": "adventure",
+    "series": "Dark Souls",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5103-f78a64d05d6eaf4b.webp",
+    "date_added": "2026-12-02"
   }
 ]
