@@ -95283,5 +95283,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5089-0590f3a5560eca3a.webp",
     "date_added": "2026-12-02"
+  },
+  {
+    "id": 5090,
+    "title": "Silent Hill 3: Definitive Edition PC Reimplementation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/kuriimusoftcake/Silent-Hill-3-Definitive-Edition",
+    "video_link": "",
+    "platform": "Windows",
+    "genre1": "survival-horror",
+    "genre2": "",
+    "series": "Silent Hill",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5090-824e3838664d9e81.webp",
+    "date_added": "2026-12-02"
   }
 ]
