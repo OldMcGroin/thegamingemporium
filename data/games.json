@@ -95496,5 +95496,53 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5097-db26b939d7234d75.webp",
     "date_added": "2026-12-02"
+  },
+  {
+    "id": 5098,
+    "title": "The Legend of Zelda: Echoes of Wisdom Recompilation 2",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/peiikai/ReTri",
+    "video_link": "",
+    "platform": "Nintendo Switch",
+    "genre1": "rpg",
+    "genre2": "adventure",
+    "series": "The Legend of Zelda",
+    "collection": "the-legend-of-zelda-echoes-of-wisdom",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5098-4551c4907f381aa8.webp",
+    "date_added": "2026-12-02"
   }
 ]
