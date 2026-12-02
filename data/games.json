@@ -95685,5 +95685,39 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5103-f78a64d05d6eaf4b.webp",
     "date_added": "2026-12-02"
+  },
+  {
+    "id": 5104,
+    "title": "Tokyo Mirage Sessions FE Encore PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/godofknife/TMSRecomp",
+    "video_link": "",
+    "platform": "Nintendo Switch",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5104-66eedce08310893c.webp",
+    "date_added": "2026-12-02"
   }
 ]
