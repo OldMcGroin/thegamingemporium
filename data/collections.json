@@ -1394,5 +1394,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/dark-cloud-collection.webp"
+  },
+  {
+    "name": "Everybody's Tennis",
+    "slug": "everybody-s-tennis",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/everybody-s-tennis-collection.webp"
   }
 ]
