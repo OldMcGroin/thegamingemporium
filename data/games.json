@@ -95310,5 +95310,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5090-824e3838664d9e81.webp",
     "date_added": "2026-12-02"
+  },
+  {
+    "id": 5091,
+    "title": "Final Fantasy Tactics A2 PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/peachpuppy/Project-Ivalice-Playtest",
+    "video_link": "",
+    "platform": "Nintendo DS",
+    "genre1": "strategy",
+    "genre2": "rpg",
+    "series": "Final Fantasy",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5091-607997b5a31aaf73.webp",
+    "date_added": "2026-12-02"
   }
 ]
