@@ -14,11 +14,17 @@
     "layouts/game/single.html": "4838c646b9657fcd3e2d1d7ac429a30bb1b3ba8a8e4043f135f4f187d34ea5af",
     "static/js/search-results.js": "70a003bf7c1ac9850381119837ed02b95bfe3f2fb843476f5f6bd152cd0aeaf2",
     "static/js/search.js": "f90c7231713163b391f6968d6e1b0a12daa7ee45e31061e3ca7a7299598e8d9c",
-    "functions/submit-ai-report.js": "4ec94fbd993f1c16e11f7d5de0d5af260cb0b5c07b2db2b35c0965741ee9a2b7",
+    "functions/submit-ai-report.js": "cb64045fcde6674276c1b2759fb859ca3468f4078f54630731aee2b58870fe44",
     "functions/admin/ai-reports/apply.js": "3a98ee8b1f26d8219358c0c2846e45f9306ead8c8766a82ec65b3db2fb7763c0",
     "functions/admin/link-health/manage.js": "7f3153efe2e2be2e63252b854fa9c0ca0fb36e8b39830c0f637c7d9deaebf35d",
     "tools/deploy.sh": "b2c489fc9979721f4b3793179481284ea2d97e7d2007cf95bdc44c43c6828510",
     "build.sh": "39bba30268889877c930db4ce46e9f1ec8777aa53ce97472976b84876f4c484d",
-    "data/games.json": "bdd72f775f9e3a6e2c876b708420c2dcbeff19bb11cdecc6bf85d8c52d6b837b"
+    "data/games.json": "bdd72f775f9e3a6e2c876b708420c2dcbeff19bb11cdecc6bf85d8c52d6b837b",
+    "layouts/_default/baseof.html": "abb130f395f8046ce4c4453056babfc048bf168ae02de824f86cd41dff2b36e6",
+    "assets/js/ai-usage.js": "7f77d822c30cfde59684a13121d5515fa19ad27fb2ec955be780e49a57ea3e64",
+    "tests/ai-report-submissions.test.mjs": "251f301533cdb1e1f3d3e379a6674946ea94d7cafeb8295bd2e18aa0841aa094",
+    "cloudflare/d1_ai_reports.sql": "c4dcdc34e95d2ec2889c98d691fbb7a179fba74f43f68eb22a2b75530b9a2987",
+    "tools/generate_search_index.py": "cf57205b215eb6dc41b95f100e85cfb6521f65e1793427e22582b4f49bc64e89",
+    ".github/workflows/ai-report-regression.yml": "2526bf6174c284f524c213adbd97a012f690bc78b835bd0d547b05f9cf4a9164"
   }
 }
