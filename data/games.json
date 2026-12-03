@@ -96339,5 +96339,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5126-870ab523850d2dd4.webp",
     "date_added": "2026-12-03"
+  },
+  {
+    "id": 5127,
+    "title": "Onrush PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/defaultdotcfg/rushlauncher",
+    "video_link": "",
+    "platform": "Xbox One",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5127-8bde683777a41250.webp",
+    "date_added": "2026-12-03"
   }
 ]
