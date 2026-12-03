@@ -16,7 +16,8 @@ catalogue.push(
   { title: 'Alias for Project 0', url: 'https://github.com/Example/Project-0/?ref=example' },
   { title: 'Project 0', url: 'https://github.com/another/project-0' },
   { title: 'Forum project A', url: 'https://example.test/forum?id=1' },
-  { title: 'Forum project B', url: 'https://example.test/forum?id=2' }
+  { title: 'Forum project B', url: 'https://example.test/forum?id=2' },
+  { title: 'Release of Project 0', url: 'https://github.com/example/project-0/releases/tag/v1' }
 );
 function fixture() {
   const db = new DatabaseSync(':memory:');
@@ -71,6 +72,7 @@ test('same project, URL aliases, classification changes and reviewed records can
   assert.equal((await f.submit(0,{classification:'heavy',details:'new details'})).status,409);
   assert.equal((await f.submit(0,{game_link:'http://www.github.com/EXAMPLE/project-0/?ref=foo#readme'})).status,409);
   assert.equal((await f.submit(30)).status,409);
+  assert.equal((await f.submit(34)).status,409);
   assert.equal(f.count(),1);
   assert.equal((await f.submit(31)).status,201); // different project sharing the same name
   assert.equal((await f.submit(32)).status,201);
@@ -92,7 +94,7 @@ test('existing records remain unchanged and count against duplicates',async()=>{
   const f=fixture();
   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('192.0.2.1:tge-ai-reports-v1'));
   const hash=Buffer.from(digest).toString('hex');
-  f.db.prepare("INSERT INTO ai_reports(game_title,game_link,classification,evidence_url,details,ip_hash,status,submitted_at) VALUES (?,?,?,?,?,?,?,?)").run('Old title','http://WWW.GITHUB.COM/Example/Project-0/?ref=old#readme','none','','legacy details',hash,'reviewed','2025-01-01 00:00:00');
+  f.db.prepare("INSERT INTO ai_reports(game_title,game_link,classification,evidence_url,details,ip_hash,status,submitted_at) VALUES (?,?,?,?,?,?,?,?)").run('Old title','http://WWW.GITHUB.COM/Example/Project-0/releases/tag/v1/?ref=old#readme','none','','legacy details',hash,'reviewed','2025-01-01 00:00:00');
   const old=f.db.prepare('SELECT * FROM ai_reports').get();
   assert.equal((await f.submit(0)).status,409);
   assert.deepEqual(f.db.prepare('SELECT * FROM ai_reports').get(),old);
