@@ -96010,5 +96010,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5113-d6e18a35786a2af7.webp",
     "date_added": "2026-12-03"
+  },
+  {
+    "id": 5114,
+    "title": "Harry Potter and the Philosopher's Stone PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Barthes-Recompiled/HP1-Recompiled",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "action",
+    "genre2": "adventure",
+    "series": "Harry Potter",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5114-36768ce5e3eea617.webp",
+    "date_added": "2026-12-03"
   }
 ]
