@@ -95881,5 +95881,39 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5109-df45e1f21f508f03.webp",
     "date_added": "2026-12-03"
+  },
+  {
+    "id": 5110,
+    "title": "Sonic the HellFire Saga PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/thebradshaw/hellfire-saga-pc",
+    "video_link": "",
+    "platform": "Sega Megadrive",
+    "genre1": "platformer",
+    "genre2": "",
+    "series": "Sonic the Hedgehog",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5110-5dff06d800d2b85c.webp",
+    "date_added": "2026-12-03"
   }
 ]
