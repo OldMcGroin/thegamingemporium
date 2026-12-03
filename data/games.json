@@ -96037,5 +96037,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5114-36768ce5e3eea617.webp",
     "date_added": "2026-12-03"
+  },
+  {
+    "id": 5115,
+    "title": "Hatsune Miku: Project DIVA extend PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/abdiCobos/DivaExtendRecomp",
+    "video_link": "",
+    "platform": "PSP",
+    "genre1": "rhythm-based",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5115-8a6156ca1f5947ce.webp",
+    "date_added": "2026-12-03"
   }
 ]
