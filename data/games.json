@@ -95983,5 +95983,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5112-b77beeeb215e570b.webp",
     "date_added": "2026-12-03"
+  },
+  {
+    "id": 5113,
+    "title": "Ghostbusters: The Video Game Multiplayer PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/mrnecromancer247/ghostbusters-reconnected",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "third-person-shooter",
+    "genre2": "action",
+    "series": "Ghostbusters",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5113-d6e18a35786a2af7.webp",
+    "date_added": "2026-12-03"
   }
 ]
