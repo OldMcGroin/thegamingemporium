@@ -96775,5 +96775,39 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5141-ea7cabd60dd24ebc.webp",
     "date_added": "2026-12-03"
+  },
+  {
+    "id": 5142,
+    "title": "TOCA Race Driver 3 PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/PipeKnight/toca-race-driver-3",
+    "video_link": "",
+    "platform": "PlayStation 2",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "ToCA",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5142-96391379543be446.webp",
+    "date_added": "2026-12-03"
   }
 ]
