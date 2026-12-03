@@ -96681,5 +96681,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5138-621a3d23e310653e.webp",
     "date_added": "2026-12-03"
+  },
+  {
+    "id": 5139,
+    "title": "DiRT 3 Complete Edition Modern MacOS Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/PipeKnight/dirt3-apple-silicon-launcher",
+    "video_link": "",
+    "platform": "Macintosh",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "Colin McRae",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5139-ce99019dc717fe6c.webp",
+    "date_added": "2026-12-03"
   }
 ]
