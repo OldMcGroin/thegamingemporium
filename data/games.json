@@ -95949,5 +95949,39 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5111-175e3a1b0841f20e.webp",
     "date_added": "2026-12-03"
+  },
+  {
+    "id": 5112,
+    "title": "Mad Dash Racing PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/wootbeer/maddashrecomp",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5112-b77beeeb215e570b.webp",
+    "date_added": "2026-12-03"
   }
 ]
