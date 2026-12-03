@@ -96539,5 +96539,53 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5134-8380d0b124e31690.webp",
     "date_added": "2026-12-03"
+  },
+  {
+    "id": 5135,
+    "title": "The Legend of Zelda: Oracle of Ages and Oracle of Seasons PC Ports",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/thibautbus/top",
+    "video_link": "",
+    "platform": "Game Boy Color",
+    "genre1": "rpg",
+    "genre2": "adventure",
+    "series": "The Legend of Zelda",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5135-87143a37b3976f5b.webp",
+    "date_added": "2026-12-03"
   }
 ]
