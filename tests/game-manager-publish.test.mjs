@@ -1,0 +1,123 @@
+// Local mocks only: no production requests, credentials, writes or drafts.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import {onRequestGet,onRequestPost} from '../functions/admin/game-manager/publish.js';
+
+const source=readFileSync(new URL('../static/admin/game-manager/review-publish.js',import.meta.url),'utf8');
+const game=(id,extra={})=>({id,title:'Local fixture '+id,category:'decompilations-recompilations',link:'https://example.test/'+id,release_platforms:[],hidden:false,...extra});
+const published=g=>({...g,date_added:'2026-12-03'});
+const fixtures=Array.from({length:9},(_,i)=>game(100+i));
+const clone=x=>JSON.parse(JSON.stringify(x));
+function browser({baseline=[],drafts=fixtures,remote=fixtures.map(published),fail=false}={}){
+ class Element{
+  constructor(tag){this.tagName=tag;this.children=[];this.style={};this.listeners={};}
+  append(...children){this.children.push(...children)}
+  replaceChildren(){this.children=[]}
+  addEventListener(name,fn){this.listeners[name]=fn}
+  insertAdjacentElement(_,el){this.children.push(el)}
+  scrollIntoView(){}
+ }
+ const toolbar=new Element('toolbar');
+ let storage=JSON.stringify({games:clone(drafts),collections:[],extra:'preserve'});
+ const baselineCopy=clone(baseline),games=clone(baseline);
+ for(const d of clone(drafts)){const i=games.findIndex(g=>g.id===d.id);if(i<0)games.push(d);else games[i]={...games[i],...d};}
+ const requests=[];
+ const fetch=async(url,options)=>{requests.push([url,options]);if(url.includes('gameIds=')){
+  if(fail)return new Response(JSON.stringify({ok:false,message:'offline'}),{status:502});
+  const ids=new URL('https://example.test'+url).searchParams.get('gameIds').split(',').map(Number);
+  return Response.json({ok:true,branch:'main',records:remote.filter(g=>ids.includes(g.id))});
+ }return Response.json({ok:true,branch:'main',enabled:true});};
+ const context={console,document:{createElement:t=>new Element(t),querySelector:()=>toolbar},window:{},localStorage:{getItem:()=>storage,setItem:(_,v)=>storage=v},baseline:baselineCopy,games,collections:[],baselineCollections:[],fetch,alert(){},confirm:()=>false};
+ vm.runInNewContext(source,context);
+ const nodes=(el)=>[el,...el.children.flatMap(nodes)];
+ return {review:()=>toolbar.children[0].listeners.click(),text:()=>nodes(toolbar).map(x=>x.textContent||'').join('\n'),buttons:()=>nodes(toolbar).filter(x=>x.tagName==='button'),storage:()=>JSON.parse(storage),requests};
+}
+test('nine committed games on stale deployment: count zero, no publish buttons, preserve all draft records',async()=>{
+ const b=browser();await b.review();assert.match(b.text(),/0 local changes found/);assert.match(b.text(),/9 game drafts already committed.*9 awaiting/);
+ assert.equal(b.storage().games.length,9);assert.equal(b.buttons().filter(x=>x.textContent==='Publish this game').length,0);
+ assert.equal(b.requests.every(([,o])=>!o.method||o.method==='GET'),true);
+});
+test('fresh deployment clears only exact matches, preserves other browser data and unpublished drafts',async()=>{
+ const other=game(200);const b=browser({baseline:fixtures.map(published),drafts:[...fixtures,other]});
+ await b.review();assert.match(b.text(),/1 local changes found/);assert.deepEqual(b.storage().games,[other]);assert.equal(b.storage().extra,'preserve');
+ assert.equal(b.buttons().find(x=>x.textContent==='Publish this game').disabled,false);
+});
+test('same identifier with different title, URL or fields is never treated as published',async()=>{
+ const b=browser({drafts:[game(100,{title:'Different'}),game(101,{link:'https://example.test/other'}),game(102,{hidden:true})]});
+ await b.review();assert.match(b.text(),/3 local changes found/);assert.equal(b.storage().games.length,3);
+ assert.equal(b.buttons().filter(x=>x.textContent==='Publish this game').every(x=>x.disabled),true);
+});
+test('failed verification preserves drafts and disables retry',async()=>{
+ const b=browser({fail:true});await b.review();assert.match(b.text(),/9 local changes found/);assert.equal(b.storage().games.length,9);
+ assert.match(b.text(),/Could not reconcile/);assert.equal(b.buttons().filter(x=>x.textContent==='Publish this game').every(x=>x.disabled),true);
+});
+test('existing published record can still be edited, but stale conflicting edit cannot',async()=>{
+ const base=published(game(100)),draft={...base,title:'New title'};
+ for(const outdated of [false,true]){
+  const b=browser({baseline:[base],drafts:[draft],remote:[outdated?{...base,hidden:true}:base]});
+  await b.review();assert.equal(b.buttons().find(x=>x.textContent==='Publish this game').disabled,outdated);
+  assert.equal(b.storage().games.length,1);
+ }
+});
+test('authentication rejects missing credentials before any GitHub lookup',async()=>{
+ const env={ACCESS_TEAM_DOMAIN:'example.cloudflareaccess.com',ACCESS_AUD:'test',GAME_MANAGER_ADMIN_EMAIL:'admin@example.test',GAME_MANAGER_GITHUB_BRANCH:'main',GAME_MANAGER_PUBLISH_ENABLED:'true',GAME_MANAGER_PRODUCTION_APPROVED:'true'};
+ const request=new Request('https://example.test/admin/game-manager/publish?gameIds=100');
+ assert.equal((await onRequestGet({request,env})).status,403);
+ assert.equal((await onRequestPost({request:new Request(request.url,{method:'POST'}),env})).status,403);
+});
+test('authenticated reconciliation requests only selected data, verifies gates and errors, never writes',async()=>{
+ const {privateKey,publicKey}=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
+ const jwk=await crypto.subtle.exportKey('jwk',publicKey);jwk.kid='fixture';
+ const env={ACCESS_TEAM_DOMAIN:'example.cloudflareaccess.com',ACCESS_AUD:'test',GAME_MANAGER_ADMIN_EMAIL:'admin@example.test',GAME_MANAGER_GITHUB_BRANCH:'main',GAME_MANAGER_PUBLISH_ENABLED:'true',GAME_MANAGER_PRODUCTION_APPROVED:'true',GITHUB_TOKEN:'fixture'};
+ const enc=x=>Buffer.from(JSON.stringify(x)).toString('base64url'),now=Math.floor(Date.now()/1000);
+ const jwtBase=enc({alg:'RS256',kid:jwk.kid})+'.'+enc({iss:'https://'+env.ACCESS_TEAM_DOMAIN,aud:env.ACCESS_AUD,email:env.GAME_MANAGER_ADMIN_EMAIL,iat:now,exp:now+300});
+ const token=jwtBase+'.'+Buffer.from(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',privateKey,new TextEncoder().encode(jwtBase))).toString('base64url');
+ const get=(ids,e=env)=>onRequestGet({request:new Request('https://example.test/admin/game-manager/publish?gameIds='+ids,{headers:{'Cf-Access-Jwt-Assertion':token}}),env:e});
+ const originalFetch=globalThis.fetch;let records=fixtures.map(published),failure=false,reads=0;
+ globalThis.fetch=async(url,options={})=>{
+  assert.equal(options.method??'GET','GET');
+  if(url.includes('/cdn-cgi/access/certs'))return Response.json({keys:[jwk]});
+  reads++;assert.ok(url.includes('/contents/data/games.json?ref=main'));
+  if(failure)return new Response('{}',{status:502});
+  return Response.json({sha:'a'.repeat(40),encoding:'base64',content:Buffer.from(JSON.stringify(records)).toString('base64')});
+ };
+ try{
+  const r=await get('100,108');assert.equal(r.status,200);assert.equal(r.headers.get('Cache-Control'),'no-store');assert.deepEqual((await r.json()).records,[records[0],records[8]]);
+  assert.equal((await get('100,100')).status,400);assert.equal((await get('0')).status,400);
+  assert.equal((await get('100',{...env,GAME_MANAGER_PRODUCTION_APPROVED:'false'})).status,403);
+  assert.equal(reads,1);
+  records=[records[0],records[0]];assert.equal((await get('100')).status,409);
+  failure=true;assert.equal((await get('100')).status,502);
+ }finally{globalThis.fetch=originalFetch;}
+});
+test('authenticated POST commits nine distinct games, and retrying the same ID never creates another commit',async()=>{
+ const {privateKey,publicKey}=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
+ const jwk=await crypto.subtle.exportKey('jwk',publicKey);jwk.kid='local';
+ const env={ACCESS_TEAM_DOMAIN:'example.cloudflareaccess.com',ACCESS_AUD:'fixture',GAME_MANAGER_ADMIN_EMAIL:'admin@example.test',GAME_MANAGER_GITHUB_BRANCH:'main',GAME_MANAGER_PUBLISH_ENABLED:'true',GAME_MANAGER_PRODUCTION_APPROVED:'true',GITHUB_TOKEN:'fixture'};
+ const enc=x=>Buffer.from(JSON.stringify(x)).toString('base64url'),now=Math.floor(Date.now()/1000);
+ const base=enc({alg:'RS256',kid:jwk.kid})+'.'+enc({iss:'https://'+env.ACCESS_TEAM_DOMAIN,aud:env.ACCESS_AUD,email:env.GAME_MANAGER_ADMIN_EMAIL,iat:now,exp:now+300});
+ const token=base+'.'+Buffer.from(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',privateKey,new TextEncoder().encode(base))).toString('base64url');
+ const originalFetch=globalThis.fetch;
+ const sha='a'.repeat(40);let records=[],staged=[],commits=0,patches=0;
+ globalThis.fetch=async(url,options={})=>{
+  const method=options.method??'GET';
+  if(url.includes('/cdn-cgi/access/certs'))return Response.json({keys:[jwk]});
+  if(url.includes('/contents/data/games.json?ref='))return Response.json({sha,encoding:'base64',content:Buffer.from(JSON.stringify(records)).toString('base64')});
+  if(url.includes('/git/ref/heads/main'))return Response.json({object:{sha}});
+  if(url.includes('/git/commits/')&&method==='GET')return Response.json({tree:{sha}});
+  if(url.endsWith('/git/blobs')&&method==='POST'){staged=JSON.parse(JSON.parse(options.body).content);return Response.json({sha});}
+  if(url.endsWith('/git/trees')&&method==='POST')return Response.json({sha});
+  if(url.endsWith('/git/commits')&&method==='POST'){commits++;return Response.json({sha});}
+  if(url.endsWith('/git/refs/heads/main')&&method==='PATCH'){assert.equal(JSON.parse(options.body).force,false);patches++;records=staged;return Response.json({object:{sha}});}
+  assert.fail('Unexpected mocked request '+url);
+ };
+ const submit=record=>onRequestPost({request:new Request('https://example.test/admin/game-manager/publish',{method:'POST',headers:{'Cf-Access-Jwt-Assertion':token},body:JSON.stringify({type:'game',action:'create',record})}),env});
+ try{
+  for(const g of fixtures){const r=await submit(g);assert.equal(r.status,200);const result=await r.json();assert.equal(result.record.id,g.id);assert.match(result.record.date_added,/^\d{4}-\d{2}-\d{2}$/);assert.equal(result.commit,sha);}
+  assert.equal(records.length,9);assert.equal(commits,9);assert.equal(patches,9);
+  const retry=await submit(fixtures[8]);assert.equal(retry.status,409);assert.equal((await retry.json()).code,'IDENTIFIER_CONFLICT');assert.equal(records.length,9);assert.equal(commits,9);assert.equal(patches,9);
+  const conflicting=await submit({...fixtures[8],title:'Conflicting record'});assert.equal(conflicting.status,409);assert.equal(records[8].title,fixtures[8].title);assert.equal(patches,9);
+ }finally{globalThis.fetch=originalFetch;}
+});

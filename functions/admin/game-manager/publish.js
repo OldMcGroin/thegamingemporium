@@ -210,6 +210,22 @@ export async function onRequestGet({request,env}){
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)||slug.length>150)return reply({ok:false,message:'Invalid Series slug.'},400);
   try{return reply({ok:true,...await seriesArtworkState(env,slug,gate.branch)})}catch{return reply({ok:false,message:'Cannot check Series artwork.'},502)}
  }
+ // Read-only reconciliation against GitHub, not the potentially stale Pages build.
+ // Same administrator authentication and branch gate as publishing; no writes.
+ const requestedIds=new URL(request.url).searchParams.get('gameIds');
+ if(requestedIds!==null){
+  if(!gate.enabled)return reply({ok:false,message:'Publishing disabled.'},403);
+  const ids=requestedIds.split(',').map(Number);
+  if(!ids.length||ids.length>100||ids.some(id=>!Number.isSafeInteger(id)||id<1)||new Set(ids).size!==ids.length)
+   return reply({ok:false,message:'Invalid game identifiers.'},400);
+  try{
+   const {list}=await readFile(env,PATHS.game);
+   const wanted=new Set(ids),records=list.filter(g=>wanted.has(g?.id));
+   if(new Set(records.map(g=>g.id)).size!==records.length)
+    return reply({ok:false,message:'Duplicate identifiers in GitHub catalogue.'},409);
+   return reply({ok:true,branch:gate.branch,records});
+  }catch(e){console.error('Game Manager reconciliation failed',{githubStatus:e.status||null},e);return reply({ok:false,message:'Cannot verify published games on GitHub.'},502)}
+ }
  return reply({ok:true,enabled:gate.enabled,branch:gate.branch});
 }
 export async function onRequestPost({request,env}){
@@ -312,6 +328,6 @@ export async function onRequestPost({request,env}){
   // force:false prevents overwriting concurrent pushes. If this fails, the
   // branch remains unchanged: no orphan artwork file and no partial update.
   await github(env,'git/refs/heads/'+encodeURIComponent(branch),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({sha:commit.sha,force:false})});
-  return reply({ok:true,message:'Published to GitHub. Deployment may take a few minutes.',type,action,id});
+  return reply({ok:true,message:'Published to GitHub. Deployment may take a few minutes.',type,action,id,...(type==='game'?{record:list.find(g=>g.id===id),commit:commit.sha}:{})});
  }catch(e){console.error('Game Manager publish failed',{stage,githubStatus:Number.isInteger(e.status)?e.status:null},e);return reply({ok:false,message:[409,422].includes(e.status)?'GitHub changed during publishing. Refresh and try again.':'Publishing failed. Check Cloudflare function logs and GitHub permissions.'},[409,422].includes(e.status)?409:502)}
 }

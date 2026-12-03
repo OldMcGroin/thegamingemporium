@@ -77,6 +77,42 @@
   let statusChecked=false;
   let statusMessage='Checking publishing permissions…';
   const publishedThisSession=new Set();
+  const gameReceipts=new Map();
+  // Compare the complete record rather than the ID/title alone. Only a missing
+  // draft publication date may be filled from the server-assigned Irish date.
+  const canonicalRecord=v=>JSON.stringify(v,(_,x)=>x&&typeof x==='object'&&!Array.isArray(x)
+    ?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
+  function matchesPublished(draft,published){
+    if(!draft||!published||Number(draft.id)!==published.id)return false;
+    const adjusted={...draft,id:Number(draft.id)};
+    if(!adjusted.date_added&&published.date_added)adjusted.date_added=published.date_added;
+    return canonicalRecord(adjusted)===canonicalRecord(published);
+  }
+  async function fetchCommittedGames(ids){
+    const records=new Map();
+    for(let i=0;i<ids.length;i+=100){
+      const r=await fetch('/admin/game-manager/publish?gameIds='+ids.slice(i,i+100).join(','),{credentials:'same-origin',cache:'no-store'});
+      const result=await r.json();
+      if(!r.ok||!result.ok||result.branch!==publishBranch||!Array.isArray(result.records))
+        throw Error(result.message||'GitHub record verification unavailable');
+      for(const record of result.records)records.set(record.id,record);
+    }
+    return records;
+  }
+  // Only clear a stored game after BOTH the fresh GitHub record and the
+  // embedded deployment contain the same complete data. Never discard an
+  // unpublished edit, unrelated draft or collection. Re-read storage first.
+  function clearDeployedGameDrafts(confirmed,originals,reviewGames){
+    const raw=JSON.parse(localStorage.getItem('tge_manager_stage1_drafts')||'{}');
+    if(!Array.isArray(raw.games))return;
+    const remaining=raw.games.filter(d=>{
+      const id=Number(d?.id),published=confirmed.get(id),original=originals.get(id);
+      const current=reviewGames.find(g=>Number(g.id)===id);
+      return !(matchesPublished(d,published)&&matchesPublished(original,published)&&matchesPublished(current,published));
+    });
+    if(remaining.length!==raw.games.length)localStorage.setItem('tge_manager_stage1_drafts',JSON.stringify({...raw,games:remaining}));
+  }
+
   function publishKey(change){return change.type+":"+String(change.key);}
 
   function confirmPublish(change){
@@ -94,6 +130,7 @@
   }
 
   async function submitPublish(change,button){
+    if(change.verificationBlocked){alert('Verify this game against GitHub before publishing.');return;}
     if(!statusChecked||!publishEnabled){alert('Publishing is disabled or has not been verified. Refresh Review & Publish.');return;}
     if(publishedThisSession.has(publishKey(change))){alert('Already published during this session.');return;}
     if(!confirmPublish(change))return;
@@ -128,10 +165,13 @@
         response=await send();result=await response.json();
       }
       if(!response.ok||!result.ok)throw new Error(result.message||'Publishing failed');
-      publishedThisSession.add(publishKey(change));
+      if(change.type==='Game'&&result.record&&matchesPublished(request.record,result.record)){
+        gameReceipts.set(Number(change.key),result.record);
+      }else publishedThisSession.add(publishKey(change));
       if(request.imageUpload&&window.tgeClearPendingImage){try{await window.tgeClearPendingImage(request.record.image)}catch(e){console.warn('Published artwork draft cleanup failed',e)}}
       button.textContent='Published to '+publishBranch;
-      alert('Published to '+publishBranch+'. Refresh after the deployment completes.');
+      alert('Published to '+publishBranch+'. The live deployment may take a few minutes.');
+      try{await review()}catch(e){console.warn('Published successfully; review refresh failed',e)}
     }catch(error){
       button.textContent='Publish failed - retry';
       button.disabled=false;
@@ -255,6 +295,20 @@
       if(index<0)reviewGames.push(draft);
       else if(original && eq(original,reviewGames[index]) && !eq(original,draft))reviewGames[index]=draft;
     }
+    // Reconcile even after reloading an older deployment or losing the POST
+    // response. An identical GitHub record is already committed, never a retry.
+    const ids=[...new Set([...savedDrafts,...reviewGames.filter(g=>!eq(originals.get(Number(g.id)),g))]
+      .map(g=>Number(g?.id)).filter(id=>Number.isSafeInteger(id)&&id>0))];
+    let confirmed=new Map(gameReceipts),verified=false;
+    if(publishEnabled&&ids.length){
+      try{
+        confirmed=await fetchCommittedGames(ids);verified=true;
+        clearDeployedGameDrafts(confirmed,originals,reviewGames);
+      }catch(error){
+        report.push({error:'Could not reconcile with GitHub: '+error.message+'. Your drafts remain safe; retry verification before publishing.'});
+      }
+    }
+    let committedCount=0,awaitingDeployment=0;
     const seen=new Set();
     for(const g of reviewGames){
       const id=Number(g.id);
@@ -263,7 +317,16 @@
       }
       seen.add(id);
       const original=originals.get(id);
-      if(!original||!eq(original,g))report.push({type:'Game',key:id,original,current:g});
+      const published=confirmed.get(id);
+      if(matchesPublished(g,published)){
+        if(!original||!eq(original,g)||savedDrafts.some(d=>Number(d?.id)===id)){
+          committedCount++;
+          if(!matchesPublished(original,published))awaitingDeployment++;
+        }
+        continue;
+      }
+      if(!original||!eq(original,g))report.push({type:'Game',key:id,original,current:g,
+        verificationBlocked:!verified||(original?!matchesPublished(original,published):Boolean(published))});
     }
     const slugs=new Set();
     for(const c of collections){
@@ -283,11 +346,14 @@
     }
     const errors=report.filter(x=>x.error),changes=report.filter(x=>!x.error);
     content.append(el('p',`${changes.length} local changes found (${changes.filter(x=>x.type==='Game').length} games, ${changes.filter(x=>x.type==='Collection').length} collections, ${changes.filter(x=>x.type==='Series').length} series artwork drafts).`));
+    if(committedCount)content.append(el('p',committedCount+' game drafts already committed to GitHub; '+awaitingDeployment+' awaiting the live deployment. Do not republish.','muted'));
     if(errors.length){const warning=el('p',errors.map(x=>x.error).join('\n'));warning.style.cssText='color:#ffcb8a;white-space:pre-wrap';content.append(warning)}
-    if(!changes.length&&!errors.length)content.append(el('p','No differences from the embedded baseline were found.','muted'));
+    if(!changes.length&&!errors.length&&!committedCount)content.append(el('p','No differences from the embedded baseline were found.','muted'));
     if(changes.length){
       const discardAllButton=el('button','🗑 Discard All Local Changes');
       discardAllButton.type='button';
+      discardAllButton.disabled=awaitingDeployment>0;
+      if(awaitingDeployment)discardAllButton.title='Wait for committed games to deploy before discarding all local changes.';
       discardAllButton.style.cssText='margin:12px 0;background:#742b2b;border:1px solid #bb6565;color:white';
       discardAllButton.addEventListener('click',()=>discardAll(changes));
       content.append(discardAllButton);
@@ -296,7 +362,8 @@
       const item=row(x.type,x.key,x.original,x.current,x.artworkPending);
       const publish=el('button',publishedThisSession.has(publishKey(x))?'Published to '+publishBranch:'Publish this '+x.type.toLowerCase());
       publish.type='button';
-      publish.disabled=!publishEnabled||publishedThisSession.has(publishKey(x));
+      publish.disabled=!publishEnabled||publishedThisSession.has(publishKey(x))||Boolean(x.verificationBlocked);
+      if(x.verificationBlocked)item.append(el('p','GitHub verification is unavailable or this ID is already occupied. Keep the draft and refresh review before retrying.','muted'));
       publish.title=publishEnabled?'Publishes to '+publishBranch:'Server-side publishing is disabled or unavailable';
       publish.style.marginTop='10px';
       publish.addEventListener('click',()=>submitPublish(x,publish));
