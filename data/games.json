@@ -95719,5 +95719,46 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5104-66eedce08310893c.webp",
     "date_added": "2026-12-02"
+  },
+  {
+    "id": 5105,
+    "title": "The Secret of Monkey Island Reimplementation ",
+    "category": "decompilations-recompilations",
+    "link": "https://gitlab.com/gee.8ruhs/mipc",
+    "video_link": "",
+    "platform": "DOS",
+    "genre1": "adventure",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5105-e134a2b9fdee6171.webp",
+    "date_added": "2026-12-03"
   }
 ]
