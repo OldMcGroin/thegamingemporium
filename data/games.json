@@ -96260,5 +96260,46 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5123-f34ddecb4ed4a00e.webp",
     "date_added": "2026-12-03"
+  },
+  {
+    "id": 5124,
+    "title": "Need for Speed 3: Hot Pursuit PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Buyukcaglar/NFS3",
+    "video_link": "",
+    "platform": "Windows",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "Need For Speed",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "playstation-3",
+        "label": "PlayStation 3",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "ps-vita",
+        "label": "PS Vita",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5124-1318aa3dc7b54ea1.webp",
+    "date_added": "2026-12-03"
   }
 ]
