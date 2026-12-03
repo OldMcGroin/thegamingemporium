@@ -96366,5 +96366,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5127-8bde683777a41250.webp",
     "date_added": "2026-12-03"
+  },
+  {
+    "id": 5128,
+    "title": "LocoRoco PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/DoubleARepos/PettonRecomp",
+    "video_link": "",
+    "platform": "PSP",
+    "genre1": "platformer",
+    "genre2": "puzzle",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5128-c7477bf0d04aaa4a.webp",
+    "date_added": "2026-12-03"
   }
 ]
