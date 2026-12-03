@@ -95794,5 +95794,39 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5106-2c7c18d751943816.webp",
     "date_added": "2026-12-03"
+  },
+  {
+    "id": 5107,
+    "title": "The Legend of Zelda: Spirit Tracks PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/dguillot-gh/spirit-tracks-recomp",
+    "video_link": "",
+    "platform": "Nintendo DS",
+    "genre1": "adventure",
+    "genre2": "action",
+    "series": "The Legend of Zelda",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5107-325179a7523204e8.webp",
+    "date_added": "2026-12-03"
   }
 ]
