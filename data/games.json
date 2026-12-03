@@ -96420,5 +96420,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5129-e6a80d447fddff11.webp",
     "date_added": "2026-12-03"
+  },
+  {
+    "id": 5130,
+    "title": "Luigi's Mansion 2 HD PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/williamlavant7-dev/LM2-Recomp",
+    "video_link": "",
+    "platform": "Nintendo Switch",
+    "genre1": "action",
+    "genre2": "adventure",
+    "series": "Super Mario",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5130-333b9f28adf2052c.webp",
+    "date_added": "2026-12-03"
   }
 ]
