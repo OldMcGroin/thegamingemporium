@@ -1,0 +1,30 @@
+name: AI report regression
+on:
+  pull_request:
+    paths:
+      - 'functions/submit-ai-report.js'
+      - 'cloudflare/d1_ai_reports.sql'
+      - 'tests/ai-report-submissions.test.mjs'
+      - 'tools/generate_search_index.py'
+      - 'layouts/_default/baseof.html'
+      - '.github/workflows/ai-report-regression.yml'
+  push:
+    branches: [main, 'test/ai-report-cap-removal']
+    paths:
+      - 'functions/submit-ai-report.js'
+      - 'cloudflare/d1_ai_reports.sql'
+      - 'tests/ai-report-submissions.test.mjs'
+      - 'tools/generate_search_index.py'
+      - 'layouts/_default/baseof.html'
+      - '.github/workflows/ai-report-regression.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test tests/ai-report-submissions.test.mjs

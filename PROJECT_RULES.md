@@ -37,3 +37,9 @@ The baseline hash manifest is an audit aid, not an immutable lock. A changed has
 ## Favourites modal layout (18 October 2026)
 - Keep the Favourites games list visible on desktop: do not allow flex shrinking to collapse it when transfer controls are present.
 - The panel may scroll vertically; the games list has its own capped scroll area. Preserve mobile viewport containment and wrapping.
+
+## AI usage reports — no cumulative quota (3 December 2026)
+- Preserve unlimited reporting across different catalogue projects; never restore the former five-per-hour quota or add daily/lifetime per-reporter quotas.
+- Keep the short burst guard, server-side catalogue validation, original hashed-IP namespace, existing input/honeypot checks and atomic per-project deduplication (including reviewed historical records).
+- Preserve original stored project title/URL for moderation and keep `/search-index.js` generated from current game data. Do not alter ratings, reviews, playability or suggestions to implement AI reporting changes.
+- Never run submission tests on production D1 or a preview sharing production bindings. Run `node --test tests/ai-report-submissions.test.mjs` with Node 24 before approving related builds. Keep Cloudflare security settings and authentication unchanged.
