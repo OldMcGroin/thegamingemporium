@@ -96708,5 +96708,53 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5139-ce99019dc717fe6c.webp",
     "date_added": "2026-12-03"
+  },
+  {
+    "id": 5140,
+    "title": "Race Driver: GRID Reimplementation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/PipeKnight/drig-race-driver",
+    "video_link": "",
+    "platform": "Steam",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5140-823df74fe24fae8c.webp",
+    "date_added": "2026-12-03"
   }
 ]
