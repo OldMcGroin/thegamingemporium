@@ -97387,5 +97387,39 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5163-96123263c8be43b1.webp",
     "date_added": "2026-12-04"
+  },
+  {
+    "id": 5162,
+    "title": "Sonic the Hedgehog 4: Episode 1 PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/GustavoCaruzoGoncalves/sonic-4-episode-1-definitive-edition-recompiled",
+    "video_link": "",
+    "platform": "PlayStation 3",
+    "genre1": "platformer",
+    "genre2": "",
+    "series": "Sonic the Hedgehog",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5162-2f85bf4f9f89307c.webp",
+    "date_added": "2026-12-04"
   }
 ]
