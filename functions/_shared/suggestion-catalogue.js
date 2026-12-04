@@ -1,7 +1,9 @@
 // Server-only catalogue, bundled with Pages Functions from the same commit as
 // the website. Never expose the raw catalogue (including hidden entries).
-import games from '../../data/games.json' with { type: 'json' };
-import hiddenOverrides from '../../data/hidden_overrides.json' with { type: 'json' };
+// Cloudflare Pages' managed Wrangler 3 compiler bundles JSON imports directly.
+// Import attributes (the 'with' syntax) are unsupported by that compiler.
+import games from '../../data/games.json';
+import hiddenOverrides from '../../data/hidden_overrides.json';
 
 const TRACKING = new Set([
   'fbclid', 'gclid', 'dclid', 'msclkid', 'twclid', 'igshid', 'mc_cid',

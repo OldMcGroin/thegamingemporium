@@ -4,13 +4,27 @@ import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { registerHooks } from 'node:module';
 import games from '../data/games.json' with { type: 'json' };
 import overrides from '../data/hidden_overrides.json' with { type: 'json' };
-import { projectKey, makeCatalogueIndex, listedProject } from '../functions/_shared/suggestion-catalogue.js';
-import { onRequestPost as submit } from '../functions/submit-suggestion.js';
-import { onRequestPost as legacy } from '../functions/api/suggestions.js';
-import { onRequestPost as check } from '../functions/api/suggestion-check.js';
-import { onRequestGet as inbox, onRequestPatch as patch } from '../functions/admin/suggestions/api.js';
+// Node requires JSON import attributes, unlike the managed Pages bundler.
+// Inject them only for the two catalogue imports in the real worker helper.
+const catalogueModule = new URL('../functions/_shared/suggestion-catalogue.js', import.meta.url).href;
+registerHooks({
+  resolve(specifier, context, nextResolve) {
+    const result = nextResolve(specifier, context);
+    if (context.parentURL === catalogueModule &&
+        ['../../data/games.json', '../../data/hidden_overrides.json'].includes(specifier)) {
+      return { ...result, importAttributes: { type: 'json' } };
+    }
+    return result;
+  }
+});
+const { projectKey, makeCatalogueIndex, listedProject } = await import('../functions/_shared/suggestion-catalogue.js');
+const { onRequestPost: submit } = await import('../functions/submit-suggestion.js');
+const { onRequestPost: legacy } = await import('../functions/api/suggestions.js');
+const { onRequestPost: check } = await import('../functions/api/suggestion-check.js');
+const { onRequestGet: inbox, onRequestPatch: patch } = await import('../functions/admin/suggestions/api.js');
 
 const visible = games.find(g => g.category === 'decompilations-recompilations' && g.collection &&
   !g.hidden && !overrides[g.id] && /^https:\/\/github\.com\/[^/]+\/[^/?#]+\/?$/.test(g.link) && listedProject(g.link)?.page?.kind === 'game');
