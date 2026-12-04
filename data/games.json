@@ -97254,5 +97254,39 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5157-9c947decf19ff5b4.webp",
     "date_added": "2026-12-04"
+  },
+  {
+    "id": 5158,
+    "title": "Mario Kart DS with Split-screen Multiplayer PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/vbinot100/MKDSrust-Couch",
+    "video_link": "",
+    "platform": "Nintendo DS",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "Super Mario",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5158-97ed545c773e5ef1.webp",
+    "date_added": "2026-12-04"
   }
 ]
