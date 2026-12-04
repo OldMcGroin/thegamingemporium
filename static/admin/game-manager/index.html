@@ -13,7 +13,71 @@ function tgeShowMatches(kind){const input=$('f_'+kind+'_search'),box=$('f_'+kind
 function tgeInitSearch(){for(const kind of ['series','collection']){const input=$('f_'+kind+'_search');input.addEventListener('focus',()=>tgeShowMatches(kind));input.addEventListener('input',()=>{ // Unmatched typed text must never silently publish an old selection
  $('f_'+kind).value='';$('f_'+kind+'_selected').textContent='Choose a result to assign '+kind; tgeShowMatches(kind);
 });input.addEventListener('keydown',e=>{if(e.key==='Escape'){tgeSyncOne(kind);input.blur();}else if(e.key==='Enter'){const buttons=$('f_'+kind+'_matches').querySelectorAll('button');if(buttons.length>1){e.preventDefault();buttons[1].click();}}});document.addEventListener('pointerdown',e=>{if(!input.contains(e.target)&&!$('f_'+kind+'_matches').contains(e.target)){$('f_'+kind+'_matches').hidden=true;}});}}
-function refreshOptions(){opts($('category'),categories(),'All categories');opts($('f_category'),categories(),'Select category');opts($('f_platform'),[...new Set(games.map(g=>g.platform).filter(Boolean))].sort());let genres=[...new Set(games.flatMap(g=>[g.genre1,g.genre2]).filter(Boolean))].sort();opts($('f_genre1'),genres);opts($('f_genre2'),genres);opts($('f_collection'),collections.map(c=>c.slug),'No collection');tgeRefreshSearchFields()}function render(){let q=$('search').value.toLowerCase(),cat=$('category').value;let arr=games.filter(g=>g.title.toLowerCase().includes(q)&&(!cat||g.category===cat));$('stats').textContent=`${arr.length.toLocaleString()} matching games · ${games.length.toLocaleString()} total`;let visible=arr.slice(0,limit);$('results').className=view==='grid'?'grid':'';$('results').innerHTML=visible.map(g=>view==='grid'?`<div class="tile"><div class="cover">🎮</div><div class="info"><div class="title">${esc(g.title)}</div><div class="meta">${esc(g.category)} ${g.hidden?' · Hidden':''}</div><button onclick="openGame(${Number(g.id)})">Edit</button></div></div>`:`<div class="line"><div><div class="title">${esc(g.title)}</div><div class="meta">${esc(g.category)}${g.hidden?' · Hidden':''}</div></div><button onclick="openGame(${Number(g.id)})">Edit</button></div>`).join('');$('more').style.display=arr.length>limit?'inline-block':'none'}function setView(v){view=v;$('gridBtn').classList.toggle('active',v==='grid');$('listBtn').classList.toggle('active',v==='list');render()}function switchTab(t){$('games').classList.toggle('hidden',t!=='games');$('collections').classList.toggle('hidden',t!=='collections');$('gamesTab').classList.toggle('active',t==='games');$('collectionsTab').classList.toggle('active',t==='collections');$('series').classList.toggle('hidden',t!=='series');$('seriesTab').classList.toggle('active',t==='series');if(t==='collections')renderCollections();if(t==='series')tgeRenderSeries()}function openGame(id){editing=id??null;refreshOptions();let g=games.find(x=>x.id===id)||{};$('gameHeading').textContent=id?'Edit Game':'Add New Game';for(let k of ['title','category','link','video_link','platform','genre1','genre2','series','collection','ai_usage','weight','date_added'])$('f_'+k).value=g[k]??'';tgeSyncSearchFields();$('f_hidden').checked=!!g.hidden;$('f_show_in_recent').checked=g.show_in_recent!==false;$('imagePreview').textContent='🖼️';if(currentImageUrl){URL.revokeObjectURL(currentImageUrl);currentImageUrl=null;}showExistingGameArtwork(g);$('f_image').value='';$('gameDialog').showModal();tgeShowUrlWarning()}
+// Genre popularity uses the complete working catalogue, including restored drafts.
+// Normalisation is for grouping only: the original stored values remain untouched.
+function tgeGenreKey(value){
+ const key=String(value??'').trim().toLowerCase().replace(/['’]/g,'').replace(/[\s_\u2010-\u2015-]+/g,'-');
+ if(!key||key==='none')return '';
+ const aliases={
+  'plarformer':'platformer','best-em-up':'beat-em-up','beatemup':'beat-em-up',
+  'third-person-shootet':'third-person-shooter','fps':'first-person-shooter',
+  'first-person-shooters':'first-person-shooter','third-person-shooters':'third-person-shooter',
+  'role-playing-game':'rpg','role-playing-games':'rpg','role-playing':'rpg',
+  'sport':'sports','party-games':'party-game','card-games':'card-game',
+  'on-rails-shooter':'rail-shooter','tower-defense':'tower-defence'
+ };
+ return Object.prototype.hasOwnProperty.call(aliases,key)?aliases[key]:key;
+}
+function tgeGenreLabel(key){
+ const acronyms={rpg:'RPG',fmv:'FMV',mmo:'MMO',mmorpg:'MMORPG',mmofps:'MMOFPS',fps:'FPS'};
+ return key.split('-').map(word=>Object.prototype.hasOwnProperty.call(acronyms,word)?acronyms[word]:word.charAt(0).toUpperCase()+word.slice(1)).join('-').replace(/-/g,' ')
+  .replace(/\b(First|Third) Person Shooter\b/g,'$1-Person Shooter');
+}
+function tgeGenreGroups(records,extra=[]){
+ const groups=new Map();
+ function add(raw,count){
+  if(typeof raw!=='string')return;
+  const key=tgeGenreKey(raw);if(!key)return;
+  if(!groups.has(key))groups.set(key,{key,label:tgeGenreLabel(key),count:0,variants:new Map()});
+  const group=groups.get(key);group.count+=count;
+  group.variants.set(raw,(group.variants.get(raw)||0)+count);
+ }
+ for(const game of records){add(game.genre1,1);add(game.genre2,1);}
+ for(const raw of extra)add(raw,0);
+ const alphabetical=(a,b)=>a.label.localeCompare(b.label,'en')||a.key.localeCompare(b.key,'en');
+ const entries=[...groups.values()].map(group=>{
+  const variants=[...group.variants].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'en'));
+  return {...group,value:group.variants.has(group.key)?group.key:variants[0][0]};
+ });
+ const popular=entries.filter(g=>g.count>0).sort((a,b)=>b.count-a.count||alphabetical(a,b)).slice(0,8);
+ const keys=new Set(popular.map(g=>g.key));
+ return {popular,other:entries.filter(g=>!keys.has(g.key)).sort(alphabetical)};
+}
+function tgeFillGenreSelect(select,groups,selected){
+ // Represent a legacy spelling by its exact existing value in this particular
+ // editor, not an extra duplicate option or a silent data migration.
+ const selectedKey=tgeGenreKey(selected);
+ const none=new Option('— None —',selected&&!selectedKey?selected:'');
+ select.replaceChildren(none);
+ for(const [label,entries] of [['Most Used Genres',groups.popular],['All Other Genres',groups.other]]){
+  if(!entries.length)continue;
+  const group=document.createElement('optgroup');group.label=label;
+  for(const entry of entries){
+   const value=entry.key===selectedKey?selected:entry.value;
+   group.append(new Option(entry.label,value));
+  }
+  select.append(group);
+ }
+ select.value=selected;
+ if(select.selectedIndex<0)select.selectedIndex=0;
+}
+function tgeRefreshGenreOptions(first=$('f_genre1').value,second=$('f_genre2').value,extra=[]){
+ const groups=tgeGenreGroups(games,extra);
+ tgeFillGenreSelect($('f_genre1'),groups,first);
+ tgeFillGenreSelect($('f_genre2'),groups,second);
+}
+// End genre popularity helpers.
+function refreshOptions(){opts($('category'),categories(),'All categories');opts($('f_category'),categories(),'Select category');opts($('f_platform'),[...new Set(games.map(g=>g.platform).filter(Boolean))].sort());tgeRefreshGenreOptions();opts($('f_collection'),collections.map(c=>c.slug),'No collection');tgeRefreshSearchFields()}function render(){let q=$('search').value.toLowerCase(),cat=$('category').value;let arr=games.filter(g=>g.title.toLowerCase().includes(q)&&(!cat||g.category===cat));$('stats').textContent=`${arr.length.toLocaleString()} matching games · ${games.length.toLocaleString()} total`;let visible=arr.slice(0,limit);$('results').className=view==='grid'?'grid':'';$('results').innerHTML=visible.map(g=>view==='grid'?`<div class="tile"><div class="cover">🎮</div><div class="info"><div class="title">${esc(g.title)}</div><div class="meta">${esc(g.category)} ${g.hidden?' · Hidden':''}</div><button onclick="openGame(${Number(g.id)})">Edit</button></div></div>`:`<div class="line"><div><div class="title">${esc(g.title)}</div><div class="meta">${esc(g.category)}${g.hidden?' · Hidden':''}</div></div><button onclick="openGame(${Number(g.id)})">Edit</button></div>`).join('');$('more').style.display=arr.length>limit?'inline-block':'none'}function setView(v){view=v;$('gridBtn').classList.toggle('active',v==='grid');$('listBtn').classList.toggle('active',v==='list');render()}function switchTab(t){$('games').classList.toggle('hidden',t!=='games');$('collections').classList.toggle('hidden',t!=='collections');$('gamesTab').classList.toggle('active',t==='games');$('collectionsTab').classList.toggle('active',t==='collections');$('series').classList.toggle('hidden',t!=='series');$('seriesTab').classList.toggle('active',t==='series');if(t==='collections')renderCollections();if(t==='series')tgeRenderSeries()}function openGame(id){editing=id??null;refreshOptions();let g=games.find(x=>x.id===id)||{};tgeRefreshGenreOptions(g.genre1??'',g.genre2??'');$('gameHeading').textContent=id?'Edit Game':'Add New Game';for(let k of ['title','category','link','video_link','platform','genre1','genre2','series','collection','ai_usage','weight','date_added'])$('f_'+k).value=g[k]??'';tgeSyncSearchFields();$('f_hidden').checked=!!g.hidden;$('f_show_in_recent').checked=g.show_in_recent!==false;$('imagePreview').textContent='🖼️';if(currentImageUrl){URL.revokeObjectURL(currentImageUrl);currentImageUrl=null;}showExistingGameArtwork(g);$('f_image').value='';$('gameDialog').showModal();tgeShowUrlWarning()}
 // Match the website's artwork lookup: explicit image path first, otherwise title slug.
 // The legacy records generally have no `image` field but DO have a slug-named image.
 async function showExistingGameArtwork(g){
@@ -81,7 +145,7 @@ function saveGame(){
  for(let k of ['title','category','link','video_link','platform','genre1','genre2','series','collection','ai_usage','weight'])g[k]=$('f_'+k).value;
  g.release_platforms=tgeReadReleasePlatforms();g.hidden=$('f_hidden').checked;g.show_in_recent=$('f_show_in_recent').checked;$('gameDialog').close();refreshOptions();render();persistDrafts();alert('Saved locally in this browser. Nothing has been published.');
 }
-function addOption(type){let v=prompt('New '+type+' name:')?.trim();if(!v)return;let id=type==='platform'?'f_platform':'f_genre1';let existing=[...$(id).options].find(o=>o.value.toLowerCase()===v.toLowerCase());if(existing){$(id).value=existing.value;return}let o=new Option(v,v);$(id).add(o);$(id).value=v}function previewImage(input){let f=input.files?.[0];if(!f)return;if(currentImageUrl)URL.revokeObjectURL(currentImageUrl);currentImageUrl=URL.createObjectURL(f);let el=$('imagePreview');el.innerHTML='';let im=document.createElement('img');im.src=currentImageUrl;im.alt='Full original image';el.appendChild(im)}function testVideo(){let u=$('f_video_link').value.trim();if(!/^https?:\/\//i.test(u)){alert('Enter a valid video URL first.');return}window.open(u,'_blank','noopener,noreferrer')}function setPreviewMode(mode){const f=$('liveCardFrame');f.style.maxWidth=mode==='desktop'?'390px':'100%';f.style.display='block';f.style.margin='0 auto';}
+function addOption(type){let v=prompt('New '+type+' name:')?.trim();if(!v)return;if(type==='genre'){const key=tgeGenreKey(v);if(!key)return;const first=$('f_genre1'),second=$('f_genre2');const existing=[...first.options].find(o=>tgeGenreKey(o.value)===key);tgeRefreshGenreOptions(existing?existing.value:v,second.value,[existing?existing.value:v,second.value]);return}let id='f_platform';let existing=[...$(id).options].find(o=>o.value.toLowerCase()===v.toLowerCase());if(existing){$(id).value=existing.value;return}let o=new Option(v,v);$(id).add(o);$(id).value=v}function previewImage(input){let f=input.files?.[0];if(!f)return;if(currentImageUrl)URL.revokeObjectURL(currentImageUrl);currentImageUrl=URL.createObjectURL(f);let el=$('imagePreview');el.innerHTML='';let im=document.createElement('img');im.src=currentImageUrl;im.alt='Full original image';el.appendChild(im)}function testVideo(){let u=$('f_video_link').value.trim();if(!/^https?:\/\//i.test(u)){alert('Enter a valid video URL first.');return}window.open(u,'_blank','noopener,noreferrer')}function setPreviewMode(mode){const f=$('liveCardFrame');f.style.maxWidth=mode==='desktop'?'390px':'100%';f.style.display='block';f.style.margin='0 auto';}
 function renderCollections(){$('collectionList').innerHTML=collections.map((c,i)=>`<div class="collection"><b>${esc(c.name)}</b><div class="meta">${esc(c.slug)} · ${games.filter(g=>g.collection===c.slug).length} games · ${c.enabled?'Visible':'Hidden'}</div><button onclick="openCollection(${i})">Edit</button></div>`).join('')}function slug(s){return s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}function openCollection(i){editingCollection=i??null;let c=collections[i]||{};$('c_name').value=c.name||'';$('c_slug').value=c.slug||'';$('c_weight').value=c.weight==='top'?'top':'';$('c_enabled').checked=c.enabled!==false;$('c_image').value='';$('collectionDialog').showModal()}$('c_name').addEventListener('input',()=>{if(editingCollection===null)$('c_slug').value=slug($('c_name').value)});function saveCollection(){let name=$('c_name').value.trim(),s=$('c_slug').value||slug(name);if(!name||!s){alert('Enter a collection name');return}if(collections.some((c,i)=>i!==editingCollection&&c.slug===s)){alert('Collection slug already exists');return}let c={...(editingCollection===null?{}:collections[editingCollection]),name,slug:s,weight:$('c_weight').value||0,enabled:$('c_enabled').checked};if(editingCollection===null)collections.push(c);else collections[editingCollection]=c;$('collectionDialog').close();renderCollections();refreshOptions();persistDrafts();alert('Saved locally in this browser. Nothing has been published.')}function persistDrafts(){
  try{
   // Index the embedded catalogue once instead of repeatedly scanning it for every game.
@@ -212,7 +276,7 @@ render=function(){
 let tgeEditingIndex=null;
 function tgeOpenAt(i){tgeEditingIndex=i;openGame(Number(games[i].id));
  // Original openGame uses ID; overwrite fields with the exact selected record.
- const g=games[i];for(const k of ['title','category','link','video_link','platform','genre1','genre2','collection','ai_usage','weight','date_added'])$('f_'+k).value=g[k]??'';
+ const g=games[i];tgeRefreshGenreOptions(g.genre1??'',g.genre2??'');for(const k of ['title','category','link','video_link','platform','genre1','genre2','collection','ai_usage','weight','date_added'])$('f_'+k).value=g[k]??'';
  $('f_hidden').checked=!!g.hidden;
  $('f_show_in_recent').checked=g.show_in_recent!==false;
   tgeShowUrlWarning();
