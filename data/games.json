@@ -97042,5 +97042,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5150-98c754d2374595b9.webp",
     "date_added": "2026-12-04"
+  },
+  {
+    "id": 5151,
+    "title": "Star Wars Battlefront 3 Recompilation ",
+    "category": "decompilations-recompilations",
+    "link": "https://onedrive.live.com/?id=%2Fpersonal%2Fa3490ec146cdca83%2FDocuments%2FReleases%2FSWBF3%5FPC%5F01122603%2Ezip&listurl=%2Fpersonal%2Fa3490ec146cdca83%2FDocuments&e=v02x52&migratedtospo=true&parent=%2Fpersonal%2Fa3490ec146cdca83%2FDocuments%2FReleases&redeem=aHR0cHM6Ly8xZHJ2Lm1zL3UvYy9hMzQ5MGVjMTQ2Y2RjYTgzL0lRQndNSVg2b09ad1E2azROOEMtUTBlZkFReWItUnhVUDlLWXNrVlVlcXlEbVJrP2U9djAyeDUy&ga=1",
+    "video_link": "",
+    "platform": "Wii",
+    "genre1": "third-person-shooter",
+    "genre2": "action",
+    "series": "Star Wars",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5151-2004a1efc13bad2d.webp",
+    "date_added": "2026-12-04"
   }
 ]
