@@ -1401,5 +1401,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/everybody-s-tennis-collection.webp"
+  },
+  {
+    "name": "Castlevania: Harmony of Despair",
+    "slug": "castlevania-harmony-of-despair",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/castlevania-harmony-of-despair-collection.webp"
   }
 ]
