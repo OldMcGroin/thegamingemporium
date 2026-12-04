@@ -97288,5 +97288,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5158-97ed545c773e5ef1.webp",
     "date_added": "2026-12-04"
+  },
+  {
+    "id": 5159,
+    "title": "Resident Evil: Dead Aim PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/haaisexyz/dead-aim-pc-port-public",
+    "video_link": "",
+    "platform": "PlayStation 2",
+    "genre1": "light-gun-shooter",
+    "genre2": "",
+    "series": "Resident Evil",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5159-2c82390abea5139b.webp",
+    "date_added": "2026-12-04"
   }
 ]
