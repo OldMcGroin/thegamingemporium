@@ -97069,5 +97069,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5151-2004a1efc13bad2d.webp",
     "date_added": "2026-12-04"
+  },
+  {
+    "id": 5152,
+    "title": "Castlevania: Harmony of Despair PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/cvhodr2026dev-ai/Harmony-of-Despair-Resurrected",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "action",
+    "genre2": "platformer",
+    "series": "Castlevania",
+    "collection": "castlevania-harmony-of-despair",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5152-f66ebceaaa1309ff.webp",
+    "date_added": "2026-12-04"
   }
 ]
