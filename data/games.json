@@ -96962,5 +96962,39 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5147-b252d405145810d8.webp",
     "date_added": "2026-12-04"
+  },
+  {
+    "id": 5148,
+    "title": "Heavy Metal: F.A.K.K. 2 Reimplementation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/retro-gaming-tools/hmf2-rust",
+    "video_link": "",
+    "platform": "Windows",
+    "genre1": "third-person-shooter",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5148-3043be2a5451b626.webp",
+    "date_added": "2026-12-04"
   }
 ]
