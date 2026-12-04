@@ -97186,5 +97186,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5155-e8a4fb943d4b628a.webp",
     "date_added": "2026-12-04"
+  },
+  {
+    "id": 5156,
+    "title": "Beast Busters: Second Nightmare PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/QuietClubGames/ReBusters2nd",
+    "video_link": "",
+    "platform": "Arcade",
+    "genre1": "light-gun-shooter",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5156-f10fac3a3861e8e3.webp",
+    "date_added": "2026-12-04"
   }
 ]
