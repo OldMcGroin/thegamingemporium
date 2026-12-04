@@ -97213,5 +97213,46 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5156-f10fac3a3861e8e3.webp",
     "date_added": "2026-12-04"
+  },
+  {
+    "id": 5157,
+    "title": "Bayonetta Origins: Cereza and the Lost Demon",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Zexyen/storybook",
+    "video_link": "",
+    "platform": "Nintendo Switch",
+    "genre1": "action",
+    "genre2": "puzzle",
+    "series": "Bayonetta",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5157-9c947decf19ff5b4.webp",
+    "date_added": "2026-12-04"
   }
 ]
