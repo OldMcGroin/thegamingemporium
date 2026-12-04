@@ -97334,5 +97334,39 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5160-7f846bfb484fffce.webp",
     "date_added": "2026-12-04"
+  },
+  {
+    "id": 5161,
+    "title": "Splatoon PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/PC-PORTERS/SplatPC-Splatoon-Native-PC-Port",
+    "video_link": "",
+    "platform": "Wii U",
+    "genre1": "third-person-shooter",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5161-1d6f8ce28b7c6655.webp",
+    "date_added": "2026-12-04"
   }
 ]
