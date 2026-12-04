@@ -1,16 +1,33 @@
+import { listedProject } from "../../_shared/suggestion-catalogue.js";
+
 export async function onRequestGet({ request, env }) {
   if (!env.SUGGESTIONS_DB) return reply({ ok: false, message: "Database not configured." }, 500);
   try {
     const url = new URL(request.url);
     const requested = url.searchParams.get("status");
-    const status = ["new", "reviewed", "all"].includes(requested) ? requested : "new";
-    const sql = status === "all"
-      ? "SELECT id, game_title, game_link, category, status, submitted_at FROM suggestions ORDER BY datetime(submitted_at) DESC LIMIT 500"
-      : "SELECT id, game_title, game_link, category, status, submitted_at FROM suggestions WHERE status=?1 ORDER BY datetime(submitted_at) DESC LIMIT 500";
-    const result = status === "all"
-      ? await env.SUGGESTIONS_DB.prepare(sql).all()
-      : await env.SUGGESTIONS_DB.prepare(sql).bind(status).all();
-    return reply({ ok: true, suggestions: result.results || [] }, 200);
+    const status = ["new", "reviewed", "all", "listed"].includes(requested) ? requested : "new";
+    const allStatuses = status === "all" || status === "listed";
+    const columns = "SELECT id, game_title, game_link, category, status, submitted_at FROM suggestions";
+    const sql = columns + (allStatuses ? "" : " WHERE status=?1") +
+      " ORDER BY datetime(submitted_at) DESC, id DESC LIMIT 500 OFFSET " + (allStatuses ? "?1" : "?2");
+    // Filter before applying the inbox's 500-result display ceiling. A large
+    // batch of already-listed suggestions must not crowd out valid suggestions.
+    const suggestions = [];
+    for (let offset = 0; suggestions.length < 500; offset += 500) {
+      const statement = env.SUGGESTIONS_DB.prepare(sql);
+      const result = await (allStatuses ? statement.bind(offset) : statement.bind(status, offset)).all();
+      const rows = result.results || [];
+      for (const row of rows) {
+        if (Boolean(listedProject(row.game_link)) === (status === "listed")) {
+          suggestions.push(row);
+          if (suggestions.length === 500) break;
+        }
+      }
+      if (rows.length < 500) break;
+    }
+    // Read-only filtering: records reappear automatically if the catalogue
+    // entry is removed, and remain accessible via the separate archive.
+    return reply({ ok: true, suggestions }, 200);
   } catch {
     return reply({ ok: false, message: "Could not load suggestions." }, 500);
   }

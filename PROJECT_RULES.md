@@ -43,3 +43,9 @@ The baseline hash manifest is an audit aid, not an immutable lock. A changed has
 - Keep the short burst guard, server-side catalogue validation, original hashed-IP namespace, existing input/honeypot checks and atomic per-project deduplication (including reviewed historical records).
 - Preserve original stored project title/URL for moderation and keep `/search-index.js` generated from current game data. Do not alter ratings, reviews, playability or suggestions to implement AI reporting changes.
 - Never run submission tests on production D1 or a preview sharing production bindings. Run `node --test tests/ai-report-submissions.test.mjs` with Node 24 before approving related builds. Keep Cloudflare security settings and authentication unchanged.
+
+## Game suggestions — catalogue duplicate prevention (4 December 2026)
+- Preserve URL-based duplicate checks in the form preflight and both submission endpoints. Match across the complete server-side catalogue (all categories and collection members), not game titles.
+- Keep meaningful URL identifiers (including VitaDB hash routes and GitHub monorepo subpaths) distinct; normalise tracking parameters, trailing slashes and GitHub repository/release aliases.
+- Never return hidden or draft page titles or links from the public duplicate checker. Keep the normal admin inbox filtered dynamically and retain already-listed suggestions in its separate archive without deleting or changing database records.
+- Run `node --test tests/suggestion-duplicates.test.mjs` with Node 24. Use disposable SQLite only; never submit test suggestions to production or a preview using production D1.

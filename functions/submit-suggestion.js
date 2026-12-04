@@ -1,3 +1,5 @@
+import { projectKey, listedProject, duplicateMessage } from "./_shared/suggestion-catalogue.js";
+
 export async function onRequestPost(context) {
   const { request, env } = context;
 
@@ -16,7 +18,7 @@ export async function onRequestPost(context) {
     if (title.length < 2 || title.length > 120) {
       return reply({ ok: false, message: "Please enter a valid game title." }, 400);
     }
-    if (link.length > 500 || !isHttpUrl(link)) {
+    if (link.length > 500 || !projectKey(link)) {
       return reply({ ok: false, message: "Please enter a valid http or https link." }, 400);
     }
     if (!CATEGORY_LABELS[category]) {
@@ -33,6 +35,9 @@ export async function onRequestPost(context) {
     if ((recent?.n || 0) >= 5) {
       return reply({ ok: false, message: "Too many suggestions were submitted recently. Please try again later." }, 429);
     }
+
+    const listed = listedProject(link);
+    if (listed) return reply(duplicateMessage(listed), 409);
 
     const duplicate = await env.SUGGESTIONS_DB.prepare(
       "SELECT id FROM suggestions WHERE lower(game_title)=lower(?1) AND game_link=?2 AND submitted_at >= datetime('now','-7 days') LIMIT 1"
@@ -62,7 +67,7 @@ export async function onRequestPost(context) {
 
     return reply({
       ok: false,
-      message: error?.stack || error?.message || String(error)
+      message: "Could not save the suggestion. Please try again."
     }, 500);
   }
 }
@@ -185,15 +190,6 @@ function escapeHtml(value) {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
-}
-
-function isHttpUrl(value) {
-  try {
-    const url = new URL(value);
-    return url.protocol === "http:" || url.protocol === "https:";
-  } catch {
-    return false;
-  }
 }
 
 async function sha256(value) {
