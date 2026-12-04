@@ -1408,5 +1408,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/castlevania-harmony-of-despair-collection.webp"
+  },
+  {
+    "name": "Warhawk PS3",
+    "slug": "warhawk-ps3",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/warhawk-ps3-collection.webp"
   }
 ]
