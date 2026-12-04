@@ -70610,8 +70610,8 @@
     "video_link": "",
     "platform": "Xbox 360",
     "genre1": "action",
-    "genre2": "rpg",
-    "collection": "",
+    "genre2": "platformer",
+    "collection": "castlevania-harmony-of-despair",
     "ai_usage": "",
     "weight": "",
     "hidden": false,
@@ -70632,7 +70632,9 @@
         "verification": "verified",
         "evidence_url": "https://github.com/Wrexxial/HarmonyRecomp/releases/download/v0.6.0/HarmonyRecomp-Setup.exe"
       }
-    ]
+    ],
+    "series": "Castlevania",
+    "show_in_recent": true
   },
   {
     "id": 4223,
