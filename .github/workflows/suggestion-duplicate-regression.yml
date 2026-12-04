@@ -1,0 +1,42 @@
+name: Suggestion duplicate prevention regression
+on:
+  pull_request:
+    paths:
+      - 'functions/_shared/suggestion-catalogue.js'
+      - 'functions/api/suggestion-check.js'
+      - 'functions/api/suggestions.js'
+      - 'functions/submit-suggestion.js'
+      - 'functions/admin/suggestions/api.js'
+      - 'assets/js/suggestions.js'
+      - 'assets/js/admin-suggestions.js'
+      - 'layouts/admin/single.html'
+      - 'data/games.json'
+      - 'data/hidden_overrides.json'
+      - 'tests/suggestion-duplicates.test.mjs'
+      - '.github/workflows/suggestion-duplicate-regression.yml'
+  push:
+    branches: [main, 'test/suggestion-duplicate-prevention']
+    paths:
+      - 'functions/_shared/suggestion-catalogue.js'
+      - 'functions/api/suggestion-check.js'
+      - 'functions/api/suggestions.js'
+      - 'functions/submit-suggestion.js'
+      - 'functions/admin/suggestions/api.js'
+      - 'assets/js/suggestions.js'
+      - 'assets/js/admin-suggestions.js'
+      - 'layouts/admin/single.html'
+      - 'data/games.json'
+      - 'data/hidden_overrides.json'
+      - 'tests/suggestion-duplicates.test.mjs'
+      - '.github/workflows/suggestion-duplicate-regression.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test tests/suggestion-duplicates.test.mjs
