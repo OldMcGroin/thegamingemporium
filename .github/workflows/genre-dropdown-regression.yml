@@ -1,0 +1,35 @@
+name: Game Manager genre dropdown regression
+on:
+  pull_request:
+    paths:
+      - 'static/admin/game-manager/**'
+      - 'tools/refresh_manager.py'
+      - 'data/games.json'
+      - 'tests/genre-dropdown*'
+      - '.github/workflows/genre-dropdown-regression.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'static/admin/game-manager/**'
+      - 'tools/refresh_manager.py'
+      - 'data/games.json'
+      - 'tests/genre-dropdown*'
+      - '.github/workflows/genre-dropdown-regression.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test tests/genre-dropdown-popularity.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/refresh_manager.py
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium firefox
+      - run: python tests/genre-dropdown-browser.py
