@@ -97548,5 +97548,46 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5167-38fba403a1d155a9.webp",
     "date_added": "2026-12-05"
+  },
+  {
+    "id": 5168,
+    "title": "Gauntlet: Dark Legacy PC Port 2",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/trailerparktycoon/Legacy-Unbound",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "action",
+    "genre2": "rpg",
+    "series": "Gauntlet",
+    "collection": "gauntlet-dark-legacy",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5168-46e3823f926b4f0a.webp",
+    "date_added": "2026-12-05"
   }
 ]
