@@ -98474,5 +98474,33 @@
     "image": "/Images/Games/manager-5198-30c21dc0b866984c.webp",
     "date_added": "2026-12-05",
     "page_slug": "kirby-the-amazing-mirror-pc-port"
+  },
+  {
+    "id": 5199,
+    "title": "Doom Eternal MacOS Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/NightSightProductions/DOOM-Eternal-Recomp",
+    "video_link": "",
+    "platform": "GOG",
+    "genre1": "first-person-shooter",
+    "genre2": "",
+    "series": "Doom",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5199-6261d4244763cec3.webp",
+    "date_added": "2026-12-05",
+    "page_slug": "doom-eternal-macos-port"
   }
 ]
