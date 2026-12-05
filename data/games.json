@@ -58938,7 +58938,9 @@
         "verification": "verified",
         "evidence_url": "https://github.com/jcsix694/def-jam-vendetta-recomp/releases/download/v0.6.2/Def-Jam-Vendetta-Recompiled-Windows.zip"
       }
-    ]
+    ],
+    "collection": "def-jam-vendetta",
+    "show_in_recent": true
   },
   {
     "id": 3735,
