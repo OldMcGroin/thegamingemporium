@@ -98338,5 +98338,40 @@
     "image": "/Images/Games/manager-5194-a23ba938096b96fb.webp",
     "date_added": "2026-12-05",
     "page_slug": "mickey-s-abc-s-a-day-at-the-fair-recompilation"
+  },
+  {
+    "id": 5195,
+    "title": "Contract Wars Godot Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/octavioCuatrochio/CW-godot-port",
+    "video_link": "",
+    "platform": "Windows",
+    "genre1": "first-person-shooter",
+    "genre2": "rpg",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5195-a895c6e3db593341.webp",
+    "date_added": "2026-12-05",
+    "page_slug": "contract-wars-godot-port"
   }
 ]
