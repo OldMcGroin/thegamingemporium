@@ -97777,5 +97777,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5175-4c788153bf093dbb.webp",
     "date_added": "2026-12-05"
+  },
+  {
+    "id": 5176,
+    "title": "Tropico Reimplementation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/twitchplayskh/Tropico1Recomp",
+    "video_link": "",
+    "platform": "GOG",
+    "genre1": "strategy",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5176-173a6a454a8dc0ef.webp",
+    "date_added": "2026-12-05"
   }
 ]
