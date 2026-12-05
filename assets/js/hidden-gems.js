@@ -15,7 +15,19 @@
   var loading = false;
 
   function data(){
-    return (window.TGE_FEATURE_DATA && window.TGE_FEATURE_DATA.hiddenGems) || [];
+    // Preserve the 30-day policy, using the exact same IDs as click tracking.
+    var games = window.TGE_POPULARITY_GAMES || {};
+    var cutoff = new Date();
+    cutoff.setDate(cutoff.getDate() - 30);
+    return Object.keys(games).filter(function(id){
+      var info = games[id];
+      if(!info) return false;
+      var raw = String(info.dateAdded || '').trim().replace(/\//g, '-').slice(0, 10);
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(raw)) return true;
+      var date = new Date(raw + 'T00:00:00');
+      // Legacy missing/invalid dates remain eligible.
+      return isNaN(date.getTime()) || date <= cutoff;
+    });
   }
 
   function shuffle(arr){
@@ -51,7 +63,7 @@
   }
 
   function lookupInfo(id){
-    var direct = window.__GAMES_BY_SLUG__ && window.__GAMES_BY_SLUG__[id];
+    var direct = window.TGE_POPULARITY_GAMES && window.TGE_POPULARITY_GAMES[id];
     if(direct) return direct;
     return null;
   }
@@ -84,7 +96,7 @@
       var text = document.createElement('span');
       text.className = 'hidden-gem__text';
       var title = document.createElement('strong');
-      title.textContent = info.title || String(row.id || '');
+      title.textContent = info.title;
       var meta = document.createElement('span');
       meta.textContent = info.categoryLabel || 'Hidden Gem';
       text.appendChild(title);
