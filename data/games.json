@@ -98056,5 +98056,40 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5184-a227f8eb08f2bb34.webp",
     "date_added": "2026-12-05"
+  },
+  {
+    "id": 5185,
+    "title": "Tenchu Z PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/8bitninja64/TenchuZ-PC",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "stealth",
+    "genre2": "action",
+    "series": "Tenchu",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5185-8265c7c761674440.webp",
+    "date_added": "2026-12-05",
+    "page_slug": "tenchu-z-pc-port"
   }
 ]
