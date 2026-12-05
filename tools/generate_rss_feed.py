@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+from generate_game_pages import game_page_slug
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 GAMES_JSON = PROJECT_ROOT / "data" / "games.json"
@@ -96,7 +97,7 @@ def build_item(game: Dict[str, Any], base_url: str) -> Optional[str]:
     if dt is None:
         return None
 
-    slug = str(game.get("slug") or "").strip() or slugify_title(title)
+    slug = game_page_slug(game)
     if not slug:
         return None
 
@@ -117,7 +118,7 @@ def build_item(game: Dict[str, Any], base_url: str) -> Optional[str]:
 
     # Image URL (absolute)
     image_field = str(game.get("image") or "").strip().lstrip("/")
-    img_file = image_field if image_field else f"Images/Games/{slug}.webp"
+    img_file = image_field if image_field else f"Images/Games/{str(game.get('slug') or '').strip() or slugify_title(title)}.webp"
     if img_file.startswith("http://") or img_file.startswith("https://"):
         img_url = img_file
     else:
@@ -156,7 +157,8 @@ def main() -> None:
     now = datetime.now(timezone.utc)
     last_build = format_datetime(now)
 
-    games = [g for g in read_games() if not is_abandonware(g)]
+    overrides = json.loads((PROJECT_ROOT / "data/hidden_overrides.json").read_text(encoding="utf-8"))
+    games = [g for g in read_games() if not is_abandonware(g) and not (g.get("hidden") or g.get("draft") or overrides.get(str(g.get("id"))))]
     # Filter to dated items only, sort newest first
     dated = []
     for g in games:

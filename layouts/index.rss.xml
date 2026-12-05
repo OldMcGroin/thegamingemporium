@@ -1,5 +1,19 @@
 {{- $base := .Site.BaseURL -}}
-{{- $games := site.Data.games -}}
+{{- $pageRoutes := newScratch -}}
+{{- range where site.RegularPages "Section" "game" -}}
+  {{- $page := . -}}
+  {{- with $page.Params.seo_game_id -}}
+    {{- $pageRoutes.SetInMap "urls" (string .) $page.Permalink -}}
+  {{- end -}}
+{{- end -}}
+{{- $routes := $pageRoutes.Get "urls" | default dict -}}
+
+{{- $games := slice -}}
+{{- range site.Data.games -}}
+  {{- if and (not .hidden) (not .draft) (ne .category "abandonware") (not (index site.Data.hidden_overrides (printf "%v" .id))) -}}
+    {{- $games = $games | append . -}}
+  {{- end -}}
+{{- end -}}
 {{- $recent := where $games "date_added" "ne" "" -}}
 {{- $recent = sort $recent "date_added" "desc" -}}
 
@@ -43,7 +57,7 @@
 {{- if ne $imgRel "" -}}
   {{- $img = $imgRel | absURL -}}
 {{- end -}}
-      {{- $internal := (printf "/game/%s/" $slug) | absURL -}}
+      {{- $internal := index $routes (printf "%v" .id) | default ((printf "/game/%s/" (.page_slug | default (.slug | default $slug))) | absURL) -}}
       {{- $external := .link -}}
       {{- $desc := "" -}}
       {{- if .notes -}}{{- $desc = .notes -}}{{- end -}}

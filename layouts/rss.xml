@@ -1,5 +1,14 @@
 {{- /* layouts/rss.xml — Recent Additions feed built from data/games.json */ -}}
 {{- $site := .Site -}}
+{{- $pageRoutes := newScratch -}}
+{{- range where site.RegularPages "Section" "game" -}}
+  {{- $page := . -}}
+  {{- with $page.Params.seo_game_id -}}
+    {{- $pageRoutes.SetInMap "urls" (string .) $page.Permalink -}}
+  {{- end -}}
+{{- end -}}
+{{- $routes := $pageRoutes.Get "urls" | default dict -}}
+
 {{- $base := $site.BaseURL | strings.TrimRight "/" -}}
 
 {{- $games := index $site.Data "games" -}}
@@ -14,7 +23,13 @@
 {{- end -}}
 
 {{- /* Only items that have a date_added */ -}}
-{{- $list = where $list "date_added" "ne" "" -}}
+{{- $public := slice -}}
+{{- range $list -}}
+  {{- if and (not .hidden) (not .draft) (ne .category "abandonware") (not (index site.Data.hidden_overrides (printf "%v" .id))) -}}
+    {{- $public = $public | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $list = where $public "date_added" "ne" "" -}}
 
 {{- /* Sort by date_added (YYYY-MM-DD) descending */ -}}
 {{- $list = sort $list "date_added" "desc" -}}
@@ -41,7 +56,7 @@
     {{- range $g := $list -}}
       {{- $title := $g.title | default "Untitled" -}}
       {{- $slug := $g.slug | default (urlize $title) -}}
-      {{- $gameURL := printf "%s/game/%s/" $base $slug -}}
+      {{- $gameURL := index $routes (printf "%v" $g.id) | default (printf "%s/game/%s/" $base ($g.page_slug | default $slug)) -}}
       {{- $date := $g.date_added | default "" -}}
       {{- $pub := (time $date) | default $now -}}
 

@@ -1,3 +1,4 @@
+import {allocateGamePageSlug} from '../../_shared/game-page-slug.js';
 // TGE Game Manager: authenticated, single-record GitHub publisher.
 // Required environment: ACCESS_TEAM_DOMAIN, ACCESS_AUD, GAME_MANAGER_ADMIN_EMAIL, GITHUB_TOKEN.
 // One record per request avoids partial multi-file transactions.
@@ -271,6 +272,10 @@ export async function onRequestPost({request,env}){
    // Only newly created games receive a publication date. Use the Irish
    // calendar date on the server, not the phone's clock or a draft value.
    if(type==='game')record.date_added=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Dublin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+   if(type==='game'){
+    // The server owns this field; client-supplied addresses are never trusted.
+    record.page_slug=allocateGamePageSlug(record,list);
+   }
    list.push(record);
   }else{
    if(found.length!==1||!equal(found[0],before))return reply({ok:false,message:'This record changed on GitHub since your draft was created. Refresh and review before publishing.'},409);
@@ -279,6 +284,9 @@ export async function onRequestPost({request,env}){
    list[idx]={...found[0],...record};
    // Editing an existing game must never silently assign or change its date.
    if(type==='game'){
+    // Pin a previously valid address on rename and keep assigned slugs immutable.
+    const slug=allocateGamePageSlug(list[idx],list,found[0]);
+    list[idx].page_slug=slug;
     if(Object.prototype.hasOwnProperty.call(found[0],'date_added'))list[idx].date_added=found[0].date_added;
     else delete list[idx].date_added;
    }

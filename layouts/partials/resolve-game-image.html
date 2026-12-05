@@ -39,7 +39,7 @@ Usage:
   {{- /* Use the page URL slug for stability (title can change) */ -}}
   {{- $rp := strings.TrimSuffix "/" ($g.RelPermalink | default "") -}}
   {{- if ne $rp "" -}}
-    {{- $slug = path.Base $rp -}}
+    {{- $slug = $g.Params.seo_image_slug | default (path.Base $rp) -}}
   {{- end -}}
 
 {{- /* Dict/map (older generator contexts) */ -}}

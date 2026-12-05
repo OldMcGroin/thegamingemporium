@@ -78,6 +78,25 @@ def slugify_title(title: str) -> str:
     s = re.sub(r"^-+|-+$", "", s)
     return s
 
+def game_page_slug(game: Dict[str, Any]) -> str:
+    """Page identity is independent from rating, favourite and image slugs."""
+    return str(game.get("page_slug") or game.get("slug") or "").strip() or slugify_title(str(game.get("title") or "").strip())
+
+
+def validate_game_page_slugs(games: List[Dict[str, Any]]) -> None:
+    """Fail before deleting generated pages if an importer bypasses allocation."""
+    owners = {}
+    for game in games:
+        if is_abandonware(game) or not str(game.get("title") or "").strip() or not str(game.get("link") or "").strip():
+            continue
+        slug = game_page_slug(game)
+        if not slug or not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", slug):
+            raise ValueError(f"Invalid game page slug for ID {game.get('id')}: {slug!r}")
+        if slug in owners:
+            raise ValueError(f"Duplicate game page slug {slug!r}: IDs {owners[slug]} and {game.get('id')}")
+        owners[slug] = game.get("id")
+
+
 def read_games() -> List[Dict[str, Any]]:
     if not GAMES_JSON.exists():
         raise SystemExit(f"Missing {GAMES_JSON}")
@@ -129,7 +148,7 @@ def write_game_page(game: Dict[str, Any], overrides: Dict[str, bool], registry: 
     if not title or not ext:
         return
 
-    slug = str(game.get("slug") or "").strip() or slugify_title(title)
+    slug = game_page_slug(game)
     if not slug:
         return
 
@@ -170,6 +189,8 @@ def write_game_page(game: Dict[str, Any], overrides: Dict[str, bool], registry: 
         f"  video_link: {fm_escape(video)}",
         f"  date_added: {fm_escape(date_added)}",
         f"  image: {fm_escape(image)}",
+        f"  seo_game_id: {fm_escape(str(game.get('id') or ''))}",
+        f"  seo_image_slug: {fm_escape(str(game.get('slug') or '').strip() or slugify_title(title))}",
         f"  seo_hidden: {str(bool(seo_hidden)).lower()}",
         f"  seo_artwork: {str(permits_social_artwork(game)).lower()}",
         f"  seo_release_platforms: {json.dumps(platforms, ensure_ascii=False)}",
@@ -186,6 +207,8 @@ def main() -> None:
     games = read_games()
     overrides = json.loads(HIDDEN_OVERRIDES.read_text(encoding="utf-8"))
     registry = json.loads(PLATFORM_REGISTRY.read_text(encoding="utf-8"))
+
+    validate_game_page_slugs(games)
 
     # Clean previously generated pages (only the /content/game folder)
     # but keep the folder itself.
@@ -217,7 +240,7 @@ def main() -> None:
         write_game_page(g, overrides, registry)
         # Count written if file exists
         title = str(g.get("title") or "").strip()
-        slug = str(g.get("slug") or "").strip() or slugify_title(title)
+        slug = game_page_slug(g)
         if slug and (OUT_DIR / slug / "index.md").exists():
             written += 1
 

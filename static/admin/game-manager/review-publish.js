@@ -86,6 +86,9 @@
     if(!draft||!published||Number(draft.id)!==published.id)return false;
     const adjusted={...draft,id:Number(draft.id)};
     if(!adjusted.date_added&&published.date_added)adjusted.date_added=published.date_added;
+    // New addresses are assigned only by the authenticated server; old drafts
+    // may omit that field. All editable fields must still match exactly.
+    if(!Object.prototype.hasOwnProperty.call(adjusted,'page_slug')&&published.page_slug)adjusted.page_slug=published.page_slug;
     return canonicalRecord(adjusted)===canonicalRecord(published);
   }
   async function fetchCommittedGames(ids){
@@ -108,7 +111,7 @@
     const remaining=raw.games.filter(d=>{
       const id=Number(d?.id),published=confirmed.get(id),original=originals.get(id);
       const current=reviewGames.find(g=>Number(g.id)===id);
-      return !(matchesPublished(d,published)&&matchesPublished(original,published)&&matchesPublished(current,published));
+      return !(matchesPublished(d,published)&&canonicalRecord(original)===canonicalRecord(published)&&matchesPublished(current,published));
     });
     if(remaining.length!==raw.games.length)localStorage.setItem('tge_manager_stage1_drafts',JSON.stringify({...raw,games:remaining}));
   }
@@ -321,7 +324,7 @@
       if(matchesPublished(g,published)){
         if(!original||!eq(original,g)||savedDrafts.some(d=>Number(d?.id)===id)){
           committedCount++;
-          if(!matchesPublished(original,published))awaitingDeployment++;
+          if(!original||canonicalRecord(original)!==canonicalRecord(published))awaitingDeployment++;
         }
         continue;
       }
