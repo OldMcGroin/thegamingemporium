@@ -1415,5 +1415,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/warhawk-ps3-collection.webp"
+  },
+  {
+    "name": "Def Jam Vendetta",
+    "slug": "def-jam-vendetta",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/def-jam-vendetta-collection.webp"
   }
 ]
