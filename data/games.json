@@ -98373,5 +98373,47 @@
     "image": "/Images/Games/manager-5195-a895c6e3db593341.webp",
     "date_added": "2026-12-05",
     "page_slug": "contract-wars-godot-port"
+  },
+  {
+    "id": 5196,
+    "title": "Xenogears PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/project-geas/zenogias",
+    "video_link": "",
+    "platform": "PlayStation",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "Xenogears",
+    "collection": "xenogears",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5196-592a908252c9ae41.webp",
+    "date_added": "2026-12-05",
+    "page_slug": "xenogears-pc-port"
   }
 ]
