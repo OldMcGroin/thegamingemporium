@@ -97932,5 +97932,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5181-af62a501344bdc90.webp",
     "date_added": "2026-12-05"
+  },
+  {
+    "id": 5182,
+    "title": "Need for Speed: Undercover PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/JakX2/nfs-undercover-ps2-to-pc",
+    "video_link": "",
+    "platform": "Wii",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "Need For Speed",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5182-5796bba5c37d9624.webp",
+    "date_added": "2026-12-05"
   }
 ]
