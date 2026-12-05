@@ -33,6 +33,11 @@ class PopularityCatalogueTests(unittest.TestCase):
         for key,entry in index.items():
             g = by_url[entry["url"]]
             self.assertEqual(g["title"], entry["title"])
+            if g.get("category") == "fan-games":
+                self.assertEqual(entry["categoryLabel"], "Fan Games & Homebrew")
+            if g.get("category") == "decompilations-recompilations":
+                self.assertEqual(entry["categoryLabel"], "Decompilations & Recompilations")
+            self.assertNotIn("&amp;", entry["categoryLabel"])
             self.assertFalse(g.get("hidden") or g.get("draft") or overrides.get(str(g["id"])))
             self.assertTrue((public/entry["url"].strip("/")/"index.html").is_file(), entry["url"])
         pokemon = [entry for key,entry in index.items() if "%C3%A9" in key and "Pokémon" in entry["title"]]
