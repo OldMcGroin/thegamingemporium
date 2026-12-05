@@ -54135,7 +54135,9 @@
         "verification": "verified",
         "evidence_url": "https://projectreclaimer.dev/"
       }
-    ]
+    ],
+    "collection": "halo-3",
+    "show_in_recent": true
   },
   {
     "id": 3478,
