@@ -1422,5 +1422,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/def-jam-vendetta-collection.webp"
+  },
+  {
+    "name": "Halo 3",
+    "slug": "halo-3",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/halo-3-collection.webp"
   }
 ]
