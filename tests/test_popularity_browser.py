@@ -33,11 +33,12 @@ class PopularityBrowserTests(unittest.TestCase):
                         page.add_script_tag(path=str(ROOT/"assets/js"/script))
                     page.evaluate("document.dispatchEvent(new Event('DOMContentLoaded'))")
                     def verify(selector, fire=False, ordered=True):
-                        page.wait_for_function("(s) => document.querySelectorAll(s).length === 3", arg=selector)
-                        links = page.locator(selector)
-                        actual = [(a.text_content(),a.get_attribute("href")) for a in links.all()]
                         expected = [(g["title"],g["url"]) for g in GAMES.values()]
                         if fire: expected[0] = ("🔥 "+expected[0][0],expected[0][1])
+                        # A previous mode may still have three rows while the new fetch is pending.
+                        page.wait_for_function("([s, title]) => document.querySelectorAll(s).length === 3 && document.querySelector(s).textContent === title", arg=[selector, expected[0][0]])
+                        links = page.locator(selector)
+                        actual = [(a.text_content(),a.get_attribute("href")) for a in links.all()]
                         if ordered: self.assertEqual(actual,expected)
                         else: self.assertCountEqual(actual,expected)
                         for a in links.all():
