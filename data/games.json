@@ -97867,5 +97867,32 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5178-671f4d1c9162d06d.webp",
     "date_added": "2026-12-05"
+  },
+  {
+    "id": 5179,
+    "title": "Nekketsu Soccer PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/q8fft/Nekketsu-Soccer-Recomp",
+    "video_link": "",
+    "platform": "NES",
+    "genre1": "sports",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5179-2078be0af953256c.webp",
+    "date_added": "2026-12-05"
   }
 ]
