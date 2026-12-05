@@ -811,12 +811,8 @@ function initGameGrids(){
     Array.prototype.slice.call(document.querySelectorAll('[data-game-grid] a.game-card__link[data-game-id]')).forEach(function(a){
       var id = (a.getAttribute('data-game-id') || '').trim();
       if(!id) return;
-      var titleEl = a.querySelector('.game-card__title');
-      byId[id] = {
-        id: id,
-        title: titleEl ? titleEl.textContent.trim() : id,
-        url: a.href || a.getAttribute('href') || '#'
-      };
+      var info = window.TGE_POPULARITY_GAMES && window.TGE_POPULARITY_GAMES[id];
+      if(info && info.title && info.url) byId[id] = info;
     });
     var ids = Object.keys(byId);
     var mode = '';
@@ -848,7 +844,8 @@ function initGameGrids(){
         return;
       }
       rows.slice(0,5).forEach(function(row, i){
-        var info = byId[String(row.id)] || { title: String(row.id), url: '#' };
+        var info = byId[String(row.id)];
+        if(!info) return;
         var li = document.createElement('li'); li.className = 'category-popular__item';
         var rank = document.createElement('span'); rank.className = 'category-popular__rank'; rank.textContent = String(i+1);
         var a = document.createElement('a'); a.className = 'category-popular__link'; a.textContent = (mode === 'trending' && i === 0 ? '🔥 ' : '') + info.title; a.href = info.url;
@@ -917,41 +914,8 @@ function initGameGrids(){
     var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-popular-mode]'));
     if(!btns.length || !pop || !list) return;
 
-    // Build id -> {title,url} lookup from the already-loaded search index.
-    // We store two keys for each entry:
-    //  - a slugified title (matches most Hugo urlize outputs)
-    //  - a "loose" key with hyphens removed (handles rare normalization differences)
-    var lookup = Object.create(null);
-    var lookupLoose = Object.create(null);
-    try {
-      var idx = (window.__GAME_INDEX__ || []);
-      for(var i=0;i<idx.length;i++){
-        var t = idx[i] && idx[i].title;
-        var u = idx[i] && idx[i].url;
-        if(!t || !u) continue;
-        var k = slugifyTitle(t);
-        lookup[k] = { title: t, url: u };
-        lookupLoose[k.replace(/-/g,'')] = { title: t, url: u };
-      }
-    } catch(e) {}
-
     function setMsg(text){
       if(msg) msg.textContent = text;
-    }
-
-    function humanizeSlug(slug){
-      // Fallback so we never show raw "mario-kart-wii" style slugs.
-      var parts = String(slug || '').split('-').filter(Boolean);
-      return parts.map(function(w){
-        if(w === 'x') return 'X';
-        if(w === 'ps' || w === 'psx' || w === 'ps2' || w === 'ps3' || w === 'ps4' || w === 'ps5') return w.toUpperCase();
-        if(w === 'wii') return 'Wii';
-        if(w === 'gba') return 'GBA';
-        if(w === 'gb') return 'GB';
-        if(w === 'c64') return 'C64';
-        if(w === 'n64') return 'N64';
-        return w.charAt(0).toUpperCase() + w.slice(1);
-      }).join(' ');
     }
 
     function positionPopover(anchorEl){
@@ -1023,11 +987,9 @@ function initGameGrids(){
             // Hide any manual test entries (you can also delete them from D1).
             if(id === 'test-game' || id === 'test-live' || id.indexOf('test-') === 0) continue;
 
-            var direct = (window.__GAMES_BY_SLUG__ && window.__GAMES_BY_SLUG__[id]) || null;
-            var info = direct ? { title: direct.title, url: direct.url } : (lookup[id] || lookupLoose[id.replace(/-/g,'')] || null);
-            if(!info){
-              info = { title: humanizeSlug(id), url: '#' };
-            }
+            var info = window.TGE_POPULARITY_GAMES && window.TGE_POPULARITY_GAMES[id];
+            // Stale or ambiguous IDs must never invent a title or link to the wrong project.
+            if(!info || !info.title || !info.url) continue;
 
             var li = document.createElement('li');
             li.className = 'popular__item';
@@ -1053,11 +1015,6 @@ function initGameGrids(){
             }
             a.href = info.url;
             if(/^https?:\/\//i.test(info.url)){ a.target='_blank'; a.rel='noopener noreferrer'; }
-    if (/^https?:\/\//i.test(info.url)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-            if(info.url === '#'){
-              a.addEventListener('click', function(e){ e.preventDefault(); });
-              a.setAttribute('aria-disabled','true');
-            }
 
             li.appendChild(r);
             li.appendChild(a);
@@ -1071,7 +1028,6 @@ function initGameGrids(){
           }
 
           setMsg('');
-          loaded = true;
           lastUpdatedAt = Date.now();
           setUpdated();
         })
