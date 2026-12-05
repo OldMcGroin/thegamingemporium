@@ -97608,5 +97608,39 @@
     "show_in_recent": true,
     "image": "/Images/Games/manager-5169-48ab79122361b5b8.webp",
     "date_added": "2026-12-05"
+  },
+  {
+    "id": 5170,
+    "title": "Def Jam Vendetta PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/mechplaysgames/Def-Jam-Vendetta-Remix-Public",
+    "video_link": "",
+    "platform": "PlayStation 2",
+    "genre1": "fighting",
+    "genre2": "",
+    "series": "Def Jam",
+    "collection": "def-jam-vendetta",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5170-98ebc915aceb1797.webp",
+    "date_added": "2026-12-05"
   }
 ]
