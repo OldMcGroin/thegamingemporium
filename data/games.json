@@ -98282,5 +98282,33 @@
     "image": "/Images/Games/manager-5192-e02b181f54aff11b.webp",
     "date_added": "2026-12-05",
     "page_slug": "resident-evil-5-gold-edition-for-android"
+  },
+  {
+    "id": 5193,
+    "title": "Kingpin: Life of Crime Reimplementation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/tayfuntuna87/KingpinRevolutions",
+    "video_link": "",
+    "platform": "Windows",
+    "genre1": "first-person-shooter",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5193-dd27b70928743e9a.webp",
+    "date_added": "2026-12-05",
+    "page_slug": "kingpin-life-of-crime-reimplementation"
   }
 ]
