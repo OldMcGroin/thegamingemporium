@@ -1429,5 +1429,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/halo-3-collection.webp"
+  },
+  {
+    "name": "God of War: Ascension",
+    "slug": "god-of-war-ascension",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/god-of-war-ascension-collection.webp"
   }
 ]
