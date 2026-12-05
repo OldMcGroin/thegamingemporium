@@ -298,6 +298,7 @@
   </div>
 
   {{/* Fingerprinted JS for the same reason as CSS (cache busting) */}}
+  {{ partialCached "popularity-data.html" . }}
   {{ $js := resources.Get "js/main.js" | minify | fingerprint }}
   <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous" defer></script>
   {{ $themeJS := resources.Get "js/theme.js" | minify | fingerprint }}

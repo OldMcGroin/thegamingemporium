@@ -17,7 +17,7 @@
   }
 
   function lookupInfo(id){
-    return window.__GAMES_BY_SLUG__ && window.__GAMES_BY_SLUG__[id] || null;
+    return window.TGE_POPULARITY_GAMES && window.TGE_POPULARITY_GAMES[id] || null;
   }
 
   function open(){
@@ -57,7 +57,7 @@
       var text = document.createElement('span');
       text.className = 'rising-item__text';
       var title = document.createElement('strong');
-      title.textContent = info.title || String(row.id || '');
+      title.textContent = info.title;
       var meta = document.createElement('span');
       meta.textContent = (info.categoryLabel || 'Project') + ' · ↑ Gaining momentum';
       text.appendChild(title);

@@ -1537,7 +1537,7 @@ html.theme-transitions .theme-toggle{
   top: 80px;
   left: 10px;
   transform: none;
-  width: min(360px, 92vw);
+  width: min(360px, calc(100vw - 20px));
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 12px;
@@ -1650,7 +1650,7 @@ html[data-theme='light'] .popular__rank--bronze{ color: rgba(0,0,0,0.85); }
   border: 1px solid rgba(255,255,255,0.18);
   flex: 0 0 26px;
 }
-.popular__link{ flex: 1 1 auto; }
+.popular__link{ flex: 1 1 auto; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .popular__scroll{
   max-height: min(520px, 70vh);
@@ -2038,7 +2038,7 @@ html[data-theme="light"] .suggestion-form__message.is-success span{color:#4d5662
 .category-popular__item{ display:flex; align-items:center; gap:10px; padding:9px 0; border-top:1px solid rgba(255,255,255,0.08); }
 .category-popular__item:first-child{ border-top:0; }
 .category-popular__rank{ width:26px; height:26px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; flex:0 0 26px; font-size:13px; font-weight:800; background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.18); }
-.category-popular__link{ color:var(--text); text-decoration:none; font-weight:800; min-width:0; }
+.category-popular__link{ color:var(--text); text-decoration:none; font-weight:800; min-width:0; white-space:pre-wrap; overflow-wrap:anywhere; }
 .category-popular__link:hover{ text-decoration:underline; }
 .category-popular__empty{ opacity:.78; font-weight:700; padding:5px 0; }
 html[data-theme="light"] .category-popular{ background:rgba(0,0,0,0.025); border-color:rgba(0,0,0,0.11); }
@@ -2213,7 +2213,7 @@ html[data-theme="light"] .site-stat{background:#f7f8fa;border-color:rgba(0,0,0,.
 .hidden-gem:hover{transform:translateY(-1px);border-color:rgba(255,196,0,.7);background:rgba(255,196,0,.06)}
 .hidden-gem__icon{font-size:1.25rem}
 .hidden-gem__text{min-width:0;display:flex;flex-direction:column;gap:.15rem}
-.hidden-gem__text strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hidden-gem__text strong{white-space:pre-wrap;overflow-wrap:anywhere}
 .hidden-gem__text span{font-size:.82rem;color:var(--muted)}
 .hidden-gem__arrow{font-size:1.1rem;color:#ffc400;font-weight:900}
 .hidden-gems-modal__refresh{align-self:center;border:0;border-radius:999px;background:#ffc400;color:#151515;padding:.72rem 1.15rem;font:inherit;font-weight:900;cursor:pointer;min-width:170px}
@@ -2246,7 +2246,7 @@ html[data-theme="light"] .hidden-gem:hover{background:#fff9dd;border-color:#d8a9
 .rising-item:hover{transform:translateY(-1px);border-color:rgba(255,196,0,.7);background:rgba(255,196,0,.06)}
 .rising-item__rank{display:grid;place-items:center;width:2rem;height:2rem;border-radius:999px;background:rgba(255,196,0,.13);color:#ffc400;font-weight:900}
 .rising-item__text{min-width:0;display:flex;flex-direction:column;gap:.15rem}
-.rising-item__text strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rising-item__text strong{white-space:pre-wrap;overflow-wrap:anywhere}
 .rising-item__text span{font-size:.82rem;color:var(--muted)}
 .rising-item__arrow{font-size:1.1rem;color:#ffc400;font-weight:900}
 .rising-modal__empty{padding:2rem 1rem;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:12px}

@@ -1,0 +1,44 @@
+{{- /* Use exactly the same Hugo urlize identifier as game-card.html.
+     Page URLs come from generated game pages, never from popularity IDs. */ -}}
+{{- $pages := newScratch -}}
+{{- $pages.Set "byId" (dict) -}}
+{{- range where site.RegularPages "Type" "game" -}}
+  {{- $page := . -}}
+  {{- with .Params.seo_game_id -}}
+    {{- $pages.SetInMap "byId" (string .) $page -}}
+  {{- end -}}
+{{- end -}}
+{{- $index := newScratch -}}
+{{- $index.Set "games" (dict) -}}
+{{- range site.Data.games -}}
+  {{- $game := . -}}
+  {{- with $game.title -}}
+    {{- $id := urlize . -}}
+    {{- if $id -}}
+      {{- if isset ($index.Get "games") $id -}}
+        {{- /* Shared historical IDs cannot be safely attributed to one game. */ -}}
+        {{- $index.SetInMap "games" $id false -}}
+      {{- else -}}
+        {{- $entry := false -}}
+        {{- $page := index ($pages.Get "byId") (string $game.id) -}}
+        {{- if and $page (not $game.hidden) (not $game.draft) -}}
+          {{- if not $page.Params.seo_hidden -}}
+            {{- $entry = dict "title" $game.title "url" $page.RelPermalink "categoryLabel" (partial "format-category.html" (default "" $game.category)) "dateAdded" (default "" $game.date_added) -}}
+          {{- end -}}
+        {{- end -}}
+        {{- $index.SetInMap "games" $id $entry -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- /* Omit hidden/unavailable/ambiguous IDs themselves, not just their metadata. */ -}}
+{{- $public := newScratch -}}
+{{- $public.Set "games" (dict) -}}
+{{- range $id, $entry := $index.Get "games" -}}
+  {{- if $entry -}}
+    {{- $public.SetInMap "games" $id $entry -}}
+  {{- end -}}
+{{- end -}}
+{{- $source := printf "window.TGE_POPULARITY_GAMES=%s;" ($public.Get "games" | jsonify) -}}
+{{- $resource := resources.FromString "js/tge-popularity-data.js" $source | fingerprint -}}
+<script src="{{ $resource.RelPermalink }}" integrity="{{ $resource.Data.Integrity }}" crossorigin="anonymous" defer></script>
