@@ -1,0 +1,31 @@
+name: Game page URL collision regression
+on:
+  pull_request:
+    paths:
+      - 'data/games.json'
+      - 'tools/generate_game_pages.py'
+      - 'functions/_shared/game-page-slug.js'
+      - 'functions/_shared/suggestion-catalogue.js'
+      - 'functions/admin/game-manager/publish.js'
+      - 'tests/*game*slug*'
+      - '.github/workflows/game-page-slug-regression.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'data/games.json'
+      - 'tools/generate_game_pages.py'
+      - 'functions/_shared/game-page-slug.js'
+      - 'tests/*game*slug*'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test tests/game-page-slug.test.mjs tests/game-manager-publish.test.mjs tests/suggestion-duplicates.test.mjs
+      - run: python3 -m unittest discover -s tests -p test_game_page_slugs.py -v
+      - run: python3 -m unittest discover -s scripts -p test_indexnow.py -v

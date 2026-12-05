@@ -4,6 +4,7 @@
 // Import attributes (the 'with' syntax) are unsupported by that compiler.
 import games from '../../data/games.json';
 import hiddenOverrides from '../../data/hidden_overrides.json';
+import {gamePageSlug as slugFor} from './game-page-slug.js';
 
 const TRACKING = new Set([
   'fbclid', 'gclid', 'dclid', 'msclkid', 'twclid', 'igshid', 'mc_cid',
@@ -41,12 +42,6 @@ export function projectKey(value) {
     const hash = /^#(?:\/|!)/.test(url.hash) || /^#gid=/.test(url.hash) ? url.hash.replace(/\/+$/, '') : '';
     return host + path + (query ? '?' + query : '') + hash;
   } catch { return ''; }
-}
-
-// Mirrors tools/generate_game_pages.py (not Hugo's urlize or search index slug).
-function slugFor(game) {
-  return String(game.slug || '').trim() || String(game.title || '').normalize('NFKD')
-    .replace(/\p{M}/gu, '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 }
 
 export function makeCatalogueIndex(records, overrides = {}) {

@@ -18,7 +18,7 @@ from xml.etree import ElementTree
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from generate_game_pages import is_abandonware, slugify_title
+from generate_game_pages import is_abandonware, game_page_slug
 
 HOST = "thegamingemporium.com"
 ORIGIN = f"https://{HOST}"
@@ -117,13 +117,14 @@ def game_paths(xml):
 
 
 def public_games(games, overrides, artwork, sitemap=None):
-    # Preserve the generator's last-record-wins behaviour for duplicate slugs.
+    # Historical snapshots predating collision migration still use last-record-wins.
+    # Current catalogue records carry distinct stable page slugs.
     pages = {}
     for game in games:
         if not isinstance(game, dict) or is_abandonware(game):
             continue
         title = str(game.get("title") or "").strip()
-        slug = str(game.get("slug") or "").strip() or slugify_title(title)
+        slug = game_page_slug(game)
         path = f"/game/{slug}/"
         if title and str(game.get("link") or "").strip() and GAME_PATH.fullmatch(path):
             pages[path] = game

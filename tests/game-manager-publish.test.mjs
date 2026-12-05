@@ -119,5 +119,23 @@ test('authenticated POST commits nine distinct games, and retrying the same ID n
   assert.equal(records.length,9);assert.equal(commits,9);assert.equal(patches,9);
   const retry=await submit(fixtures[8]);assert.equal(retry.status,409);assert.equal((await retry.json()).code,'IDENTIFIER_CONFLICT');assert.equal(records.length,9);assert.equal(commits,9);assert.equal(patches,9);
   const conflicting=await submit({...fixtures[8],title:'Conflicting record'});assert.equal(conflicting.status,409);assert.equal(records[8].title,fixtures[8].title);assert.equal(patches,9);
+  const collision=game(999,{title:fixtures[0].title});
+  const created=await submit(collision);assert.equal(created.status,200);
+  assert.equal((await created.json()).record.page_slug,'local-fixture-100-999');
+  assert.equal(records[0].page_slug,'local-fixture-100');
+  const previous=records.at(-1);
+  const renamed=await onRequestPost({request:new Request('https://example.test/admin/game-manager/publish',{method:'POST',headers:{'Cf-Access-Jwt-Assertion':token},body:JSON.stringify({type:'game',action:'update',before:previous,record:{...previous,title:'Renamed project',page_slug:'attempt-to-steal'}})}),env});
+  assert.equal(renamed.status,200);assert.equal((await renamed.json()).record.page_slug,previous.page_slug);
+
  }finally{globalThis.fetch=originalFetch;}
+});
+
+test('server-assigned page slug reconciles without losing draft while deployment is stale',async()=>{
+ const draft=game(501),remote={...published(draft),page_slug:'local-fixture-501'};
+ const stale=browser({drafts:[draft],remote:[remote]});await stale.review();
+ assert.match(stale.text(),/0 local changes found/);
+ assert.equal(stale.storage().games.length,1);
+ const deployed=browser({baseline:[remote],drafts:[draft],remote:[remote]});await deployed.review();
+ assert.match(deployed.text(),/0 local changes found/);
+ assert.equal(deployed.storage().games.length,0);
 });
