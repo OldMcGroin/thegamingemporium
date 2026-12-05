@@ -98502,5 +98502,25 @@
     "image": "/Images/Games/manager-5199-6261d4244763cec3.webp",
     "date_added": "2026-12-05",
     "page_slug": "doom-eternal-macos-port"
+  },
+  {
+    "id": 5201,
+    "title": "Rune Classic for Android ",
+    "category": "android-ports",
+    "link": "https://github.com/Mokomis/open-rune",
+    "video_link": "",
+    "platform": "",
+    "genre1": "action",
+    "genre2": "adventure",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5201-fa27bf333db41f56.webp",
+    "date_added": "2026-12-05",
+    "page_slug": "rune-classic-for-android"
   }
 ]
