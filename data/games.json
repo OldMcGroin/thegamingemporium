@@ -98150,5 +98150,33 @@
     "image": "/Images/Games/manager-5187-8f7617a95c50780d.webp",
     "date_added": "2026-12-05",
     "page_slug": "terrordrome-rise-of-the-boogeymen-pc-port"
+  },
+  {
+    "id": 5188,
+    "title": "Rabbids Go Home PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/flamethrower451/rabbidsgohome-recomp-v2",
+    "video_link": "",
+    "platform": "Wii",
+    "genre1": "adventure",
+    "genre2": "platformer",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5188-8864231f1af182d4.webp",
+    "date_added": "2026-12-05",
+    "page_slug": "rabbids-go-home-pc-port-5188"
   }
 ]
