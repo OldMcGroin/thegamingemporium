@@ -61834,7 +61834,10 @@
         "verification": "verified",
         "evidence_url": "https://github.com/Roman215/Weltall/releases/download/v1.0.3/Weltall-1.0.3-Windows.zip"
       }
-    ]
+    ],
+    "collection": "xenogears",
+    "show_in_recent": true,
+    "page_slug": "xenogears-weltall-recompilation"
   },
   {
     "id": 3876,
