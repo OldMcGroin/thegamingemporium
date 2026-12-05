@@ -80432,7 +80432,7 @@
   },
   {
     "id": 4565,
-    "title": "God of War: Ascension Port",
+    "title": "God of War: Ascension PC Port",
     "category": "decompilations-recompilations",
     "link": "https://github.com/rigaz29/Ascension-R",
     "video_link": "",
@@ -80440,7 +80440,7 @@
     "genre1": "action",
     "genre2": "adventure",
     "series": "God of War",
-    "collection": "",
+    "collection": "god-of-war-ascension",
     "ai_usage": "",
     "weight": "",
     "hidden": false,
@@ -80461,7 +80461,9 @@
         "verification": "verified",
         "evidence_url": "https://github.com/rigaz29/Ascension-R/releases/download/v0.2.0/Ascension-R-0.2.0-kit-win64.zip"
       }
-    ]
+    ],
+    "show_in_recent": true,
+    "page_slug": "god-of-war-ascension-port"
   },
   {
     "id": 4566,
