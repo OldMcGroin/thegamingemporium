@@ -23,7 +23,7 @@
         {{- $page := index ($pages.Get "byId") (string $game.id) -}}
         {{- if and $page (not $game.hidden) (not $game.draft) -}}
           {{- if not $page.Params.seo_hidden -}}
-            {{- $entry = dict "title" $game.title "url" $page.RelPermalink "categoryLabel" (partial "format-category.html" (default "" $game.category)) "dateAdded" (default "" $game.date_added) -}}
+            {{- $entry = dict "title" $game.title "url" $page.RelPermalink "categoryLabel" (htmlUnescape (partial "format-category.html" (default "" $game.category))) "dateAdded" (default "" $game.date_added) -}}
           {{- end -}}
         {{- end -}}
         {{- $index.SetInMap "games" $id $entry -}}
