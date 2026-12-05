@@ -98206,5 +98206,33 @@
     "image": "/Images/Games/manager-5189-644e08e65c8471d6.webp",
     "date_added": "2026-12-05",
     "page_slug": "eve-zero-ark-of-the-matter"
+  },
+  {
+    "id": 5190,
+    "title": "Silent Hill 4: The Room PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/AlexXT/Silent-Hill-4-The-Room-Xbox-Recomp",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "survival-horror",
+    "genre2": "",
+    "series": "Silent Hill",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5190-87b14de0bde67a2e.webp",
+    "date_added": "2026-12-05",
+    "page_slug": "silent-hill-4-the-room-pc-port"
   }
 ]
