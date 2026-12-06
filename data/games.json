@@ -98627,5 +98627,40 @@
     "image": "/Images/Games/manager-5203-d74556599e90e674.webp",
     "date_added": "2026-12-06",
     "page_slug": "beyond-good-and-evil-reimplementation"
+  },
+  {
+    "id": 5204,
+    "title": "The Legend of Zelda: Tears of the Kingdom Recompilation 5",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/EmperorRK/totk-pc-recomp-SLOPPY-ADDITIONS",
+    "video_link": "",
+    "platform": "Nintendo Switch",
+    "genre1": "rpg",
+    "genre2": "adventure",
+    "series": "The Legend of Zelda",
+    "collection": "the-legend-of-zelda-tears-of-the-kingdom",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5204-5b90a2ad102bc5ec.webp",
+    "date_added": "2026-12-06",
+    "page_slug": "the-legend-of-zelda-tears-of-the-kingdom-recompilation-5"
   }
 ]
