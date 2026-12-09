@@ -98940,5 +98940,33 @@
     "image": "/Images/Games/manager-5213-2aebc9f4fe53d5d0.webp",
     "date_added": "2026-12-09",
     "page_slug": "max-payne-3-linux-port"
+  },
+  {
+    "id": 5214,
+    "title": "Thousand Arms PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Santolege/ThousandArmsPC",
+    "video_link": "",
+    "platform": "PlayStation",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5214-c5a2cfdab68000f9.webp",
+    "date_added": "2026-12-09",
+    "page_slug": "thousand-arms-pc-port"
   }
 ]
