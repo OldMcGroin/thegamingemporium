@@ -98877,5 +98877,40 @@
     "image": "/Images/Games/manager-5211-b1451f8f5a6fd5c6.webp",
     "date_added": "2026-12-09",
     "page_slug": "luigi-s-mansion-3-pc-port"
+  },
+  {
+    "id": 5212,
+    "title": "Sneak King, Big Bumpin' and PocketBike Racer PC Ports",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/TekRantGaming/whopping-recompilation-collection",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "action",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5212-a2dad3eb809f409a.webp",
+    "date_added": "2026-12-09",
+    "page_slug": "sneak-king-big-bumpin-and-pocketbike-racer-pc-ports"
   }
 ]
