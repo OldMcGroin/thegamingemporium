@@ -98704,5 +98704,33 @@
     "image": "/Images/Games/manager-5205-fe8db67e75b65b7e.webp",
     "date_added": "2026-12-09",
     "page_slug": "paper-mario-the-origami-king-pc-port"
+  },
+  {
+    "id": 5206,
+    "title": "Tom Clancy's Splinter Cell: Blacklist PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/760hdz-creator/Project-Blacklist-360",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "stealth",
+    "genre2": "action",
+    "series": "Splinter Cell",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5206-7f3fbb3cd20ca645.webp",
+    "date_added": "2026-12-09",
+    "page_slug": "tom-clancy-s-splinter-cell-blacklist-pc-port"
   }
 ]
