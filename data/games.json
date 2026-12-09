@@ -99092,5 +99092,25 @@
     "image": "/Images/Games/manager-5217-090cf4aa70f9828c.webp",
     "date_added": "2026-12-09",
     "page_slug": "xenogears-pc-port-5217"
+  },
+  {
+    "id": 5219,
+    "title": "NeoGeo Launcher - Runs Neo Geo CD and Cartridge Games as Statically Recompiled Native Code",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/vornoff/neogeo-launcher",
+    "video_link": "",
+    "platform": "Neo Geo",
+    "genre1": "utility",
+    "genre2": "",
+    "series": "",
+    "collection": "launchers",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5219-7936804df8e3a79e.webp",
+    "date_added": "2026-12-09",
+    "page_slug": "neogeo-launcher-runs-neo-geo-cd-and-cartridge-games-as-statically-recompiled-native-code"
   }
 ]
