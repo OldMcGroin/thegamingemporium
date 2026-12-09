@@ -99050,5 +99050,47 @@
     "image": "/Images/Games/manager-5218-bd75e0ffa87be249.webp",
     "date_added": "2026-12-09",
     "page_slug": "xenogears-for-android"
+  },
+  {
+    "id": 5217,
+    "title": "Xenogears PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/EtherAura/xenogears",
+    "video_link": "",
+    "platform": "PlayStation",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "Xenogears",
+    "collection": "xenogears",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5217-090cf4aa70f9828c.webp",
+    "date_added": "2026-12-09",
+    "page_slug": "xenogears-pc-port-5217"
   }
 ]
