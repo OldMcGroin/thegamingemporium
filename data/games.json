@@ -99010,5 +99010,25 @@
     "image": "/Images/Games/manager-5215-24258054ab88d92e.webp",
     "date_added": "2026-12-09",
     "page_slug": "auto-modellista-pc-port"
+  },
+  {
+    "id": 5216,
+    "title": "Ctrnative - Run Nintendo 3DS Games Natively on PC",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/zeranemesis/ctrnative",
+    "video_link": "",
+    "platform": "Nintendo 3DS",
+    "genre1": "utility",
+    "genre2": "",
+    "series": "",
+    "collection": "launchers",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5216-bc7953889c19afc8.webp",
+    "date_added": "2026-12-09",
+    "page_slug": "ctrnative-run-nintendo-3ds-games-natively-on-pc"
   }
 ]
