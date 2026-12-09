@@ -98802,5 +98802,25 @@
     "image": "/Images/Games/manager-5208-59c352d6823c7233.webp",
     "date_added": "2026-12-09",
     "page_slug": "gridrunner-series-pc-port"
+  },
+  {
+    "id": 5209,
+    "title": "Earth 64",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/supermochi64/earth64",
+    "video_link": "",
+    "platform": "Nintendo 64",
+    "genre1": "platformer",
+    "genre2": "",
+    "series": "Super Mario",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5209-6ab2ebfa3abeb202.webp",
+    "date_added": "2026-12-09",
+    "page_slug": "earth-64"
   }
 ]
