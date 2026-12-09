@@ -98774,5 +98774,33 @@
     "image": "/Images/Games/manager-5207-b432cc1596c02f9e.webp",
     "date_added": "2026-12-09",
     "page_slug": "terra-diver-pc-port"
+  },
+  {
+    "id": 5208,
+    "title": "Gridrunner Series PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/jedeyesniv-art/Gridrunner-Collection",
+    "video_link": "",
+    "platform": "",
+    "genre1": "shoot-em-up",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5208-59c352d6823c7233.webp",
+    "date_added": "2026-12-09",
+    "page_slug": "gridrunner-series-pc-port"
   }
 ]
