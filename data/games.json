@@ -98842,5 +98842,40 @@
     "image": "/Images/Games/manager-5210-a746ef924053ac03.webp",
     "date_added": "2026-12-09",
     "page_slug": "earth-64-in-browser"
+  },
+  {
+    "id": 5211,
+    "title": "Luigi's Mansion 3 PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Zexyen/Hotel-Luigi",
+    "video_link": "",
+    "platform": "Nintendo Switch",
+    "genre1": "action",
+    "genre2": "adventure",
+    "series": "Super Mario",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5211-b1451f8f5a6fd5c6.webp",
+    "date_added": "2026-12-09",
+    "page_slug": "luigi-s-mansion-3-pc-port"
   }
 ]
