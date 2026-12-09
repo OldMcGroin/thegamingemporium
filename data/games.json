@@ -98968,5 +98968,47 @@
     "image": "/Images/Games/manager-5214-c5a2cfdab68000f9.webp",
     "date_added": "2026-12-09",
     "page_slug": "thousand-arms-pc-port"
+  },
+  {
+    "id": 5215,
+    "title": "Auto Modellista PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/apexJCL/automodellista-recomp",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5215-24258054ab88d92e.webp",
+    "date_added": "2026-12-09",
+    "page_slug": "auto-modellista-pc-port"
   }
 ]
