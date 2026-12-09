@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-08T15:31:12.310827+00:00",
+  "checked_at": "2026-12-09T17:57:05.591445+00:00",
   "total": 5095,
   "results": [
     {
@@ -116,8 +116,9 @@
       "title": "Barkley Gaiden: The Son of Dark Draker",
       "url": "https://tunicate.itch.io/barkley",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://tunicate.itch.io/barkley",
       "consecutive_failures": 0
     },
     {
@@ -537,8 +538,9 @@
       "title": "Discworld Noir",
       "url": "https://collectionchamber.blogspot.com/2015/03/discworld-noir.html?m=1",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://collectionchamber.blogspot.com/2015/03/discworld-noir.html?m=1",
       "consecutive_failures": 0
     },
     {
@@ -1748,8 +1750,9 @@
       "title": "Nightmare Kart",
       "url": "https://b0tster.itch.io/nmkart",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://b0tster.itch.io/nmkart",
       "consecutive_failures": 0
     },
     {
@@ -2838,8 +2841,9 @@
       "title": "Super Mario Bros. Wonder Demake",
       "url": "https://shafox.itch.io/super-mario-bros-wonder",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://shafox.itch.io/super-mario-bros-wonder",
       "consecutive_failures": 0
     },
     {
@@ -3904,8 +3908,9 @@
       "title": "Cube 2: Sauerbraten",
       "url": "http://sauerbraten.org/",
       "hidden": false,
-      "status": "other",
-      "detail": "TimeoutError",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "http://sauerbraten.org/",
       "consecutive_failures": 0
     },
     {
@@ -3933,8 +3938,9 @@
       "title": "Daggerfall Unity",
       "url": "https://www.dfworkshop.net/",
       "hidden": false,
-      "status": "other",
-      "detail": "TimeoutError",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://www.dfworkshop.net/",
       "consecutive_failures": 0
     },
     {
@@ -4110,8 +4116,9 @@
       "title": "EDuke32 - Duke Nukem 3D Port",
       "url": "https://www.eduke32.com/",
       "hidden": false,
-      "status": "other",
-      "detail": "URLError",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://www.eduke32.com/",
       "consecutive_failures": 0
     },
     {
@@ -4613,8 +4620,9 @@
       "title": "Mega Man Legends PC Port",
       "url": "https://www.rockman-corner.com/2025/08/mega-man-legends-pc-port-gets.html?m=1",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://www.rockman-corner.com/2025/08/mega-man-legends-pc-port-gets.html?m=1",
       "consecutive_failures": 0
     },
     {
@@ -4942,8 +4950,9 @@
       "title": "PCExhumed - Exhumed Powerslave Port",
       "url": "https://pcex.retrohost.net/",
       "hidden": false,
-      "status": "other",
-      "detail": "URLError",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://pcex.retrohost.net/",
       "consecutive_failures": 0
     },
     {
@@ -7960,7 +7969,7 @@
       "hidden": false,
       "status": "working",
       "detail": "HTTP 200",
-      "final_url": "https://forums.civfanatics.com/.stile/challenge?rung=js&band=suspect&return=%2Fforums%2Fciv4-caveman-2-cosmos.449%2F&sig=4b2e49d18b074b39b8504fb7ac6a552c98949071dd48717a4333dbd29c3647ef&aud=forums.civfanatics.com&aid=414d2fd79def73aa2d28d9703ef26537",
+      "final_url": "https://forums.civfanatics.com/.stile/challenge?rung=nojs&band=watch&return=%2Fforums%2Fciv4-caveman-2-cosmos.449%2F&sig=95e612af6010b347fa2ae8fa4015de3aa370742b921fb1fea016ac3fa024358c&aud=forums.civfanatics.com&aid=a507016fce6f6816faa4501a05fe488d",
       "consecutive_failures": 0
     },
     {
@@ -8716,9 +8725,8 @@
       "title": "NBA Jam Legends on Fire Edition",
       "url": "https://forums.nba-live.com/viewtopic.php?f=72&t=114923",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://forums.nba-live.com/viewtopic.php?f=72&t=114923",
+      "status": "other",
+      "detail": "URLError",
       "consecutive_failures": 0
     },
     {
@@ -8916,7 +8924,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 52
+      "consecutive_failures": 53
     },
     {
       "id": 934,
@@ -8961,8 +8969,9 @@
       "title": "RimWorld - A Rimworld of Magic",
       "url": "https://steamcommunity.com/workshop/filedetails/?id=1201382956",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://steamcommunity.com/workshop/filedetails/?id=1201382956",
       "consecutive_failures": 0
     },
     {
@@ -8979,8 +8988,9 @@
       "title": "RimWorld - PokeWorld",
       "url": "https://steamcommunity.com/workshop/filedetails/?id=2652029657",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://steamcommunity.com/workshop/filedetails/?id=2652029657",
       "consecutive_failures": 0
     },
     {
@@ -8988,8 +8998,9 @@
       "title": "RimWorld - Save Our Ship 2",
       "url": "https://steamcommunity.com/workshop/filedetails/?id=1909914131",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://steamcommunity.com/workshop/filedetails/?id=1909914131",
       "consecutive_failures": 0
     },
     {
@@ -8997,8 +9008,9 @@
       "title": "RimWorld - Vanilla Expanded",
       "url": "https://steamcommunity.com/workshop/filedetails/?id=1884025115",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://steamcommunity.com/workshop/filedetails/?id=1884025115",
       "consecutive_failures": 0
     },
     {
@@ -13446,7 +13458,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 52
+      "consecutive_failures": 53
     },
     {
       "id": 1468,
@@ -14433,8 +14445,9 @@
       "title": "Mk48.io",
       "url": "https://mk48.io/",
       "hidden": false,
-      "status": "other",
-      "detail": "URLError",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://mk48.io/",
       "consecutive_failures": 0
     },
     {
@@ -14893,8 +14906,9 @@
       "title": "Final Fight Enhanced Edition - Amiga",
       "url": "https://www.indieretronews.com/2026/02/final-fight-enhanced-enhanced-amiga.html?spref=tw",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://www.indieretronews.com/2026/02/final-fight-enhanced-enhanced-amiga.html?spref=tw",
       "consecutive_failures": 0
     },
     {
@@ -16561,7 +16575,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 7
+      "consecutive_failures": 8
     },
     {
       "id": 1794,
@@ -22323,8 +22337,9 @@
       "title": "Halo 3 Permafrost",
       "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3663541185",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3663541185",
       "consecutive_failures": 0
     },
     {
@@ -23221,8 +23236,9 @@
       "title": "Gears Of War 2 PC Patched",
       "url": "https://archive.org/details/gears-of-war-2_202605",
       "hidden": false,
-      "status": "other",
-      "detail": "TimeoutError",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://archive.org/details/gears-of-war-2_202605",
       "consecutive_failures": 0
     },
     {
@@ -23230,8 +23246,9 @@
       "title": "Vigilante 8 Arcade PC Patched",
       "url": "https://archive.org/details/vigilante-8-arcade",
       "hidden": false,
-      "status": "other",
-      "detail": "TimeoutError",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://archive.org/details/vigilante-8-arcade",
       "consecutive_failures": 0
     },
     {
@@ -23239,8 +23256,9 @@
       "title": "Gears Of War 3 PC Patched",
       "url": "https://archive.org/details/gears-of-war-3.7z",
       "hidden": false,
-      "status": "other",
-      "detail": "TimeoutError",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://archive.org/details/gears-of-war-3.7z",
       "consecutive_failures": 0
     },
     {
@@ -23248,8 +23266,9 @@
       "title": "Gun PC Patched",
       "url": "https://archive.org/details/gun.-7z",
       "hidden": false,
-      "status": "other",
-      "detail": "TimeoutError",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://archive.org/details/gun.-7z",
       "consecutive_failures": 0
     },
     {
@@ -23257,8 +23276,9 @@
       "title": "Midnight Club 3 Dub Edition Remix PC Patched",
       "url": "https://archive.org/details/midnight-club-3-dub-edition-remix.-7z",
       "hidden": false,
-      "status": "other",
-      "detail": "URLError",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://archive.org/details/midnight-club-3-dub-edition-remix.-7z",
       "consecutive_failures": 0
     },
     {
@@ -23266,8 +23286,9 @@
       "title": "Pirates Of The Caribbean At Worlds End PC Patched",
       "url": "https://archive.org/details/pirates-of-the-caribbean-at-worlds-end.-7z",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 503",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://archive.org/details/pirates-of-the-caribbean-at-worlds-end.-7z",
       "consecutive_failures": 0
     },
     {
@@ -23275,8 +23296,9 @@
       "title": "Gear Of War Judgment PC Patched",
       "url": "https://archive.org/details/gear-of-war-judgment-brasil.-7z",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 503",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://archive.org/details/gear-of-war-judgment-brasil.-7z",
       "consecutive_failures": 0
     },
     {
@@ -23284,8 +23306,9 @@
       "title": "Fist Of The North Star - Kens Rage 2 PC Patched",
       "url": "https://archive.org/details/fist-of-the-north-star-kens-rage-2.7z",
       "hidden": false,
-      "status": "other",
-      "detail": "URLError",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://archive.org/details/fist-of-the-north-star-kens-rage-2.7z",
       "consecutive_failures": 0
     },
     {
@@ -23293,8 +23316,9 @@
       "title": "Fist Of The North Star - Kens Rage PC Patched",
       "url": "https://archive.org/details/fist-of-the-north-star-kens-rage.-7z",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 503",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://archive.org/details/fist-of-the-north-star-kens-rage.-7z",
       "consecutive_failures": 0
     },
     {
@@ -23302,8 +23326,9 @@
       "title": "Naruto - The Broken Bond PC Patched",
       "url": "https://archive.org/details/naruto-the-broken-bond.-7z",
       "hidden": false,
-      "status": "other",
-      "detail": "URLError",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://archive.org/details/naruto-the-broken-bond.-7z",
       "consecutive_failures": 0
     },
     {
@@ -23321,8 +23346,9 @@
       "title": "Dragon Ball Z - Ultimate Tenkaichi PC Patched",
       "url": "https://archive.org/details/dragon-ball-z-ultimate-tenkaichi.-7z",
       "hidden": false,
-      "status": "other",
-      "detail": "URLError",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://archive.org/details/dragon-ball-z-ultimate-tenkaichi.-7z",
       "consecutive_failures": 0
     },
     {
@@ -23330,8 +23356,9 @@
       "title": "Dragon Ball - Raging Blast 2 PC Patched",
       "url": "https://archive.org/details/dragon-ball-raging-blast-2.7z",
       "hidden": false,
-      "status": "other",
-      "detail": "URLError",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://archive.org/details/dragon-ball-raging-blast-2.7z",
       "consecutive_failures": 0
     },
     {
@@ -23339,8 +23366,9 @@
       "title": "Dragon Ball - Raging Blast PC Patched",
       "url": "https://archive.org/details/dragon-ball-raging-blast.-7z",
       "hidden": false,
-      "status": "other",
-      "detail": "URLError",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://archive.org/details/dragon-ball-raging-blast.-7z",
       "consecutive_failures": 0
     },
     {
@@ -25933,7 +25961,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 7
+      "consecutive_failures": 8
     },
     {
       "id": 2771,
@@ -25942,7 +25970,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 7
+      "consecutive_failures": 8
     },
     {
       "id": 2772,
@@ -28462,8 +28490,9 @@
       "title": "Portalgraph NES 3D Emulator",
       "url": "https://portalgraph.itch.io/portal-nes",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://portalgraph.itch.io/portal-nes",
       "consecutive_failures": 0
     },
     {
@@ -30425,7 +30454,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 46
+      "consecutive_failures": 47
     },
     {
       "id": 3258,
@@ -35583,7 +35612,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 5
+      "consecutive_failures": 6
     },
     {
       "id": 3813,
@@ -37568,7 +37597,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 2
+      "consecutive_failures": 3
     },
     {
       "id": 4052,
@@ -39902,8 +39931,9 @@
       "title": "Fire Emblem: Three Houses Recompilation ",
       "url": "https://gitlab.com/onerag90/fe3h-recomp",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 403",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://gitlab.com/onerag90/fe3h-recomp",
       "consecutive_failures": 0
     },
     {
@@ -40351,8 +40381,9 @@
       "title": "The Legend of Zelda: Tears of the Kingdom Recompilation 3",
       "url": "https://github.com/daniel-madrid-07/weeping-of-the-empire",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/daniel-madrid-07/weeping-of-the-empire",
       "consecutive_failures": 0
     },
     {
@@ -40360,8 +40391,9 @@
       "title": "Hexic HD Recompilation",
       "url": "https://github.com/josiahg2502-glitch/HexicHDRecompiled",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/josiahg2502-glitch/HexicHDRecompiled",
       "consecutive_failures": 0
     },
     {
@@ -40389,8 +40421,9 @@
       "title": "Parasite Eve 2 PC Port",
       "url": "https://github.com/Snaity-CORE/pe2-pc-port",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/Snaity-CORE/pe2-pc-port",
       "consecutive_failures": 0
     },
     {
@@ -40398,8 +40431,9 @@
       "title": "Haunting Ground Recompilation ",
       "url": "https://github.com/N900x4/HauntingGround-Recomp-Project",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/N900x4/HauntingGround-Recomp-Project",
       "consecutive_failures": 0
     },
     {
@@ -40407,8 +40441,9 @@
       "title": "Space Station Silicon Valley Recompilation 2",
       "url": "https://github.com/scottjco/SSSV_Recomp",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/ThreeToucansInATrenchcoat/SpaceStationSiliconValley-PCPort",
       "consecutive_failures": 0
     },
     {
@@ -41607,7 +41642,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 7
+      "consecutive_failures": 8
     },
     {
       "id": 4484,
@@ -41616,7 +41651,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 7
+      "consecutive_failures": 8
     },
     {
       "id": 4485,
@@ -41635,7 +41670,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 7
+      "consecutive_failures": 8
     },
     {
       "id": 4487,
@@ -41654,7 +41689,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 7
+      "consecutive_failures": 8
     },
     {
       "id": 4489,
@@ -42143,7 +42178,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 7
+      "consecutive_failures": 8
     },
     {
       "id": 4540,
@@ -44867,7 +44902,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 2
+      "consecutive_failures": 3
     },
     {
       "id": 4819,
@@ -44876,7 +44911,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 2
+      "consecutive_failures": 3
     },
     {
       "id": 4820,
@@ -44893,9 +44928,10 @@
       "title": "Crash Twinsanity Nintendo Switch Port ",
       "url": "https://github.com/dampestwriter/reNsanity",
       "hidden": false,
-      "status": "broken",
-      "detail": "HTTP 404",
-      "consecutive_failures": 7
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/dampestwriter/reNsanity",
+      "consecutive_failures": 0
     },
     {
       "id": 4822,
@@ -45683,7 +45719,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 2
+      "consecutive_failures": 3
     },
     {
       "id": 4901,
@@ -46092,7 +46128,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 7
+      "consecutive_failures": 8
     },
     {
       "id": 4942,
@@ -46161,7 +46197,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 7
+      "consecutive_failures": 8
     },
     {
       "id": 4949,
@@ -46400,7 +46436,7 @@
       "hidden": false,
       "status": "working",
       "detail": "HTTP 200",
-      "final_url": "https://github.com/retrogameworld/ForgottenSandsRecomp",
+      "final_url": "https://github.com/retrogameworld/ForgottenSands",
       "consecutive_failures": 0
     },
     {
@@ -46408,10 +46444,9 @@
       "title": "Prince of Persia: The Forgotten Sands for Android ",
       "url": "https://github.com/retrogameworld/Forgotten-Sands-Android-Recomp",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/retrogameworld/ForgottenSandsRecomp-Android",
-      "consecutive_failures": 0
+      "status": "monitoring",
+      "detail": "HTTP 404 (awaiting next daily check)",
+      "consecutive_failures": 1
     },
     {
       "id": 4974,
