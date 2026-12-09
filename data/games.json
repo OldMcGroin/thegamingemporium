@@ -98912,5 +98912,33 @@
     "image": "/Images/Games/manager-5212-a2dad3eb809f409a.webp",
     "date_added": "2026-12-09",
     "page_slug": "sneak-king-big-bumpin-and-pocketbike-racer-pc-ports"
+  },
+  {
+    "id": 5213,
+    "title": "Max Payne 3 Linux Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/akoli-pilot/rePayne3",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "third-person-shooter",
+    "genre2": "",
+    "series": "Max Payne",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5213-2aebc9f4fe53d5d0.webp",
+    "date_added": "2026-12-09",
+    "page_slug": "max-payne-3-linux-port"
   }
 ]
