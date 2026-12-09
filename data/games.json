@@ -98732,5 +98732,47 @@
     "image": "/Images/Games/manager-5206-7f3fbb3cd20ca645.webp",
     "date_added": "2026-12-09",
     "page_slug": "tom-clancy-s-splinter-cell-blacklist-pc-port"
+  },
+  {
+    "id": 5207,
+    "title": "Terra Diver PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/TheShmupDev/terra-diver-enhanced-edition",
+    "video_link": "",
+    "platform": "Arcade",
+    "genre1": "shoot-em-up",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5207-b432cc1596c02f9e.webp",
+    "date_added": "2026-12-09",
+    "page_slug": "terra-diver-pc-port"
   }
 ]
