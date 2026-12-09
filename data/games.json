@@ -98662,5 +98662,47 @@
     "image": "/Images/Games/manager-5204-5b90a2ad102bc5ec.webp",
     "date_added": "2026-12-06",
     "page_slug": "the-legend-of-zelda-tears-of-the-kingdom-recompilation-5"
+  },
+  {
+    "id": 5205,
+    "title": "Paper Mario: The Origami King PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/gminustwo/origamirecomp",
+    "video_link": "",
+    "platform": "Nintendo Switch",
+    "genre1": "rpg",
+    "genre2": "adventure",
+    "series": "Super Mario",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5205-fe8db67e75b65b7e.webp",
+    "date_added": "2026-12-09",
+    "page_slug": "paper-mario-the-origami-king-pc-port"
   }
 ]
