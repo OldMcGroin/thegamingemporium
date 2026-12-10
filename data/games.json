@@ -99657,5 +99657,47 @@
     "image": "/Images/Games/manager-5236-ba65d620fb828677.webp",
     "date_added": "2026-12-10",
     "page_slug": "007-nightfire-recompilation-3"
+  },
+  {
+    "id": 5237,
+    "title": "Mario Kart DS Recompilation 2",
+    "category": "decompilations-recompilations",
+    "link": "https://mkdsrust.com/",
+    "video_link": "",
+    "platform": "Nintendo DS",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "Super Mario",
+    "collection": "mario-kart-ds",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5237-66da9cf9b07df2e6.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "mario-kart-ds-recompilation-2"
   }
 ]
