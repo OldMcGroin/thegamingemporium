@@ -99338,5 +99338,40 @@
     "image": "/Images/Games/manager-5226-1201e250f1c98369.webp",
     "date_added": "2026-12-10",
     "page_slug": "alex-kidd-in-miracle-world-pc-port"
+  },
+  {
+    "id": 5227,
+    "title": "Bud Tucker in Double Trouble PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Linkatplug/DoubleTroubleRecomp",
+    "video_link": "",
+    "platform": "DOS",
+    "genre1": "adventure",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5227-2b7e22372cc18bfd.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "bud-tucker-in-double-trouble-pc-port"
   }
 ]
