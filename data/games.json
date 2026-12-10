@@ -72038,7 +72038,7 @@
     "platform": "Nintendo DS",
     "genre1": "racing",
     "genre2": "",
-    "collection": "",
+    "collection": "mario-kart-ds",
     "ai_usage": "",
     "weight": "",
     "hidden": false,
@@ -72066,7 +72066,10 @@
         "verification": "verified",
         "evidence_url": "https://github.com/AlonsoTlol/DS-Kart-Recompiled/releases/download/v1.0.6/DS-Kart-Recompiled-Launcher-Windows-v1.0.6.zip"
       }
-    ]
+    ],
+    "series": "Super Mario",
+    "show_in_recent": true,
+    "page_slug": "mario-kart-ds-recompilation"
   },
   {
     "id": 4275,
