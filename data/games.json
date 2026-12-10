@@ -100560,5 +100560,33 @@
     "image": "/Images/Games/manager-5265-9a2107b19b3a3c44.webp",
     "date_added": "2026-12-10",
     "page_slug": "final-fantasy-mystic-quest-pc-port"
+  },
+  {
+    "id": 5266,
+    "title": "Sonic Rush PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/tonjarosensei/sonic-rush-windows-beta",
+    "video_link": "",
+    "platform": "Nintendo DS",
+    "genre1": "platformer",
+    "genre2": "",
+    "series": "Sonic the Hedgehog",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5266-b7247b77821c354e.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "sonic-rush-pc-port"
   }
 ]
