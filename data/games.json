@@ -100283,5 +100283,40 @@
     "image": "/Images/Games/manager-5256-eae9b625a9851e98.webp",
     "date_added": "2026-12-10",
     "page_slug": "god-of-war-and-god-of-war-2-from-the-ps3-god-of-war-collection-pc-port"
+  },
+  {
+    "id": 5257,
+    "title": "Catherine: Full Body PC Port 2",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/saulob/catherine-full-body-pc",
+    "video_link": "",
+    "platform": "PlayStation 4",
+    "genre1": "puzzle",
+    "genre2": "visual-novel",
+    "series": "",
+    "collection": "catherine-full-body",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5257-1ff59f6c0c93fbe5.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "catherine-full-body-pc-port-2"
   }
 ]
