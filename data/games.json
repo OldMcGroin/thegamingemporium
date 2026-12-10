@@ -100532,5 +100532,33 @@
     "image": "/Images/Games/manager-5264-d1898fd67220fc40.webp",
     "date_added": "2026-12-10",
     "page_slug": "star-wars-battlefront-2-split-screen-mod"
+  },
+  {
+    "id": 5265,
+    "title": "Final Fantasy Mystic Quest PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/rages4calm/FinalFantasyMysticQuestSNESRecomp",
+    "video_link": "",
+    "platform": "SNES",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "Final Fantasy",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5265-9a2107b19b3a3c44.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "final-fantasy-mystic-quest-pc-port"
   }
 ]
