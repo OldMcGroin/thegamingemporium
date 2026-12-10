@@ -100677,5 +100677,33 @@
     "image": "/Images/Games/manager-5269-5da5661c2f3908c3.webp",
     "date_added": "2026-12-10",
     "page_slug": "forza-motorsport-4-for-android"
+  },
+  {
+    "id": 5270,
+    "title": "Paper Mario: Color Splash MacOS Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Kavsta/SplashComp",
+    "video_link": "",
+    "platform": "Wii U",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "Super Mario",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5270-06fbfe21cf2865a3.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "paper-mario-color-splash-macos-port"
   }
 ]
