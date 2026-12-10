@@ -1450,5 +1450,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/paper-mario-the-thousand-year-door-collection.webp"
+  },
+  {
+    "name": "MotorStorm: Pacific Rift",
+    "slug": "motorstorm-pacific-rift",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/motorstorm-pacific-rift-collection.webp"
   }
 ]
