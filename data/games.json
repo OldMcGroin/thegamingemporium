@@ -99267,5 +99267,33 @@
     "image": "/Images/Games/manager-5224-88cce731250c4b91.webp",
     "date_added": "2026-12-10",
     "page_slug": "batman-arkham-origins-macos-port"
+  },
+  {
+    "id": 5225,
+    "title": "Auto Modellista PC Port 2",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/dalves408/automodellista-recomp",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "",
+    "collection": "auto-modellista",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5225-04bb7e721c122158.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "auto-modellista-pc-port-2"
   }
 ]
