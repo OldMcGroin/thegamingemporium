@@ -89492,7 +89492,7 @@
     "genre1": "platformer",
     "genre2": "",
     "series": "Super Mario",
-    "collection": "",
+    "collection": "super-mario-3d-land",
     "ai_usage": "",
     "weight": "",
     "release_platforms": [
@@ -89514,7 +89514,8 @@
     "hidden": false,
     "show_in_recent": true,
     "image": "/Images/Games/manager-4879-9d83b500d67284f7.webp",
-    "date_added": "2026-11-23"
+    "date_added": "2026-11-23",
+    "page_slug": "super-mario-3d-land-recompilation"
   },
   {
     "id": 4880,
