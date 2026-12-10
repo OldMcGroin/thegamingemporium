@@ -52763,7 +52763,10 @@
         "verification": "verified",
         "evidence_url": "https://github.com/doc-haz/infinite-undiscovery-recomp/releases/download/v1.0.0-rc1/InfiniteUndiscoveryRecomp-v1.0.0-rc1.zip"
       }
-    ]
+    ],
+    "collection": "infinite-undiscovery",
+    "show_in_recent": true,
+    "page_slug": "infinite-undiscovery-recompilation"
   },
   {
     "id": 3387,
