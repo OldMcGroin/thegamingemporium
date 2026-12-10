@@ -100893,5 +100893,33 @@
     "image": "/Images/Games/manager-5276-eb07aac65bc5aa3a.webp",
     "date_added": "2026-12-10",
     "page_slug": "silent-hill-orphan-psp-port"
+  },
+  {
+    "id": 5277,
+    "title": "Harry Potter and the Sorcerer's Stone PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/l0rd92/HP1Recomp",
+    "video_link": "",
+    "platform": "PlayStation",
+    "genre1": "action",
+    "genre2": "adventure",
+    "series": "Harry Potter",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5277-21c807074aa4832a.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "harry-potter-and-the-sorcerer-s-stone-pc-port"
   }
 ]
