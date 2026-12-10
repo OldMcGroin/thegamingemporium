@@ -1499,5 +1499,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/tekken-6-collection.webp"
+  },
+  {
+    "name": "Infinite Undiscovery",
+    "slug": "infinite-undiscovery",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/infinite-undiscovery-collection.webp"
   }
 ]
