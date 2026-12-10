@@ -33026,7 +33026,10 @@
         "verification": "verified",
         "evidence_url": "https://github.com/mstan/TombaRecomp/releases/download/v0.24.3-alpha/TombaRecomp-v0.24.3-alpha-windows-x64.zip"
       }
-    ]
+    ],
+    "collection": "tomba",
+    "show_in_recent": true,
+    "page_slug": "tomba-recompilation"
   },
   {
     "id": 2383,
