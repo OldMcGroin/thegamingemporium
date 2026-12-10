@@ -99239,5 +99239,33 @@
     "image": "/Images/Games/manager-5223-12b0111e9c218359.webp",
     "date_added": "2026-12-10",
     "page_slug": "fallout-3-for-android"
+  },
+  {
+    "id": 5224,
+    "title": "Batman: Arkham Origins MacOS Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/L0nkC/arkham-origins-mac",
+    "video_link": "",
+    "platform": "Steam",
+    "genre1": "stealth",
+    "genre2": "action",
+    "series": "Batman",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5224-88cce731250c4b91.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "batman-arkham-origins-macos-port"
   }
 ]
