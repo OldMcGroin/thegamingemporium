@@ -99806,5 +99806,47 @@
     "image": "/Images/Games/manager-5242-07034e45aff7d336.webp",
     "date_added": "2026-12-10",
     "page_slug": "phantasy-star-recompilation-for-android"
+  },
+  {
+    "id": 5241,
+    "title": "Phantasy Star Recompilation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/carbiecarbie/psmodern",
+    "video_link": "",
+    "platform": "Sega Master System",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "Phantasy Star",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5241-e84b9a09668d6da1.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "phantasy-star-recompilation"
   }
 ]
