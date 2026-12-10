@@ -1443,5 +1443,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/xenogears-collection.webp"
+  },
+  {
+    "name": "Paper Mario: The Thousand-Year Door",
+    "slug": "paper-mario-the-thousand-year-door",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/paper-mario-the-thousand-year-door-collection.webp"
   }
 ]
