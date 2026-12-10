@@ -1471,5 +1471,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/mario-kart-ds-collection.webp"
+  },
+  {
+    "name": "Super Mario 3D Land",
+    "slug": "super-mario-3d-land",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/super-mario-3d-land-collection.webp"
   }
 ]
