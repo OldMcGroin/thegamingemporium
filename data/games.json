@@ -99629,5 +99629,33 @@
     "image": "/Images/Games/manager-5235-87c594b99d2ac38b.webp",
     "date_added": "2026-12-10",
     "page_slug": "saints-row-recompilation-5235"
+  },
+  {
+    "id": 5236,
+    "title": "007 NightFire Recompilation 3",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Dokken1337/NightfireXboxPCVersion",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "first-person-shooter",
+    "genre2": "",
+    "series": "007",
+    "collection": "007-nightfire",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5236-ba65d620fb828677.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "007-nightfire-recompilation-3"
   }
 ]
