@@ -60540,30 +60540,6 @@
     ]
   },
   {
-    "id": 3812,
-    "title": "Tekken 6 Native on Windows with Rollback Netcode",
-    "category": "decompilations-recompilations",
-    "platform": "Xbox 360",
-    "link": "https://github.com/Ekspym/Tekken6-native-online",
-    "genre1": "fighting",
-    "genre2": "",
-    "series": "Tekken",
-    "video_link": "",
-    "date_added": "2026-10-14",
-    "release_platforms": [
-      {
-        "id": "windows",
-        "label": "Windows",
-        "classification": "source",
-        "verification": "verified",
-        "evidence_url": "https://github.com/Ekspym/Tekken6-native-online/releases/download/v3.1.6/tekken6_native_online.zip"
-      }
-    ],
-    "collection": "tekken-6",
-    "show_in_recent": true,
-    "page_slug": "tekken-6-native-on-windows-with-rollback-netcode"
-  },
-  {
     "id": 3813,
     "title": "Jet Moto 2 Recompilation",
     "category": "decompilations-recompilations",
