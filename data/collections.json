@@ -1457,5 +1457,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/motorstorm-pacific-rift-collection.webp"
+  },
+  {
+    "name": "Auto Modellista",
+    "slug": "auto-modellista",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/auto-modellista-collection.webp"
   }
 ]
