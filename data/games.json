@@ -99112,5 +99112,40 @@
     "image": "/Images/Games/manager-5219-7936804df8e3a79e.webp",
     "date_added": "2026-12-09",
     "page_slug": "neogeo-launcher-runs-neo-geo-cd-and-cartridge-games-as-statically-recompiled-native-code"
+  },
+  {
+    "id": 5220,
+    "title": "Yakuza: Dead Souls PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/IvanBarbosaFilho/Yakuza-Dead-Souls-Recomp",
+    "video_link": "",
+    "platform": "PlayStation 3",
+    "genre1": "action",
+    "genre2": "third-person-shooter",
+    "series": "Yakuza",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5220-32bd83491957ec80.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "yakuza-dead-souls-pc-port"
   }
 ]
