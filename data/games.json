@@ -100419,5 +100419,33 @@
     "image": "/Images/Games/manager-5260-6b1828f74e6e2830.webp",
     "date_added": "2026-12-10",
     "page_slug": "tekken-6-pc-port"
+  },
+  {
+    "id": 5261,
+    "title": "Infinite Undiscovery Recompilation 2",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Jay-Collins/infinite-undiscovery-recomp",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "",
+    "collection": "infinite-undiscovery",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5261-d18d466cb1f51f51.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "infinite-undiscovery-recompilation-2"
   }
 ]
