@@ -85059,7 +85059,7 @@
     "genre1": "shoot-em-up",
     "genre2": "",
     "series": "",
-    "collection": "",
+    "collection": "sunset-riders",
     "ai_usage": "",
     "weight": "",
     "hidden": false,
@@ -85074,7 +85074,8 @@
         "verification": "verified",
         "evidence_url": "https://github.com/sunkpoet-lang/SUNSET-RIDERS-RECOMP#build-and-play"
       }
-    ]
+    ],
+    "page_slug": "sunset-riders-recompilation"
   },
   {
     "id": 4733,
