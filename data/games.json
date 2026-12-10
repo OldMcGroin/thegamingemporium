@@ -100810,5 +100810,33 @@
     "image": "/Images/Games/manager-5273-d5240b17d0b1d818.webp",
     "date_added": "2026-12-10",
     "page_slug": "dragon-ball-raging-blast-pc-port"
+  },
+  {
+    "id": 5274,
+    "title": "Bloodborne PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Singularity-618/Bloodborne-Windows-Development",
+    "video_link": "",
+    "platform": "PlayStation 4",
+    "genre1": "action",
+    "genre2": "rpg",
+    "series": "Bloodborne",
+    "collection": "bloodborne",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5274-08e3ad3a047f584b.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "bloodborne-pc-port"
   }
 ]
