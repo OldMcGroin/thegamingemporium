@@ -99876,5 +99876,33 @@
     "image": "/Images/Games/manager-5243-a8708c69615a44cd.webp",
     "date_added": "2026-12-10",
     "page_slug": "starship-troopers-terran-ascendancy-reimplementation"
+  },
+  {
+    "id": 5244,
+    "title": "Crash Team Racing Nitro Fueled MacOS Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/redtreerat/Crash-Team-Racing-Nitro-Fueled-MacOS",
+    "video_link": "",
+    "platform": "PlayStation 4",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "Crash Bandicoot",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5244-a3dcb8fc3be3a803.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "crash-team-racing-nitro-fueled-macos-port"
   }
 ]
