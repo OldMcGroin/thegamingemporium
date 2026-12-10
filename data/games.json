@@ -100775,5 +100775,40 @@
     "image": "/Images/Games/manager-5272-ec6c5610c994e75a.webp",
     "date_added": "2026-12-10",
     "page_slug": "eternal-poison-pc-port"
+  },
+  {
+    "id": 5273,
+    "title": "Dragon Ball: Raging Blast PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/LBFury/dbz4",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "fighting",
+    "genre2": "",
+    "series": "Dragon Ball Z",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5273-d5240b17d0b1d818.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "dragon-ball-raging-blast-pc-port"
   }
 ]
