@@ -89024,7 +89024,7 @@
     "genre1": "racing",
     "genre2": "",
     "series": "",
-    "collection": "",
+    "collection": "auto-modellista",
     "ai_usage": "",
     "weight": "",
     "release_platforms": [
@@ -89039,7 +89039,8 @@
     "hidden": false,
     "show_in_recent": true,
     "image": "/Images/Games/manager-4863-47cc92416466c090.webp",
-    "date_added": "2026-11-22"
+    "date_added": "2026-11-22",
+    "page_slug": "auto-modellista-port"
   },
   {
     "id": 4864,
