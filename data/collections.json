@@ -1492,5 +1492,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/catherine-full-body-collection.webp"
+  },
+  {
+    "name": "Tekken 6",
+    "slug": "tekken-6",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/tekken-6-collection.webp"
   }
 ]
