@@ -99939,5 +99939,33 @@
     "image": "/Images/Games/manager-5245-f89d1b0a1f0ef41a.webp",
     "date_added": "2026-12-10",
     "page_slug": "captain-toad-treasure-tracker-pc-port"
+  },
+  {
+    "id": 5246,
+    "title": "The Cat in the Hat MacOS Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/pushbackgames/cat-in-the-hat-mac-port",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "platformer",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5246-ba52926e1944d011.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "the-cat-in-the-hat-macos-port"
   }
 ]
