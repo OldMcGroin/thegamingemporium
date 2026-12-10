@@ -99723,5 +99723,33 @@
     "image": "/Images/Games/manager-5238-042c177339bf04f5.webp",
     "date_added": "2026-12-10",
     "page_slug": "mario-kart-ds-for-android"
+  },
+  {
+    "id": 5239,
+    "title": "Mega Man 2 Recompilation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/mstan/MegaMan2NESRecomp",
+    "video_link": "",
+    "platform": "NES",
+    "genre1": "platformer",
+    "genre2": "action",
+    "series": "Mega Man",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5239-b9fc2bc05f3ae33b.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "mega-man-2-recompilation"
   }
 ]
