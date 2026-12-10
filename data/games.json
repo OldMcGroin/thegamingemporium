@@ -100086,5 +100086,25 @@
     "image": "/Images/Games/manager-5249-63526e2b581e1502.webp",
     "date_added": "2026-12-10",
     "page_slug": "super-mario-3d-land-recompilation-2"
+  },
+  {
+    "id": 5250,
+    "title": "Super Mario 3D Land for Android ",
+    "category": "android-ports",
+    "link": "https://github.com/gminustwo/3DNewLand",
+    "video_link": "",
+    "platform": "",
+    "genre1": "platformer",
+    "genre2": "",
+    "series": "Super Mario",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5250-1d3f018d7b48b386.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "super-mario-3d-land-for-android"
   }
 ]
