@@ -1478,5 +1478,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/super-mario-3d-land-collection.webp"
+  },
+  {
+    "name": "Tomba!",
+    "slug": "tomba",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/tomba-collection.webp"
   }
 ]
