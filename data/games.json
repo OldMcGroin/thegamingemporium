@@ -60555,7 +60555,10 @@
         "verification": "verified",
         "evidence_url": "https://github.com/Ekspym/Tekken6-native-online/releases/download/v3.1.6/tekken6_native_online.zip"
       }
-    ]
+    ],
+    "collection": "tekken-6",
+    "show_in_recent": true,
+    "page_slug": "tekken-6-native-on-windows-with-rollback-netcode"
   },
   {
     "id": 3813,
