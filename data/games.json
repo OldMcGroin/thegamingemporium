@@ -100227,5 +100227,33 @@
     "image": "/Images/Games/manager-5254-fc8ce7a882599a1e.webp",
     "date_added": "2026-12-10",
     "page_slug": "tomba-nintendo-3ds-port"
+  },
+  {
+    "id": 5255,
+    "title": "Gran Turismo PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Stormy1701/GT-Enhanced",
+    "video_link": "",
+    "platform": "PlayStation",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "Gran Turismo",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5255-cdaad466861a728f.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "gran-turismo-pc-port"
   }
 ]
