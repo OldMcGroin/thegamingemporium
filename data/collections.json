@@ -1464,5 +1464,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/auto-modellista-collection.webp"
+  },
+  {
+    "name": "Mario Kart DS",
+    "slug": "mario-kart-ds",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/mario-kart-ds-collection.webp"
   }
 ]
