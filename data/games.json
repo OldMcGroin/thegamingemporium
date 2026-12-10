@@ -100689,5 +100689,68 @@
     "image": "/Images/Games/manager-5280-84d5d8a339e1029b.webp",
     "date_added": "2026-12-10",
     "page_slug": "darkstalkers-chronicle-ex-the-whole-arcade-series-in-one-cps-2-game"
+  },
+  {
+    "id": 5281,
+    "title": "Sunset Riders Recompilation 2",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/cheviman/sunset-port",
+    "video_link": "",
+    "platform": "Arcade",
+    "genre1": "action",
+    "genre2": "platformer",
+    "series": "",
+    "collection": "sunset-riders",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "ios",
+        "label": "iOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "nintendo-switch",
+        "label": "Nintendo Switch",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5281-82a40193d3f34a33.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "sunset-riders-recompilation-2"
   }
 ]
