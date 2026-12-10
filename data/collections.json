@@ -1485,5 +1485,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/tomba-collection.webp"
+  },
+  {
+    "name": "Catherine: Full Body",
+    "slug": "catherine-full-body",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/catherine-full-body-collection.webp"
   }
 ]
