@@ -99191,5 +99191,33 @@
     "image": "/Images/Games/manager-5221-d281c00c2fd9bda7.webp",
     "date_added": "2026-12-10",
     "page_slug": "paper-mario-the-thousand-year-door-pc-port-5221"
+  },
+  {
+    "id": 5222,
+    "title": "MotorStorm: Pacific Rift PC Port 2",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/OddTrie/MotorstormPCificRift",
+    "video_link": "",
+    "platform": "PlayStation 3",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "MotorStorm",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5222-e9505dd9f2514339.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "motorstorm-pacific-rift-pc-port-2"
   }
 ]
