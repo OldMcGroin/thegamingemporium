@@ -97326,7 +97326,7 @@
     "genre1": "racing",
     "genre2": "",
     "series": "Super Mario",
-    "collection": "",
+    "collection": "mario-kart-ds",
     "ai_usage": "",
     "weight": "",
     "release_platforms": [
@@ -97348,7 +97348,8 @@
     "hidden": false,
     "show_in_recent": true,
     "image": "/Images/Games/manager-5158-97ed545c773e5ef1.webp",
-    "date_added": "2026-12-04"
+    "date_added": "2026-12-04",
+    "page_slug": "mario-kart-ds-with-split-screen-multiplayer-pc-port"
   },
   {
     "id": 5159,
