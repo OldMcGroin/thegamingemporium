@@ -99751,5 +99751,40 @@
     "image": "/Images/Games/manager-5239-b9fc2bc05f3ae33b.webp",
     "date_added": "2026-12-10",
     "page_slug": "mega-man-2-recompilation"
+  },
+  {
+    "id": 5240,
+    "title": "Command & Conquer Red Alert 2 and Yuri's Revenge Recompilation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/meastes/redalert2-modern",
+    "video_link": "",
+    "platform": "Steam",
+    "genre1": "strategy",
+    "genre2": "resource-management",
+    "series": "Command & Conquer",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5240-466642865d88a8eb.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "command-conquer-red-alert-2-and-yuri-s-revenge-recompilation"
   }
 ]
