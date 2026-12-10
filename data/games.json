@@ -99601,5 +99601,33 @@
     "image": "/Images/Games/manager-5234-6027591f70e918f4.webp",
     "date_added": "2026-12-10",
     "page_slug": "sonic-heroes-pc-port"
+  },
+  {
+    "id": 5235,
+    "title": "Saints Row Recompilation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/TGP482/SaintsRow-XEXRecomp",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "sandbox",
+    "genre2": "action",
+    "series": "Saints Row",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5235-87c594b99d2ac38b.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "saints-row-recompilation-5235"
   }
 ]
