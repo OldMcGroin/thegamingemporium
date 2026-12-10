@@ -100492,5 +100492,25 @@
     "image": "/Images/Games/manager-5262-38282e2cc87990ab.webp",
     "date_added": "2026-12-10",
     "page_slug": "sound-shapes-pc-port"
+  },
+  {
+    "id": 5263,
+    "title": "Diablo VR",
+    "category": "vr-ports",
+    "link": "https://drelvak.pages.dev/diablo-first-person/",
+    "video_link": "https://youtu.be/l1UkQQ4n8Xk?is=9iZA7WkoFpwIPyv8",
+    "platform": "",
+    "genre1": "rpg",
+    "genre2": "action",
+    "series": "Diablo",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5263-348c0f7c0191193b.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "diablo-vr"
   }
 ]
