@@ -100873,5 +100873,25 @@
     "image": "/Images/Games/manager-5275-f3266d153d00ece4.webp",
     "date_added": "2026-12-10",
     "page_slug": "silent-hill-orphan-pc-port"
+  },
+  {
+    "id": 5276,
+    "title": "Silent Hill: Orphan PSP Port ",
+    "category": "console-ports",
+    "link": "https://github.com/spaceylemur/SilentHillOrphan-PSP-recomp",
+    "video_link": "",
+    "platform": "",
+    "genre1": "survival-horror",
+    "genre2": "adventure",
+    "series": "Silent Hill",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5276-eb07aac65bc5aa3a.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "silent-hill-orphan-psp-port"
   }
 ]
