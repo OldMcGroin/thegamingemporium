@@ -99503,5 +99503,68 @@
     "image": "/Images/Games/manager-5231-60fbec6fe190dbee.webp",
     "date_added": "2026-12-10",
     "page_slug": "grand-theft-auto-2-nintendo-3ds-port"
+  },
+  {
+    "id": 5230,
+    "title": "Grand Theft Auto 2 Recompilation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/reG2-project/reG2",
+    "video_link": "",
+    "platform": "Windows",
+    "genre1": "action",
+    "genre2": "",
+    "series": "Grand Theft Auto",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "browser",
+        "label": "Browser",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "nintendo-3ds",
+        "label": "Nintendo 3DS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5230-e8947f06725d3e12.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "grand-theft-auto-2-recompilation"
   }
 ]
