@@ -77600,7 +77600,7 @@
     "genre1": "rpg",
     "genre2": "",
     "series": "Super Mario",
-    "collection": "",
+    "collection": "paper-mario-the-thousand-year-door",
     "ai_usage": "light",
     "weight": "",
     "hidden": false,
@@ -77649,7 +77649,9 @@
         "verification": "verified",
         "evidence_url": "https://github.com/LLCOOLT/paper-cut/releases/download/v0.5.1/papercut-0.5.1-windows-x64.zip"
       }
-    ]
+    ],
+    "show_in_recent": true,
+    "page_slug": "paper-mario-the-thousand-year-door-pc-port"
   },
   {
     "id": 4470,
