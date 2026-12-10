@@ -99848,5 +99848,33 @@
     "image": "/Images/Games/manager-5241-e84b9a09668d6da1.webp",
     "date_added": "2026-12-10",
     "page_slug": "phantasy-star-recompilation"
+  },
+  {
+    "id": 5243,
+    "title": "Starship Troopers: Terran Ascendancy Reimplementation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/maluramichael/re-stta",
+    "video_link": "",
+    "platform": "Windows",
+    "genre1": "strategy",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5243-a8708c69615a44cd.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "starship-troopers-terran-ascendancy-reimplementation"
   }
 ]
