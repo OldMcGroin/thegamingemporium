@@ -99147,5 +99147,47 @@
     "image": "/Images/Games/manager-5220-32bd83491957ec80.webp",
     "date_added": "2026-12-10",
     "page_slug": "yakuza-dead-souls-pc-port"
+  },
+  {
+    "id": 5221,
+    "title": "Paper Mario: The Thousand-Year Door PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/gminustwo/ttydrecomp",
+    "video_link": "",
+    "platform": "Nintendo Switch",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "Super Mario",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5221-a1fecdbd071c115b.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "paper-mario-the-thousand-year-door-pc-port-5221"
   }
 ]
