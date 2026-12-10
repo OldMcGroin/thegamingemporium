@@ -100705,5 +100705,47 @@
     "image": "/Images/Games/manager-5270-06fbfe21cf2865a3.webp",
     "date_added": "2026-12-10",
     "page_slug": "paper-mario-color-splash-macos-port"
+  },
+  {
+    "id": 5271,
+    "title": "Trauma Center Second Opinion PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/RodoLy/TraumaCenterSORecomp",
+    "video_link": "",
+    "platform": "Wii",
+    "genre1": "visual-novel",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5271-b66ea9ef2b9f27f1.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "trauma-center-second-opinion-pc-port"
   }
 ]
