@@ -100657,5 +100657,25 @@
     "image": "/Images/Games/manager-5267-c2579bc2bdd0d03e.webp",
     "date_added": "2026-12-10",
     "page_slug": "capcom-vs-snk-2-pc-port-5267"
+  },
+  {
+    "id": 5269,
+    "title": "Forza Motorsport 4 for Android ",
+    "category": "android-ports",
+    "link": "https://github.com/davydovdaniil4406-prog/fm4-static-recomp-android",
+    "video_link": "",
+    "platform": "",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "Forza",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5269-5da5661c2f3908c3.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "forza-motorsport-4-for-android"
   }
 ]
