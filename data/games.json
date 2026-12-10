@@ -100838,5 +100838,40 @@
     "image": "/Images/Games/manager-5274-08e3ad3a047f584b.webp",
     "date_added": "2026-12-10",
     "page_slug": "bloodborne-pc-port"
+  },
+  {
+    "id": 5275,
+    "title": "Silent Hill: Orphan PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/spaceylemur/SilentHillOrphan-PSP-recomp",
+    "video_link": "",
+    "platform": "Orphan Java",
+    "genre1": "survival-horror",
+    "genre2": "adventure",
+    "series": "Silent Hill",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "psp",
+        "label": "PSP",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5275-f3266d153d00ece4.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "silent-hill-orphan-pc-port"
   }
 ]
