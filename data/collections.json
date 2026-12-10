@@ -1506,5 +1506,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/infinite-undiscovery-collection.webp"
+  },
+  {
+    "name": "Sunset Riders",
+    "slug": "sunset-riders",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/sunset-riders-collection.webp"
   }
 ]
