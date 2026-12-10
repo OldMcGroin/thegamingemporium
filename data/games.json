@@ -100747,5 +100747,33 @@
     "image": "/Images/Games/manager-5271-b66ea9ef2b9f27f1.webp",
     "date_added": "2026-12-10",
     "page_slug": "trauma-center-second-opinion-pc-port"
+  },
+  {
+    "id": 5272,
+    "title": "Eternal Poison PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/marlonmikami/eppc",
+    "video_link": "",
+    "platform": "PlayStation 2",
+    "genre1": "rpg",
+    "genre2": "strategy",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5272-ec6c5610c994e75a.webp",
+    "date_added": "2026-12-10",
+    "page_slug": "eternal-poison-pc-port"
   }
 ]
