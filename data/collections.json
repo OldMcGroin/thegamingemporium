@@ -1520,5 +1520,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/virtua-fighter-4-collection.webp"
+  },
+  {
+    "name": "Killzone Shadow Fall",
+    "slug": "killzone-shadow-fall",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/killzone-shadow-fall-collection.webp"
   }
 ]
