@@ -62605,7 +62605,7 @@
   },
   {
     "id": 3908,
-    "title": "Killzone Shadow Fall Port",
+    "title": "Killzone Shadow Fall PC Port",
     "category": "decompilations-recompilations",
     "platform": "PlayStation 4",
     "link": "https://github.com/lesca-191204/killzone-shadowfall-pc",
@@ -62630,7 +62630,10 @@
         "verification": "verified",
         "evidence_url": "https://github.com/lesca-191204/killzone-shadowfall-pc/releases/download/v0.8.1/KillzoneShadowFall-v0.8.1-windows.zip"
       }
-    ]
+    ],
+    "collection": "killzone-shadow-fall",
+    "show_in_recent": true,
+    "page_slug": "killzone-shadow-fall-port"
   },
   {
     "id": 3909,
