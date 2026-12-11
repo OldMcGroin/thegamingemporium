@@ -1527,5 +1527,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/killzone-shadow-fall-collection.webp"
+  },
+  {
+    "name": "Xenosaga Trilogy",
+    "slug": "xenosaga-trilogy",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/xenosaga-trilogy-collection.webp"
   }
 ]
