@@ -101152,5 +101152,47 @@
     "image": "/Images/Games/manager-5294-db7db4bb262f152a.webp",
     "date_added": "2026-12-11",
     "page_slug": "nocturne-reimplementation"
+  },
+  {
+    "id": 5295,
+    "title": "Xenosaga Trilogy Port 2",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/OpokXeno/project-zohar",
+    "video_link": "",
+    "platform": "PlayStation 2",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "Xenosaga",
+    "collection": "xenosaga-trilogy",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5295-ef66ebad9174e00e.webp",
+    "date_added": "2026-12-11",
+    "page_slug": "xenosaga-trilogy-port-2"
   }
 ]
