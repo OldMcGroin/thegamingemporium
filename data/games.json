@@ -101090,5 +101090,25 @@
     "image": "/Images/Games/manager-5292-4e702f99be1c84dc.webp",
     "date_added": "2026-12-11",
     "page_slug": "hook-pc-port"
+  },
+  {
+    "id": 5293,
+    "title": "Atomic Bomberman in Browser",
+    "category": "browser-based",
+    "link": "https://danieldownes.github.io/AtomicBomberman/web/",
+    "video_link": "",
+    "platform": "",
+    "genre1": "strategy",
+    "genre2": "action",
+    "series": "Bomberman",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5293-e2501d171dfca862.webp",
+    "date_added": "2026-12-11",
+    "page_slug": "atomic-bomberman-in-browser"
   }
 ]
