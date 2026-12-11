@@ -100912,5 +100912,61 @@
     "image": "/Images/Games/manager-5287-bd33192d09bd4a9a.webp",
     "date_added": "2026-12-11",
     "page_slug": "mario-kart-arcade-gp-dx-pc-port"
+  },
+  {
+    "id": 5288,
+    "title": "Grand Theft Auto San Andreas Recompilation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/batinium/gta-sa-ps2-recompiled",
+    "video_link": "https://youtu.be/oR_wu3kqYiw?is=y3A1d5s_7QKUR9EL",
+    "platform": "PlayStation 2",
+    "genre1": "sandbox",
+    "genre2": "action",
+    "series": "Grand Theft Auto",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "ios",
+        "label": "iOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5288-8e2d961d03fd1f19.webp",
+    "date_added": "2026-12-11",
+    "page_slug": "grand-theft-auto-san-andreas-recompilation"
   }
 ]
