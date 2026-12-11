@@ -100801,5 +100801,33 @@
     "image": "/Images/Games/manager-5283-02f81519db3ab2f2.webp",
     "date_added": "2026-12-11",
     "page_slug": "world-of-warcraft-wrath-of-the-lich-king-in-browser"
+  },
+  {
+    "id": 5284,
+    "title": "Donkey Kong Country Returns HD PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/williamlavant7-dev/Unbarreled",
+    "video_link": "https://youtu.be/9ozAz9i2K-c?si=iPe0ote_g_h3MXpm",
+    "platform": "Nintendo Switch",
+    "genre1": "platformer",
+    "genre2": "",
+    "series": "Donkey Kong",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5284-6a915310a3a63b4d.webp",
+    "date_added": "2026-12-11",
+    "page_slug": "donkey-kong-country-returns-hd-pc-port"
   }
 ]
