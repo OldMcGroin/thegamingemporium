@@ -101031,5 +101031,33 @@
     "image": "/Images/Games/manager-5290-9de6fbe15de3ec50.webp",
     "date_added": "2026-12-11",
     "page_slug": "virtua-fighter-4-pc-port-2"
+  },
+  {
+    "id": 5291,
+    "title": "Killzone Shadow Fall PC Port 2",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/buser2/killzone-shadowfall-owl",
+    "video_link": "",
+    "platform": "PlayStation 4",
+    "genre1": "first-person-shooter",
+    "genre2": "",
+    "series": "Killzone",
+    "collection": "killzone-shadow-fall",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5291-65ef5d6574a2319e.webp",
+    "date_added": "2026-12-11",
+    "page_slug": "killzone-shadow-fall-pc-port-2"
   }
 ]
