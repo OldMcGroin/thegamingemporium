@@ -100877,5 +100877,40 @@
     "image": "/Images/Games/manager-5286-e0afa41ce48f3eda.webp",
     "date_added": "2026-12-11",
     "page_slug": "star-fox-assault-pc-port"
+  },
+  {
+    "id": 5287,
+    "title": "Mario Kart Arcade GP DX PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/MrPinguimBr/Arcade-GDX",
+    "video_link": "",
+    "platform": "Arcade",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "Super Mario",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5287-bd33192d09bd4a9a.webp",
+    "date_added": "2026-12-11",
+    "page_slug": "mario-kart-arcade-gp-dx-pc-port"
   }
 ]
