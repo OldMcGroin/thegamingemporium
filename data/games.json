@@ -89067,7 +89067,7 @@
     "genre1": "fighting",
     "genre2": "",
     "series": "Virtua Fighter",
-    "collection": "",
+    "collection": "virtua-fighter-4",
     "ai_usage": "",
     "weight": "",
     "release_platforms": [
@@ -89082,7 +89082,8 @@
     "hidden": false,
     "show_in_recent": true,
     "image": "/Images/Games/manager-4871-62d960ff3ec7c6f6.webp",
-    "date_added": "2026-11-22"
+    "date_added": "2026-11-22",
+    "page_slug": "virtua-fighter-4-final-tuned-ver-b-pc-port"
   },
   {
     "id": 4872,
