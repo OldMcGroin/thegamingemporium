@@ -1534,5 +1534,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/xenosaga-trilogy-collection.webp"
+  },
+  {
+    "name": "The Legend of Zelda: A Link Between Worlds",
+    "slug": "the-legend-of-zelda-a-link-between-worlds",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/the-legend-of-zelda-a-link-between-worlds-collection.webp"
   }
 ]
