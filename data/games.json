@@ -101195,5 +101195,40 @@
     "image": "/Images/Games/manager-5295-ef66ebad9174e00e.webp",
     "date_added": "2026-12-11",
     "page_slug": "xenosaga-trilogy-port-2"
+  },
+  {
+    "id": 5296,
+    "title": "Country Box - Donkey Kong Country Returns HD and Donkey Kong Country: Tropical Freeze Launcher",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/zWalt01/Country-Box",
+    "video_link": "",
+    "platform": "Nintendo Switch",
+    "genre1": "platformer",
+    "genre2": "",
+    "series": "Donkey Kong",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5296-0e14e8e2516a70d4.webp",
+    "date_added": "2026-12-11",
+    "page_slug": "country-box-donkey-kong-country-returns-hd-and-donkey-kong-country-tropical-freeze-launcher"
   }
 ]
