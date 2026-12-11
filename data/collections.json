@@ -1513,5 +1513,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/sunset-riders-collection.webp"
+  },
+  {
+    "name": "Virtua Fighter 4",
+    "slug": "virtua-fighter-4",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/virtua-fighter-4-collection.webp"
   }
 ]
