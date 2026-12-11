@@ -101110,5 +101110,47 @@
     "image": "/Images/Games/manager-5293-e2501d171dfca862.webp",
     "date_added": "2026-12-11",
     "page_slug": "atomic-bomberman-in-browser"
+  },
+  {
+    "id": 5294,
+    "title": "Nocturne Reimplementation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/NearlyTRex/NocturneDecomp",
+    "video_link": "",
+    "platform": "Windows",
+    "genre1": "survival-horror",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5294-db7db4bb262f152a.webp",
+    "date_added": "2026-12-11",
+    "page_slug": "nocturne-reimplementation"
   }
 ]
