@@ -100988,5 +100988,47 @@
     "image": "/Images/Games/manager-5289-202b7ebd6e4d5fb3.webp",
     "date_added": "2026-12-11",
     "page_slug": "grand-theft-auto-san-andreas-recompilation-for-android"
+  },
+  {
+    "id": 5290,
+    "title": "Virtua Fighter 4 PC Port 2",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/mr-finster/vf4-recomp",
+    "video_link": "",
+    "platform": "Arcade",
+    "genre1": "fighting",
+    "genre2": "",
+    "series": "Virtua Fighter",
+    "collection": "virtua-fighter-4",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5290-9de6fbe15de3ec50.webp",
+    "date_added": "2026-12-11",
+    "page_slug": "virtua-fighter-4-pc-port-2"
   }
 ]
