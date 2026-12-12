@@ -101612,5 +101612,47 @@
     "image": "/Images/Games/manager-5311-908bd4a03e9bcdc6.webp",
     "date_added": "2026-12-12",
     "page_slug": "kessen-2-pc-port"
+  },
+  {
+    "id": 5312,
+    "title": "Delta Force: Black Hawk Down Reimplementation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/nolffan/dfsrc",
+    "video_link": "",
+    "platform": "Windows",
+    "genre1": "first-person-shooter",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5312-9d4e3fe233b700fd.webp",
+    "date_added": "2026-12-12",
+    "page_slug": "delta-force-black-hawk-down-reimplementation"
   }
 ]
