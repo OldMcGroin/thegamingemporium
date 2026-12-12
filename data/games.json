@@ -101404,5 +101404,33 @@
     "image": "/Images/Games/manager-5301-6db5534066126842.webp",
     "date_added": "2026-12-12",
     "page_slug": "mysims-agents-pc-port"
+  },
+  {
+    "id": 5302,
+    "title": "Sega Rally Championship PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/danisandoval/Stratos",
+    "video_link": "",
+    "platform": "Sega Saturn",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "Sega Rally",
+    "collection": "sega-rally-championship",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5302-2819f1057b493e5c.webp",
+    "date_added": "2026-12-12",
+    "page_slug": "sega-rally-championship-pc-port"
   }
 ]
