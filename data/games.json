@@ -101433,5 +101433,25 @@
     "image": "/Images/Games/manager-5302-2819f1057b493e5c.webp",
     "date_added": "2026-12-12",
     "page_slug": "sega-rally-championship-pc-port"
+  },
+  {
+    "id": 5303,
+    "title": "SimpleLauncher - A small portable launcher for Windows that gathers games from Steam, Epic, Xbox, GOG, Ubisoft and EA into one capsule-art library",
+    "category": "utility",
+    "link": "https://github.com/lethalchronus/SimpleLauncher",
+    "video_link": "",
+    "platform": "",
+    "genre1": "utility",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5303-e87580fd5b89ae13.webp",
+    "date_added": "2026-12-12",
+    "page_slug": "simplelauncher-a-small-portable-launcher-for-windows-that-gathers-games-from-steam-epic-xbox-gog-ubisoft-and-ea-into-one-capsule-art-library"
   }
 ]
