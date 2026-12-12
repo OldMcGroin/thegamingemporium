@@ -101732,5 +101732,47 @@
     "image": "/Images/Games/manager-5316-df5523a04675289b.webp",
     "date_added": "2026-12-12",
     "page_slug": "rogue-galaxy-recompilation-2"
+  },
+  {
+    "id": 5317,
+    "title": "The Adventures of MicroMan, Adventure 1: Crazy Computers PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/wootbeer/micromandecomp",
+    "video_link": "",
+    "platform": "Windows",
+    "genre1": "platformer",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5317-c07fb765f5ff29e1.webp",
+    "date_added": "2026-12-12",
+    "page_slug": "the-adventures-of-microman-adventure-1-crazy-computers-pc-port"
   }
 ]
