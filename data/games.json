@@ -101303,62 +101303,6 @@
     "page_slug": "the-legend-of-zelda-a-link-between-worlds-for-android"
   },
   {
-    "id": 5299,
-    "title": "Motorcross Madness 2 Reimplementation ",
-    "category": "decompilations-recompilations",
-    "link": "https://crspytopgn.github.io/openmcm2/",
-    "video_link": "",
-    "platform": "Windows",
-    "genre1": "racing",
-    "genre2": "",
-    "series": "",
-    "collection": "",
-    "ai_usage": "",
-    "weight": "",
-    "release_platforms": [
-      {
-        "id": "android",
-        "label": "Android",
-        "classification": "downloadable",
-        "verification": "manual",
-        "evidence_url": ""
-      },
-      {
-        "id": "browser",
-        "label": "Browser",
-        "classification": "downloadable",
-        "verification": "manual",
-        "evidence_url": ""
-      },
-      {
-        "id": "linux",
-        "label": "Linux",
-        "classification": "downloadable",
-        "verification": "manual",
-        "evidence_url": ""
-      },
-      {
-        "id": "macos",
-        "label": "macOS",
-        "classification": "downloadable",
-        "verification": "manual",
-        "evidence_url": ""
-      },
-      {
-        "id": "windows",
-        "label": "Windows",
-        "classification": "downloadable",
-        "verification": "manual",
-        "evidence_url": ""
-      }
-    ],
-    "hidden": false,
-    "show_in_recent": true,
-    "image": "/Images/Games/manager-5299-0d29fa68bb095408.webp",
-    "date_added": "2026-12-12",
-    "page_slug": "motorcross-madness-2-reimplementation"
-  },
-  {
     "id": 5300,
     "title": "Motocross Madness 2 for Android ",
     "category": "android-ports",
