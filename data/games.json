@@ -101584,5 +101584,33 @@
     "image": "/Images/Games/manager-5310-ed905a333702e08e.webp",
     "date_added": "2026-12-12",
     "page_slug": "breakdown-pc-port"
+  },
+  {
+    "id": 5311,
+    "title": "Kessen 2 PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/nacholuver1/Kessen2-Recomp",
+    "video_link": "",
+    "platform": "PlayStation 2",
+    "genre1": "strategy",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5311-908bd4a03e9bcdc6.webp",
+    "date_added": "2026-12-12",
+    "page_slug": "kessen-2-pc-port"
   }
 ]
