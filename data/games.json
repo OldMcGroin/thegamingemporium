@@ -70817,7 +70817,10 @@
         "verification": "verified",
         "evidence_url": "https://github.com/victor-takai/rogue-galaxy-recomp/releases"
       }
-    ]
+    ],
+    "series": "",
+    "show_in_recent": true,
+    "page_slug": "rogue-galaxy-recompilation"
   },
   {
     "id": 4231,
