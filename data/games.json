@@ -97488,7 +97488,7 @@
     "genre1": "racing",
     "genre2": "",
     "series": "Sega Rally",
-    "collection": "",
+    "collection": "sega-rally-championship",
     "ai_usage": "",
     "weight": "",
     "release_platforms": [
@@ -97517,7 +97517,8 @@
     "hidden": false,
     "show_in_recent": true,
     "image": "/Images/Games/manager-5172-dbc7c9e972441155.webp",
-    "date_added": "2026-12-05"
+    "date_added": "2026-12-05",
+    "page_slug": "sega-rally-championship-reimplementation"
   },
   {
     "id": 5174,
