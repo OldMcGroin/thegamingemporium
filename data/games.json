@@ -101653,5 +101653,33 @@
     "image": "/Images/Games/manager-5313-d4cd6a9299449030.webp",
     "date_added": "2026-12-12",
     "page_slug": "crackdown-pc-port"
+  },
+  {
+    "id": 5314,
+    "title": "Metal Gear Solid: The Twin Snakes Recompilation 2",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Rickubik/Rickubik-TwinSnakes-PC",
+    "video_link": "",
+    "platform": "GameCube",
+    "genre1": "stealth",
+    "genre2": "action",
+    "series": "Metal Gear",
+    "collection": "metal-gear-solid-the-twin-snakes",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5314-203ab101fed3cbbd.webp",
+    "date_added": "2026-12-12",
+    "page_slug": "metal-gear-solid-the-twin-snakes-recompilation-2"
   }
 ]
