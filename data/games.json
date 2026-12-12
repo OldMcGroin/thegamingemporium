@@ -101481,5 +101481,47 @@
     "image": "/Images/Games/manager-5304-c21404d95d093dcf.webp",
     "date_added": "2026-12-12",
     "page_slug": "timon-pumbaa-s-hippo-hop-reimplementation"
+  },
+  {
+    "id": 5305,
+    "title": "Mega Man 8 PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/desmou/MM8Recomp",
+    "video_link": "",
+    "platform": "Sega Saturn",
+    "genre1": "action",
+    "genre2": "platformer",
+    "series": "Mega Man",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5305-63a7b32c71f8236c.webp",
+    "date_added": "2026-12-12",
+    "page_slug": "mega-man-8-pc-port"
   }
 ]
