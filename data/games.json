@@ -101376,5 +101376,33 @@
     "image": "/Images/Games/manager-5300-a5fdb9564cd02cc9.webp",
     "date_added": "2026-12-12",
     "page_slug": "motocross-madness-2-for-android"
+  },
+  {
+    "id": 5301,
+    "title": "MySims Agents PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Astryxx/MyRecomp-Agents",
+    "video_link": "",
+    "platform": "Wii",
+    "genre1": "adventure",
+    "genre2": "life-simulator",
+    "series": "The Sims",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5301-6db5534066126842.webp",
+    "date_added": "2026-12-12",
+    "page_slug": "mysims-agents-pc-port"
   }
 ]
