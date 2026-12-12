@@ -1555,5 +1555,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/metal-gear-solid-the-twin-snakes-collection.webp"
+  },
+  {
+    "name": "Rogue Galaxy",
+    "slug": "rogue-galaxy",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/rogue-galaxy-collection.webp"
   }
 ]
