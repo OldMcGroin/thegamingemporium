@@ -101704,5 +101704,33 @@
     "image": "/Images/Games/manager-5315-dc76ac20bc00ae1a.webp",
     "date_added": "2026-12-12",
     "page_slug": "porthub-an-android-app-that-finds-ports-for-the-games-you-own-and-sets-them-up-for-you"
+  },
+  {
+    "id": 5316,
+    "title": "Rogue Galaxy Recompilation 2",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/DahSidiAbdallah/dorgenark",
+    "video_link": "",
+    "platform": "PlayStation 2",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "",
+    "collection": "rogue-galaxy",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5316-df5523a04675289b.webp",
+    "date_added": "2026-12-12",
+    "page_slug": "rogue-galaxy-recompilation-2"
   }
 ]
