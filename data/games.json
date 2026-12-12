@@ -101481,5 +101481,33 @@
     "image": "/Images/Games/manager-5306-03eba30f41f13d05.webp",
     "date_added": "2026-12-12",
     "page_slug": "hunter-the-reckoning-rebirth-pc-port"
+  },
+  {
+    "id": 5307,
+    "title": "Captain Comic PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/PixelWambo/captain-comic-port",
+    "video_link": "",
+    "platform": "DOS",
+    "genre1": "platformer",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5307-a4452cd3b6290530.webp",
+    "date_added": "2026-12-12",
+    "page_slug": "captain-comic-pc-port"
   }
 ]
