@@ -101549,5 +101549,40 @@
     "image": "/Images/Games/manager-5309-7f4b1fd23883ca53.webp",
     "date_added": "2026-12-12",
     "page_slug": "power-stone-2-in-browser"
+  },
+  {
+    "id": 5310,
+    "title": "Breakdown PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/CaiusCodes/Breakdown-Xbox-PC-Recomp",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "first-person-shooter",
+    "genre2": "action",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5310-ed905a333702e08e.webp",
+    "date_added": "2026-12-12",
+    "page_slug": "breakdown-pc-port"
   }
 ]
