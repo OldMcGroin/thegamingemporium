@@ -93477,7 +93477,7 @@
     "genre1": "stealth",
     "genre2": "action",
     "series": "Metal Gear",
-    "collection": "",
+    "collection": "metal-gear-solid-the-twin-snakes",
     "ai_usage": "light",
     "weight": "",
     "release_platforms": [
@@ -93513,7 +93513,8 @@
     "hidden": false,
     "show_in_recent": true,
     "image": "/Images/Games/manager-5032-e0be61b8c64acf2c.webp",
-    "date_added": "2026-11-29"
+    "date_added": "2026-11-29",
+    "page_slug": "metal-gear-solid-the-twin-snakes-recompilation"
   },
   {
     "id": 5033,
