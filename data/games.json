@@ -101453,5 +101453,33 @@
     "image": "/Images/Games/manager-5303-e87580fd5b89ae13.webp",
     "date_added": "2026-12-12",
     "page_slug": "simplelauncher-a-small-portable-launcher-for-windows-that-gathers-games-from-steam-epic-xbox-gog-ubisoft-and-ea-into-one-capsule-art-library"
+  },
+  {
+    "id": 5304,
+    "title": "Timon & Pumbaa's Hippo Hop Reimplementation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Syncr0ndi/HippoHop-Recomp",
+    "video_link": "",
+    "platform": "Windows",
+    "genre1": "party-game",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5304-c21404d95d093dcf.webp",
+    "date_added": "2026-12-12",
+    "page_slug": "timon-pumbaa-s-hippo-hop-reimplementation"
   }
 ]
