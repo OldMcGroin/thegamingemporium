@@ -1541,5 +1541,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/the-legend-of-zelda-a-link-between-worlds-collection.webp"
+  },
+  {
+    "name": "Sega Rally Championship",
+    "slug": "sega-rally-championship",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/sega-rally-championship-collection.webp"
   }
 ]
