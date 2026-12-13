@@ -102724,5 +102724,40 @@
     "image": "/Images/Games/manager-5349-57cb29e16cdd5d8c.webp",
     "date_added": "2026-12-13",
     "page_slug": "metroid-2-return-of-samus-pc-port"
+  },
+  {
+    "id": 5350,
+    "title": "FAST Fusion PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Mcm190/FZFr",
+    "video_link": "",
+    "platform": "Nintendo Switch 2",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5350-d3b96f1a2bfea070.webp",
+    "date_added": "2026-12-13",
+    "page_slug": "fast-fusion-pc-port"
   }
 ]
