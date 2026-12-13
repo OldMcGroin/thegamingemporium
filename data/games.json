@@ -102421,5 +102421,33 @@
     "image": "/Images/Games/manager-5339-7b0fdd99cef6a7da.webp",
     "date_added": "2026-12-13",
     "page_slug": "palimpsest-translates-japanese-retro-games-inside-the-game-s-own-picture"
+  },
+  {
+    "id": 5340,
+    "title": "Xenoblade Chronicles: Definitive Edition Nintendo Switch 2 Edition PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/MorpheusCode117/xc1de-ns2-recomp",
+    "video_link": "",
+    "platform": "Nintendo Switch 2",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "Xenoblade",
+    "collection": "xenoblade-chronicles-definitive-edition",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5340-dcd521a551f7ccce.webp",
+    "date_added": "2026-12-13",
+    "page_slug": "xenoblade-chronicles-definitive-edition-nintendo-switch-2-edition-pc-port"
   }
 ]
