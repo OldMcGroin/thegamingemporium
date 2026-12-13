@@ -102401,5 +102401,25 @@
     "image": "/Images/Games/manager-5338-2fb17c2d31ddbab3.webp",
     "date_added": "2026-12-13",
     "page_slug": "the-chronicles-of-riddick-escape-from-butcher-bay-recompilation"
+  },
+  {
+    "id": 5339,
+    "title": "Palimpsest - Translates Japanese retro games inside the game's own picture",
+    "category": "english-translation-patches",
+    "link": "https://github.com/konni-arcadia/palimpsest",
+    "video_link": "https://youtu.be/KXlJoQmC850?is=rqSU0dkSwZp8HktI",
+    "platform": "",
+    "genre1": "utility",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5339-7b0fdd99cef6a7da.webp",
+    "date_added": "2026-12-13",
+    "page_slug": "palimpsest-translates-japanese-retro-games-inside-the-game-s-own-picture"
   }
 ]
