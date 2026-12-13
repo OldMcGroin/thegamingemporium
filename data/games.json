@@ -101943,5 +101943,40 @@
     "image": "/Images/Games/manager-5323-acbc5b6f13c2cacc.webp",
     "date_added": "2026-12-13",
     "page_slug": "zoop-for-android"
+  },
+  {
+    "id": 5324,
+    "title": "Extreme-G 2 PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/jrnelluc/xg2-decomp",
+    "video_link": "",
+    "platform": "Nintendo 64",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5324-959035ba6aafe3ae.webp",
+    "date_added": "2026-12-13",
+    "page_slug": "extreme-g-2-pc-port"
   }
 ]
