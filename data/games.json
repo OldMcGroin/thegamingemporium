@@ -43485,7 +43485,10 @@
         "verification": "verified",
         "evidence_url": "https://github.com/mstan/SuperMetroidRecomp/releases/download/v0.4.6/supermetroid-0.4.6-windows-x64.zip"
       }
-    ]
+    ],
+    "collection": "super-metroid",
+    "show_in_recent": true,
+    "page_slug": "super-metroid-recompilation"
   },
   {
     "id": 3001,
