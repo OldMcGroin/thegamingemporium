@@ -1576,5 +1576,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/captain-toad-treasure-tracker-collection.webp"
+  },
+  {
+    "name": "Silent Hill",
+    "slug": "silent-hill",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/silent-hill-collection.webp"
   }
 ]
