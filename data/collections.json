@@ -1569,5 +1569,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/super-metroid-collection.webp"
+  },
+  {
+    "name": "Captain Toad: Treasure Tracker",
+    "slug": "captain-toad-treasure-tracker",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/captain-toad-treasure-tracker-collection.webp"
   }
 ]
