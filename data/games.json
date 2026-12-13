@@ -101881,5 +101881,47 @@
     "image": "/Images/Games/manager-5321-8917a2ae584e0b23.webp",
     "date_added": "2026-12-13",
     "page_slug": "super-metroid-rebirth-for-android"
+  },
+  {
+    "id": 5322,
+    "title": "Zoop Recompilation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/wootbeer/zoopdecomp",
+    "video_link": "",
+    "platform": "DOS",
+    "genre1": "puzzle",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5322-a25231aebb1926d3.webp",
+    "date_added": "2026-12-13",
+    "page_slug": "zoop-recompilation"
   }
 ]
