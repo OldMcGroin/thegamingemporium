@@ -102145,5 +102145,25 @@
     "image": "/Images/Games/manager-5329-7045ddf87a17dec0.webp",
     "date_added": "2026-12-13",
     "page_slug": "mega-man-dos-duo-pc-port"
+  },
+  {
+    "id": 5330,
+    "title": "Mega Man DOS Duo for Android ",
+    "category": "android-ports",
+    "link": "https://github.com/wootbeer/mmdos-duo",
+    "video_link": "",
+    "platform": "",
+    "genre1": "action",
+    "genre2": "platformer",
+    "series": "Mega Man",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5330-e206b33e61717289.webp",
+    "date_added": "2026-12-13",
+    "page_slug": "mega-man-dos-duo-for-android"
   }
 ]
