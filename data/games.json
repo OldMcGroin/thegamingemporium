@@ -102696,5 +102696,33 @@
     "image": "/Images/Games/manager-5348-8227c0a629aa8b87.webp",
     "date_added": "2026-12-13",
     "page_slug": "tech-romancer-pc-port"
+  },
+  {
+    "id": 5349,
+    "title": "Metroid 2: Return of Samus PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Mysterion3201/SR388-Recharted",
+    "video_link": "",
+    "platform": "Game Boy",
+    "genre1": "metroidvania",
+    "genre2": "",
+    "series": "Metroid",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5349-57cb29e16cdd5d8c.webp",
+    "date_added": "2026-12-13",
+    "page_slug": "metroid-2-return-of-samus-pc-port"
   }
 ]
