@@ -1562,5 +1562,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/rogue-galaxy-collection.webp"
+  },
+  {
+    "name": "Super Metroid",
+    "slug": "super-metroid",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/super-metroid-collection.webp"
   }
 ]
