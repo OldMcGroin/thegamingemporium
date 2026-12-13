@@ -102567,5 +102567,33 @@
     "image": "/Images/Games/manager-5344-84f72114ea10d8ce.webp",
     "date_added": "2026-12-13",
     "page_slug": "thousand-arms-for-android"
+  },
+  {
+    "id": 5345,
+    "title": "The French Open 1998 MacOS Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/hcuellar-cl/BlueBay98",
+    "video_link": "",
+    "platform": "Windows",
+    "genre1": "sports",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5345-93d510f8e49bef57.webp",
+    "date_added": "2026-12-13",
+    "page_slug": "the-french-open-1998-macos-port"
   }
 ]
