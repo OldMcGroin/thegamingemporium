@@ -31327,7 +31327,10 @@
         "verification": "verified",
         "evidence_url": "https://github.com/SlickAmogus/silent-hill-decomp/releases/download/xbox360-alpha-1/SilentHill_Xbox360.zip"
       }
-    ]
+    ],
+    "collection": "silent-hill",
+    "show_in_recent": true,
+    "page_slug": "silent-hill-pc-port"
   },
   {
     "id": 2277,
