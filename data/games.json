@@ -102661,5 +102661,40 @@
     "image": "/Images/Games/manager-5347-1684606862916cef.webp",
     "date_added": "2026-12-13",
     "page_slug": "fightin-spirit-pc-port"
+  },
+  {
+    "id": 5348,
+    "title": "Tech Romancer PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://gitlab.com/rolandhazoto/M-L",
+    "video_link": "https://youtu.be/rVzu01Isxb4?is=PakiCcuTZd-wJFNT",
+    "platform": "Sega Dreamcast",
+    "genre1": "fighting",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5348-8227c0a629aa8b87.webp",
+    "date_added": "2026-12-13",
+    "page_slug": "tech-romancer-pc-port"
   }
 ]
