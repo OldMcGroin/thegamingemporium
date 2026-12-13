@@ -102373,5 +102373,33 @@
     "image": "/Images/Games/manager-5337-28989ce3e0a30542.webp",
     "date_added": "2026-12-13",
     "page_slug": "ncaa-football-12-and-madden-nfl-12-oc-launcher"
+  },
+  {
+    "id": 5338,
+    "title": "The Chronicles of Riddick: Escape from Butcher Bay Recompilation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/jeremybris/Riddick-Recompiled",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "first-person-shooter",
+    "genre2": "action",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5338-2fb17c2d31ddbab3.webp",
+    "date_added": "2026-12-13",
+    "page_slug": "the-chronicles-of-riddick-escape-from-butcher-bay-recompilation"
   }
 ]
