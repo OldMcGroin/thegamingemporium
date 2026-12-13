@@ -102449,5 +102449,33 @@
     "image": "/Images/Games/manager-5340-dcd521a551f7ccce.webp",
     "date_added": "2026-12-13",
     "page_slug": "xenoblade-chronicles-definitive-edition-nintendo-switch-2-edition-pc-port"
+  },
+  {
+    "id": 5341,
+    "title": "Disney's Treasure Planet Recompilation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/kingTaven/TreasurePlanetRecomp",
+    "video_link": "",
+    "platform": "PlayStation",
+    "genre1": "action",
+    "genre2": "platformer",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5341-fe362b6467d1436f.webp",
+    "date_added": "2026-12-13",
+    "page_slug": "disney-s-treasure-planet-recompilation"
   }
 ]
