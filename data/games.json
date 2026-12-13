@@ -102477,5 +102477,40 @@
     "image": "/Images/Games/manager-5341-fe362b6467d1436f.webp",
     "date_added": "2026-12-13",
     "page_slug": "disney-s-treasure-planet-recompilation"
+  },
+  {
+    "id": 5342,
+    "title": "Captain Toad: Treasure Tracker PC Port 2",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/CitrineEchoes/CaptainRecomp",
+    "video_link": "",
+    "platform": "Nintendo Switch",
+    "genre1": "puzzle",
+    "genre2": "",
+    "series": "Super Mario",
+    "collection": "captain-toad-treasure-tracker",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5342-35e76c1a9888979d.webp",
+    "date_added": "2026-12-13",
+    "page_slug": "captain-toad-treasure-tracker-pc-port-2"
   }
 ]
