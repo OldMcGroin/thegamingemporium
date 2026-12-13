@@ -102317,5 +102317,33 @@
     "image": "/Images/Games/manager-5335-92088ab19fc7d428.webp",
     "date_added": "2026-12-13",
     "page_slug": "maximo-vs-army-of-zin-pc-port"
+  },
+  {
+    "id": 5336,
+    "title": "Ninja Blade PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/OriginalSwayze/ninja-blade-enhanced-edition-recomp",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "action",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5336-e292b82ea711c0ed.webp",
+    "date_added": "2026-12-13",
+    "page_slug": "ninja-blade-pc-port"
   }
 ]
