@@ -102345,5 +102345,33 @@
     "image": "/Images/Games/manager-5336-e292b82ea711c0ed.webp",
     "date_added": "2026-12-13",
     "page_slug": "ninja-blade-pc-port"
+  },
+  {
+    "id": 5337,
+    "title": "NCAA Football 12 and Madden NFL 12 OC Launcher",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Oantar/xbox-sports-recomp",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "sports",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5337-28989ce3e0a30542.webp",
+    "date_added": "2026-12-13",
+    "page_slug": "ncaa-football-12-and-madden-nfl-12-oc-launcher"
   }
 ]
