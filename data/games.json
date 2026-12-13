@@ -101978,5 +101978,33 @@
     "image": "/Images/Games/manager-5324-959035ba6aafe3ae.webp",
     "date_added": "2026-12-13",
     "page_slug": "extreme-g-2-pc-port"
+  },
+  {
+    "id": 5325,
+    "title": "Battle Beast Reimplementation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Syncr0ndi/BattleBeast-Recomp",
+    "video_link": "",
+    "platform": "Windows",
+    "genre1": "fighting",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5325-71f6f329bcbbaf73.webp",
+    "date_added": "2026-12-13",
+    "page_slug": "battle-beast-reimplementation"
   }
 ]
