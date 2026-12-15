@@ -103060,5 +103060,33 @@
     "image": "/Images/Games/manager-5362-57b3865fc67fff08.webp",
     "date_added": "2026-12-15",
     "page_slug": "time-crisis-4-pc-port"
+  },
+  {
+    "id": 5363,
+    "title": "Tekken 4 PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Isaaki87/Tekken4NativeRecomp",
+    "video_link": "",
+    "platform": "PlayStation 2",
+    "genre1": "fighting",
+    "genre2": "",
+    "series": "Tekken",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5363-91c29595f333daad.webp",
+    "date_added": "2026-12-15",
+    "page_slug": "tekken-4-pc-port"
   }
 ]
