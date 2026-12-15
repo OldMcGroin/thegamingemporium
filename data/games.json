@@ -103032,5 +103032,33 @@
     "image": "/Images/Games/manager-5361-f1f7c59dd8a8fc97.webp",
     "date_added": "2026-12-15",
     "page_slug": "halo-2-nintendo-switch-port"
+  },
+  {
+    "id": 5362,
+    "title": "Time Crisis 4 PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/davidptrssvea/Time-Crisis-4-Recomp",
+    "video_link": "",
+    "platform": "Arcade",
+    "genre1": "light-gun-shooter",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5362-57b3865fc67fff08.webp",
+    "date_added": "2026-12-15",
+    "page_slug": "time-crisis-4-pc-port"
   }
 ]
