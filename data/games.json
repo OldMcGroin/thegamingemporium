@@ -102759,5 +102759,25 @@
     "image": "/Images/Games/manager-5350-d3b96f1a2bfea070.webp",
     "date_added": "2026-12-13",
     "page_slug": "fast-fusion-pc-port"
+  },
+  {
+    "id": 5351,
+    "title": "Pokémon Stadium PlayStation 4 Port",
+    "category": "console-ports",
+    "link": "https://github.com/jinxtruecode/Pokemon-Stadium-1-PS4-Port",
+    "video_link": "",
+    "platform": "",
+    "genre1": "strategy",
+    "genre2": "creature-collector",
+    "series": "Pokemon",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5351-d932b9c07dd73110.webp",
+    "date_added": "2026-12-15",
+    "page_slug": "pokemon-stadium-playstation-4-port"
   }
 ]
