@@ -102910,5 +102910,47 @@
     "image": "/Images/Games/manager-5356-5fa962291c42c7e1.webp",
     "date_added": "2026-12-15",
     "page_slug": "record-of-lodoss-war-pc-port"
+  },
+  {
+    "id": 5357,
+    "title": "Mortal Kombat Arcade Trilogy PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/macielrecomp/triunit-recomp",
+    "video_link": "https://youtu.be/UNMxEiJD5N4?is=X43fW4u3EGsb2TZG",
+    "platform": "Arcade",
+    "genre1": "fighting",
+    "genre2": "",
+    "series": "Mortal Kombat",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5357-95f198459f69a65b.webp",
+    "date_added": "2026-12-15",
+    "page_slug": "mortal-kombat-arcade-trilogy-pc-port"
   }
 ]
