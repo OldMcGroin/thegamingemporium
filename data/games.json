@@ -102875,5 +102875,40 @@
     "image": "/Images/Games/manager-5355-b26090e2e5d1f5a5.webp",
     "date_added": "2026-12-15",
     "page_slug": "advance-wars-endless-wars-in-browser"
+  },
+  {
+    "id": 5356,
+    "title": "Record Of Lodoss War PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://gitlab.com/rolandhazoto/LoLC",
+    "video_link": "",
+    "platform": "Sega Dreamcast",
+    "genre1": "action",
+    "genre2": "rpg",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5356-5fa962291c42c7e1.webp",
+    "date_added": "2026-12-15",
+    "page_slug": "record-of-lodoss-war-pc-port"
   }
 ]
