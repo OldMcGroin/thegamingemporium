@@ -103315,5 +103315,40 @@
     "image": "/Images/Games/manager-5372-be166a92df01cbc7.webp",
     "date_added": "2026-12-16",
     "page_slug": "rune-factory-3-special-for-android"
+  },
+  {
+    "id": 5373,
+    "title": "Mega Man Maverick Hunter X PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/mstan/MaverickHunterXRecomp",
+    "video_link": "",
+    "platform": "PSP",
+    "genre1": "action",
+    "genre2": "",
+    "series": "Mega Man",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5373-cbd69565509b2dca.webp",
+    "date_added": "2026-12-16",
+    "page_slug": "mega-man-maverick-hunter-x-pc-port"
   }
 ]
