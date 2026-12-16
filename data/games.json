@@ -103108,5 +103108,40 @@
     "image": "/Images/Games/manager-5364-f59acaeff4b44047.webp",
     "date_added": "2026-12-16",
     "page_slug": "super-mario-galaxy-kart-wii"
+  },
+  {
+    "id": 5365,
+    "title": "Wave Race: Blue Storm PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/ethannicholas/bluestorm-recomp",
+    "video_link": "",
+    "platform": "GameCube",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "Wave Race",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5365-b153e567fe4a6432.webp",
+    "date_added": "2026-12-16",
+    "page_slug": "wave-race-blue-storm-pc-port"
   }
 ]
