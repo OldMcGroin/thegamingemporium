@@ -103595,5 +103595,33 @@
     "image": "/Images/Games/manager-5382-43ad2c13e06774ba.webp",
     "date_added": "2026-12-16",
     "page_slug": "theme-park-recompilation"
+  },
+  {
+    "id": 5383,
+    "title": "Tenchu: Return from Darkness PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Llamapixels/TenchuRFDRecomp",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "stealth",
+    "genre2": "action",
+    "series": "Tenchu",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5383-679495e9c9d7cb41.webp",
+    "date_added": "2026-12-16",
+    "page_slug": "tenchu-return-from-darkness-pc-port"
   }
 ]
