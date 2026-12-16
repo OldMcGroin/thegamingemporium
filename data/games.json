@@ -103505,5 +103505,33 @@
     "image": "/Images/Games/manager-5379-c1ddb8f6daedce2d.webp",
     "date_added": "2026-12-16",
     "page_slug": "dance-dance-revolution-s-in-browser"
+  },
+  {
+    "id": 5380,
+    "title": "Brute Force PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/zackattackly/brute-force-recomp",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "third-person-shooter",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5380-bd30816e31966f14.webp",
+    "date_added": "2026-12-16",
+    "page_slug": "brute-force-pc-port"
   }
 ]
