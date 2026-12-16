@@ -50044,7 +50044,10 @@
         "verification": "verified",
         "evidence_url": "https://github.com/alexbeavs-ps1-ports/koudelka-recomp/releases/download/v0.3.8/Koudelka-Recomp-0.3.8-windows-x64.zip"
       }
-    ]
+    ],
+    "collection": "koudelka",
+    "show_in_recent": true,
+    "page_slug": "koudelka-recompilation"
   },
   {
     "id": 3288,
