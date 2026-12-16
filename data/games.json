@@ -103239,5 +103239,40 @@
     "image": "/Images/Games/manager-5369-f22754ce0ea74f40.webp",
     "date_added": "2026-12-16",
     "page_slug": "zelda-time-to-triumph-for-android"
+  },
+  {
+    "id": 5370,
+    "title": "Spyro the Dragon Trilogy PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/tyscorp/openpete",
+    "video_link": "",
+    "platform": "PlayStation",
+    "genre1": "action",
+    "genre2": "platformer",
+    "series": "Spyro the Dragon",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5370-ee77d620226602b5.webp",
+    "date_added": "2026-12-16",
+    "page_slug": "spyro-the-dragon-trilogy-pc-port"
   }
 ]
