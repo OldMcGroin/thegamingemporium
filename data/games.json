@@ -103406,5 +103406,33 @@
     "image": "/Images/Games/manager-5375-7690cea2952fa2be.webp",
     "date_added": "2026-12-16",
     "page_slug": "g-nome-reimplementation"
+  },
+  {
+    "id": 5376,
+    "title": "Stonekeep Recompilation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/saulob/stonekeep-recomp",
+    "video_link": "",
+    "platform": "DOS",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5376-5ccfda58f2e10c92.webp",
+    "date_added": "2026-12-16",
+    "page_slug": "stonekeep-recompilation"
   }
 ]
