@@ -1590,5 +1590,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/spyro-trilogy-collection.webp"
+  },
+  {
+    "name": "Koudelka",
+    "slug": "koudelka",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/koudelka-collection.webp"
   }
 ]
