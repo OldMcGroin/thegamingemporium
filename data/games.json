@@ -103454,5 +103454,33 @@
     "image": "/Images/Games/manager-5377-8e5c69c6f5705f09.webp",
     "date_added": "2026-12-16",
     "page_slug": "story-of-seasons-a-wonderful-life-for-android"
+  },
+  {
+    "id": 5378,
+    "title": "Koudelka PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Cho1409/koudelka-pc",
+    "video_link": "",
+    "platform": "PlayStation",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "",
+    "collection": "koudelka",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5378-2f12d5c744b2c823.webp",
+    "date_added": "2026-12-16",
+    "page_slug": "koudelka-pc-port"
   }
 ]
