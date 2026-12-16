@@ -103191,5 +103191,33 @@
     "image": "/Images/Games/manager-5366-d57750fcb78d8936.webp",
     "date_added": "2026-12-16",
     "page_slug": "3dii-u-turns-3ds-games-you-own-into-wii-u-games"
+  },
+  {
+    "id": 5368,
+    "title": "LEGO Star Wars: The Video Game PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/dennis48326/STUDWARS",
+    "video_link": "",
+    "platform": "GameCube",
+    "genre1": "action",
+    "genre2": "",
+    "series": "Lego",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5368-a357343b4deb5752.webp",
+    "date_added": "2026-12-16",
+    "page_slug": "lego-star-wars-the-video-game-pc-port"
   }
 ]
