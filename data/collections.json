@@ -1583,5 +1583,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/silent-hill-collection.webp"
+  },
+  {
+    "name": "Spyro Trilogy",
+    "slug": "spyro-trilogy",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/spyro-trilogy-collection.webp"
   }
 ]
