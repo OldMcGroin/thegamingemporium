@@ -103295,5 +103295,25 @@
     "image": "/Images/Games/manager-5371-4b4138309bc54637.webp",
     "date_added": "2026-12-16",
     "page_slug": "maple-story-in-browser"
+  },
+  {
+    "id": 5372,
+    "title": "Rune Factory 3 Special for Android",
+    "category": "android-ports",
+    "link": "https://github.com/aziib/runefactory3special-androidport",
+    "video_link": "",
+    "platform": "",
+    "genre1": "rpg",
+    "genre2": "farming-simulator",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5372-be166a92df01cbc7.webp",
+    "date_added": "2026-12-16",
+    "page_slug": "rune-factory-3-special-for-android"
   }
 ]
