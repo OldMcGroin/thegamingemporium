@@ -103378,5 +103378,33 @@
     "image": "/Images/Games/manager-5374-1fdc20f49a1f815b.webp",
     "date_added": "2026-12-16",
     "page_slug": "nascar-09-pc-port"
+  },
+  {
+    "id": 5375,
+    "title": "G-Nome Reimplementation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/rages4calm/g-nome-recomp",
+    "video_link": "",
+    "platform": "Windows",
+    "genre1": "mech-simulator",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5375-7690cea2952fa2be.webp",
+    "date_added": "2026-12-16",
+    "page_slug": "g-nome-reimplementation"
   }
 ]
