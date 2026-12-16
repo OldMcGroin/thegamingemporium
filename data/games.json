@@ -103623,5 +103623,68 @@
     "image": "/Images/Games/manager-5383-679495e9c9d7cb41.webp",
     "date_added": "2026-12-16",
     "page_slug": "tenchu-return-from-darkness-pc-port"
+  },
+  {
+    "id": 5384,
+    "title": "WipEout 3: Special Edition PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://codeberg.org/hueponik/ship3out",
+    "video_link": "",
+    "platform": "PlayStation",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "Wipeout",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "browser",
+        "label": "Browser",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "nintendo-switch",
+        "label": "Nintendo Switch",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5384-a7c72b0b4b9b3da5.webp",
+    "date_added": "2026-12-16",
+    "page_slug": "wipeout-3-special-edition-pc-port"
   }
 ]
