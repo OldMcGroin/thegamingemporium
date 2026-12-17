@@ -104115,5 +104115,25 @@
     "image": "/Images/Games/manager-5398-8cbff7208966d5c8.webp",
     "date_added": "2026-12-17",
     "page_slug": "endorfun-reimplementation"
+  },
+  {
+    "id": 5399,
+    "title": "Endorfun for Android ",
+    "category": "android-ports",
+    "link": "https://github.com/wootbeer/endorfundecomp",
+    "video_link": "",
+    "platform": "",
+    "genre1": "puzzle",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5399-94a3b431b6f2d689.webp",
+    "date_added": "2026-12-17",
+    "page_slug": "endorfun-for-android"
   }
 ]
