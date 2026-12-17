@@ -103975,5 +103975,47 @@
     "image": "/Images/Games/manager-5394-22116fdc843d2aa9.webp",
     "date_added": "2026-12-17",
     "page_slug": "urban-chaos-reimplementation"
+  },
+  {
+    "id": 5395,
+    "title": "Metroid Prime: Federation Force PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/gminustwo/recomp-force",
+    "video_link": "",
+    "platform": "Nintendo 3DS",
+    "genre1": "first-person-shooter",
+    "genre2": "metroidvania",
+    "series": "Metroid",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5395-f9500697b471ab7b.webp",
+    "date_added": "2026-12-17",
+    "page_slug": "metroid-prime-federation-force-pc-port"
   }
 ]
