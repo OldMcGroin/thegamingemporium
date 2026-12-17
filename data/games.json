@@ -103726,5 +103726,54 @@
     "image": "/Images/Games/manager-5386-d689eeedece15028.webp",
     "date_added": "2026-12-16",
     "page_slug": "wipeout-3-special-edition-for-android"
+  },
+  {
+    "id": 5387,
+    "title": "Run Nier Reincarnation PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/veritr1x/bunker",
+    "video_link": "",
+    "platform": "Android",
+    "genre1": "rpg",
+    "genre2": "strategy",
+    "series": "NieR Automata",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5387-a93489998723af49.webp",
+    "date_added": "2026-12-17",
+    "page_slug": "run-nier-reincarnation-pc-port"
   }
 ]
