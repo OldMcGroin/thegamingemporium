@@ -104045,5 +104045,40 @@
     "image": "/Images/Games/manager-5396-83191ad494fe9581.webp",
     "date_added": "2026-12-17",
     "page_slug": "traffic-giant-reimplementation"
+  },
+  {
+    "id": 5397,
+    "title": "Crimson Sea PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Atecep/Crimson-Sea-PC-Port",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "action",
+    "genre2": "third-person-shooter",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5397-24da642b929c95f9.webp",
+    "date_added": "2026-12-17",
+    "page_slug": "crimson-sea-pc-port"
   }
 ]
