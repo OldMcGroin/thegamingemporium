@@ -103815,5 +103815,25 @@
     "image": "/Images/Games/manager-5389-11bd51446318d812.webp",
     "date_added": "2026-12-17",
     "page_slug": "sonic-shuffle-pc-port"
+  },
+  {
+    "id": 5390,
+    "title": "Sonic Shuffle for Android ",
+    "category": "android-ports",
+    "link": "https://github.com/ch1ppyone/shuffle-recomp",
+    "video_link": "",
+    "platform": "",
+    "genre1": "party-game",
+    "genre2": "",
+    "series": "Sonic the Hedgehog",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5390-26b6b418abfc9f3b.webp",
+    "date_added": "2026-12-17",
+    "page_slug": "sonic-shuffle-for-android"
   }
 ]
