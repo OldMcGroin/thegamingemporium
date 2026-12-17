@@ -104080,5 +104080,40 @@
     "image": "/Images/Games/manager-5397-24da642b929c95f9.webp",
     "date_added": "2026-12-17",
     "page_slug": "crimson-sea-pc-port"
+  },
+  {
+    "id": 5398,
+    "title": "Endorfun Reimplementation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/wootbeer/endorfundecomp",
+    "video_link": "",
+    "platform": "Windows",
+    "genre1": "puzzle",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5398-8cbff7208966d5c8.webp",
+    "date_added": "2026-12-17",
+    "page_slug": "endorfun-reimplementation"
   }
 ]
