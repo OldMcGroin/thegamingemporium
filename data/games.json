@@ -104163,5 +104163,33 @@
     "image": "/Images/Games/manager-5400-5bf81b1393c4e225.webp",
     "date_added": "2026-12-17",
     "page_slug": "uefa-champions-league-2006-2007-pc-port"
+  },
+  {
+    "id": 5401,
+    "title": "Super Dodge Ball PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/noedgelordcringe-png/Super-Dodge-Ball-Recomp",
+    "video_link": "",
+    "platform": "NES",
+    "genre1": "sports",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5401-156442f49ab7a194.webp",
+    "date_added": "2026-12-17",
+    "page_slug": "super-dodge-ball-pc-port-5401"
   }
 ]
