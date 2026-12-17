@@ -104310,5 +104310,40 @@
     "image": "/Images/Games/manager-5405-f62996390ea8f36c.webp",
     "date_added": "2026-12-17",
     "page_slug": "the-typing-of-the-dead-for-android"
+  },
+  {
+    "id": 5406,
+    "title": "Superman 64 PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Mcm190/Superman64Unfortunately",
+    "video_link": "",
+    "platform": "Nintendo 64",
+    "genre1": "action",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5406-98130c2e16f03e60.webp",
+    "date_added": "2026-12-17",
+    "page_slug": "superman-64-pc-port"
   }
 ]
