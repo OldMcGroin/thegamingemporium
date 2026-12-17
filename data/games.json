@@ -104220,5 +104220,33 @@
     "image": "/Images/Games/manager-5402-ab30c4750b44b11a.webp",
     "date_added": "2026-12-17",
     "page_slug": "cool-boarders-2-recompilation-2"
+  },
+  {
+    "id": 5403,
+    "title": "Fable 2 Recompilation 3",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/darokk/Fable-2-Recomp",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "rpg",
+    "genre2": "action",
+    "series": "Fable",
+    "collection": "fable-2",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5403-c7ea7cd44a4d3553.webp",
+    "date_added": "2026-12-17",
+    "page_slug": "fable-2-recompilation-3"
   }
 ]
