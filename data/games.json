@@ -104135,5 +104135,33 @@
     "image": "/Images/Games/manager-5399-94a3b431b6f2d689.webp",
     "date_added": "2026-12-17",
     "page_slug": "endorfun-for-android"
+  },
+  {
+    "id": 5400,
+    "title": "UEFA Champions League 2006-2007 PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/ChunchunQ/uefa0607-pc",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "sports",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5400-5bf81b1393c4e225.webp",
+    "date_added": "2026-12-17",
+    "page_slug": "uefa-champions-league-2006-2007-pc-port"
   }
 ]
