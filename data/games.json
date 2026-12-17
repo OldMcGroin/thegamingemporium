@@ -103835,5 +103835,47 @@
     "image": "/Images/Games/manager-5390-26b6b418abfc9f3b.webp",
     "date_added": "2026-12-17",
     "page_slug": "sonic-shuffle-for-android"
+  },
+  {
+    "id": 5391,
+    "title": "Super Mario Galaxy 2 PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/tangerineturtle1/Starship",
+    "video_link": "",
+    "platform": "Wii",
+    "genre1": "platformer",
+    "genre2": "adventure",
+    "series": "Super Mario",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5391-26f869eea71d1e64.webp",
+    "date_added": "2026-12-17",
+    "page_slug": "super-mario-galaxy-2-pc-port"
   }
 ]
