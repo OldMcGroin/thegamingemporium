@@ -104017,5 +104017,33 @@
     "image": "/Images/Games/manager-5395-f9500697b471ab7b.webp",
     "date_added": "2026-12-17",
     "page_slug": "metroid-prime-federation-force-pc-port"
+  },
+  {
+    "id": 5396,
+    "title": "Traffic Giant Reimplementation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/twitchplayskh/TrafficGiantRecomp",
+    "video_link": "",
+    "platform": "Windows",
+    "genre1": "strategy",
+    "genre2": "business-simulator",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5396-83191ad494fe9581.webp",
+    "date_added": "2026-12-17",
+    "page_slug": "traffic-giant-reimplementation"
   }
 ]
