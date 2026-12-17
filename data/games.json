@@ -84618,9 +84618,9 @@
     "video_link": "",
     "platform": "PlayStation",
     "genre1": "racing",
-    "genre2": "",
+    "genre2": "sports",
     "series": "",
-    "collection": "",
+    "collection": "cool-boarders-2",
     "ai_usage": "",
     "weight": "",
     "hidden": false,
@@ -84635,7 +84635,8 @@
         "verification": "verified",
         "evidence_url": "https://github.com/CorrieDivitt/Cool-Boarders-2-recomp/releases/download/v0.2.0-beta/CoolBoarders2Recomp-selfcompile-0.2.0-beta-windows-x64.zip"
       }
-    ]
+    ],
+    "page_slug": "cool-boarders-2-recompilation"
   },
   {
     "id": 4719,
