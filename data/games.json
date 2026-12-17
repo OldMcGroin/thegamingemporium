@@ -104191,5 +104191,33 @@
     "image": "/Images/Games/manager-5401-156442f49ab7a194.webp",
     "date_added": "2026-12-17",
     "page_slug": "super-dodge-ball-pc-port-5401"
+  },
+  {
+    "id": 5402,
+    "title": "Cool Boarders 2 Recompilation 2",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/dkati/cool_boarders_2_remastered",
+    "video_link": "",
+    "platform": "PlayStation",
+    "genre1": "sports",
+    "genre2": "racing",
+    "series": "",
+    "collection": "cool-boarders-2",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5402-ab30c4750b44b11a.webp",
+    "date_added": "2026-12-17",
+    "page_slug": "cool-boarders-2-recompilation-2"
   }
 ]
