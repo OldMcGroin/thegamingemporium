@@ -103877,5 +103877,33 @@
     "image": "/Images/Games/manager-5391-26f869eea71d1e64.webp",
     "date_added": "2026-12-17",
     "page_slug": "super-mario-galaxy-2-pc-port"
+  },
+  {
+    "id": 5392,
+    "title": "NHL 21 PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Mr-Shizzy/NHL-21-PS4-PORT",
+    "video_link": "",
+    "platform": "PlayStation 4",
+    "genre1": "sports",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5392-46a17398cb8a323d.webp",
+    "date_added": "2026-12-17",
+    "page_slug": "nhl-21-pc-port"
   }
 ]
