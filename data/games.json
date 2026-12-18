@@ -104884,5 +104884,40 @@
     "image": "/Images/Games/manager-5424-e314b5dad76e9649.webp",
     "date_added": "2026-12-18",
     "page_slug": "anno-mutationem-for-android"
+  },
+  {
+    "id": 5425,
+    "title": "Xenoblade 1 Definitive Edition, Xenoblade 2, Xenoblade 3 and Xenoblade X Definitive Edition PC Port Launcher ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/rsc-pl/UNBURGER-Xenoblade-Recomp-Launcher",
+    "video_link": "",
+    "platform": "Nintendo Switch 2",
+    "genre1": "rpg",
+    "genre2": "adventure",
+    "series": "Xenoblade",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5425-bd1f259b2f21a6e9.webp",
+    "date_added": "2026-12-18",
+    "page_slug": "xenoblade-1-definitive-edition-xenoblade-2-xenoblade-3-and-xenoblade-x-definitive-edition-pc-port-launcher"
   }
 ]
