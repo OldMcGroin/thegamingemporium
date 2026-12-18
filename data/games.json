@@ -104795,5 +104795,54 @@
     "image": "/Images/Games/manager-5421-4f542a11ca6a87c9.webp",
     "date_added": "2026-12-18",
     "page_slug": "paper-mario-sticker-star-pc-port"
+  },
+  {
+    "id": 5422,
+    "title": "Jet Set Radio Future PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/2Jet2Set/Jet2",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "action",
+    "genre2": "",
+    "series": "Jet Set Radio",
+    "collection": "jet-set-radio-future",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5422-861afc6b3ee840fc.webp",
+    "date_added": "2026-12-18",
+    "page_slug": "jet-set-radio-future-pc-port-5422"
   }
 ]
