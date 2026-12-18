@@ -104553,5 +104553,47 @@
     "image": "/Images/Games/manager-5413-e249344a9099d128.webp",
     "date_added": "2026-12-18",
     "page_slug": "the-order-1886-pc-port-3"
+  },
+  {
+    "id": 5414,
+    "title": "Ultima 3: Exodus Python Reimplementation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/jbff/py-exodus",
+    "video_link": "",
+    "platform": "",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "Ultima",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5414-61929c5b8445d662.webp",
+    "date_added": "2026-12-18",
+    "page_slug": "ultima-3-exodus-python-reimplementation"
   }
 ]
