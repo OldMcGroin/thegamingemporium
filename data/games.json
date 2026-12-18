@@ -104767,5 +104767,33 @@
     "image": "/Images/Games/manager-5420-567b7222e4f7b09f.webp",
     "date_added": "2026-12-18",
     "page_slug": "the-legend-of-zelda-four-swords-anniversary-edition-playstation-5-port"
+  },
+  {
+    "id": 5421,
+    "title": "Paper Mario: Sticker Star PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Kaito-Shirakumo/Project-Glitterstar-Recompiled",
+    "video_link": "",
+    "platform": "Nintendo 3DS",
+    "genre1": "rpg",
+    "genre2": "action",
+    "series": "Super Mario",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5421-4f542a11ca6a87c9.webp",
+    "date_added": "2026-12-18",
+    "page_slug": "paper-mario-sticker-star-pc-port"
   }
 ]
