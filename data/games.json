@@ -104490,5 +104490,33 @@
     "image": "/Images/Games/manager-5411-da9d94b10669fecc.webp",
     "date_added": "2026-12-18",
     "page_slug": "outtrigger-pc-port"
+  },
+  {
+    "id": 5412,
+    "title": "Giga Wing 2 PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://gitlab.com/DecompRecomp/gigawing2-recomp",
+    "video_link": "",
+    "platform": "Arcade",
+    "genre1": "shoot-em-up",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5412-77b0b0c78290c8b1.webp",
+    "date_added": "2026-12-18",
+    "page_slug": "giga-wing-2-pc-port"
   }
 ]
