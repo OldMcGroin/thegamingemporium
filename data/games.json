@@ -104518,5 +104518,40 @@
     "image": "/Images/Games/manager-5412-77b0b0c78290c8b1.webp",
     "date_added": "2026-12-18",
     "page_slug": "giga-wing-2-pc-port"
+  },
+  {
+    "id": 5413,
+    "title": "The Order: 1886 PC Port 3",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/DivinusX/a-port-of-the-order-1886-thats-actually-alive",
+    "video_link": "",
+    "platform": "PlayStation 4",
+    "genre1": "third-person-shooter",
+    "genre2": "",
+    "series": "The Order",
+    "collection": "the-order-1886",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5413-e249344a9099d128.webp",
+    "date_added": "2026-12-18",
+    "page_slug": "the-order-1886-pc-port-3"
   }
 ]
