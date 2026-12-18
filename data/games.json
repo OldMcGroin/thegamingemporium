@@ -104595,5 +104595,33 @@
     "image": "/Images/Games/manager-5414-61929c5b8445d662.webp",
     "date_added": "2026-12-18",
     "page_slug": "ultima-3-exodus-python-reimplementation"
+  },
+  {
+    "id": 5415,
+    "title": "Guitar Hero - HeroHub: All 10 Guitar Hero and Band Hero Games Launcher",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/GHRecomp/HeroHub",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "rhythm-based",
+    "genre2": "",
+    "series": "Guitar Hero",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5415-0661be6448812e18.webp",
+    "date_added": "2026-12-18",
+    "page_slug": "guitar-hero-herohub-all-10-guitar-hero-and-band-hero-games-launcher"
   }
 ]
