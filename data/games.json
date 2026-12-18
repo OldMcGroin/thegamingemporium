@@ -104462,5 +104462,33 @@
     "image": "/Images/Games/manager-5410-68c929a61c661000.webp",
     "date_added": "2026-12-18",
     "page_slug": "rock-band-pc-port"
+  },
+  {
+    "id": 5411,
+    "title": "Outtrigger PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/8bitplusUK/outtrigger-recomp",
+    "video_link": "",
+    "platform": "Dreamcast",
+    "genre1": "first-person-shooter",
+    "genre2": "third-person-shooter",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5411-da9d94b10669fecc.webp",
+    "date_added": "2026-12-18",
+    "page_slug": "outtrigger-pc-port"
   }
 ]
