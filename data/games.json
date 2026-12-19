@@ -105114,5 +105114,33 @@
     "image": "/Images/Games/manager-5431-26753a76eb9b9125.webp",
     "date_added": "2026-12-19",
     "page_slug": "guitar-hero-warriors-of-rock-pc-port-5431"
+  },
+  {
+    "id": 5432,
+    "title": "Sky Odyssey PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/CorrieDivitt/Ultimate-Sky-Odyssey-recomp",
+    "video_link": "",
+    "platform": "PlayStation 2",
+    "genre1": "flight-simulator",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5432-cc9e335eaa63423f.webp",
+    "date_added": "2026-12-19",
+    "page_slug": "sky-odyssey-pc-port"
   }
 ]
