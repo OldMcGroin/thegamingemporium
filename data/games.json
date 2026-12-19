@@ -104996,5 +104996,33 @@
     "image": "/Images/Games/manager-5427-7d7b971ba12b9f53.webp",
     "date_added": "2026-12-19",
     "page_slug": "silent-hill-book-of-memories-pc-port"
+  },
+  {
+    "id": 5428,
+    "title": "Yu Yu Hakusho PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/q8fft/YuYu-Hakusho-Recomp",
+    "video_link": "",
+    "platform": "SNES",
+    "genre1": "fighting",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5428-6a44e7348aa8cbaf.webp",
+    "date_added": "2026-12-19",
+    "page_slug": "yu-yu-hakusho-pc-port"
   }
 ]
