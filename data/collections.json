@@ -1604,5 +1604,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/cool-boarders-2-collection.webp"
+  },
+  {
+    "name": "Mario Kart 8 Deluxe",
+    "slug": "mario-kart-8-deluxe",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/mario-kart-8-deluxe-collection.webp"
   }
 ]
