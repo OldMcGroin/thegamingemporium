@@ -105315,5 +105315,33 @@
     "image": "/Images/Games/manager-5438-c1442e50b64fb593.webp",
     "date_added": "2026-12-19",
     "page_slug": "test-drive-eve-of-destruction-pc-port"
+  },
+  {
+    "id": 5439,
+    "title": "Enter the Matrix PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/TheRealAfsan/Enter-the-Matrix-Remastered",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "action",
+    "genre2": "action",
+    "series": "The Matrix",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5439-0075e412e42cac3b.webp",
+    "date_added": "2026-12-19",
+    "page_slug": "enter-the-matrix-pc-port"
   }
 ]
