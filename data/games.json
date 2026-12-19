@@ -104961,5 +104961,40 @@
     "image": "/Images/Games/manager-5426-0ca9c5e45a35c912.webp",
     "date_added": "2026-12-19",
     "page_slug": "parasite-eve-2-pc-port-5426"
+  },
+  {
+    "id": 5427,
+    "title": "Silent Hill: Book of Memories PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/aphixe/SilentHill-BookOfMemories-PC",
+    "video_link": "",
+    "platform": "PS Vita",
+    "genre1": "action",
+    "genre2": "rpg",
+    "series": "Silent Hill",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5427-7d7b971ba12b9f53.webp",
+    "date_added": "2026-12-19",
+    "page_slug": "silent-hill-book-of-memories-pc-port"
   }
 ]
