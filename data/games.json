@@ -105024,5 +105024,47 @@
     "image": "/Images/Games/manager-5428-6a44e7348aa8cbaf.webp",
     "date_added": "2026-12-19",
     "page_slug": "yu-yu-hakusho-pc-port"
+  },
+  {
+    "id": 5429,
+    "title": "Turok: Rage Wars Recompilation 3",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/MoAttic/MonkeyWars",
+    "video_link": "",
+    "platform": "Nintendo 64",
+    "genre1": "first-person-shooter",
+    "genre2": "",
+    "series": "Turok",
+    "collection": "turok-rage-wars",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5429-fb982f2eae83ba60.webp",
+    "date_added": "2026-12-19",
+    "page_slug": "turok-rage-wars-recompilation-3"
   }
 ]
