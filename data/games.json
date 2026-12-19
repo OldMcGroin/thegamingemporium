@@ -105224,5 +105224,33 @@
     "image": "/Images/Games/manager-5436-14de3a395f01b5ab.webp",
     "date_added": "2026-12-19",
     "page_slug": "from-dust-community-patch"
+  },
+  {
+    "id": 5435,
+    "title": "Phantasy Star Nova MacOS Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Myu-Unix/Myu-Unix-phantasy-star-nova-macOS-arm64",
+    "video_link": "",
+    "platform": "PS Vita",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "Phantasy Star",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5435-c4f5dcf726bf7f90.webp",
+    "date_added": "2026-12-19",
+    "page_slug": "phantasy-star-nova-macos-port"
   }
 ]
