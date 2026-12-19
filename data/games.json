@@ -105280,5 +105280,40 @@
     "image": "/Images/Games/manager-5437-4d72f8351419ab3c.webp",
     "date_added": "2026-12-19",
     "page_slug": "magic-the-gathering-recompilation"
+  },
+  {
+    "id": 5438,
+    "title": "Test Drive: Eve of Destruction PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/catsandsoup/eod-recomp",
+    "video_link": "",
+    "platform": "PlayStation 2",
+    "genre1": "racing",
+    "genre2": "destruction-derby",
+    "series": "Test Drive",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5438-c1442e50b64fb593.webp",
+    "date_added": "2026-12-19",
+    "page_slug": "test-drive-eve-of-destruction-pc-port"
   }
 ]
