@@ -105086,5 +105086,33 @@
     "image": "/Images/Games/manager-5430-5ccc0d0f05d776c8.webp",
     "date_added": "2026-12-19",
     "page_slug": "turok-rage-wars-for-android"
+  },
+  {
+    "id": 5431,
+    "title": "Guitar Hero: Warriors of Rock PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/ElGuslml/GHWoR-Ultimate-Edition",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "rhythm-based",
+    "genre2": "",
+    "series": "Guitar Hero",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5431-26753a76eb9b9125.webp",
+    "date_added": "2026-12-19",
+    "page_slug": "guitar-hero-warriors-of-rock-pc-port-5431"
   }
 ]
