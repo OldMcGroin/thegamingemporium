@@ -105142,5 +105142,25 @@
     "image": "/Images/Games/manager-5432-cc9e335eaa63423f.webp",
     "date_added": "2026-12-19",
     "page_slug": "sky-odyssey-pc-port"
+  },
+  {
+    "id": 5433,
+    "title": "Sky Odyssey VR",
+    "category": "vr-ports",
+    "link": "https://github.com/CorrieDivitt/Ultimate-Sky-Odyssey-recomp",
+    "video_link": "",
+    "platform": "",
+    "genre1": "flight-simulator",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5433-2c55ee55e4bf7eec.webp",
+    "date_added": "2026-12-19",
+    "page_slug": "sky-odyssey-vr"
   }
 ]
