@@ -104919,5 +104919,47 @@
     "image": "/Images/Games/manager-5425-bd1f259b2f21a6e9.webp",
     "date_added": "2026-12-18",
     "page_slug": "xenoblade-1-definitive-edition-xenoblade-2-xenoblade-3-and-xenoblade-x-definitive-edition-pc-port-launcher"
+  },
+  {
+    "id": 5426,
+    "title": "Parasite Eve 2 PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://faligame.tv/proyectos/parasite-eve-2",
+    "video_link": "",
+    "platform": "PlayStation",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "Parasite Eve",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5426-0ca9c5e45a35c912.webp",
+    "date_added": "2026-12-19",
+    "page_slug": "parasite-eve-2-pc-port-5426"
   }
 ]
