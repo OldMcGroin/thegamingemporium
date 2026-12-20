@@ -1618,5 +1618,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/gran-turismo-7-collection.webp"
+  },
+  {
+    "name": "Killzone 2",
+    "slug": "killzone-2",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/killzone-2-collection.webp"
   }
 ]
