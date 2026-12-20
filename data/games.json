@@ -105565,5 +105565,40 @@
     "image": "/Images/Games/manager-5446-7b5f52d79dcb3f90.webp",
     "date_added": "2026-12-20",
     "page_slug": "ghost-squad-pc-port"
+  },
+  {
+    "id": 5447,
+    "title": "The Adventures of Elliot: The Millennium Tales PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Mcm190/AoEr",
+    "video_link": "",
+    "platform": "Nintendo Switch 2",
+    "genre1": "action",
+    "genre2": "rpg",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5447-f45518d9ae33d731.webp",
+    "date_added": "2026-12-20",
+    "page_slug": "the-adventures-of-elliot-the-millennium-tales-pc-port"
   }
 ]
