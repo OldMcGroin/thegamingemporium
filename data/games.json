@@ -71199,7 +71199,7 @@
     "platform": "PlayStation 3",
     "genre1": "first-person-shooter",
     "genre2": "",
-    "collection": "",
+    "collection": "killzone-2",
     "ai_usage": "",
     "weight": "",
     "hidden": false,
@@ -71220,7 +71220,10 @@
         "verification": "verified",
         "evidence_url": "https://github.com/undecuple/project-pyrrhus/releases/download/v0.1.13/Project-Pyrrhus-setup.exe"
       }
-    ]
+    ],
+    "series": "Killzone",
+    "show_in_recent": true,
+    "page_slug": "killzone-2-pc-port"
   },
   {
     "id": 4246,
