@@ -105766,5 +105766,40 @@
     "image": "/Images/Games/manager-5452-87d8e44d12464e55.webp",
     "date_added": "2026-12-20",
     "page_slug": "soulcalibur-3-arcade-edition-for-android"
+  },
+  {
+    "id": 5453,
+    "title": "Ninja Gaiden Trilogy PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/thepunisher9543-spec/N1NJAGaid3nNES",
+    "video_link": "",
+    "platform": "NES",
+    "genre1": "action",
+    "genre2": "platformer",
+    "series": "Ninja Gaiden",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5453-073628fe4cecf1de.webp",
+    "date_added": "2026-12-20",
+    "page_slug": "ninja-gaiden-trilogy-pc-port"
   }
 ]
