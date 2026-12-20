@@ -105966,5 +105966,33 @@
     "image": "/Images/Games/manager-5459-a35adda1c2dbaaf5.webp",
     "date_added": "2026-12-20",
     "page_slug": "metal-gear-solid-3-for-android"
+  },
+  {
+    "id": 5460,
+    "title": "FIFA Street 2 PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/ezdahmad/FifaStreet_2",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "sports",
+    "genre2": "",
+    "series": "FIFA Street",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5460-bfef95da57c4cec0.webp",
+    "date_added": "2026-12-20",
+    "page_slug": "fifa-street-2-pc-port"
   }
 ]
