@@ -106211,5 +106211,33 @@
     "image": "/Images/Games/manager-5467-10fc0a05268a8392.webp",
     "date_added": "2026-12-20",
     "page_slug": "magic-knight-rayearth-pc-port"
+  },
+  {
+    "id": 5468,
+    "title": "Killzone 2 PC Port 2",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/dodoflump/K2XPC",
+    "video_link": "",
+    "platform": "PlayStation 3",
+    "genre1": "first-person-shooter",
+    "genre2": "",
+    "series": "Killzone",
+    "collection": "killzone-2",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5468-bba4ac05f79ea7ab.webp",
+    "date_added": "2026-12-20",
+    "page_slug": "killzone-2-pc-port-2"
   }
 ]
