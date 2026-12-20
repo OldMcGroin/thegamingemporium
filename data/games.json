@@ -106169,5 +106169,47 @@
     "image": "/Images/Games/manager-5466-71b305729c7d7c88.webp",
     "date_added": "2026-12-20",
     "page_slug": "ilomilo-for-android"
+  },
+  {
+    "id": 5467,
+    "title": "Magic Knight Rayearth PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/DanimanX/FireHearth",
+    "video_link": "",
+    "platform": "Sega Saturn",
+    "genre1": "action",
+    "genre2": "rpg",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5467-10fc0a05268a8392.webp",
+    "date_added": "2026-12-20",
+    "page_slug": "magic-knight-rayearth-pc-port"
   }
 ]
