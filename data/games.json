@@ -105849,5 +105849,33 @@
     "image": "/Images/Games/manager-5455-823c36fc9e391ba5.webp",
     "date_added": "2026-12-20",
     "page_slug": "road-rash-jailbreak-nintendo-switch-port"
+  },
+  {
+    "id": 5456,
+    "title": "Cobra The Arcade PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/davidptrssvea/Cobra-The-Arcade-Recomp",
+    "video_link": "",
+    "platform": "Arcade",
+    "genre1": "light-gun-shooter",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5456-1b105aafa0965bed.webp",
+    "date_added": "2026-12-20",
+    "page_slug": "cobra-the-arcade-pc-port"
   }
 ]
