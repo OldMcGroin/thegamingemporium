@@ -1611,5 +1611,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/mario-kart-8-deluxe-collection.webp"
+  },
+  {
+    "name": "Gran Turismo 7",
+    "slug": "gran-turismo-7",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/gran-turismo-7-collection.webp"
   }
 ]
