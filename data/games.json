@@ -105530,5 +105530,40 @@
     "image": "/Images/Games/manager-5445-2bb1d65d20539631.webp",
     "date_added": "2026-12-20",
     "page_slug": "tom-clancy-s-rainbow-six-reimplementation"
+  },
+  {
+    "id": 5446,
+    "title": "Ghost Squad PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/KG2G/ghostsquad-recomp",
+    "video_link": "",
+    "platform": "Arcade",
+    "genre1": "light-gun-shooter",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5446-7b5f52d79dcb3f90.webp",
+    "date_added": "2026-12-20",
+    "page_slug": "ghost-squad-pc-port"
   }
 ]
