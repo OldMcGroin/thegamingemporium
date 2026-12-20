@@ -105363,5 +105363,47 @@
     "image": "/Images/Games/manager-5440-418dc7883523af64.webp",
     "date_added": "2026-12-19",
     "page_slug": "resident-evil-hd-remaster-for-android"
+  },
+  {
+    "id": 5441,
+    "title": "Castlevania: The Dracula X Chronicles PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/GreenStrangerJr/AljibaXC-Recomp",
+    "video_link": "",
+    "platform": "PlayStation Portable",
+    "genre1": "action",
+    "genre2": "platformer",
+    "series": "Castlevania",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5441-cab178db3b63eb6e.webp",
+    "date_added": "2026-12-20",
+    "page_slug": "castlevania-the-dracula-x-chronicles-pc-port"
   }
 ]
