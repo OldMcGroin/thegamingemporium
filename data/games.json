@@ -105467,5 +105467,33 @@
     "image": "/Images/Games/manager-5443-010c7f992851b775.webp",
     "date_added": "2026-12-20",
     "page_slug": "elevator-action-returns-pc-port"
+  },
+  {
+    "id": 5444,
+    "title": " Gekido: Urban Fighters PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/kingpinzero/Gekido-Collection",
+    "video_link": "",
+    "platform": "PlayStation",
+    "genre1": "beat-em-up",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5444-a1669a4c2215d417.webp",
+    "date_added": "2026-12-20",
+    "page_slug": "gekido-urban-fighters-pc-port"
   }
 ]
