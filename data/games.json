@@ -105642,5 +105642,40 @@
     "image": "/Images/Games/manager-5448-12835a04d6db7ca0.webp",
     "date_added": "2026-12-20",
     "page_slug": "neo-geo-pc-ports-launcher"
+  },
+  {
+    "id": 5449,
+    "title": "Perfect Dark - Perfect Earth",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/hasmeni/perfectearth",
+    "video_link": "",
+    "platform": "Nintendo 64",
+    "genre1": "first-person-shooter",
+    "genre2": "",
+    "series": "Perfect Dark",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5449-ddd75756397463a4.webp",
+    "date_added": "2026-12-20",
+    "page_slug": "perfect-dark-perfect-earth"
   }
 ]
