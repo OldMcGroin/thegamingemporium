@@ -105877,5 +105877,54 @@
     "image": "/Images/Games/manager-5456-1b105aafa0965bed.webp",
     "date_added": "2026-12-20",
     "page_slug": "cobra-the-arcade-pc-port"
+  },
+  {
+    "id": 5457,
+    "title": "Pokémon Nintendo DS Collection PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/somefosterkid/Nitro-Native",
+    "video_link": "",
+    "platform": "Nintendo DS",
+    "genre1": "rpg",
+    "genre2": "creature-collector",
+    "series": "Pokemon",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5457-19b68594fcb289ec.webp",
+    "date_added": "2026-12-20",
+    "page_slug": "pokemon-nintendo-ds-collection-pc-port"
   }
 ]
