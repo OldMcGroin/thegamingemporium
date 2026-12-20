@@ -105495,5 +105495,40 @@
     "image": "/Images/Games/manager-5444-a1669a4c2215d417.webp",
     "date_added": "2026-12-20",
     "page_slug": "gekido-urban-fighters-pc-port"
+  },
+  {
+    "id": 5445,
+    "title": "Tom Clancy's Rainbow Six Reimplementation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/urbangangsta101/Sherman",
+    "video_link": "",
+    "platform": "Windows",
+    "genre1": "third-person-shooter",
+    "genre2": "Tactical",
+    "series": "Rainbow Six",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5445-2bb1d65d20539631.webp",
+    "date_added": "2026-12-20",
+    "page_slug": "tom-clancy-s-rainbow-six-reimplementation"
   }
 ]
