@@ -105801,5 +105801,33 @@
     "image": "/Images/Games/manager-5453-073628fe4cecf1de.webp",
     "date_added": "2026-12-20",
     "page_slug": "ninja-gaiden-trilogy-pc-port"
+  },
+  {
+    "id": 5454,
+    "title": "Road Rash: Jailbreak PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/toxicUnicorn/roadrash-jailbreak-decomp",
+    "video_link": "",
+    "platform": "PlayStation",
+    "genre1": "racing",
+    "genre2": "action",
+    "series": "Road Rash",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5454-d1602c3f71177e3b.webp",
+    "date_added": "2026-12-20",
+    "page_slug": "road-rash-jailbreak-pc-port"
   }
 ]
