@@ -84904,7 +84904,7 @@
     "genre1": "racing",
     "genre2": "",
     "series": "Gran Turismo",
-    "collection": "",
+    "collection": "gran-turismo-7",
     "ai_usage": "",
     "weight": "",
     "hidden": false,
@@ -84926,7 +84926,8 @@
         "verification": "verified",
         "evidence_url": "https://github.com/RyGT-Team/rygt7#readme"
       }
-    ]
+    ],
+    "page_slug": "gran-turismo-7-pc-port"
   },
   {
     "id": 4729,
