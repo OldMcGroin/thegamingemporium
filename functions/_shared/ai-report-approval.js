@@ -31,6 +31,7 @@ async function github(env, path, signal, options = {}) {
   const response = await fetch(`${REPO_API}/${path}`, {
     ...options,
     signal,
+    redirect: 'error',
     headers: {
       Accept: 'application/vnd.github+json',
       Authorization: `Bearer ${env.GITHUB_TOKEN}`,
