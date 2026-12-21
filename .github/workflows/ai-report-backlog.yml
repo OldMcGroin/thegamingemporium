@@ -1,0 +1,71 @@
+name: AI report backlog
+
+on:
+  check_run:
+    types: [completed]
+  schedule:
+    # Recover missed deployment events and interrupted submission tasks.
+    - cron: '12,42 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  approve:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'check_run' ||
+        (github.event.check_run.app.slug == 'cloudflare-workers-and-pages' &&
+         github.event.check_run.name == 'Cloudflare Pages' &&
+         github.event.check_run.conclusion == 'success' &&
+         github.event.check_run.check_suite.head_branch == 'main'))
+    concurrency:
+      group: ai-report-backlog-production
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Apply pending AI Usage Reports
+        env:
+          ACCESS_CLIENT_ID: ${{ secrets.AI_REPORT_BACKLOG_ACCESS_CLIENT_ID }}
+          ACCESS_CLIENT_SECRET: ${{ secrets.AI_REPORT_BACKLOG_ACCESS_CLIENT_SECRET }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          import urllib.error
+          import urllib.request
+
+          class RejectRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+
+          client_id = os.environ.get("ACCESS_CLIENT_ID")
+          client_secret = os.environ.get("ACCESS_CLIENT_SECRET")
+          if not client_id or not client_secret:
+              sys.exit("The AI report backlog Access service token is not configured.")
+
+          endpoint = "https://thegamingemporium.com/admin/ai-reports/backlog"
+          opener = urllib.request.build_opener(RejectRedirect())
+          reviewed = failed = 0
+          for _ in range(15):
+              request = urllib.request.Request(endpoint, method="POST", headers={
+                  "CF-Access-Client-Id": client_id,
+                  "CF-Access-Client-Secret": client_secret,
+              }, data=b"")
+              try:
+                  with opener.open(request, timeout=100) as response:
+                      result = json.load(response)
+              except urllib.error.HTTPError as error:
+                  sys.exit(f"AI report backlog request failed with HTTP {error.code}.")
+              except (OSError, ValueError):
+                  sys.exit("AI report backlog request failed or returned invalid JSON.")
+              if result.get("ok") is not True:
+                  sys.exit("AI report backlog did not confirm processing.")
+              reviewed += result["reviewed"]
+              failed += result["failed"]
+              if not result["more"]:
+                  break
+          print(f"Reviewed {reviewed} AI Usage Reports. {failed} require manual review.")
+          PY

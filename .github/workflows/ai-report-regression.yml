@@ -3,15 +3,23 @@ on:
   pull_request:
     paths:
       - 'functions/submit-ai-report.js'
+      - 'functions/_shared/ai-report-*.js'
+      - 'functions/admin/ai-reports/**'
+      - 'cloudflare/d1_ai_report_approval.sql'
+      - '.github/workflows/ai-report-backlog.yml'
       - 'cloudflare/d1_ai_reports.sql'
       - 'tests/ai-report-submissions.test.mjs'
       - 'tools/generate_search_index.py'
       - 'layouts/_default/baseof.html'
       - '.github/workflows/ai-report-regression.yml'
   push:
-    branches: [main, 'test/ai-report-cap-removal']
+    branches: [main, 'test/ai-report-cap-removal', 'test/automatic-ai-report-approval']
     paths:
       - 'functions/submit-ai-report.js'
+      - 'functions/_shared/ai-report-*.js'
+      - 'functions/admin/ai-reports/**'
+      - 'cloudflare/d1_ai_report_approval.sql'
+      - '.github/workflows/ai-report-backlog.yml'
       - 'cloudflare/d1_ai_reports.sql'
       - 'tests/ai-report-submissions.test.mjs'
       - 'tools/generate_search_index.py'
