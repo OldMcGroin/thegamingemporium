@@ -107284,5 +107284,33 @@
     "image": "/Images/Games/manager-5504-cf8909a5962a7e1e.webp",
     "date_added": "2026-12-24",
     "page_slug": "silent-hill-shattered-memories-pc-port"
+  },
+  {
+    "id": 5505,
+    "title": "Sonic Boom: Rise of Lyric PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Kaito-Shirakumo/Project-Boom-Boom-Boom-Recompiled",
+    "video_link": "",
+    "platform": "Wii U",
+    "genre1": "platformer",
+    "genre2": "adventure",
+    "series": "Sonic the Hedgehog",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5505-0c2b441287997a47.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "sonic-boom-rise-of-lyric-pc-port"
   }
 ]
