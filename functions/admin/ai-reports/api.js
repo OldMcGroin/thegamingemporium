@@ -1,3 +1,5 @@
+import { reportIsUnlocked } from '../../_shared/ai-report-approval.js';
+
 export async function onRequestGet({ request, env }) {
   if (!env.SUGGESTIONS_DB) return reply({ ok: false, message: "Database not configured." }, 500);
   try {
@@ -25,7 +27,17 @@ export async function onRequestPatch({ request, env }) {
     if (!Number.isInteger(id) || id < 1 || !["new", "reviewed"].includes(status)) {
       return reply({ ok: false, message: "Invalid request." }, 400);
     }
-    await env.SUGGESTIONS_DB.prepare("UPDATE ai_reports SET status=?1 WHERE id=?2").bind(status, id).run();
+    const db = env.SUGGESTIONS_DB;
+    // Keep reports the administrator has explicitly triaged out of the automatic queue.
+    const [, result] = await db.batch([
+      db.prepare(`
+        INSERT INTO ai_report_approval (report_id, lease_until)
+        SELECT id, 0 FROM ai_reports WHERE id=?1 AND ${reportIsUnlocked}
+        ON CONFLICT(report_id) DO NOTHING
+      `).bind(id),
+      db.prepare(`UPDATE ai_reports SET status=?1 WHERE id=?2 AND ${reportIsUnlocked}`).bind(status, id)
+    ]);
+    if (result.meta?.changes === 0) return reply({ ok: false, message: "Report no longer exists or is being applied." }, 409);
     return reply({ ok: true }, 200);
   } catch {
     return reply({ ok: false, message: "Could not update the report." }, 500);
@@ -38,7 +50,10 @@ export async function onRequestDelete({ request, env }) {
     const url = new URL(request.url);
     const id = Number(url.searchParams.get("id"));
     if (!Number.isInteger(id) || id < 1) return reply({ ok: false, message: "Invalid report." }, 400);
-    await env.SUGGESTIONS_DB.prepare("DELETE FROM ai_reports WHERE id=?1").bind(id).run();
+    const result = await env.SUGGESTIONS_DB.prepare(
+      `DELETE FROM ai_reports WHERE id=?1 AND ${reportIsUnlocked}`
+    ).bind(id).run();
+    if (result.meta?.changes === 0) return reply({ ok: false, message: "Report no longer exists or is being applied." }, 409);
     return reply({ ok: true }, 200);
   } catch {
     return reply({ ok: false, message: "Could not delete the report." }, 500);
