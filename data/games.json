@@ -59203,7 +59203,10 @@
         "verification": "verified",
         "evidence_url": "https://github.com/FrankHUN88453/CoD3Recomp/releases/download/v0.5.0/CoD3SP_s.exe"
       }
-    ]
+    ],
+    "collection": "call-of-duty-3",
+    "show_in_recent": true,
+    "page_slug": "call-of-duty-3-recompilation"
   },
   {
     "id": 3743,
