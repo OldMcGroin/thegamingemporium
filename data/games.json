@@ -106759,5 +106759,33 @@
     "image": "/Images/Games/manager-5484-44fde5cdb957aaaf.webp",
     "date_added": "2026-12-24",
     "page_slug": "thunder-force-5-pc-port"
+  },
+  {
+    "id": 5486,
+    "title": "Ghost Recon Future Soldier MacOS Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/alex-stampede/GRFS-Recomp",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "third-person-shooter",
+    "genre2": "Tactical",
+    "series": "Ghost Recon",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5486-211bf4dabed062ab.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "ghost-recon-future-soldier-macos-port"
   }
 ]
