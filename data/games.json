@@ -108201,5 +108201,33 @@
     "image": "/Images/Games/manager-5533-5c15cbb6aff8929f.webp",
     "date_added": "2026-12-24",
     "page_slug": "midnight-club-los-angeles-pc-port"
+  },
+  {
+    "id": 5534,
+    "title": "Valhalla Knights 3 GOLD PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/caesarnothere/vk3g-recomp",
+    "video_link": "",
+    "platform": "PS Vita",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5534-63f85b67dfaf127c.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "valhalla-knights-3-gold-pc-port"
   }
 ]
