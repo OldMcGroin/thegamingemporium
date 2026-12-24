@@ -107797,5 +107797,40 @@
     "image": "/Images/Games/manager-5520-a713ef5606e8abb1.webp",
     "date_added": "2026-12-24",
     "page_slug": "d-d-stronghold-pc-port"
+  },
+  {
+    "id": 5521,
+    "title": "Emperor: Battle for Dune Reimplementation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/SirBaron/Emperor-Imperium-Edition",
+    "video_link": "",
+    "platform": "Windows",
+    "genre1": "strategy",
+    "genre2": "",
+    "series": "Dune",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5521-402263e029c4603e.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "emperor-battle-for-dune-reimplementation"
   }
 ]
