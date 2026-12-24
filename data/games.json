@@ -106950,5 +106950,33 @@
     "image": "/Images/Games/manager-5493-67a89f156c758732.webp",
     "date_added": "2026-12-24",
     "page_slug": "jedi-knight-luminous"
+  },
+  {
+    "id": 5494,
+    "title": "Marvel's Spider-Man MacOS Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/computerguy526/PS4Recomp/releases/tag/mac-1.1.1",
+    "video_link": "",
+    "platform": "PlayStation 4",
+    "genre1": "action",
+    "genre2": "adventure",
+    "series": "Spiderman",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5494-97a885007817a035.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "marvel-s-spider-man-macos-port"
   }
 ]
