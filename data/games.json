@@ -107998,5 +107998,40 @@
     "image": "/Images/Games/manager-5527-04370d87b7ef7dd1.webp",
     "date_added": "2026-12-24",
     "page_slug": "digimon-re-digitize-pc-port"
+  },
+  {
+    "id": 5528,
+    "title": "New Super Mario Bros. U Deluxe PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/gminustwo/reluxe",
+    "video_link": "",
+    "platform": "Wii U",
+    "genre1": "platformer",
+    "genre2": "",
+    "series": "Super Mario",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5528-9d166646b93aa2f9.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "new-super-mario-bros-u-deluxe-pc-port"
   }
 ]
