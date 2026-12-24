@@ -107332,5 +107332,61 @@
     "image": "/Images/Games/manager-5507-4487b689db7608e3.webp",
     "date_added": "2026-12-24",
     "page_slug": "snowboard-kids-and-snowboard-kids-2-for-android"
+  },
+  {
+    "id": 5506,
+    "title": "Snowboard Kids and Snowboard Kids 2 PC Ports",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/jeff-strutb/snowboardkids",
+    "video_link": "",
+    "platform": "Nintendo 64",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "Snowboard Kids",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "ios",
+        "label": "iOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5506-4551fdbfa6b651b5.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "snowboard-kids-and-snowboard-kids-2-pc-ports"
   }
 ]
