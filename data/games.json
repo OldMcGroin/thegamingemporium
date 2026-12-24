@@ -108577,5 +108577,47 @@
     "image": "/Images/Games/manager-5545-b8115dd9c414d9ef.webp",
     "date_added": "2026-12-24",
     "page_slug": "quantum-redshift-pc-port"
+  },
+  {
+    "id": 5546,
+    "title": "Shinobi 3: Return of the Ninja Master PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/krazyjakee/ninja-master",
+    "video_link": "",
+    "platform": "Sega Megadrive",
+    "genre1": "action",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5546-f0cc3f66c2be0b57.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "shinobi-3-return-of-the-ninja-master-pc-port"
   }
 ]
