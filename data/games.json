@@ -107123,5 +107123,40 @@
     "image": "/Images/Games/manager-5499-af0f8a5cc84146a5.webp",
     "date_added": "2026-12-24",
     "page_slug": "colin-mcrae-rally-2-0-nintendo-64-port"
+  },
+  {
+    "id": 5500,
+    "title": "Import Tuner Challenge PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Spooky098529/ITC-Recomp",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5500-a96bc25034356cc8.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "import-tuner-challenge-pc-port"
   }
 ]
