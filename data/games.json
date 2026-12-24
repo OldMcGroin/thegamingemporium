@@ -108249,5 +108249,40 @@
     "image": "/Images/Games/manager-5535-6a951217fb0aec14.webp",
     "date_added": "2026-12-24",
     "page_slug": "contra-hard-corps-pc-port"
+  },
+  {
+    "id": 5536,
+    "title": "Dragon Ball Z: Budokai Tenkaichi 2 PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/oric212/BT2-Recomp",
+    "video_link": "",
+    "platform": "PlayStation 2",
+    "genre1": "fighting",
+    "genre2": "",
+    "series": "Dragon Ball Z",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5536-7f8121cffd9a1814.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "dragon-ball-z-budokai-tenkaichi-2-pc-port"
   }
 ]
