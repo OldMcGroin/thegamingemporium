@@ -107006,5 +107006,47 @@
     "image": "/Images/Games/manager-5495-35e6a45de0966431.webp",
     "date_added": "2026-12-24",
     "page_slug": "arabian-fight-pc-port"
+  },
+  {
+    "id": 5496,
+    "title": "Peggle 2 PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Tacitts/Peggle2Recomp",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "puzzle",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5496-52274fc1074d23b8.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "peggle-2-pc-port"
   }
 ]
