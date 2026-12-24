@@ -106807,5 +106807,40 @@
     "image": "/Images/Games/manager-5488-6e3a58e8eda3c204.webp",
     "date_added": "2026-12-24",
     "page_slug": "sonic-unleashed-java-edition-for-android"
+  },
+  {
+    "id": 5487,
+    "title": "Sonic Unleashed Java Edition PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/AI-Decomps-or-Ports/Java-Unleashed-Port",
+    "video_link": "",
+    "platform": "J2ME",
+    "genre1": "platformer",
+    "genre2": "",
+    "series": "Sonic the Hedgehog",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5487-587d429c01e0e6dd.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "sonic-unleashed-java-edition-pc-port"
   }
 ]
