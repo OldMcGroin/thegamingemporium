@@ -108159,5 +108159,47 @@
     "image": "/Images/Games/manager-5532-90992cee56292808.webp",
     "date_added": "2026-12-24",
     "page_slug": "zelda-navi-s-quest-for-android"
+  },
+  {
+    "id": 5533,
+    "title": "Midnight Club: Los Angeles PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/mzzvxm/LARecomp",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "Midnight Club",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5533-5c15cbb6aff8929f.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "midnight-club-los-angeles-pc-port"
   }
 ]
