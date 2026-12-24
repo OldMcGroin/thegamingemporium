@@ -106533,5 +106533,33 @@
     "image": "/Images/Games/manager-5478-d3adbbf5cee1359c.webp",
     "date_added": "2026-12-24",
     "page_slug": "pool-m-up-in-browser"
+  },
+  {
+    "id": 5479,
+    "title": "Burnout Revenge PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/recomplicated/fourth-degree-burns",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "Burnout",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5479-afe2ec0a2c1716bf.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "burnout-revenge-pc-port"
   }
 ]
