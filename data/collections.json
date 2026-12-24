@@ -1632,5 +1632,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/call-of-duty-3-collection.webp"
+  },
+  {
+    "name": "Gravity Rush 2",
+    "slug": "gravity-rush-2",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/gravity-rush-2-collection.webp"
   }
 ]
