@@ -107068,5 +107068,40 @@
     "image": "/Images/Games/manager-5498-fb2d52a2486935ba.webp",
     "date_added": "2026-12-24",
     "page_slug": "final-fantasy-dimensions-for-android"
+  },
+  {
+    "id": 5497,
+    "title": "Final Fantasy Dimensions PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Jorsall1/Final-Fantasy-Dimensions-Pixel-Remaster",
+    "video_link": "",
+    "platform": "Android",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "Final Fantasy",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5497-01b4bb3f1c605dd6.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "final-fantasy-dimensions-pc-port-5497"
   }
 ]
