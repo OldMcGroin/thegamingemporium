@@ -108381,5 +108381,40 @@
     "image": "/Images/Games/manager-5538-02ea876a3662bb48.webp",
     "date_added": "2026-12-24",
     "page_slug": "secret-of-mana-pc-port"
+  },
+  {
+    "id": 5540,
+    "title": "Eternal Ring PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/daveleone/eternal-ring-recomp",
+    "video_link": "",
+    "platform": "PlayStation 2",
+    "genre1": "rpg",
+    "genre2": "action",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5540-1e8ae7abeeaee914.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "eternal-ring-pc-port"
   }
 ]
