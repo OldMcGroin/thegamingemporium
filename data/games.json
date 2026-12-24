@@ -108451,5 +108451,47 @@
     "image": "/Images/Games/manager-5541-1a33dfdf27638264.webp",
     "date_added": "2026-12-24",
     "page_slug": "jet-set-radio-pc-port"
+  },
+  {
+    "id": 5542,
+    "title": "Pokémon Violet & Scarlet PC Ports",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/didslima/PokeV-Recomp",
+    "video_link": "",
+    "platform": "Nintendo Switch",
+    "genre1": "rpg",
+    "genre2": "creature-collector",
+    "series": "Pokemon",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5542-49ee4a976e956ccd.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "pokemon-violet-scarlet-pc-ports"
   }
 ]
