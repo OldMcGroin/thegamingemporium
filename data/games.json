@@ -107388,5 +107388,33 @@
     "image": "/Images/Games/manager-5506-4551fdbfa6b651b5.webp",
     "date_added": "2026-12-24",
     "page_slug": "snowboard-kids-and-snowboard-kids-2-pc-ports"
+  },
+  {
+    "id": 5508,
+    "title": "Zangeki no Reginleiv PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/LUCKYnWILD/Zangeki-no-Reginleiv-ReSlashed",
+    "video_link": "",
+    "platform": "Wii",
+    "genre1": "rpg",
+    "genre2": "action",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5508-0d6f8d5f84aa153c.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "zangeki-no-reginleiv-pc-port"
   }
 ]
