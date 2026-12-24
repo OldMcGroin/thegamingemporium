@@ -107576,5 +107576,40 @@
     "image": "/Images/Games/manager-5513-b27d25df35cf40b6.webp",
     "date_added": "2026-12-24",
     "page_slug": "dynasty-warriors-gundam-3-pc-port"
+  },
+  {
+    "id": 5514,
+    "title": "Linda3 Again PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Mcm190/Linda3Recomp",
+    "video_link": "",
+    "platform": "PlayStation",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5514-fd4deaa29ec5b64e.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "linda3-again-pc-port"
   }
 ]
