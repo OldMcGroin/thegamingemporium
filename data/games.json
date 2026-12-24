@@ -106478,5 +106478,40 @@
     "image": "/Images/Games/manager-5476-e9541dd58dd5a65b.webp",
     "date_added": "2026-12-24",
     "page_slug": "the-lord-of-the-rings-the-fellowship-of-the-ring-macos-port"
+  },
+  {
+    "id": 5477,
+    "title": "Pool 'm Up Reimplementation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/luizluan/Pool-Up-Decompilation",
+    "video_link": "",
+    "platform": "Windows",
+    "genre1": "sports",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "browser",
+        "label": "Browser",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5477-73ec5cbf634203f8.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "pool-m-up-reimplementation"
   }
 ]
