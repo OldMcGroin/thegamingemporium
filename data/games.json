@@ -107548,5 +107548,33 @@
     "image": "/Images/Games/manager-5511-e8f015ad03f31d1e.webp",
     "date_added": "2026-12-24",
     "page_slug": "ridge-racer-psp-pc-port"
+  },
+  {
+    "id": 5513,
+    "title": "Dynasty Warriors: Gundam 3 PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Adeelshah001/DWG3Recomp",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "action",
+    "genre2": "",
+    "series": "Dynasty Warriors",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5513-b27d25df35cf40b6.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "dynasty-warriors-gundam-3-pc-port"
   }
 ]
