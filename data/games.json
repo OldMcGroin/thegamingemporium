@@ -106262,5 +106262,47 @@
     "image": "/Images/Games/manager-5469-4c2094e41f906b9d.webp",
     "date_added": "2026-12-24",
     "page_slug": "battles-of-prince-of-persia-for-android"
+  },
+  {
+    "id": 5470,
+    "title": "Heavenly Sword",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/rrutter/heavenly-sword-recomp",
+    "video_link": "",
+    "platform": "PlayStation 3",
+    "genre1": "action",
+    "genre2": "adventure",
+    "series": "Heavenly Sword",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "playstation-5",
+        "label": "PlayStation 5",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5470-7694789885af178a.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "heavenly-sword"
   }
 ]
