@@ -108061,5 +108061,40 @@
     "image": "/Images/Games/manager-5529-d252b47c547ca2e7.webp",
     "date_added": "2026-12-24",
     "page_slug": "slipstream-5000-pc-port"
+  },
+  {
+    "id": 5530,
+    "title": "Pitfall: The Lost Expedition PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/fthomys/the-found-expedition",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "adventure",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5530-b5d4f63350a6f918.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "pitfall-the-lost-expedition-pc-port"
   }
 ]
