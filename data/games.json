@@ -107472,5 +107472,25 @@
     "image": "/Images/Games/manager-5510-469cb88bd0822872.webp",
     "date_added": "2026-12-24",
     "page_slug": "metroid-prime-trilogy-pc-port"
+  },
+  {
+    "id": 5512,
+    "title": "Ridge Racer PSP for Android ",
+    "category": "android-ports",
+    "link": "https://github.com/jeff-strutb/ridgeracerpsp",
+    "video_link": "",
+    "platform": "",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "Ridge Racer",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5512-389f41589f955bfa.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "ridge-racer-psp-for-android"
   }
 ]
