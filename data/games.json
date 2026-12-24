@@ -106890,5 +106890,25 @@
     "image": "/Images/Games/manager-5490-22a1593a6f876a92.webp",
     "date_added": "2026-12-24",
     "page_slug": "sega-touring-car-pc-port"
+  },
+  {
+    "id": 5491,
+    "title": "The Legend of Zelda: Ocarina of Time 3D VR",
+    "category": "vr-ports",
+    "link": "https://github.com/koolandfresh/OcarinaQuest",
+    "video_link": "",
+    "platform": "",
+    "genre1": "rpg",
+    "genre2": "adventure",
+    "series": "The Legend of Zelda",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5491-c92e43c6d169d710.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "the-legend-of-zelda-ocarina-of-time-3d-vr"
   }
 ]
