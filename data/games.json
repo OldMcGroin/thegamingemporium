@@ -106422,5 +106422,33 @@
     "image": "/Images/Games/manager-5474-d718bad3a5232460.webp",
     "date_added": "2026-12-24",
     "page_slug": "final-fantasy-resonance-linux-port"
+  },
+  {
+    "id": 5475,
+    "title": "Breath of Fire PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/rages4calm/BreathOfFireSNESRecomp",
+    "video_link": "",
+    "platform": "SNES",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "Breath of Fire",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5475-dfa43da98a33d8e7.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "breath-of-fire-pc-port"
   }
 ]
