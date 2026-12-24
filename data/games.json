@@ -107444,5 +107444,33 @@
     "image": "/Images/Games/manager-5509-9d4542457f28e72f.webp",
     "date_added": "2026-12-24",
     "page_slug": "industry-giant-2-reimplementation"
+  },
+  {
+    "id": 5510,
+    "title": "Metroid Prime Trilogy PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Azrapha3l/zebes",
+    "video_link": "",
+    "platform": "Wii",
+    "genre1": "metroidvania",
+    "genre2": "first-person-shooter",
+    "series": "Metroid",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5510-469cb88bd0822872.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "metroid-prime-trilogy-pc-port"
   }
 ]
