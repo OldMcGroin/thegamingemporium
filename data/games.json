@@ -108284,5 +108284,33 @@
     "image": "/Images/Games/manager-5536-7f8121cffd9a1814.webp",
     "date_added": "2026-12-24",
     "page_slug": "dragon-ball-z-budokai-tenkaichi-2-pc-port"
+  },
+  {
+    "id": 5537,
+    "title": "Ape Escape 3 PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Open-Ape/ae3-port",
+    "video_link": "",
+    "platform": "PlayStation 2",
+    "genre1": "platformer",
+    "genre2": "adventure",
+    "series": "Ape Escape",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5537-e38f26ee59c25e70.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "ape-escape-3-pc-port"
   }
 ]
