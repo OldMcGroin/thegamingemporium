@@ -106450,5 +106450,33 @@
     "image": "/Images/Games/manager-5475-dfa43da98a33d8e7.webp",
     "date_added": "2026-12-24",
     "page_slug": "breath-of-fire-pc-port"
+  },
+  {
+    "id": 5476,
+    "title": "The Lord of the Rings: The Fellowship of the Ring MacOS Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Myu-Unix/fotr-xbox-recomp-macos-arm64",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "rpg",
+    "genre2": "adventure",
+    "series": "The Lord of the Rings",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5476-e9541dd58dd5a65b.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "the-lord-of-the-rings-the-fellowship-of-the-ring-macos-port"
   }
 ]
