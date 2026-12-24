@@ -107256,5 +107256,33 @@
     "image": "/Images/Games/manager-5503-2c242c0e5420fc8b.webp",
     "date_added": "2026-12-24",
     "page_slug": "wild-arms-3-pc-port"
+  },
+  {
+    "id": 5504,
+    "title": "Silent Hill: Shattered Memories PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Trejomonster/SHSMRe",
+    "video_link": "",
+    "platform": "PlayStation 2",
+    "genre1": "survival-horror",
+    "genre2": "",
+    "series": "Silent Hill",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5504-cf8909a5962a7e1e.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "silent-hill-shattered-memories-pc-port"
   }
 ]
