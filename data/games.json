@@ -106596,5 +106596,33 @@
     "image": "/Images/Games/manager-5480-4b33a2b72f568839.webp",
     "date_added": "2026-12-24",
     "page_slug": "the-adventures-of-batman-and-robin-pc-port"
+  },
+  {
+    "id": 5481,
+    "title": "Call of Duty 3 PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/TGP482/CallofDuty3-XEXRecomp",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "first-person-shooter",
+    "genre2": "",
+    "series": "Call of Duty",
+    "collection": "call-of-duty-3",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5481-b272933f4fc08782.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "call-of-duty-3-pc-port"
   }
 ]
