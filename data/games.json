@@ -107103,5 +107103,25 @@
     "image": "/Images/Games/manager-5497-01b4bb3f1c605dd6.webp",
     "date_added": "2026-12-24",
     "page_slug": "final-fantasy-dimensions-pc-port-5497"
+  },
+  {
+    "id": 5499,
+    "title": "Colin McRae Rally 2.0 Nintendo 64 Port",
+    "category": "console-ports",
+    "link": "https://github.com/ralentirunjour/OpenCMR2-N64",
+    "video_link": "",
+    "platform": "",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "Colin McRae",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5499-af0f8a5cc84146a5.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "colin-mcrae-rally-2-0-nintendo-64-port"
   }
 ]
