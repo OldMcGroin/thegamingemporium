@@ -106366,5 +106366,33 @@
     "image": "/Images/Games/manager-5472-fe6b8796ec2e4317.webp",
     "date_added": "2026-12-24",
     "page_slug": "kirby-64-the-crystal-shards-pc-port"
+  },
+  {
+    "id": 5473,
+    "title": "Namco x Capcom PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Sakamichisubs/namco-x-capcom-pc",
+    "video_link": "",
+    "platform": "PlayStation 2",
+    "genre1": "rpg",
+    "genre2": "strategy",
+    "series": "Street Fighter",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5473-a031df6bf2040d0b.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "namco-x-capcom-pc-port"
   }
 ]
