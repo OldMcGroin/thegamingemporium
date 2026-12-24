@@ -106655,5 +106655,40 @@
     "image": "/Images/Games/manager-5482-209a22ab4bf7c40d.webp",
     "date_added": "2026-12-24",
     "page_slug": "lucky-wild-pc-port"
+  },
+  {
+    "id": 5483,
+    "title": "Super Off-Road Recompilation ",
+    "category": "decompilations-recompilations",
+    "link": "https://deten.github.io/offroad-recomp/",
+    "video_link": "",
+    "platform": "SNES",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5483-244d0efc5a774ddc.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "super-off-road-recompilation"
   }
 ]
