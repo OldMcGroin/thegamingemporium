@@ -106627,5 +106627,33 @@
     "image": "/Images/Games/manager-5481-b272933f4fc08782.webp",
     "date_added": "2026-12-24",
     "page_slug": "call-of-duty-3-pc-port"
+  },
+  {
+    "id": 5482,
+    "title": "Lucky & Wild PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/LUCKYnWILD/Lucky-and-Wild-Reloaded-HD",
+    "video_link": "",
+    "platform": "Arcade",
+    "genre1": "driving",
+    "genre2": "light-gun-shooter",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5482-209a22ab4bf7c40d.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "lucky-wild-pc-port"
   }
 ]
