@@ -107416,5 +107416,33 @@
     "image": "/Images/Games/manager-5508-0d6f8d5f84aa153c.webp",
     "date_added": "2026-12-24",
     "page_slug": "zangeki-no-reginleiv-pc-port"
+  },
+  {
+    "id": 5509,
+    "title": "Industry Giant 2 Reimplementation ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/twitchplayskh/IndustryGiant2Recomp",
+    "video_link": "",
+    "platform": "Windows",
+    "genre1": "business-simulator",
+    "genre2": "city-builder",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5509-9d4542457f28e72f.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "industry-giant-2-reimplementation"
   }
 ]
