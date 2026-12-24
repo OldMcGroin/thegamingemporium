@@ -108416,5 +108416,40 @@
     "image": "/Images/Games/manager-5540-1e8ae7abeeaee914.webp",
     "date_added": "2026-12-24",
     "page_slug": "eternal-ring-pc-port"
+  },
+  {
+    "id": 5541,
+    "title": "Jet Set Radio PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/8bitplusUK/JetSetRadio-Retuned",
+    "video_link": "",
+    "platform": "Dreamcast",
+    "genre1": "action",
+    "genre2": "sports",
+    "series": "Jet Set Radio",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5541-1a33dfdf27638264.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "jet-set-radio-pc-port"
   }
 ]
