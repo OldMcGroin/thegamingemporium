@@ -107762,5 +107762,40 @@
     "image": "/Images/Games/manager-5518-e09909455e2f91d6.webp",
     "date_added": "2026-12-24",
     "page_slug": "breath-of-fire-2-pc-port"
+  },
+  {
+    "id": 5520,
+    "title": "D&D Stronghold PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://nancygold.itch.io/dnd-stronghold",
+    "video_link": "",
+    "platform": "DOS",
+    "genre1": "city-builder",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "browser",
+        "label": "Browser",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5520-a713ef5606e8abb1.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "d-d-stronghold-pc-port"
   }
 ]
