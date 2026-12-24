@@ -108332,5 +108332,54 @@
     "image": "/Images/Games/manager-5539-5d7c36d48630e5f9.webp",
     "date_added": "2026-12-24",
     "page_slug": "secret-of-mana-for-android"
+  },
+  {
+    "id": 5538,
+    "title": "Secret of Mana PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/jeff-strutb/secretofmana",
+    "video_link": "",
+    "platform": "SNES",
+    "genre1": "rpg",
+    "genre2": "action",
+    "series": "Secret of Mana",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5538-02ea876a3662bb48.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "secret-of-mana-pc-port"
   }
 ]
