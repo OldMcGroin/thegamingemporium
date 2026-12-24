@@ -107492,5 +107492,61 @@
     "image": "/Images/Games/manager-5512-389f41589f955bfa.webp",
     "date_added": "2026-12-24",
     "page_slug": "ridge-racer-psp-for-android"
+  },
+  {
+    "id": 5511,
+    "title": "Ridge Racer PSP PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/jeff-strutb/ridgeracerpsp",
+    "video_link": "",
+    "platform": "PlayStation Portable",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "Ridge Racer",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "ios",
+        "label": "iOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5511-e8f015ad03f31d1e.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "ridge-racer-psp-pc-port"
   }
 ]
