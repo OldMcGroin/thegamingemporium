@@ -107221,5 +107221,40 @@
     "image": "/Images/Games/manager-5502-61b71e3cb6f1ea97.webp",
     "date_added": "2026-12-24",
     "page_slug": "fifa-07-pc-port"
+  },
+  {
+    "id": 5503,
+    "title": "Wild Arms 3 PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Mcm190/WildArms3Recomp",
+    "video_link": "",
+    "platform": "PlayStation 2",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "Wild Arms",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5503-2c242c0e5420fc8b.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "wild-arms-3-pc-port"
   }
 ]
