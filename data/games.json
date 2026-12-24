@@ -108033,5 +108033,33 @@
     "image": "/Images/Games/manager-5528-9d166646b93aa2f9.webp",
     "date_added": "2026-12-24",
     "page_slug": "new-super-mario-bros-u-deluxe-pc-port"
+  },
+  {
+    "id": 5529,
+    "title": "Slipstream 5000 PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Santorayo3/slipstream",
+    "video_link": "",
+    "platform": "GOG",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5529-d252b47c547ca2e7.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "slipstream-5000-pc-port"
   }
 ]
