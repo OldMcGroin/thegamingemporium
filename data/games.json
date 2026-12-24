@@ -106978,5 +106978,33 @@
     "image": "/Images/Games/manager-5494-97a885007817a035.webp",
     "date_added": "2026-12-24",
     "page_slug": "marvel-s-spider-man-macos-port"
+  },
+  {
+    "id": 5495,
+    "title": "Arabian Fight PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/LUCKYnWILD/Arabian-Fight-Static-Recompilation",
+    "video_link": "",
+    "platform": "Arcade",
+    "genre1": "beat-em-up",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5495-35e6a45de0966431.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "arabian-fight-pc-port"
   }
 ]
