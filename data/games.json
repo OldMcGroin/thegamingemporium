@@ -106862,5 +106862,33 @@
     "image": "/Images/Games/manager-5489-a25c4637c753b6c3.webp",
     "date_added": "2026-12-24",
     "page_slug": "mafia-2-in-browser"
+  },
+  {
+    "id": 5490,
+    "title": "Sega Touring Car PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/danisandoval/Supra",
+    "video_link": "",
+    "platform": "Sega Saturn",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5490-22a1593a6f876a92.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "sega-touring-car-pc-port"
   }
 ]
