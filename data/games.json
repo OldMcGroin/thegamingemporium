@@ -107158,5 +107158,40 @@
     "image": "/Images/Games/manager-5500-a96bc25034356cc8.webp",
     "date_added": "2026-12-24",
     "page_slug": "import-tuner-challenge-pc-port"
+  },
+  {
+    "id": 5501,
+    "title": "Project Justice PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Mcm190/ProjectJusticeRecomp",
+    "video_link": "",
+    "platform": "Sega Dreamcast",
+    "genre1": "fighting",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5501-9a1e7eacec3ba378.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "project-justice-pc-port"
   }
 ]
