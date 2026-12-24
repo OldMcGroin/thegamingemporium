@@ -108131,5 +108131,33 @@
     "image": "/Images/Games/manager-5531-5089853c26ddff91.webp",
     "date_added": "2026-12-24",
     "page_slug": "mage-bros-reimplementation"
+  },
+  {
+    "id": 5532,
+    "title": "Zelda Navi's Quest for Android ",
+    "category": "android-ports",
+    "link": "https://github.com/Thesoim/Zelda-Navi-s-Quest",
+    "video_link": "",
+    "platform": "",
+    "genre1": "rpg",
+    "genre2": "adventure",
+    "series": "The Legend of Zelda",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5532-90992cee56292808.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "zelda-navi-s-quest-for-android"
   }
 ]
