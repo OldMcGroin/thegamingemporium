@@ -1625,5 +1625,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/killzone-2-collection.webp"
+  },
+  {
+    "name": "Call of Duty 3",
+    "slug": "call-of-duty-3",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/call-of-duty-3-collection.webp"
   }
 ]
