@@ -107894,5 +107894,33 @@
     "image": "/Images/Games/manager-5522-0cb618d0610878e1.webp",
     "date_added": "2026-12-24",
     "page_slug": "spider-man-and-spider-man-2-enter-electro-reimplementation"
+  },
+  {
+    "id": 5524,
+    "title": "Disgaea 3: Absence of Justice PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp",
+    "video_link": "",
+    "platform": "PlayStation 3",
+    "genre1": "rpg",
+    "genre2": "strategy",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5524-8d576dc396b920dd.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "disgaea-3-absence-of-justice-pc-port"
   }
 ]
