@@ -107970,5 +107970,33 @@
     "image": "/Images/Games/manager-5526-d1148c02579f48b0.webp",
     "date_added": "2026-12-24",
     "page_slug": "fifa-08-pc-port"
+  },
+  {
+    "id": 5527,
+    "title": "Digimon Re:Digitize PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://digimonrevival.com/recode/",
+    "video_link": "",
+    "platform": "Nintendo 3DS",
+    "genre1": "rpg",
+    "genre2": "creature-collector",
+    "series": "Digimon",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5527-04370d87b7ef7dd1.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "digimon-re-digitize-pc-port"
   }
 ]
