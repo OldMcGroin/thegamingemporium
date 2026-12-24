@@ -108549,5 +108549,33 @@
     "image": "/Images/Games/manager-5544-e5ccdf09eda16c72.webp",
     "date_added": "2026-12-24",
     "page_slug": "hogs-of-war-pc-port"
+  },
+  {
+    "id": 5545,
+    "title": "Quantum Redshift PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/DraftmanCorp/Quantum-Redshift",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5545-b8115dd9c414d9ef.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "quantum-redshift-pc-port"
   }
 ]
