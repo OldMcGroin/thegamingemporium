@@ -106710,5 +106710,54 @@
     "image": "/Images/Games/manager-5485-3150eb5e0cd5bfda.webp",
     "date_added": "2026-12-24",
     "page_slug": "thunder-force-5-nintendo-switch-port"
+  },
+  {
+    "id": 5484,
+    "title": "Thunder Force 5 PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/DanimanX/ProjectGauntlet",
+    "video_link": "",
+    "platform": "Sega Saturn",
+    "genre1": "shoot-em-up",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "nintendo-switch",
+        "label": "Nintendo Switch",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5484-44fde5cdb957aaaf.webp",
+    "date_added": "2026-12-24",
+    "page_slug": "thunder-force-5-pc-port"
   }
 ]
