@@ -1639,5 +1639,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/gravity-rush-2-collection.webp"
+  },
+  {
+    "name": "Diddy Kong Racing",
+    "slug": "diddy-kong-racing",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/diddy-kong-racing-collection.webp"
   }
 ]
