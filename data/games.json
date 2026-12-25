@@ -35445,7 +35445,10 @@
         "verification": "verified",
         "evidence_url": "https://akratch.github.io/golden-balloon/"
       }
-    ]
+    ],
+    "collection": "diddy-kong-racing",
+    "show_in_recent": true,
+    "page_slug": "golden-balloon-diddy-kong-racing-recompilation"
   },
   {
     "id": 2527,
