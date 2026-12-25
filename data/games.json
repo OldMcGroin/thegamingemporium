@@ -33639,7 +33639,7 @@
     "platform": "Wii",
     "link": "https://github.com/ExpansionPak/ModernGekko/releases/tag/kirby",
     "genre1": "platformer",
-    "genre2": "",
+    "genre2": "action",
     "series": "Kirby",
     "video_link": "",
     "notes": "",
@@ -33660,7 +33660,10 @@
         "verification": "verified",
         "evidence_url": "https://github.com/ExpansionPak/ModernGekko/releases/download/kirby/KirbyWiiRecomp-Windows-x86_64.zip"
       }
-    ]
+    ],
+    "collection": "kirby-s-return-to-dream-land",
+    "show_in_recent": true,
+    "page_slug": "kirby-s-return-to-dream-land-recompilation"
   },
   {
     "id": 2416,
