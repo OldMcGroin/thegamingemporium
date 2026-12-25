@@ -108619,5 +108619,33 @@
     "image": "/Images/Games/manager-5546-f0cc3f66c2be0b57.webp",
     "date_added": "2026-12-24",
     "page_slug": "shinobi-3-return-of-the-ninja-master-pc-port"
+  },
+  {
+    "id": 5554,
+    "title": "Custom Robo Arena PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Glaeruina/hadron-releases",
+    "video_link": "",
+    "platform": "Nintendo DS",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5554-311a808cc2fb40a7.webp",
+    "date_added": "2026-12-25",
+    "page_slug": "custom-robo-arena-pc-port"
   }
 ]
