@@ -109018,5 +109018,33 @@
     "image": "/Images/Games/manager-5560-db9db3646bbd54e7.webp",
     "date_added": "2026-12-25",
     "page_slug": "gears-of-war-1-2-3-and-judgment-for-android"
+  },
+  {
+    "id": 5561,
+    "title": "Demon's Souls 2020 PC Port 2",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/FateController/Archstone",
+    "video_link": "",
+    "platform": "PlayStation 5",
+    "genre1": "rpg",
+    "genre2": "adventure",
+    "series": "Demon's Souls",
+    "collection": "demon-s-souls-2020",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5561-cb1ce0f2ac447919.webp",
+    "date_added": "2026-12-25",
+    "page_slug": "demon-s-souls-2020-pc-port-2"
   }
 ]
