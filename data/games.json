@@ -37824,7 +37824,10 @@
         "verification": "verified",
         "evidence_url": "https://github.com/ThatGuyMcd/DKR-R/releases/download/Version1.0.15/DKR-R-1.0.15-Windows-x64.zip"
       }
-    ]
+    ],
+    "collection": "diddy-kong-racing",
+    "show_in_recent": true,
+    "page_slug": "diddy-kong-racing-recompilation"
   },
   {
     "id": 2689,
