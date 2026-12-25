@@ -1653,5 +1653,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/demon-s-souls-2020-collection.webp"
+  },
+  {
+    "name": "Kirby's Return to Dream Land",
+    "slug": "kirby-s-return-to-dream-land",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/kirby-s-return-to-dream-land-collection.webp"
   }
 ]
