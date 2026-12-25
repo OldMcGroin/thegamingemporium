@@ -109120,5 +109120,33 @@
     "image": "/Images/Games/manager-5563-0bc72dfc2df2c27b.webp",
     "date_added": "2026-12-25",
     "page_slug": "kirby-s-return-to-dream-land-pc-port"
+  },
+  {
+    "id": 5564,
+    "title": "Jet Grind Radio PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/sillyhappydog/jgr-gba-mod",
+    "video_link": "",
+    "platform": "Game Boy Advance",
+    "genre1": "action",
+    "genre2": "sports",
+    "series": "Jet Set Radio",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5564-cc7d4a0aee4a90a6.webp",
+    "date_added": "2026-12-25",
+    "page_slug": "jet-grind-radio-pc-port"
   }
 ]
