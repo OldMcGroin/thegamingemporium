@@ -1646,5 +1646,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/diddy-kong-racing-collection.webp"
+  },
+  {
+    "name": "Demon's Souls 2020",
+    "slug": "demon-s-souls-2020",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/demon-s-souls-2020-collection.webp"
   }
 ]
