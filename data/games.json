@@ -52905,12 +52905,15 @@
     "title": "Mario Kart Wii Nintendo Switch Port",
     "category": "console-ports",
     "platform": "",
-    "link": "https://github.com/dorPXP/driftdroid/releases/tag/switch-beta1",
+    "link": "https://github.com/KawaiiBunga/KartPadNX",
     "genre1": "racing",
     "genre2": "",
     "series": "Super Mario",
     "video_link": "",
-    "date_added": "2026-10-03"
+    "date_added": "2026-10-03",
+    "release_platforms": [],
+    "show_in_recent": true,
+    "page_slug": "mario-kart-wii-nintendo-switch-port"
   },
   {
     "id": 3396,
