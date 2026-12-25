@@ -108888,5 +108888,33 @@
     "image": "/Images/Games/manager-5555-3fcda936ce6cce04.webp",
     "date_added": "2026-12-25",
     "page_slug": "paper-mario-color-splash-pc-port"
+  },
+  {
+    "id": 5556,
+    "title": "Ratchet: Gladiator PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/NickPlexus/ratchet-gladiator-native",
+    "video_link": "",
+    "platform": "PlayStation 2",
+    "genre1": "third-person-shooter",
+    "genre2": "platformer",
+    "series": "Ratchet & Clank",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5556-a03b9cf030230d56.webp",
+    "date_added": "2026-12-25",
+    "page_slug": "ratchet-gladiator-pc-port"
   }
 ]
