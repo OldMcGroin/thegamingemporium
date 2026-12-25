@@ -109148,5 +109148,33 @@
     "image": "/Images/Games/manager-5564-cc7d4a0aee4a90a6.webp",
     "date_added": "2026-12-25",
     "page_slug": "jet-grind-radio-pc-port"
+  },
+  {
+    "id": 5565,
+    "title": "Stargate SG-1: The Alliance PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Stargate-Redial/alliance-redial",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "first-person-shooter",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5565-3e750729f99978a3.webp",
+    "date_added": "2026-12-25",
+    "page_slug": "stargate-sg-1-the-alliance-pc-port"
   }
 ]
