@@ -108647,5 +108647,25 @@
     "image": "/Images/Games/manager-5554-311a808cc2fb40a7.webp",
     "date_added": "2026-12-25",
     "page_slug": "custom-robo-arena-pc-port"
+  },
+  {
+    "id": 5553,
+    "title": "Diddy Kong Racing for Android ",
+    "category": "android-ports",
+    "link": "https://github.com/jeff-strutb/diddykongracing",
+    "video_link": "",
+    "platform": "",
+    "genre1": "racing",
+    "genre2": "",
+    "series": "Donkey Kong",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5553-b9e9bbc6f3f60313.webp",
+    "date_added": "2026-12-25",
+    "page_slug": "diddy-kong-racing-for-android"
   }
 ]
