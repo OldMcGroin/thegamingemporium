@@ -108819,5 +108819,40 @@
     "image": "/Images/Games/manager-5548-649c62a5423cfb2e.webp",
     "date_added": "2026-12-25",
     "page_slug": "crypt-killer-pc-port"
+  },
+  {
+    "id": 5547,
+    "title": "Crazy Taxi 3: High Roller PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Mcm190/CrazyTaxi3Recomp",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "racing",
+    "genre2": "action",
+    "series": "Crazy Taxi",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5547-c630ab0385cf2a0b.webp",
+    "date_added": "2026-12-25",
+    "page_slug": "crazy-taxi-3-high-roller-pc-port"
   }
 ]
