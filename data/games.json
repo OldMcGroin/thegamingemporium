@@ -109082,5 +109082,40 @@
     "image": "/Images/Games/manager-5562-ae1a2bcfbc6e608d.webp",
     "date_added": "2026-12-25",
     "page_slug": "mario-party-trinity-pc-port"
+  },
+  {
+    "id": 5563,
+    "title": "Kirby's Return to Dream Land PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/ExpansionPak/Dreambound",
+    "video_link": "",
+    "platform": "Wii",
+    "genre1": "action",
+    "genre2": "platformer",
+    "series": "Kirby",
+    "collection": "kirby-s-return-to-dream-land",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5563-0bc72dfc2df2c27b.webp",
+    "date_added": "2026-12-25",
+    "page_slug": "kirby-s-return-to-dream-land-pc-port"
   }
 ]
