@@ -108860,5 +108860,33 @@
     "image": "/Images/Games/manager-5547-c630ab0385cf2a0b.webp",
     "date_added": "2026-12-25",
     "page_slug": "crazy-taxi-3-high-roller-pc-port"
+  },
+  {
+    "id": 5555,
+    "title": "Paper Mario: Color Splash PC Port ",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Kaito-Shirakumo/Project-Lumen-Etherion",
+    "video_link": "",
+    "platform": "Wii U",
+    "genre1": "rpg",
+    "genre2": "adventure",
+    "series": "Super Mario",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5555-3fcda936ce6cce04.webp",
+    "date_added": "2026-12-25",
+    "page_slug": "paper-mario-color-splash-pc-port"
   }
 ]
