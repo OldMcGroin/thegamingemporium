@@ -108716,5 +108716,40 @@
     "image": "/Images/Games/manager-5552-b2bf10bab403545a.webp",
     "date_added": "2026-12-25",
     "page_slug": "diddy-kong-racing-pc-port"
+  },
+  {
+    "id": 5551,
+    "title": "Halo: The Master Chief Collection Rewind Engine",
+    "category": "decompilations-recompilations",
+    "link": "https://halorewind.com/",
+    "video_link": "",
+    "platform": "Windows",
+    "genre1": "first-person-shooter",
+    "genre2": "",
+    "series": "Halo",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5551-e1393bcc319974a5.webp",
+    "date_added": "2026-12-25",
+    "page_slug": "halo-the-master-chief-collection-rewind-engine"
   }
 ]
