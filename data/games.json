@@ -109266,5 +109266,47 @@
     "image": "/Images/Games/manager-5568-cd2d70e7a5a04078.webp",
     "date_added": "2026-12-25",
     "page_slug": "full-auto-pc-port"
+  },
+  {
+    "id": 5569,
+    "title": "Shin Megami Tensei PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/devberry-m/pascal",
+    "video_link": "",
+    "platform": "SNES",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "Shin Megami Tensei",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5569-c4e9cfc77f7ca5c5.webp",
+    "date_added": "2026-12-25",
+    "page_slug": "shin-megami-tensei-pc-port"
   }
 ]
