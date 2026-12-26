@@ -109311,5 +109311,33 @@
     "image": "/Images/Games/manager-5569-c4e9cfc77f7ca5c5.webp",
     "date_added": "2026-12-25",
     "page_slug": "shin-megami-tensei-pc-port"
+  },
+  {
+    "id": 5570,
+    "title": "Racing Jam DX and Fighting Wu-Shu 2nd! PC Ports",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/PantaRei1983/cobrasplendente",
+    "video_link": "",
+    "platform": "Arcade",
+    "genre1": "racing",
+    "genre2": "fighting",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5570-563e77cdae442fcb.webp",
+    "date_added": "2026-12-26",
+    "page_slug": "racing-jam-dx-and-fighting-wu-shu-2nd-pc-ports"
   }
 ]
