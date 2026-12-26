@@ -109447,5 +109447,40 @@
     "image": "/Images/Games/manager-5575-f4328907758086d7.webp",
     "date_added": "2026-12-26",
     "page_slug": "the-legend-of-zelda-battle-royale"
+  },
+  {
+    "id": 5576,
+    "title": "New Super Mario Bros. PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/gminustwo/replumbed",
+    "video_link": "",
+    "platform": "Nintendo DS",
+    "genre1": "platformer",
+    "genre2": "",
+    "series": "Super Mario",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5576-64561e421f33772c.webp",
+    "date_added": "2026-12-26",
+    "page_slug": "new-super-mario-bros-pc-port"
   }
 ]
