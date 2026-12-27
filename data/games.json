@@ -109579,5 +109579,25 @@
     "image": "/Images/Games/manager-5579-6f6e05938620eb85.webp",
     "date_added": "2026-12-27",
     "page_slug": "odell-down-under-reimplementation"
+  },
+  {
+    "id": 5580,
+    "title": "Odell Down Under for Android",
+    "category": "android-ports",
+    "link": "https://github.com/wootbeer/odelldecomp",
+    "video_link": "",
+    "platform": "",
+    "genre1": "educational",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5580-f134228b0099865b.webp",
+    "date_added": "2026-12-27",
+    "page_slug": "odell-down-under-for-android"
   }
 ]
