@@ -53,7 +53,7 @@ async function decodeImage(file){
   }
  }
 }
-async function convertBlob(file){
+async function convertBlob(file,square=false){
  validate(file);
  let source,close=()=>{};
  // Reuse the existing game preview if it has already decoded successfully.
@@ -70,10 +70,11 @@ async function convertBlob(file){
   if(!width||!height)throw Error('The selected image has invalid dimensions.');
   const scale=Math.min(1,1400/Math.max(width,height));
   const canvas=document.createElement('canvas');
-  canvas.width=Math.max(1,Math.round(width*scale));canvas.height=Math.max(1,Math.round(height*scale));
+  canvas.width=square?600:Math.max(1,Math.round(width*scale));canvas.height=square?600:Math.max(1,Math.round(height*scale));
   const ctx=canvas.getContext('2d');if(!ctx)throw Error('Image conversion is unavailable in this browser.');
-  ctx.drawImage(source,0,0,canvas.width,canvas.height);
-  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',0.82));
+  if(square){const side=Math.min(width,height);ctx.drawImage(source,(width-side)/2,(height-side)/2,side,side,0,0,600,600);}
+  else ctx.drawImage(source,0,0,canvas.width,canvas.height);
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',square?0.92:0.82));
   if(!blob||blob.type!=='image/webp'||blob.size>900000)throw Error('Image could not be compressed below 900 KB. Try a smaller image.');
   return blob;
  }finally{close()}
@@ -85,16 +86,16 @@ function blobDataURL(blob){
   r.readAsDataURL(blob);
  });
 }
-async function convert(file){
- const dataURL=await blobDataURL(await convertBlob(file));
+async function convert(file,square=false){
+ const dataURL=await blobDataURL(await convertBlob(file,square));
  return dataURL.split(',')[1];
 }
 window.tgeImageDrafts={previewDataURL:async file=>blobDataURL(await convertBlob(file))};
 // Bulk-import support: preserve the existing IndexedDB image draft format.
-window.tgeSaveBulkImageDraft=async (file,gameId)=>{
+window.tgeSaveBulkImageDraft=async (file,gameId,{square=false}={})=>{
  if(!Number.isSafeInteger(gameId)||gameId<1)throw Error('Invalid game ID');
  validate(file);
- const base64=await convert(file);
+ const base64=await convert(file,square);
  const randomPart=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join('');
  const path='/Images/Games/manager-'+gameId+'-'+randomPart+'.webp';
  await put(path,base64);

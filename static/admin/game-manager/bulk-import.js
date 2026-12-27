@@ -115,4 +115,43 @@ stage.onclick=async()=>{
   refreshOptions();render();status.textContent='Import failed; attempted rollback: '+e.message;
  }
 };
+
+// X importer is isolated from the existing bulk import UI; shared catalogue,
+// local drafts and artwork storage remain authoritative.
+import('/admin/game-manager/x-import-ui.js').then(({mountXImporter})=>mountXImporter({
+ latestPublished,
+ localRecords:()=>[...baseline,...games,...(JSON.parse(localStorage.getItem(key)||'{}').games||[])],
+ async stage(record,file){
+  const prior=localStorage.getItem(key);let inserted=false;
+  try{
+   const stored=JSON.parse(prior||'{}');
+   if((stored.games&&!Array.isArray(stored.games))||(stored.collections&&!Array.isArray(stored.collections)))throw Error('Existing drafts have unexpected structure.');
+   // Do not discard other tabs' unsaved/newer drafts. If they differ, reload.
+   if((stored.games||[]).some(d=>!games.some(g=>Number(g.id)===Number(d.id)&&Object.keys(d).every(k=>JSON.stringify(g[k])===JSON.stringify(d[k])))))
+    throw Error('Stored drafts differ from this open Manager. Reload before importing.');
+   if((stored.collections||[]).some(d=>!collections.some(c=>c.slug===d.slug&&Object.keys(d).every(k=>JSON.stringify(c[k])===JSON.stringify(d[k])))))
+    throw Error('Stored collection drafts differ from this open Manager. Reload before importing.');
+   if(file){
+    if(typeof window.tgeSaveBulkImageDraft!=='function')throw Error('Artwork storage unavailable.');
+    record.image=await window.tgeSaveBulkImageDraft(file,record.id,{square:true});
+   }
+   if(localStorage.getItem(key)!==prior)throw Error('Drafts changed in another tab. Reload before importing.');
+   // Append only this record to the exact existing draft payload. Preserve all
+   // unrelated drafts, collection changes, and extra storage keys verbatim.
+   games.unshift(record);inserted=true;
+   localStorage.setItem(key,JSON.stringify({...stored,games:[...(stored.games||[]),record],collections:stored.collections||[]}));
+   const saved=JSON.parse(localStorage.getItem(key)||'{}');
+   if(!(saved.games||[]).some(g=>g.id===record.id&&g.link===record.link&&g.source_x_post===record.source_x_post&&g.image===record.image))
+    throw Error('Could not verify local draft.');
+  }catch(e){
+   if(inserted){const index=games.indexOf(record);if(index>=0)games.splice(index,1);
+    try{if(prior===null)localStorage.removeItem(key);else localStorage.setItem(key,prior)}catch{}
+   }
+   if(record.image)try{await window.tgeClearPendingImage?.(record.image)}catch{}
+   throw e;
+  }
+  try{refreshOptions();render();}catch(e){console.warn('X draft saved; Manager refresh failed',e)}
+ },
+ releaseRegistry:()=>tgeReleaseRegistry()
+})).catch(e=>console.warn('X importer unavailable',e));
 })();

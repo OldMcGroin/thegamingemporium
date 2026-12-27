@@ -126,6 +126,23 @@ test('authenticated POST commits nine distinct games, and retrying the same ID n
   const previous=records.at(-1);
   const renamed=await onRequestPost({request:new Request('https://example.test/admin/game-manager/publish',{method:'POST',headers:{'Cf-Access-Jwt-Assertion':token},body:JSON.stringify({type:'game',action:'update',before:previous,record:{...previous,title:'Renamed project',page_slug:'attempt-to-steal'}})}),env});
   assert.equal(renamed.status,200);assert.equal((await renamed.json()).record.page_slug,previous.page_slug);
+  // Imported posts use the exact same atomic publisher, but block all aliases
+  // and repeated source posts independently of the normal duplicate override.
+  const source='https://x.com/TheEmporium83/status/123456789';
+  const imported=game(1001,{link:'https://github.com/example/project',source_x_post:source});
+  const importedResponse=await submit(imported);
+  assert.equal(importedResponse.status,200);
+  assert.equal((await importedResponse.json()).record.source_x_post,source);
+  const oldPatches=patches;
+  for(const record of [
+    game(1002,{link:'https://github.com/example/project/releases/tag/v1',source_x_post:'https://x.com/TheEmporium83/status/123456790'}),
+    game(1003,{link:'https://github.com/example/other',source_x_post:source})
+  ]){
+   const response=await onRequestPost({request:new Request('https://example.test/admin/game-manager/publish',{method:'POST',headers:{'Cf-Access-Jwt-Assertion':token},body:JSON.stringify({type:'game',action:'create',record,allowDuplicateUrl:true})}),env});
+   assert.equal(response.status,409);assert.equal((await response.json()).code,'X_IMPORT_DUPLICATE');
+  }
+  assert.equal(patches,oldPatches);
+
 
  }finally{globalThis.fetch=originalFetch;}
 });
@@ -139,3 +156,4 @@ test('server-assigned page slug reconciles without losing draft while deployment
  assert.match(deployed.text(),/0 local changes found/);
  assert.equal(deployed.storage().games.length,0);
 });
+

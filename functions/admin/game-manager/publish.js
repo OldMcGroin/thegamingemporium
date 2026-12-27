@@ -1,4 +1,5 @@
 import {allocateGamePageSlug} from '../../_shared/game-page-slug.js';
+import {findDuplicate,postId} from '../../../static/admin/game-manager/x-import-core.js';
 // TGE Game Manager: authenticated, single-record GitHub publisher.
 // Required environment: ACCESS_TEAM_DOMAIN, ACCESS_AUD, GAME_MANAGER_ADMIN_EMAIL, GITHUB_TOKEN.
 // One record per request avoids partial multi-file transactions.
@@ -18,7 +19,7 @@ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const canonical=x=>JSON.stringify(sortObject(x));
 function sortObject(x){if(Array.isArray(x))return x.map(sortObject);if(obj(x))return Object.fromEntries(Object.keys(x).sort().map(k=>[k,sortObject(x[k])]));return x}
 function equal(a,b){return canonical(a)===canonical(b)}
-async function identity(request,env){
+export async function identity(request,env){
  // Return only coarse, non-sensitive failure codes; never echo JWTs or identity claims.
  const fail=reason=>({ok:false,reason});
  const domain=String(env.ACCESS_TEAM_DOMAIN||'').trim().replace(/^https?:\/\//,'').replace(/\/$/,'');
@@ -290,6 +291,13 @@ export async function onRequestPost({request,env}){
     if(Object.prototype.hasOwnProperty.call(found[0],'date_added'))list[idx].date_added=found[0].date_added;
     else delete list[idx].date_added;
    }
+  }
+  // X imports never override duplicates (including release/repository aliases).
+  // Normal Manager publishing and its explicit duplicate override remain unchanged.
+  if(type==='game'&&action==='create'&&record.source_x_post){
+   if(!postId(record.source_x_post))return reply({ok:false,message:'Invalid X import source.'},400);
+   const duplicate=findDuplicate(file.list.filter(g=>g.id!==record.id),record);
+   if(duplicate)return reply({ok:false,code:'X_IMPORT_DUPLICATE',message:'This X post or project is already listed. No changes were made.',matches:[{id:duplicate.id,title:duplicate.title}]},409);
   }
   // Check the freshest GitHub data before any new commit is generated.
   // Edits that retain their original project URL are exempt: old catalogue
