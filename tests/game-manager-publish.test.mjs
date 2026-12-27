@@ -151,6 +151,17 @@ test('authenticated POST commits nine distinct games, and retrying the same ID n
   assert.equal(textDuplicate.status,409);
   assert.equal((await textDuplicate.json()).code,'X_IMPORT_DUPLICATE');
   assert.equal(patches,oldPatches+1);
+  const colliding=game(1006,{title:textOnly.title,link:'https://github.com/example/distinct-project',source_import:'x-text'});
+  const conflict=await submit(colliding);
+  assert.equal(conflict.status,409);
+  const conflictResult=await conflict.json();
+  assert.equal(conflictResult.code,'X_IMPORT_TITLE_CONFLICT');
+  assert.equal(conflictResult.suggestedTitle,textOnly.title+' 2');
+  assert.equal(patches,oldPatches+1);
+  const renamedImport=await submit({...colliding,title:conflictResult.suggestedTitle});
+  assert.equal(renamedImport.status,200);
+  assert.equal(patches,oldPatches+2);
+
 
 
 

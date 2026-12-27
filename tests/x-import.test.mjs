@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parsePost,postId,canonicalProject,findDuplicate} from '../static/admin/game-manager/x-import-core.js';
+import {parsePost,postId,canonicalProject,findDuplicate,uniqueGameTitle} from '../static/admin/game-manager/x-import-core.js';
 const url='https://x.com/TheEmporium83/status/2137235403518136813?s=19';
 const sample=`🏁 FLATOUT — FlatOut SDL v0.2.2 brings the classic destruction racer to modern platforms with uncapped frame rates, enhanced graphics, ultrawide support and restored four-player split-screen multiplayer!
 
@@ -71,4 +71,33 @@ test('shortened or truncated project links are not guesses',()=>{
  const p=parsePost('🏁 FLATOUT — FlatOut SDL native port\nDeveloped from the decompiled PC version.\nhttps://t.co/abc\nhttps://github.com/Torisutan/flatout…');
  assert.equal(p.link,'');
  assert.equal(p.projectLinks.length,0);
+});
+
+test('catalogue naming and category examples follow the explicit project type',()=>{
+ const scenarios=[
+ ['BREATH OF FIRE 3','Android port v1.0 brings controller support','Developed as a dedicated Android port of the PlayStation RPG.',['Android'],'Breath of Fire 3 for Android','android-ports'],
+ ['MAFIA 2','Browser port v1.0 brings new controls','Developed as a browser port of the 2010 PC action game.',['Browser'],'Mafia 2 in Browser','browser-based'],
+ ['DIABLO','VR port v1.2 adds motion controls','Developed as a virtual reality port of the 1996 PC RPG.',['Meta Quest'],'Diablo VR','vr-ports'],
+ ['GRAND THEFT AUTO 6','Mod v1.0 introduces co-op','Developed as a mod for the PC action game.',['Windows'],'Grand Theft Auto 6 Mod','mods'],
+ ['THE LEGEND OF ZELDA: OCARINA OF TIME','Recompilation v1.2 adds mod support','Developed for Windows, Linux and Android via static recompilation.',['Windows','Linux','Android'],'The Legend of Zelda: Ocarina of Time Recompilation','decompilations-recompilations'],
+ ['CRAFTED','Recompilation v1.0 adds Android support','Developed using static recompilation of the Xbox 360 game.',['Windows','Android'],'Crafted Recompilation','decompilations-recompilations'],
+ ['FULL AUTO','Native port v1.0 adds multiplayer','Developed from the decompiled Xbox 360 racing game.',['Linux'],'Full Auto Linux Port','decompilations-recompilations'],
+ ['FREEKSTYLE','Nintendo Switch port v1.0 adds controls','Developed as a port to Nintendo Switch of the PS2 racing game.',['Nintendo Switch'],'Freekstyle Nintendo Switch Port','console-ports'],
+ ['LOST PROJECT','Decompilation','Developed as a decompilation project; not yet playable.',[],'Lost Project Decompilation','in-the-works'],
+ ['OPEN RACER','Open-source game v1.0 brings new tracks','Developed as an open-source arcade racing game.',['Windows'],'Open Racer','open-source'],
+ ['FAN ADVENTURE','Fan game v1.0 released','Developed as a fan game featuring action and adventure.',['Windows'],'Fan Adventure','fan-games'],
+ ['HISSATSU!','English translation patch v1.0','Developed as an English translation patch for the Sega Saturn game.',[],'Hissatsu! - Sega Saturn','english-translation-patches']
+ ];
+ for(const [name,detail,intro,systems,title,category] of scenarios){
+  const post='🎮 '+name+' — '+detail+'\n\n'+intro+'\n\n💻 Available natively for:\n'+systems.map(s=>'🔹 '+s).join('\n')+'\n\nhttps://github.com/test/project';
+  const p=parsePost(post);
+  assert.equal(p.title,title,name);
+  assert.equal(p.category,category,name);
+ }
+});
+test('distinct projects with the same title receive the next numbered name',()=>{
+ const records=[{title:'FlatOut PC Port'},{title:' FLATOUT  PC PORT 2 '}];
+ assert.equal(uniqueGameTitle('FlatOut PC Port',records),'FlatOut PC Port 3');
+ assert.equal(uniqueGameTitle('FlatOut Linux Port',records),'FlatOut Linux Port');
+ assert.equal(uniqueGameTitle('',records),'');
 });

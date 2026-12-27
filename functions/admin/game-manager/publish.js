@@ -1,5 +1,5 @@
 import {allocateGamePageSlug} from '../../_shared/game-page-slug.js';
-import {findDuplicate,postId} from '../../../static/admin/game-manager/x-import-core.js';
+import {findDuplicate,postId,uniqueGameTitle} from '../../../static/admin/game-manager/x-import-core.js';
 // TGE Game Manager: authenticated, single-record GitHub publisher.
 // Required environment: ACCESS_TEAM_DOMAIN, ACCESS_AUD, GAME_MANAGER_ADMIN_EMAIL, GITHUB_TOKEN.
 // One record per request avoids partial multi-file transactions.
@@ -298,6 +298,8 @@ export async function onRequestPost({request,env}){
    if(record.source_x_post&&!postId(record.source_x_post))return reply({ok:false,message:'Invalid X import source.'},400);
    const duplicate=findDuplicate(file.list.filter(g=>g.id!==record.id),record);
    if(duplicate)return reply({ok:false,code:'X_IMPORT_DUPLICATE',message:'This X post or project is already listed. No changes were made.',matches:[{id:duplicate.id,title:duplicate.title}]},409);
+   const suggestedTitle=uniqueGameTitle(record.title,file.list.filter(g=>g.id!==record.id));
+   if(suggestedTitle!==record.title)return reply({ok:false,code:'X_IMPORT_TITLE_CONFLICT',message:'A different project already uses this title. Suggested title: '+suggestedTitle+'. Review your draft and retry. No changes were made.',suggestedTitle},409);
   }
   // Check the freshest GitHub data before any new commit is generated.
   // Edits that retain their original project URL are exempt: old catalogue

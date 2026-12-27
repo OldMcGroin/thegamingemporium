@@ -1,5 +1,5 @@
 const version=new URL(import.meta.url).searchParams.get('v')||'1';
-const {parsePost,postId,projectKey,canonicalProject,findDuplicate,releaseId}=await import('./x-import-core.js?v='+encodeURIComponent(version));
+const {parsePost,postId,projectKey,canonicalProject,findDuplicate,releaseId,uniqueGameTitle}=await import('./x-import-core.js?v='+encodeURIComponent(version));
 const $=id=>document.getElementById(id);
 const make=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el};
 const publisher='/admin/game-manager/publish';
@@ -89,7 +89,12 @@ export function mountXImporter(bridge){
    status('Extracting fields…');
    const entry=parsePost($('tgeXText').value,url);show(entry);
    const latest=await bridge.latestPublished();
-   const duplicate=findDuplicate([...latest,...bridge.localRecords()],entry);
+   const all=[...latest,...bridge.localRecords()];
+   const duplicate=findDuplicate(all,entry);
+   if(!duplicate && entry.title){
+    entry.title=uniqueGameTitle(entry.title,all);
+    $('tgeXTitle').value=entry.title;
+   }
    canPublish=await publishAllowed();
    status(duplicate?'Already listed: '+duplicate.title+' (ID '+duplicate.id+'). This importer will not overwrite it.':
       'Fields extracted. Review the project link, category, platform, genre, playable releases and artwork before saving.'+
@@ -115,12 +120,18 @@ export function mountXImporter(bridge){
   try{
    record=readEntry();
    if(publish&&!(await publishAllowed()))throw Error('Live publishing is disabled or this is a preview. Import as draft instead.');
-   if(publish&&!confirm('Publish '+record.title+' to the LIVE Gaming Emporium? This creates one new game and triggers deployment.'))return;
    status('Checking current catalogue and local drafts…');
    const file=$('tgeXArtwork').files[0]||null;
    const latest=await bridge.latestPublished(),all=[...latest,...bridge.localRecords()];
    const duplicate=findDuplicate(all,record);
    if(duplicate)throw Error('Already listed: '+duplicate.title+' (ID '+duplicate.id+'). No entry created or overwritten.');
+   const unique=uniqueGameTitle(record.title,all);
+   if(unique!==record.title){
+    $('tgeXTitle').value=unique;
+    status('A different project now uses this title. Suggested unique title: '+unique+'. Review it and press Import again.');
+    return;
+   }
+   if(publish&&!confirm('Publish '+record.title+' to the LIVE Gaming Emporium? This creates one new game and triggers deployment.')){status('Publication cancelled.');return;}
    record.id=Math.max(0,...all.map(g=>Number(g.id)).filter(Number.isSafeInteger))+1;
    await bridge.stage(record,file);staged=true;
    if(!publish){status('Saved one local draft. Review & Publish will list it; nothing was published.');$('tgeXFields').hidden=true;return;}
