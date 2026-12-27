@@ -109716,5 +109716,54 @@
     "image": "/Images/Games/manager-5584-0cd4e57618327113.webp",
     "date_added": "2026-12-27",
     "page_slug": "fable-lost-chapters-nintendo-switch-port"
+  },
+  {
+    "id": 5585,
+    "title": "Halo 2 Recompilation 2",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/kirklandsig/halo2-decompiled",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "first-person-shooter",
+    "genre2": "",
+    "series": "Halo",
+    "collection": "halo-2",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5585-c6cb7b3af7993aeb.webp",
+    "date_added": "2026-12-27",
+    "page_slug": "halo-2-recompilation-2"
   }
 ]
