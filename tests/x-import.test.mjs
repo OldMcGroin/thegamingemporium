@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parsePost,postId,canonicalProject,findDuplicate,uniqueGameTitle,matchCollection} from '../static/admin/game-manager/x-import-core.js';
+import {parsePost,postId,canonicalProject,findDuplicate,uniqueGameTitle,matchCollection,nextCollectionGameTitle} from '../static/admin/game-manager/x-import-core.js';
 const url='https://x.com/TheEmporium83/status/2137235403518136813?s=19';
 const sample=`🏁 FLATOUT — FlatOut SDL v0.2.2 brings the classic destruction racer to modern platforms with uncapped frame rates, enhanced graphics, ultrawide support and restored four-player split-screen multiplayer!
 
@@ -135,4 +135,27 @@ test('collection matching handles apostrophes, accented titles and numbered game
  assert.equal(matchCollection("THE LEGEND OF ZELDA: MAJORA'S MASK",category,collections,[]).selected,'majora');
  assert.equal(matchCollection('POKEMON STADIUM 2',category,collections,[]).selected,'stadium-2');
  assert.equal(matchCollection('POKEMON STADIUM',category,collections,[]).selected,'stadium');
+});
+
+test('collection numbering advances the existing full title sequence',()=>{
+ const collection='halo-2';
+ const records=[
+  {title:'Halo 2 Recompilation',collection},
+  {title:'Halo 2 Recompilation 2',collection},
+  {title:'Halo 2 PC Port 7',collection},
+  {title:'Halo 3 Recompilation 9',collection:'halo-3'}
+ ];
+ assert.equal(nextCollectionGameTitle('Halo 2 Recompilation',records,collection),'Halo 2 Recompilation 3');
+ assert.equal(nextCollectionGameTitle('Halo 2 PC Port',records,collection),'Halo 2 PC Port 8');
+ assert.equal(nextCollectionGameTitle('Halo 2 Linux Port',records,collection),'Halo 2 Linux Port');
+ assert.equal(nextCollectionGameTitle('Halo 2 Recompilation',[...records,{title:'Halo 2 Recompilation 4',collection,hidden:true}],collection),'Halo 2 Recompilation 5');
+ assert.equal(nextCollectionGameTitle('Halo 2 Recompilation',[{title:'Halo 2 Recompilation 4',collection}],collection),'Halo 2 Recompilation 5');
+ assert.equal(nextCollectionGameTitle('Halo 2 Recompilation',[...records,{title:'HALO 2 RECOMPILATION 3',collection:'other'}],collection),'Halo 2 Recompilation 4');
+ assert.equal(nextCollectionGameTitle('Halo 2 Recompilation',[...records,{title:'Halo 2 Recompilation 4',collection}],''),'Halo 2 Recompilation 3');
+ assert.equal(uniqueGameTitle('Halo 2 Recompilation 2',records,collection),'Halo 2 Recompilation 3');
+ assert.equal(uniqueGameTitle('Halo 2 Recompilation',[...records,{title:'Halo 2 Recompilation 4',collection}],collection),'Halo 2 Recompilation 5');
+ assert.equal(uniqueGameTitle('Halo 2',[{title:'Halo 2'}]),'Halo 2 2');
+ const parsed=parsePost('🎮 HALO 2 — Recompilation v1.0 adds fixes\nDeveloped via static recompilation of the Xbox game.');
+ assert.equal(parsed.title,'Halo 2 Recompilation');
+ assert.equal(nextCollectionGameTitle(parsed.title,records,collection),'Halo 2 Recompilation 3');
 });

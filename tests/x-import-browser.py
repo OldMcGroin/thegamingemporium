@@ -32,6 +32,10 @@ with sync_playwright() as pw:
         page.on('pageerror', lambda e: errors.append(str(e)))
         writes = []
         latest = [{'id': 100000+i, 'title': 'Fixture '+str(i), 'link': 'https://example.test/fixture/'+str(i)} for i in range(1000)]
+        latest[0].update(title='FlatOut PC Port',collection='flatout',category='decompilations-recompilations')
+        latest[1].update(title='FlatOut PC Port 2',collection='flatout',category='decompilations-recompilations')
+        latest[2].update(title='FlatOut PC Port 4',collection='flatout',category='decompilations-recompilations')
+
         def intercept(route):
             request = route.request
             if 'raw.githubusercontent.com/OldMcGroin/thegamingemporium/main/data/games.json' in request.url:
@@ -62,7 +66,7 @@ with sync_playwright() as pw:
         page.locator('#tgeXText').fill(sample)
         page.locator('#tgeXParse').click()
         page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Fields extracted')")
-        assert page.locator('#tgeXTitle').input_value() == 'FlatOut PC Port'
+        assert page.locator('#tgeXTitle').input_value() == 'FlatOut PC Port 5'
         assert page.locator('#tgeXCategory').input_value() == 'decompilations-recompilations'
         assert page.locator('#tgeXPlatform').input_value() == 'Windows'
         assert page.locator('#tgeXGenre').input_value() == 'racing'
@@ -73,17 +77,19 @@ with sync_playwright() as pw:
         # A manual selection is editable, and changing to another category hides it.
         page.locator('#tgeXCollection').select_option('flatout-2')
         assert page.locator('#tgeXCollection').input_value() == 'flatout-2'
+        assert page.locator('#tgeXTitle').input_value() == 'FlatOut PC Port 3'
         page.locator('#tgeXCategory').select_option('mods')
         assert not page.locator('#tgeXCollectionField').is_visible()
         assert page.locator('#tgeXCollection').input_value() == ''
         page.locator('#tgeXCategory').select_option('decompilations-recompilations')
         assert page.locator('#tgeXCollection').input_value() == 'flatout'
+        assert page.locator('#tgeXTitle').input_value() == 'FlatOut PC Port 5'
         # A preview must not publish even if the existing publisher claims to be enabled.
         assert page.locator('#tgeXPublish').is_enabled() == live
         page.locator('#tgeXPublish' if live else '#tgeXDraft').click()
         page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('"+("Published to GitHub" if live else "Saved one local draft")+"')")
         draft = page.evaluate("JSON.parse(localStorage.getItem('tge_manager_stage1_drafts')).games.find(g=>g.source_import==='x-text')")
-        assert draft['title'] == 'FlatOut PC Port' and draft['id'] == 101000
+        assert draft['title'] == 'FlatOut PC Port 5' and draft['id'] == 101000
         assert draft['genre1'] == 'racing' and draft['show_in_recent'] and draft['collection'] == 'flatout'
         assert bool(draft['source_x_post']) == live
         assert len(writes) == int(live)

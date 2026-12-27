@@ -1,5 +1,5 @@
 const version=new URL(import.meta.url).searchParams.get('v')||'1';
-const {parsePost,postId,projectKey,canonicalProject,findDuplicate,releaseId,uniqueGameTitle,matchCollection}=await import('./x-import-core.js?v='+encodeURIComponent(version));
+const {parsePost,postId,projectKey,canonicalProject,findDuplicate,releaseId,uniqueGameTitle,matchCollection,nextCollectionGameTitle}=await import('./x-import-core.js?v='+encodeURIComponent(version));
 const $=id=>document.getElementById(id);
 const make=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el};
 const publisher='/admin/game-manager/publish';
@@ -56,15 +56,15 @@ export function mountXImporter(bridge){
  <div class="actions"><button id="tgeXDraft" type="button">Import as Draft</button><button id="tgeXPublish" type="button" class="primary" disabled>Import &amp; Publish</button></div>
  </section><button id="tgeXClose" type="button">Close</button>`;
  document.body.append(dlg);
- let parsed=null,busy=false,canPublish=false,loadedText='',loadedUrl='',verifiedGames=[],verifiedCollections=[];
+ let parsed=null,busy=false,canPublish=false,loadedText='',loadedUrl='',verifiedGames=[],verifiedCollections=[],verifiedRecords=[],titleEdited=false,existingProject=false;
  const status=msg=>$('tgeXStatus').textContent=msg;
  function setBusy(value){
   busy=value;
-  for(const id of ['tgeXParse','tgeXDraft','tgeXClose','tgeXUrl','tgeXText'])$(id).disabled=value;
+  for(const id of ['tgeXParse','tgeXDraft','tgeXClose','tgeXUrl','tgeXText','tgeXTitle','tgeXCategory','tgeXCollection'])$(id).disabled=value;
   $('tgeXPublish').disabled=value||!canPublish;
  }
  function reset(){
-  parsed=null;loadedText='';loadedUrl='';canPublish=false;verifiedGames=[];verifiedCollections=[];$('tgeXFields').hidden=true;$('tgeXArtwork').value='';$('tgeXPublish').disabled=true;
+  parsed=null;loadedText='';loadedUrl='';canPublish=false;verifiedGames=[];verifiedCollections=[];verifiedRecords=[];titleEdited=false;existingProject=false;$('tgeXFields').hidden=true;$('tgeXArtwork').value='';$('tgeXPublish').disabled=true;
  }
  function showCollections(){
   const select=$('tgeXCollection'),hint=$('tgeXCollectionHint'),category=$('tgeXCategory').value;
@@ -84,11 +84,16 @@ export function mountXImporter(bridge){
    hint.textContent='More than one collection matches: '+result.matches.map(slug=>choices.find(c=>c.slug===slug).name).join(', ')+'. Select the correct one.';
   }else hint.textContent='No matching collection found. Select an existing collection if appropriate, or leave this game standalone.';
  }
+ function suggestTitle(){
+  if(!parsed||titleEdited||existingProject)return;
+  $('tgeXTitle').value=nextCollectionGameTitle(parsed.title,verifiedRecords,$('tgeXCollection').value);
+ }
  function show(entry){
   parsed=entry;loadedText=$('tgeXText').value;loadedUrl=$('tgeXUrl').value;
   $('tgeXTitle').value=entry.title;
   options('tgeXCategory','f_category',entry.category);
   showCollections();
+  suggestTitle();
   options('tgeXPlatform','f_platform',entry.platform);
   options('tgeXGenre','f_genre1',entry.genre1);
   options('tgeXGenre2','f_genre2',entry.genre2);
@@ -113,11 +118,9 @@ export function mountXImporter(bridge){
    const entry=parsePost($('tgeXText').value,url);
    const [latest,collections]=await Promise.all([bridge.latestPublished(),bridge.latestCollections()]);
    verifiedGames=latest;verifiedCollections=collections;
-   const all=[...latest,...bridge.localRecords()];
-   const duplicate=findDuplicate(all,entry);
-   if(!duplicate && entry.title){
-    entry.title=uniqueGameTitle(entry.title,all);
-   }
+   verifiedRecords=[...latest,...bridge.localRecords()];
+   const duplicate=findDuplicate(verifiedRecords,entry);
+   existingProject=Boolean(duplicate);
    show(entry);
    canPublish=await publishAllowed();
    status(duplicate?'Already listed: '+duplicate.title+' (ID '+duplicate.id+'). This importer will not overwrite it.':
@@ -153,10 +156,13 @@ export function mountXImporter(bridge){
    }
    const duplicate=findDuplicate(all,record);
    if(duplicate)throw Error('Already listed: '+duplicate.title+' (ID '+duplicate.id+'). No entry created or overwritten.');
-   const unique=uniqueGameTitle(record.title,all);
+   verifiedRecords=all;
+   const unique=titleEdited||existingProject
+    ?uniqueGameTitle(record.title,all,record.collection)
+    :nextCollectionGameTitle(parsed.title,all,record.collection);
    if(unique!==record.title){
     $('tgeXTitle').value=unique;
-    status('A different project now uses this title. Suggested unique title: '+unique+'. Review it and press Import again.');
+    status('The catalogue or local drafts have changed. Suggested next title: '+unique+'. Review it and press Import again.');
     return;
    }
    if(publish&&!confirm('Publish '+record.title+' to the LIVE Gaming Emporium? This creates one new game and triggers deployment.')){status('Publication cancelled.');return;}
@@ -181,10 +187,12 @@ export function mountXImporter(bridge){
  $('tgeXClose').onclick=()=>dlg.close();
  dlg.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
  for(const id of ['tgeXUrl','tgeXText'])$(id).addEventListener('input',()=>{reset();status('');});
- $('tgeXCategory').addEventListener('change',()=>{if(parsed)showCollections();});
+ $('tgeXTitle').addEventListener('input',()=>{titleEdited=true;});
+ $('tgeXCategory').addEventListener('change',()=>{if(parsed){showCollections();suggestTitle();}});
  $('tgeXCollection').addEventListener('change',()=>{
   const selected=verifiedCollections.find(c=>c.slug===$('tgeXCollection').value);
   $('tgeXCollectionHint').textContent=selected?'Selected: '+selected.name+(selected.enabled===false?' (currently hidden).':'.'):'This game will appear as a standalone entry.';
+  suggestTitle();
  });
  $('tgeXParse').onclick=()=>load();
  $('tgeXDraft').onclick=()=>save(false);$('tgeXPublish').onclick=()=>save(true);

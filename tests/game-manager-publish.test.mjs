@@ -179,6 +179,19 @@ test('authenticated POST commits nine distinct games, and retrying the same ID n
   assert.equal(unrelatedCategory.status,400);
   assert.equal((await unrelatedCategory.json()).code,'X_IMPORT_COLLECTION_INVALID');
   assert.equal(patches,oldPatches+3);
+  const baseTitle='Halo 2 Recompilation',collection='existing-game';
+  for(const [id,title] of [[1010,baseTitle],[1011,baseTitle+' 2'],[1012,baseTitle+' 4']]){
+   const r=await submit(game(id,{title,collection,source_import:'x-text'}));
+   assert.equal(r.status,200);
+  }
+  for(const [id,title] of [[1013,baseTitle],[1014,baseTitle+' 4']]){
+   const conflict=await submit(game(id,{title,collection,source_import:'x-text'}));
+   assert.equal(conflict.status,409);
+   const body=await conflict.json();
+   assert.equal(body.code,'X_IMPORT_TITLE_CONFLICT');
+   assert.equal(body.suggestedTitle,baseTitle+' 5');
+  }
+  assert.equal(patches,oldPatches+6);
 
 
 

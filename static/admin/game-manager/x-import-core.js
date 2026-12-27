@@ -115,16 +115,57 @@ export function matchCollection(originalTitle,category,collections,games){
 export function normalizedTitle(value){
   return String(value||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('en');
 }
-export function uniqueGameTitle(proposed,records){
+function numberedTitle(base,n){
+  const suffix=' '+n;
+  return base.slice(0,250-suffix.length).trimEnd()+suffix;
+}
+function sequenceMax(base,records){
+  const key=normalizedTitle(base);
+  let max=0;
+  for(const g of records){
+    const value=normalizedTitle(g?.title);
+    if(value===key){max=Math.max(max,1);continue;}
+    if(!value.startsWith(key+' '))continue;
+    const tail=value.slice(key.length+1);
+    if(!/^[1-9]\d*$/.test(tail))continue;
+    const n=Number(tail);
+    if(Number.isSafeInteger(n)&&n>=1)max=Math.max(max,n);
+  }
+  return max;
+}
+function allocateNumber(base,records,start){
+  const used=new Set(records.map(g=>normalizedTitle(g?.title)).filter(Boolean));
+  for(let n=start;Number.isSafeInteger(n)&&n<start+100000;n++){
+    const candidate=numberedTitle(base,n);
+    if(!used.has(normalizedTitle(candidate)))return candidate;
+  }
+  throw Error('Could not allocate a unique game title.');
+}
+export function uniqueGameTitle(proposed,records,collection=''){
   const title=String(proposed||'').trim();
   if(!title)return '';
   const used=new Set(records.map(g=>normalizedTitle(g?.title)).filter(Boolean));
   if(!used.has(normalizedTitle(title)))return title;
-  for(let n=2;n<100000;n++){
-    const suffix=' '+n,candidate=title.slice(0,250-suffix.length).trimEnd()+suffix;
-    if(!used.has(normalizedTitle(candidate)))return candidate;
+  // A stale numbered project should advance to 4, not become "3 2".
+  // Only strip a number after a known project type, never a game sequel.
+  const numbered=title.match(/^(.*\b(?:Recompilation|Decompilation|Recompiled|Port|Mod|Texture Pack|for Android|in Browser|VR))\s+([1-9]\d*)$/i);
+  if(numbered&&Number(numbered[2])>=2){
+    const max=sequenceMax(numbered[1],records);
+    return allocateNumber(numbered[1],records,Math.max(2,max+1));
   }
-  throw Error('Could not allocate a unique game title.');
+  const max=collection?sequenceMax(title,records.filter(g=>g?.collection===collection)):0;
+  return allocateNumber(title,records,Math.max(2,max+1));
+}
+export function nextCollectionGameTitle(proposed,records,collection){
+  const base=String(proposed||'').trim();
+  if(!base)return '';
+  if(!collection)return uniqueGameTitle(base,records);
+  // Continue the members' established numbering, even when a previous
+  // entry has been removed. Keep different project types and sequels separate.
+  // Reserve titles across the whole catalogue and outstanding local drafts.
+  const members=records.filter(g=>g?.collection===collection);
+  const max=sequenceMax(base,members);
+  return max?allocateNumber(base,records,max+1):uniqueGameTitle(base,records);
 }
 const ORIGINAL = [
  ['Nintendo Switch 2',/\bNintendo Switch 2\b/i],['Nintendo Switch',/\b(?:Nintendo Switch|Switch)\b/i],
