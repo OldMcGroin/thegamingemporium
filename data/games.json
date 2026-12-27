@@ -109814,5 +109814,40 @@
     "image": "/Images/Games/manager-5587-0953ae0e06729866.webp",
     "date_added": "2026-12-27",
     "page_slug": "terminator-2-judgment-day-pc-port"
+  },
+  {
+    "id": 5588,
+    "title": "Yoshi's Crafted World PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/CitrineEchoes/CraftedWorldRecomp",
+    "video_link": "",
+    "platform": "Nintendo Switch",
+    "genre1": "platformer",
+    "genre2": "",
+    "series": "Super Mario",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5588-dcbb8abb4a3e4692.webp",
+    "date_added": "2026-12-27",
+    "page_slug": "yoshi-s-crafted-world-pc-port"
   }
 ]
