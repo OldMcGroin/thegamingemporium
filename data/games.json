@@ -89971,7 +89971,7 @@
     "genre1": "first-person-shooter",
     "genre2": "",
     "series": "Halo",
-    "collection": "",
+    "collection": "halo-2",
     "ai_usage": "",
     "weight": "",
     "release_platforms": [
@@ -89986,7 +89986,8 @@
     "hidden": false,
     "show_in_recent": true,
     "image": "/Images/Games/manager-4904-5ec0f8b87f4a9654.webp",
-    "date_added": "2026-11-23"
+    "date_added": "2026-11-23",
+    "page_slug": "halo-2-recompilation"
   },
   {
     "id": 4905,
