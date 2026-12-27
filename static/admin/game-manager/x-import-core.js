@@ -1,0 +1,285 @@
+// Pure parser and duplicate checks for the Game Manager's X importer.
+export function postId(value) {
+  try {
+    const u = new URL(String(value).trim());
+    if (u.protocol !== 'https:' || u.username || u.password || u.port ||
+        !['x.com','www.x.com','twitter.com','www.twitter.com','mobile.twitter.com'].includes(u.hostname)) return '';
+    return u.pathname.match(/^\/TheEmporium83\/status\/([0-9]{1,19})\/?$/i)?.[1] || '';
+  } catch { return ''; }
+}
+export const sourceURL = id => 'https://x.com/TheEmporium83/status/' + id;
+export function projectKey(value) {
+  try {
+    const u = new URL(String(value).trim());
+    if (!['https:','http:'].includes(u.protocol) || u.username || u.password) return '';
+    const host = u.host.replace(/^www\./i,'');
+    let path = u.pathname.replace(/\/+$/,'');
+    if (host === 'github.com') {
+      const match = path.match(/^\/([^/]+)\/([^/]+?)(?:\.git)?(?:\/releases(?:\/.*)?)?$/i);
+      if (match) return host + '/' + match[1].toLowerCase() + '/' + match[2].toLowerCase();
+      path = path.replace(/^\/([^/]+)\/([^/]+)/, (_,o,r)=>'/' + o.toLowerCase() + '/' + r.toLowerCase());
+    }
+    for (const name of [...u.searchParams.keys()]) {
+      if (/^(utm_.+|fbclid|gclid|dclid|msclkid|twclid|igshid|mc_cid|mc_eid|ref|ref_src|spref|share_id)$/i.test(name)
+        || (host==='github.com'&&name==='tab')) u.searchParams.delete(name);
+    }
+    u.searchParams.sort();
+    return host + path + (u.searchParams.size?'?'+u.searchParams.toString():'') +
+      (/^#(?:\/|!|gid=)/.test(u.hash)?u.hash.replace(/\/+$/,''):'');
+  } catch { return ''; }
+}
+export function canonicalProject(value) {
+  try {
+    const u = new URL(value);
+    if (/\.\.\.|…/u.test(String(value)) || !projectKey(value)) return '';
+    if (u.hostname.replace(/^www\./,'') === 'github.com') {
+      const m = u.pathname.match(/^\/([^/]+)\/([^/]+?)(?:\.git)?(?:\/releases(?:\/.*)?)?\/?$/i);
+      if(m) return 'https://github.com/'+m[1]+'/'+m[2];
+    }
+    return u.href;
+  } catch { return ''; }
+}
+export function findDuplicate(records, entry) {
+  const keys = new Set([entry.link, ...(entry.projectLinks||[])].map(projectKey).filter(Boolean));
+  const id = postId(entry.source_x_post);
+  return records.find(g => g && (keys.has(projectKey(g.link)) || (id && postId(g.source_x_post)===id))) || null;
+}
+// Prefer the actual project type, not a feature or supported target mentioned later.
+const CATEGORY = [
+ ['english-translation-patches', /\b(?:english translation|translation patch|fan translation)\b/i],
+ ['android-ports', /\b(?:android port|port(?:ed)? (?:to|for) android|for android)\b/i],
+ ['vr-ports', /\b(?:VR port|virtual reality port|VR conversion|port to VR)\b/i],
+ ['browser-based', /\b(?:browser-based|browser port|web port|in (?:your |the )?browser|WebAssembly port)\b/i],
+ ['rom-hacks', /\bROM hack\b/i],
+ ['texture-packs', /\b(?:texture pack|texture replacement pack)\b/i],
+ ['mods', /\b(?:mod|modification)\b(?!\s+(?:support|compatibility|loading|loader|tools?|manager))/i],
+ ['fan-games', /\b(?:fan[ -]?game|fangame|homebrew|demake|fan remake)\b/i],
+ ['guides', /\b(?:installation guide|setup guide|tutorial|walkthrough)\b/i],
+ ['utility', /\b(?:utility|toolkit|launcher|conversion tool|editor)\b/i],
+ ['preserved-games', /\b(?:preserved game|preserved prototype|lost prototype|game preservation project|revived online game)\b/i],
+ ['decompilations-recompilations', /\b(?:decompil(?:ed|ation)|recompil(?:ed|ation)|static recompilation|reverse engineer(?:ed|ing))\b/i],
+ ['console-ports', /\b(?:console port|port (?:to|for) (?:Nintendo Switch(?: 2)?|PS Vita|PlayStation [1-5]|PS[1-5]|PSP|Nintendo 64|N64|Wii(?: U)?|GameCube|Nintendo 3DS|Xbox(?: 360)?)|(?:Nintendo Switch(?: 2)?|PS Vita|PlayStation [1-5]|PS[1-5]|PSP|Nintendo 64|N64|Wii(?: U)?|GameCube|Nintendo 3DS|Xbox(?: 360)?) port)\b/i],
+ ['console-to-pc-port', /\b(?:PC port|native port|emulation port|emulation wrapper|compatibility wrapper|Windows port|Linux port)\b/i],
+ ['open-source', /\b(?:open.source|reimplementation|engine recreation|open engine)\b/i],
+];
+const decompType=/\b(?:decompil(?:ed|ation)|recompil(?:ed|ation)|static recompilation|reverse engineer(?:ed|ing))\b/i;
+const consoleLabels=new Set(['Nintendo Switch 2','Nintendo Switch','PS Vita','PSP','PlayStation 4','PlayStation 5','PlayStation 3','PlayStation 1','Xbox 360','Xbox Series X|S','Xbox','Nintendo 64','Nintendo 3DS','Wii U','Wii','GameCube','Nintendo DS']);
+function inferCategory(original,detail,intro,raw,release){
+  // Headlines put the project type before the version and the feature summary.
+  const typeHeadline=detail.split(/\b(?:v?\d+\.\d+(?:\.\d+)*|version\s+\d|brings|adds|introduces|delivers|improves|released|features|now supports)\b/i)[0];
+  const head=original+' '+typeHeadline;
+  const fromHead=CATEGORY.find(([,r])=>r.test(head))?.[0]||'';
+  const fromIntro=CATEGORY.find(([,r])=>r.test(intro))?.[0]||'';
+  const developmentNotPlayable=/\b(?:not (?:yet )?playable|no playable (?:builds?|releases?)|no (?:public )?(?:builds?|releases?|downloads?) (?:yet|available)|source.only|not (?:yet )?released|unreleased decompilation|unreleased recompilation)\b/i.test(intro+' '+raw.split(/\r?\n/).filter(x=>/^🚧/u.test(x.trim())).join(' '));
+  if(developmentNotPlayable&&!release.length)return 'in-the-works';
+  // A standalone type explicitly named in the headline outranks incidental
+  // features in an introduction (e.g. mod support in a recompilation).
+  if(decompType.test(typeHeadline)&&!(/\b(?:android port|browser port|VR port)\b/i.test(typeHeadline)))return 'decompilations-recompilations';
+  if(fromHead && !['console-to-pc-port','console-ports','open-source','decompilations-recompilations'].includes(fromHead))return fromHead;
+  if(decompType.test(head+' '+intro))return 'decompilations-recompilations';
+  if(fromHead==='console-ports'||fromIntro==='console-ports')return 'console-ports';
+  if(fromHead==='console-to-pc-port'||fromIntro==='console-to-pc-port'){
+    if(release.length===1&&release[0].label==='Android')return 'android-ports';
+    if(release.length===1&&release[0].label==='Browser')return 'browser-based';
+    if(release.length===1&&release[0].label==='Meta Quest')return 'vr-ports';
+    if(release.some(p=>consoleLabels.has(p.label))&&!release.some(p=>['Windows','Linux','macOS'].includes(p.label)))return 'console-ports';
+    return 'console-to-pc-port';
+  }
+  return fromHead||fromIntro;
+}
+// Match full game identities only. Normalise punctuation and accents without
+// ignoring sequel numbers, subtitles, or words. Never use a franchise/series
+// name or a partial title as evidence of a match.
+function collectionKey(value){
+  return String(value||'').normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase('en')
+    .replace(/[’'ʼ]/g,'').replace(/&/g,' and ').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+}
+function memberGameTitle(value){
+  // Remove only recognised project-type suffixes, including a numeric
+  // duplicate name after the type. A sequel number in the game stays intact.
+  return String(value||'').trim().replace(/\s+(?:(?:PC|Linux|Windows|macOS|Nintendo Switch(?: 2)?|PS Vita|PSP)\s+)?(?:Port|Recompilation|Decompilation|Recompiled)(?:\s+\d+)?$/i,'');
+}
+export function matchCollection(originalTitle,category,collections,games){
+  if(category!=='decompilations-recompilations')return {selected:'',matches:[]};
+  const key=collectionKey(originalTitle);
+  if(!key)return {selected:'',matches:[]};
+  const active=new Map(collections.filter(c=>c?.slug&&c.enabled!==false).map(c=>[c.slug,c]));
+  const matches=new Set([...active.values()].filter(c=>collectionKey(c.name)===key||collectionKey(c.slug)===key).map(c=>c.slug));
+  for(const g of games){
+    if(g?.category!=='decompilations-recompilations'||g.hidden||!active.has(g.collection))continue;
+    if(collectionKey(memberGameTitle(g.title))===key)matches.add(g.collection);
+  }
+  const slugs=[...matches].sort();
+  return {selected:slugs.length===1?slugs[0]:'',matches:slugs};
+}
+export function normalizedTitle(value){
+  return String(value||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('en');
+}
+function numberedTitle(base,n){
+  const suffix=' '+n;
+  return base.slice(0,250-suffix.length).trimEnd()+suffix;
+}
+function sequenceMax(base,records){
+  const key=normalizedTitle(base);
+  let max=0;
+  for(const g of records){
+    const value=normalizedTitle(g?.title);
+    if(value===key){max=Math.max(max,1);continue;}
+    if(!value.startsWith(key+' '))continue;
+    const tail=value.slice(key.length+1);
+    if(!/^[1-9]\d*$/.test(tail))continue;
+    const n=Number(tail);
+    if(Number.isSafeInteger(n)&&n>=1)max=Math.max(max,n);
+  }
+  return max;
+}
+function allocateNumber(base,records,start){
+  const used=new Set(records.map(g=>normalizedTitle(g?.title)).filter(Boolean));
+  for(let n=start;Number.isSafeInteger(n)&&n<start+100000;n++){
+    const candidate=numberedTitle(base,n);
+    if(!used.has(normalizedTitle(candidate)))return candidate;
+  }
+  throw Error('Could not allocate a unique game title.');
+}
+export function uniqueGameTitle(proposed,records,collection=''){
+  const title=String(proposed||'').trim();
+  if(!title)return '';
+  const used=new Set(records.map(g=>normalizedTitle(g?.title)).filter(Boolean));
+  if(!used.has(normalizedTitle(title)))return title;
+  // A stale numbered project should advance to 4, not become "3 2".
+  // Only strip a number after a known project type, never a game sequel.
+  const numbered=title.match(/^(.*\b(?:Recompilation|Decompilation|Recompiled|Port|Mod|Texture Pack|for Android|in Browser|VR))\s+([1-9]\d*)$/i);
+  if(numbered&&Number(numbered[2])>=2){
+    const max=sequenceMax(numbered[1],records);
+    return allocateNumber(numbered[1],records,Math.max(2,max+1));
+  }
+  const max=collection?sequenceMax(title,records.filter(g=>g?.collection===collection)):0;
+  return allocateNumber(title,records,Math.max(2,max+1));
+}
+export function nextCollectionGameTitle(proposed,records,collection){
+  const base=String(proposed||'').trim();
+  if(!base)return '';
+  if(!collection)return uniqueGameTitle(base,records);
+  // Continue the members' established numbering, even when a previous
+  // entry has been removed. Keep different project types and sequels separate.
+  // Reserve titles across the whole catalogue and outstanding local drafts.
+  const members=records.filter(g=>g?.collection===collection);
+  const max=sequenceMax(base,members);
+  return max?allocateNumber(base,records,max+1):uniqueGameTitle(base,records);
+}
+const ORIGINAL = [
+ ['Nintendo Switch 2',/\bNintendo Switch 2\b/i],['Nintendo Switch',/\b(?:Nintendo Switch|Switch)\b/i],
+ ['PlayStation 5',/\b(?:PlayStation 5|PS5)\b/i],['PlayStation 4',/\b(?:PlayStation 4|PS4)\b/i],
+ ['PlayStation 3',/\b(?:PlayStation 3|PS3)\b/i],['PlayStation 2',/\b(?:PlayStation 2|PS2)\b/i],
+ ['PlayStation',/\b(?:PlayStation(?: 1)?|PS1|PSX)\b/i],
+ ['Xbox 360',/\bXbox 360\b/i],['Xbox One',/\bXbox One\b/i],['Xbox',/\bXbox\b/i],
+ ['Nintendo 3DS',/\b(?:Nintendo 3DS|3DS)\b/i],['Nintendo DS',/\b(?:Nintendo DS|NDS)\b/i],
+ ['Nintendo 64',/\b(?:Nintendo 64|N64)\b/i],['GameCube',/\b(?:GameCube|Game Cube)\b/i],
+ ['Wii U',/\bWii U\b/i],['Wii',/\b(?:Nintendo )?Wii\b/i],
+ ['Game Boy Advance',/\b(?:Game Boy Advance|GBA)\b/i],['Game Boy Color',/\bGame Boy Colou?r\b/i],
+ ['Game Boy',/\bGame Boy\b/i],['SNES',/\b(?:SNES|Super Nintendo)\b/i],['NES',/\b(?:NES|Nintendo Entertainment System)\b/i],
+ ['PS Vita',/\b(?:PS Vita|PlayStation Vita)\b/i],['PSP',/\bPSP\b/i],
+ ['Sega Dreamcast',/\bDreamcast\b/i],['Sega Saturn',/\bSaturn\b/i],
+ ['Sega Megadrive',/\b(?:Mega Drive|Megadrive|Sega Genesis)\b/i],
+ ['Arcade',/\barcade\b/i],['DOS',/\b(?:MS-DOS|DOS)\b/i],['Windows',/\b(?:Windows|PC)\b/i]
+];
+const GENRES=[
+ ['first-person-shooter',/\b(?:first.person shooter|FPS)\b/i],['third-person-shooter',/\bthird.person shooter\b/i],
+ ['racing',/\b(?:racing|racer)\b/i],['survival-horror',/\bsurvival horror\b/i],['metroidvania',/\bmetroidvania\b/i],
+ ['beat-em-up',/\bbeat.em.up\b/i],['shoot-em-up',/\bshoot.em.up\b/i],['platformer',/\bplatform(?:er|ing)\b/i],
+ ['rpg',/\b(?:RPG|role.playing)\b/i],['fighting',/\bfighting game\b/i],['sports',/\bsports\b/i],
+ ['real-time-strategy',/\b(?:real.time strategy|RTS)\b/i],['strategy',/\bstrategy\b/i],['puzzle',/\bpuzzle\b/i],
+ ['sandbox',/\bsandbox\b/i],['rhythm-based',/\brhythm\b/i],['adventure',/\badventure\b/i],['action',/\baction\b/i]
+];
+export const RELEASE = [
+ ['Windows',/\bWindows\b/i],['Linux',/\bLinux\b/i],['macOS',/\b(?:macOS|Mac OS)\b/i],['Android',/\bAndroid\b/i],
+ ['iOS',/\biOS\b/i],['Nintendo Switch 2',/\b(?:Nintendo )?Switch 2\b/i],['Nintendo Switch',/\b(?:Nintendo )?Switch(?! 2)\b/i],
+ ['PS Vita',/\b(?:PS Vita|PlayStation Vita)\b/i],['PSP',/\bPSP\b/i],['PlayStation 4',/\b(?:PlayStation 4|PS4)\b/i],
+ ['PlayStation 5',/\b(?:PlayStation 5|PS5)\b/i],['PlayStation 3',/\b(?:PlayStation 3|PS3)\b/i],['PlayStation 1',/\b(?:PlayStation 1|PS1|PSX)\b/i],
+ ['Xbox 360',/\bXbox 360\b/i],['Xbox Series X|S',/\bXbox Series\b/i],['Xbox',/\bXbox(?! 360| Series| One)\b/i],
+ ['Nintendo 64',/\b(?:Nintendo 64|N64)\b/i],['Nintendo 3DS',/\b(?:Nintendo 3DS|3DS)\b/i],['Wii U',/\bWii U\b/i],
+ ['Browser',/\b(?:Browser|Web browser)\b/i],['Meta Quest',/\b(?:Meta Quest|Quest [23])\b/i],
+ ['Wii',/\bWii(?! U)\b/i],['GameCube',/\bGameCube\b/i],['Nintendo DS',/\bNintendo DS\b/i]
+];
+export const releaseId = label => label.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const titleCase = text => text.replace(/\p{L}[\p{L}\p{M}'’]*/gu, (w,index) => {
+  if(/^(PC|HD|VR|DX|RPG|SD|SDL|NES|SNES|DS|GTA|FIFA|UEFA|WWF|WWE|PSP|PS|II|III|IV|VI|VII|VIII|IX|XI|XII|XIII|XIV|XV)$/i.test(w))return w.toUpperCase();
+  if(index>0&&!/[:—–]\s*$/.test(text.slice(0,index))&&/^(?:a|an|the|of|and|in|on|for|to|with)$/i.test(w))return w.toLowerCase();
+  if(w!==w.toUpperCase()&&w!==w.toLowerCase())return w; // already mixed-case
+  return w[0].toUpperCase()+w.slice(1).toLowerCase();
+});
+function recoverTitle(original,context){
+  const escaped=original.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const matches=context.match(new RegExp('(?<![\\p{L}\\p{N}])'+escaped+'(?![\\p{L}\\p{N}])','giu'))||[];
+  return matches.find(t=>t!==t.toUpperCase()&&t!==t.toLowerCase()&&/^[\p{Lu}\d]/u.test(t))||titleCase(original);
+}
+function formatTitle(original,detail,intro,category,platform,release){
+  if(!original)return '';
+  const title=recoverTitle(original,detail+' '+intro);
+  const primary=detail.split(/\b(?:v?\d+\.\d+|brings|adds|introduces|delivers|released)\b/i)[0];
+  const systems=new Set(release.map(p=>p.label));
+  const consoles=release.filter(p=>consoleLabels.has(p.label));
+  let suffix='';
+  if(category==='android-ports')suffix='for Android';
+  else if(category==='browser-based')suffix='in Browser';
+  else if(category==='vr-ports')suffix='VR';
+  else if(category==='mods')suffix='Mod';
+  else if(category==='texture-packs')suffix='Texture Pack';
+  else if(category==='english-translation-patches')suffix=platform?' - '+platform:'English Translation Patch';
+  else if(category==='decompilations-recompilations'||category==='in-the-works'||category==='console-to-pc-port'||category==='console-ports'){
+    if(/\brecompil(?:ation|ed)\b/i.test(primary)||(!/\bport\b/i.test(primary)&&/\bstatic recompilation\b/i.test(intro)))suffix='Recompilation';
+    else if(/\bdecompilation\b/i.test(primary)&&!(/\bport\b/i.test(primary)))suffix='Decompilation';
+    else if(category==='in-the-works'&&/\bdecompil(?:ation|ed)\b/i.test(intro)&&!release.length)suffix='Decompilation';
+    else if(category==='console-ports'&&consoles.length===1)suffix=consoles[0].label+' Port';
+    else if(systems.has('Windows')||/\bPC port\b/i.test(primary))suffix='PC Port';
+    else if(systems.has('Linux'))suffix='Linux Port';
+    else if(category==='decompilations-recompilations'||category==='console-to-pc-port'||category==='console-ports')suffix='Port';
+  }
+  if(!suffix||normalizedTitle(title).endsWith(normalizedTitle(suffix)))return title;
+  return title+(suffix.startsWith(' - ')?suffix:' '+suffix);
+}
+export function parsePost(text, url) {
+  const id = postId(url);
+  if (String(url||'').trim() && !id) throw Error('If supplied, use a post link from @TheEmporium83.');
+  const source=id?sourceURL(id):'';
+  const raw = String(text||'').trim();
+  if (!raw || raw.length>24000) throw Error('Paste a complete post (maximum 24,000 characters).');
+  const lines=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  const headline=lines[0].replace(/^[^\p{L}\p{N}]+/u,'');
+  const parts=headline.split(/\s+[—–]\s+/);
+  const original=parts[0], detail=parts.slice(1).join(' — ');
+  const intro=lines.slice(1).find(x=>/^(?:Developed|Created|Built|Originally|A native)/i.test(x))||lines[1]||'';
+  // Only derive original system from the introduction or explicit original copy requirement.
+  const requirement=lines.find(x=>/^(?:💿|Requires)/u.test(x))||'';
+  const systemContext=intro+' '+requirement;
+  const platform=ORIGINAL.find(([,r])=>r.test(systemContext))?.[0]||'';
+  const genres=GENRES.filter(([,r])=>r.test(intro+' '+detail)).map(([g])=>g);
+  const releaseIndex=lines.findIndex(x=>/available natively for\s*:/i.test(x));
+  const releaseLines=[];
+  if(releaseIndex>=0)for(let i=releaseIndex+1;i<lines.length;i++){
+    if(!/^🔹|^[-•]\s/u.test(lines[i]))break;
+    releaseLines.push(lines[i]);
+  }
+  const uncertain=[];
+  const release_platforms=[];
+  for(const [label,re] of RELEASE){
+    const row=releaseLines.find(s=>re.test(s));
+    if(!row||/\b(?:planned|coming soon|unsupported|not available|proton|wine|source.only|build from source)\b/i.test(row))continue;
+    if(/\b(?:experimental|untested|unverified)\b/i.test(row)) {uncertain.push(label);continue;}
+    release_platforms.push({id:releaseId(label),label,classification:label==='Browser'?'hosted':'downloadable',verification:'manual',evidence_url:source});
+  }
+  const category=inferCategory(original,detail,intro,raw,release_platforms);
+  const title=parts.length>1?formatTitle(original,detail,intro,category,platform,release_platforms):'';
+  const urls=[...new Set((raw.match(/https?:\/\/[^\s<>]+/g)||[]).map(x=>x.replace(/[),.;]+$/,'')))];
+  const projects=urls.filter(x=>{try{
+    const h=new URL(x).hostname.replace(/^www\./,'');
+    return projectKey(x)&&!['x.com','twitter.com','t.co','thegamingemporium.com','recomplauncher.com','youtube.com','youtu.be','m.youtube.com','reddit.com','discord.gg','discord.com'].includes(h);
+  }catch{return false;}});
+  const projectLinks=[...new Map(projects.map(x=>[projectKey(x),canonicalProject(x)])).values()].filter(Boolean);
+  const github=projectLinks.filter(x=>new URL(x).hostname==='github.com');
+  // If more than one plausible project destination exists, require explicit selection.
+  const link=github.length===1?github[0]:projectLinks.length===1?projectLinks[0]:'';
+  const video_link=urls.find(x=>/^https?:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\//i.test(x))||'';
+  return {title,originalTitle:parts.length>1?original:'',category,platform,genre1:genres[0]||'',genre2:genres[1]||'',link,projectLinks,release_platforms,uncertain,video_link,
+    notes:raw.split(/\n(?:🌐|#)/u)[0].trim().slice(0,12000),source_x_post:source,source_import:'x-text'};
+}

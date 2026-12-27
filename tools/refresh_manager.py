@@ -30,13 +30,21 @@ if collections.exists():
     if not isinstance(items, list):
         raise RuntimeError('Invalid collections.json')
     html = replace_array(html, 'baselineCollections', items)
-# Keep the review script version tied to its actual contents so deployment
-# cannot serve an old publishing/draft reconciliation implementation.
-review_script = page.with_name('review-publish.js')
-review_version = hashlib.sha256(review_script.read_bytes()).hexdigest()[:12]
-html, changed = re.subn(r'review-publish\.js\?v=[a-f0-9]+',
-                        'review-publish.js?v=' + review_version, html)
-if changed != 1:
-    raise RuntimeError(f'Expected exactly one Game Manager review script reference, got {changed}')
+# Tie the Manager script versions to their contents, including the X import
+# modules reached by the existing cache-versioned import loader. A stale browser must not load the
+# older paid-API dialog or miss the square-image option following deployment.
+for script, dependencies in (
+    ('review-publish.js', []),
+    ('image-drafts.js', []),
+    ('bulk-import.js', ['x-import-ui.js', 'x-import-core.js']),
+):
+    digest = hashlib.sha256()
+    for filename in [script, *dependencies]:
+        digest.update(page.with_name(filename).read_bytes())
+    version = digest.hexdigest()[:12]
+    html, changed = re.subn(re.escape(script) + r'\?v=[a-f0-9]+',
+                           f'{script}?v={version}', html)
+    if changed != 1:
+        raise RuntimeError(f'Expected exactly one Game Manager {script} reference, got {changed}')
 page.write_text(html, encoding='utf-8')
 print(f'Game Manager embedded data refreshed: {len(games)} games')

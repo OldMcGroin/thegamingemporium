@@ -105,6 +105,11 @@ test('authenticated POST commits nine distinct games, and retrying the same ID n
   const method=options.method??'GET';
   if(url.includes('/cdn-cgi/access/certs'))return Response.json({keys:[jwk]});
   if(url.includes('/contents/data/games.json?ref='))return Response.json({sha,encoding:'base64',content:Buffer.from(JSON.stringify(records)).toString('base64')});
+  if(url.includes('/contents/data/collections.json?ref=')){
+   assert.equal(new URL(url).searchParams.get('ref'),sha); // exact commit, not mutable main
+   return Response.json({sha,encoding:'base64',content:Buffer.from(JSON.stringify([{name:'Existing game',slug:'existing-game',enabled:true}])).toString('base64')});
+  }
+
   if(url.includes('/git/ref/heads/main'))return Response.json({object:{sha}});
   if(url.includes('/git/commits/')&&method==='GET')return Response.json({tree:{sha}});
   if(url.endsWith('/git/blobs')&&method==='POST'){staged=JSON.parse(JSON.parse(options.body).content);return Response.json({sha});}
@@ -126,6 +131,71 @@ test('authenticated POST commits nine distinct games, and retrying the same ID n
   const previous=records.at(-1);
   const renamed=await onRequestPost({request:new Request('https://example.test/admin/game-manager/publish',{method:'POST',headers:{'Cf-Access-Jwt-Assertion':token},body:JSON.stringify({type:'game',action:'update',before:previous,record:{...previous,title:'Renamed project',page_slug:'attempt-to-steal'}})}),env});
   assert.equal(renamed.status,200);assert.equal((await renamed.json()).record.page_slug,previous.page_slug);
+  // Imported posts use the exact same atomic publisher, but block all aliases
+  // and repeated source posts independently of the normal duplicate override.
+  const source='https://x.com/TheEmporium83/status/123456789';
+  const imported=game(1001,{link:'https://github.com/example/project',source_x_post:source});
+  const importedResponse=await submit(imported);
+  assert.equal(importedResponse.status,200);
+  assert.equal((await importedResponse.json()).record.source_x_post,source);
+  const oldPatches=patches;
+  for(const record of [
+    game(1002,{link:'https://github.com/example/project/releases/tag/v1',source_x_post:'https://x.com/TheEmporium83/status/123456790'}),
+    game(1003,{link:'https://github.com/example/other',source_x_post:source})
+  ]){
+   const response=await onRequestPost({request:new Request('https://example.test/admin/game-manager/publish',{method:'POST',headers:{'Cf-Access-Jwt-Assertion':token},body:JSON.stringify({type:'game',action:'create',record,allowDuplicateUrl:true})}),env});
+   assert.equal(response.status,409);assert.equal((await response.json()).code,'X_IMPORT_DUPLICATE');
+  }
+  assert.equal(patches,oldPatches);
+  // No X link is needed for free pasted-text imports; the new marker still
+  // enforces project/release-alias duplicates server-side.
+  const textOnly=game(1004,{link:'https://github.com/example/free-text',source_import:'x-text',source_x_post:''});
+  const textResponse=await submit(textOnly);assert.equal(textResponse.status,200);
+  assert.equal((await textResponse.json()).record.source_import,'x-text');
+  const textDuplicate=await submit(game(1005,{link:'https://github.com/example/free-text/releases/latest',source_import:'x-text',source_x_post:''}));
+  assert.equal(textDuplicate.status,409);
+  assert.equal((await textDuplicate.json()).code,'X_IMPORT_DUPLICATE');
+  assert.equal(patches,oldPatches+1);
+  const colliding=game(1006,{title:textOnly.title,link:'https://github.com/example/distinct-project',source_import:'x-text'});
+  const conflict=await submit(colliding);
+  assert.equal(conflict.status,409);
+  const conflictResult=await conflict.json();
+  assert.equal(conflictResult.code,'X_IMPORT_TITLE_CONFLICT');
+  assert.equal(conflictResult.suggestedTitle,textOnly.title+' 2');
+  assert.equal(patches,oldPatches+1);
+  const renamedImport=await submit({...colliding,title:conflictResult.suggestedTitle});
+  assert.equal(renamedImport.status,200);
+  assert.equal(patches,oldPatches+2);
+  const collectionImport=game(1007,{source_import:'x-text',collection:'existing-game'});
+  const collectionResponse=await submit(collectionImport);
+  assert.equal(collectionResponse.status,200);
+  assert.equal((await collectionResponse.json()).record.collection,'existing-game');
+  assert.equal(records.at(-1).collection,'existing-game');
+  assert.equal(patches,oldPatches+3);
+  const missingCollection=await submit(game(1008,{source_import:'x-text',collection:'deleted-collection'}));
+  assert.equal(missingCollection.status,409);
+  assert.equal((await missingCollection.json()).code,'X_IMPORT_COLLECTION_MISSING');
+  const unrelatedCategory=await submit(game(1009,{source_import:'x-text',category:'mods',collection:'existing-game'}));
+  assert.equal(unrelatedCategory.status,400);
+  assert.equal((await unrelatedCategory.json()).code,'X_IMPORT_COLLECTION_INVALID');
+  assert.equal(patches,oldPatches+3);
+  const baseTitle='Halo 2 Recompilation',collection='existing-game';
+  for(const [id,title] of [[1010,baseTitle],[1011,baseTitle+' 2'],[1012,baseTitle+' 4']]){
+   const r=await submit(game(id,{title,collection,source_import:'x-text'}));
+   assert.equal(r.status,200);
+  }
+  for(const [id,title] of [[1013,baseTitle],[1014,baseTitle+' 4']]){
+   const conflict=await submit(game(id,{title,collection,source_import:'x-text'}));
+   assert.equal(conflict.status,409);
+   const body=await conflict.json();
+   assert.equal(body.code,'X_IMPORT_TITLE_CONFLICT');
+   assert.equal(body.suggestedTitle,baseTitle+' 5');
+  }
+  assert.equal(patches,oldPatches+6);
+
+
+
+
 
  }finally{globalThis.fetch=originalFetch;}
 });
@@ -139,3 +209,4 @@ test('server-assigned page slug reconciles without losing draft while deployment
  assert.match(deployed.text(),/0 local changes found/);
  assert.equal(deployed.storage().games.length,0);
 });
+

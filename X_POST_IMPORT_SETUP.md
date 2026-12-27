@@ -1,0 +1,21 @@
+# Game Manager — free Import from X
+
+The text importer uses the Manager's existing draft storage and authenticated publisher. The unused Bulk Import Games interface has been removed; the original loader path is retained for compatibility. No catalogue or live deployment changes are included in this branch.
+
+## Use
+1. Open the protected Game Manager and choose **Import from X**.
+2. Copy your full X gaming write-up into the text box. The original X status URL is optional for attribution and detecting a repeated post.
+3. Select **Extract fields**. The importer parses the text in the browser. It never uses the X API, and needs no credentials, subscriptions or credits.
+4. Review the extracted title, category, original system, genre, project URL and native playable release platforms. Names follow the existing catalogue conventions (PC Port, Linux Port, Recompilation, for Android, in Browser, VR, Mod, etc.); an unrelated entry with the same title gets the next available numeric suffix. If the project type is ambiguous, select the correct category yourself. In Decompilations & Recompilations, the importer reads existing published collections and preselects a unique full-game match (collection name or known member title). For a matching entry name in the selected collection, the importer advances the highest existing numeric suffix (e.g. Halo 2 Recompilation, Halo 2 Recompilation 2 → Halo 2 Recompilation 3), including hidden entries and unsaved local drafts. It preserves game sequel numbers and uses separate sequences for distinct project types. The title is rechecked just before saving; deliberate title edits are preserved unless they conflict with an existing title. You can select a different existing collection or leave the entry standalone. No collections are created, renamed or altered. Partial franchise matches, multiple matches and hidden collections are not automatically assigned. If the copied text contains only a shortened/truncated project URL, paste the actual project link. Upload authorized artwork if desired. Artwork uses existing IndexedDB storage and is centre-cropped to 600 × 600 WebP at quality .92.
+5. **Import as Draft** saves one ordinary local draft. **Import & Publish** saves it and calls the existing authenticated publisher, after explicit confirmation. Direct import publishing is disabled on preview hostnames and requires the existing main-branch publishing gates on production. Review & Publish remains unchanged.
+
+Metadata extraction is deterministic, tailored to the user's gaming write-up format, and is not an independent analysis of linked project files. Required fields must be reviewed. Planned, source-only, compatibility-only and explicitly experimental releases are not automatically selected. No automatic edits to existing records; duplicate project URLs (including GitHub release/root aliases) and already-imported X status IDs, when provided, are blocked. Existing normal Manager publishing and its explicit duplicate override remain unchanged. Collection assignments from the importer are validated against the latest catalogue before saving and the exact Git commit before publication.
+
+## No configuration required
+No additional API keys, paid services, billing or Cloudflare bindings. The importer uses the existing catalogue validation, image storage, authenticated GitHub publishing endpoint and deployment workflow. The X link, if supplied, is only stored as reference text; it is not fetched.
+
+## Verification and rollout
+- Run `node --test tests/x-import.test.mjs tests/game-manager-publish.test.mjs` with Node 24.
+- For a local fully mocked browser flow with no production requests, use `python3 tests/x-import-browser.py` with Python Playwright and its installed Chromium (or set `CHROMIUM_PATH`).
+- Verify the preview with a disposable browser-local draft: no test catalogue entries, no calls to the real publisher and no live test records. Do not use the normal Review & Publish action to test a preview sharing production bindings.
+- Review the extracted fields, then approve merging the PR separately.

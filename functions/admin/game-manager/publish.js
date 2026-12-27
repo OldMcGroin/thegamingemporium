@@ -1,4 +1,5 @@
 import {allocateGamePageSlug} from '../../_shared/game-page-slug.js';
+import {findDuplicate,postId,uniqueGameTitle} from '../../../static/admin/game-manager/x-import-core.js';
 // TGE Game Manager: authenticated, single-record GitHub publisher.
 // Required environment: ACCESS_TEAM_DOMAIN, ACCESS_AUD, GAME_MANAGER_ADMIN_EMAIL, GITHUB_TOKEN.
 // One record per request avoids partial multi-file transactions.
@@ -51,8 +52,8 @@ async function github(env,path,options={}){
  const r=await fetch(url,{...options,headers:{Accept:'application/vnd.github+json',Authorization:`Bearer ${env.GITHUB_TOKEN}`,'X-GitHub-Api-Version':'2022-11-28','User-Agent':'thegamingemporium-game-manager',...(options.headers||{})}});
  const data=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(`GitHub request failed (HTTP ${r.status}; operation ${options.method||'GET'}; resource ${path.split('?')[0]})`);e.status=r.status;throw e}return data;
 }
-async function readFile(env,path){
- const meta=await github(env,path+'?ref='+encodeURIComponent(BRANCH(env)));
+async function readFile(env,path,ref=BRANCH(env)){
+ const meta=await github(env,path+'?ref='+encodeURIComponent(ref));
  if(!/^[a-f0-9]{40}$/i.test(meta.sha||''))throw Error('Invalid file SHA');
  let encoded=meta.encoding==='base64'?meta.content:null;
  if(!encoded){const blob=await github(env,'git/blobs/'+meta.sha);if(blob.encoding!=='base64')throw Error('Unsupported blob');encoded=blob.content}
@@ -291,6 +292,15 @@ export async function onRequestPost({request,env}){
     else delete list[idx].date_added;
    }
   }
+  // X imports never override duplicates (including release/repository aliases).
+  // Normal Manager publishing and its explicit duplicate override remain unchanged.
+  if(type==='game'&&action==='create'&&(record.source_import==='x-text'||record.source_x_post)){
+   if(record.source_x_post&&!postId(record.source_x_post))return reply({ok:false,message:'Invalid X import source.'},400);
+   const duplicate=findDuplicate(file.list.filter(g=>g.id!==record.id),record);
+   if(duplicate)return reply({ok:false,code:'X_IMPORT_DUPLICATE',message:'This X post or project is already listed. No changes were made.',matches:[{id:duplicate.id,title:duplicate.title}]},409);
+   const suggestedTitle=uniqueGameTitle(record.title,file.list.filter(g=>g.id!==record.id),record.collection);
+   if(suggestedTitle!==record.title)return reply({ok:false,code:'X_IMPORT_TITLE_CONFLICT',message:'A different project already uses this title. Suggested title: '+suggestedTitle+'. Review your draft and retry. No changes were made.',suggestedTitle},409);
+  }
   // Check the freshest GitHub data before any new commit is generated.
   // Edits that retain their original project URL are exempt: old catalogue
   // duplicates must not block unrelated corrections to an existing game.
@@ -317,6 +327,16 @@ export async function onRequestPost({request,env}){
   if(!/^[a-f0-9]{40}$/i.test(baseTree||''))throw Error('Invalid base tree');
   // The data file must still be the version checked for record conflicts.
   if(headFile.sha!==file.sha)return reply({ok:false,message:'Game data changed during publishing. Refresh and try again.'},409);
+  // Only new imported games may attach an existing collection via this path.
+  // Read at the exact parent commit: the final non-forced ref update also
+  // protects against concurrent deletion or renaming of a collection.
+  if(type==='game'&&action==='create'&&(record.source_import==='x-text'||record.source_x_post)&&record.collection){
+   if(record.category!=='decompilations-recompilations'||typeof record.collection!=='string'||record.collection.length>150)
+    return reply({ok:false,code:'X_IMPORT_COLLECTION_INVALID',message:'Select an existing collection only for Decompilations & Recompilations.'},400);
+   const cFile=await readFile(env,PATHS.collection,head);
+   if(!cFile.list.some(c=>c.slug===record.collection))return reply({ok:false,code:'X_IMPORT_COLLECTION_MISSING',message:'The selected collection no longer exists. Edit the draft and select an existing collection.'},409);
+  }
+
   const entries=[];
   stage='upload-catalogue';
   const jsonBlob=await github(env,'git/blobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({content:JSON.stringify(list,null,2)+'\n',encoding:'utf-8'})});
