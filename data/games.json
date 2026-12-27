@@ -109641,5 +109641,40 @@
     "image": "/Images/Games/manager-5581-e4a04f351f4afb7e.webp",
     "date_added": "2026-12-27",
     "page_slug": "star-wars-battlefront-eternal-battlefront-1-and-2-combined"
+  },
+  {
+    "id": 5582,
+    "title": "Story of Seasons: Trio of Towns PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/celeron633/SOS-TOT-Recomp",
+    "video_link": "",
+    "platform": "Nintendo 3DS",
+    "genre1": "rpg",
+    "genre2": "farming-simulator",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5582-e068a3e638633c3c.webp",
+    "date_added": "2026-12-27",
+    "page_slug": "story-of-seasons-trio-of-towns-pc-port"
   }
 ]
