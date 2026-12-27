@@ -1660,5 +1660,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/kirby-s-return-to-dream-land-collection.webp"
+  },
+  {
+    "name": "Halo 2",
+    "slug": "halo-2",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/halo-2-collection.webp"
   }
 ]
