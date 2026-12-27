@@ -109537,5 +109537,47 @@
     "image": "/Images/Games/manager-5578-e5c88d8778f03e24.webp",
     "date_added": "2026-12-26",
     "page_slug": "hyrule-warriors-age-of-imprisonment-pc-port"
+  },
+  {
+    "id": 5579,
+    "title": "Odell Down Under Reimplementation",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/wootbeer/odelldecomp",
+    "video_link": "",
+    "platform": "Windows",
+    "genre1": "educational",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5579-6f6e05938620eb85.webp",
+    "date_added": "2026-12-27",
+    "page_slug": "odell-down-under-reimplementation"
   }
 ]
