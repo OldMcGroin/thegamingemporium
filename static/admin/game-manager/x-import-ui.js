@@ -1,4 +1,5 @@
-import {parsePost,postId,projectKey,canonicalProject,findDuplicate,releaseId} from './x-import-core.js';
+const version=new URL(import.meta.url).searchParams.get('v')||'1';
+const {parsePost,postId,projectKey,canonicalProject,findDuplicate,releaseId}=await import('./x-import-core.js?v='+encodeURIComponent(version));
 const $=id=>document.getElementById(id);
 const make=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el};
 const publisher='/admin/game-manager/publish';

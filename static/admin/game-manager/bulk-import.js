@@ -118,7 +118,8 @@ stage.onclick=async()=>{
 
 // X importer is isolated from the existing bulk import UI; shared catalogue,
 // local drafts and artwork storage remain authoritative.
-import('/admin/game-manager/x-import-ui.js').then(({mountXImporter})=>mountXImporter({
+const xImportVersion=new URL(document.currentScript?.src||location.href).searchParams.get('v')||'1';
+import('/admin/game-manager/x-import-ui.js?v='+encodeURIComponent(xImportVersion)).then(({mountXImporter})=>mountXImporter({
  latestPublished,
  localRecords:()=>[...baseline,...games,...(JSON.parse(localStorage.getItem(key)||'{}').games||[])],
  async stage(record,file){
