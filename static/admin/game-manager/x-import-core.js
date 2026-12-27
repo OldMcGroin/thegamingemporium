@@ -87,6 +87,31 @@ function inferCategory(original,detail,intro,raw,release){
   }
   return fromHead||fromIntro;
 }
+// Match full game identities only. Normalise punctuation and accents without
+// ignoring sequel numbers, subtitles, or words. Never use a franchise/series
+// name or a partial title as evidence of a match.
+function collectionKey(value){
+  return String(value||'').normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase('en')
+    .replace(/[’'ʼ]/g,'').replace(/&/g,' and ').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+}
+function memberGameTitle(value){
+  // Remove only recognised project-type suffixes, including a numeric
+  // duplicate name after the type. A sequel number in the game stays intact.
+  return String(value||'').trim().replace(/\s+(?:(?:PC|Linux|Windows|macOS|Nintendo Switch(?: 2)?|PS Vita|PSP)\s+)?(?:Port|Recompilation|Decompilation|Recompiled)(?:\s+\d+)?$/i,'');
+}
+export function matchCollection(originalTitle,category,collections,games){
+  if(category!=='decompilations-recompilations')return {selected:'',matches:[]};
+  const key=collectionKey(originalTitle);
+  if(!key)return {selected:'',matches:[]};
+  const active=new Map(collections.filter(c=>c?.slug&&c.enabled!==false).map(c=>[c.slug,c]));
+  const matches=new Set([...active.values()].filter(c=>collectionKey(c.name)===key||collectionKey(c.slug)===key).map(c=>c.slug));
+  for(const g of games){
+    if(g?.category!=='decompilations-recompilations'||g.hidden||!active.has(g.collection))continue;
+    if(collectionKey(memberGameTitle(g.title))===key)matches.add(g.collection);
+  }
+  const slugs=[...matches].sort();
+  return {selected:slugs.length===1?slugs[0]:'',matches:slugs};
+}
 export function normalizedTitle(value){
   return String(value||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('en');
 }
@@ -214,6 +239,6 @@ export function parsePost(text, url) {
   // If more than one plausible project destination exists, require explicit selection.
   const link=github.length===1?github[0]:projectLinks.length===1?projectLinks[0]:'';
   const video_link=urls.find(x=>/^https?:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\//i.test(x))||'';
-  return {title,category,platform,genre1:genres[0]||'',genre2:genres[1]||'',link,projectLinks,release_platforms,uncertain,video_link,
+  return {title,originalTitle:parts.length>1?original:'',category,platform,genre1:genres[0]||'',genre2:genres[1]||'',link,projectLinks,release_platforms,uncertain,video_link,
     notes:raw.split(/\n(?:🌐|#)/u)[0].trim().slice(0,12000),source_x_post:source,source_import:'x-text'};
 }

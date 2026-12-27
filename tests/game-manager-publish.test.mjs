@@ -105,6 +105,11 @@ test('authenticated POST commits nine distinct games, and retrying the same ID n
   const method=options.method??'GET';
   if(url.includes('/cdn-cgi/access/certs'))return Response.json({keys:[jwk]});
   if(url.includes('/contents/data/games.json?ref='))return Response.json({sha,encoding:'base64',content:Buffer.from(JSON.stringify(records)).toString('base64')});
+  if(url.includes('/contents/data/collections.json?ref=')){
+   assert.equal(new URL(url).searchParams.get('ref'),sha); // exact commit, not mutable main
+   return Response.json({sha,encoding:'base64',content:Buffer.from(JSON.stringify([{name:'Existing game',slug:'existing-game',enabled:true}])).toString('base64')});
+  }
+
   if(url.includes('/git/ref/heads/main'))return Response.json({object:{sha}});
   if(url.includes('/git/commits/')&&method==='GET')return Response.json({tree:{sha}});
   if(url.endsWith('/git/blobs')&&method==='POST'){staged=JSON.parse(JSON.parse(options.body).content);return Response.json({sha});}
@@ -161,6 +166,20 @@ test('authenticated POST commits nine distinct games, and retrying the same ID n
   const renamedImport=await submit({...colliding,title:conflictResult.suggestedTitle});
   assert.equal(renamedImport.status,200);
   assert.equal(patches,oldPatches+2);
+  const collectionImport=game(1007,{source_import:'x-text',collection:'existing-game'});
+  const collectionResponse=await submit(collectionImport);
+  assert.equal(collectionResponse.status,200);
+  assert.equal((await collectionResponse.json()).record.collection,'existing-game');
+  assert.equal(records.at(-1).collection,'existing-game');
+  assert.equal(patches,oldPatches+3);
+  const missingCollection=await submit(game(1008,{source_import:'x-text',collection:'deleted-collection'}));
+  assert.equal(missingCollection.status,409);
+  assert.equal((await missingCollection.json()).code,'X_IMPORT_COLLECTION_MISSING');
+  const unrelatedCategory=await submit(game(1009,{source_import:'x-text',category:'mods',collection:'existing-game'}));
+  assert.equal(unrelatedCategory.status,400);
+  assert.equal((await unrelatedCategory.json()).code,'X_IMPORT_COLLECTION_INVALID');
+  assert.equal(patches,oldPatches+3);
+
 
 
 

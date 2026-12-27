@@ -36,6 +36,8 @@ with sync_playwright() as pw:
             request = route.request
             if 'raw.githubusercontent.com/OldMcGroin/thegamingemporium/main/data/games.json' in request.url:
                 return route.fulfill(json=latest,headers={'Access-Control-Allow-Origin':'*'})
+            if 'raw.githubusercontent.com/OldMcGroin/thegamingemporium/main/data/collections.json' in request.url:
+                return route.fulfill(json=[{'slug':'flatout','name':'FlatOut','enabled':True}, {'slug':'flatout-2','name':'FlatOut 2','enabled':True}],headers={'Access-Control-Allow-Origin':'*'})
             if request.url.startswith('https://'+hostname+'/admin/game-manager/'):
                 name = request.url.split('/admin/game-manager/',1)[1].split('?',1)[0]
                 if name == 'publish':
@@ -66,17 +68,27 @@ with sync_playwright() as pw:
         assert page.locator('#tgeXGenre').input_value() == 'racing'
         assert page.locator('#tgeXProject').input_value() == 'https://github.com/Torisutan/flatout-pc-sdl'
         assert page.locator('#tgeXPlatforms input:checked').count() == 2
+        assert page.locator('#tgeXCollection').input_value() == 'flatout'
+        assert 'automatically selected: FlatOut' in page.locator('#tgeXCollectionHint').inner_text()
+        # A manual selection is editable, and changing to another category hides it.
+        page.locator('#tgeXCollection').select_option('flatout-2')
+        assert page.locator('#tgeXCollection').input_value() == 'flatout-2'
+        page.locator('#tgeXCategory').select_option('mods')
+        assert not page.locator('#tgeXCollectionField').is_visible()
+        assert page.locator('#tgeXCollection').input_value() == ''
+        page.locator('#tgeXCategory').select_option('decompilations-recompilations')
+        assert page.locator('#tgeXCollection').input_value() == 'flatout'
         # A preview must not publish even if the existing publisher claims to be enabled.
         assert page.locator('#tgeXPublish').is_enabled() == live
         page.locator('#tgeXPublish' if live else '#tgeXDraft').click()
         page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('"+("Published to GitHub" if live else "Saved one local draft")+"')")
         draft = page.evaluate("JSON.parse(localStorage.getItem('tge_manager_stage1_drafts')).games.find(g=>g.source_import==='x-text')")
         assert draft['title'] == 'FlatOut PC Port' and draft['id'] == 101000
-        assert draft['genre1'] == 'racing' and draft['show_in_recent']
+        assert draft['genre1'] == 'racing' and draft['show_in_recent'] and draft['collection'] == 'flatout'
         assert bool(draft['source_x_post']) == live
         assert len(writes) == int(live)
         if live:
-            assert writes[0]['action'] == 'create' and 'allowDuplicateUrl' not in writes[0]
+            assert writes[0]['action'] == 'create' and 'allowDuplicateUrl' not in writes[0] and writes[0]['record']['collection'] == 'flatout'
         page.locator('#tgeXClose').click()
         page.get_by_role('button',name='Import from X').click()
         page.locator('#tgeXText').fill(sample)

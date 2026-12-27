@@ -18,6 +18,15 @@ async function latestPublished(){
  if(ids.size!==records.length)throw Error('Published catalogue has duplicate IDs. Import blocked.');
  return records;
 }
+// The collection catalogue can change independently of the embedded preview.
+async function latestCollections(){
+ const response=await fetch('https://raw.githubusercontent.com/OldMcGroin/thegamingemporium/main/data/collections.json?t='+Date.now(),{cache:'no-store'});
+ if(!response.ok)throw Error('Collection lookup failed (HTTP '+response.status+'). Retry extraction.');
+ const records=await response.json();
+ if(!Array.isArray(records)||records.some(c=>!c||typeof c.name!=='string'||!c.name.trim()||typeof c.slug!=='string'||!c.slug.trim())||
+    new Set(records.map(c=>c.slug)).size!==records.length)throw Error('Latest collection list is invalid. Retry extraction.');
+ return records;
+}
 const bar=document.querySelector('main.wrap .tabs');
 if(!bar)return;
 const button=document.createElement('button');button.type='button';button.textContent='📥 Bulk Import Games';button.style.margin='10px 8px 10px 0';
@@ -120,7 +129,7 @@ stage.onclick=async()=>{
 // local drafts and artwork storage remain authoritative.
 const xImportVersion=new URL(document.currentScript?.src||location.href).searchParams.get('v')||'1';
 import('/admin/game-manager/x-import-ui.js?v='+encodeURIComponent(xImportVersion)).then(({mountXImporter})=>mountXImporter({
- latestPublished,
+ latestPublished,latestCollections,
  localRecords:()=>[...baseline,...games,...(JSON.parse(localStorage.getItem(key)||'{}').games||[])],
  async stage(record,file){
   const prior=localStorage.getItem(key);let inserted=false;
@@ -142,7 +151,7 @@ import('/admin/game-manager/x-import-ui.js?v='+encodeURIComponent(xImportVersion
    games.unshift(record);inserted=true;
    localStorage.setItem(key,JSON.stringify({...stored,games:[...(stored.games||[]),record],collections:stored.collections||[]}));
    const saved=JSON.parse(localStorage.getItem(key)||'{}');
-   if(!(saved.games||[]).some(g=>g.id===record.id&&g.link===record.link&&g.source_x_post===record.source_x_post&&g.source_import===record.source_import&&g.image===record.image))
+   if(!(saved.games||[]).some(g=>g.id===record.id&&g.link===record.link&&g.source_x_post===record.source_x_post&&g.source_import===record.source_import&&g.image===record.image&&g.collection===record.collection))
     throw Error('Could not verify local draft.');
   }catch(e){
    if(inserted){const index=games.indexOf(record);if(index>=0)games.splice(index,1);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parsePost,postId,canonicalProject,findDuplicate,uniqueGameTitle} from '../static/admin/game-manager/x-import-core.js';
+import {parsePost,postId,canonicalProject,findDuplicate,uniqueGameTitle,matchCollection} from '../static/admin/game-manager/x-import-core.js';
 const url='https://x.com/TheEmporium83/status/2137235403518136813?s=19';
 const sample=`🏁 FLATOUT — FlatOut SDL v0.2.2 brings the classic destruction racer to modern platforms with uncapped frame rates, enhanced graphics, ultrawide support and restored four-player split-screen multiplayer!
 
@@ -100,4 +100,39 @@ test('distinct projects with the same title receive the next numbered name',()=>
  assert.equal(uniqueGameTitle('FlatOut PC Port',records),'FlatOut PC Port 3');
  assert.equal(uniqueGameTitle('FlatOut Linux Port',records),'FlatOut Linux Port');
  assert.equal(uniqueGameTitle('',records),'');
+});
+
+test('collection matching uses the original game identity, not imported title suffixes or a franchise',()=>{
+ const category='decompilations-recompilations';
+ const collections=[
+  {slug:'gran-turismo-2',name:'Gran Turismo 2',enabled:true},
+  {slug:'gran-turismo-3',name:'Gran Turismo 3',enabled:true},
+  {slug:'goldeneye',name:'Goldeneye',enabled:true},
+  {slug:'burnout-3-takedown',name:'Burnout 3: Takedown',enabled:true},
+  {slug:'hidden-game',name:'Hidden Game',enabled:false}
+ ];
+ const games=[
+  {title:'GoldenEye 007 PC Port 2',category,collection:'goldeneye'},
+  {title:'Hidden Game PC Port',category,collection:'hidden-game'},
+  {title:'Gran Turismo 3 Recompilation',category,collection:'gran-turismo-3'},
+  {title:'Unrelated Game PC Port',category,collection:'goldeneye',hidden:true}
+ ];
+ for(const [name,selected] of [
+  ['GRAN TURISMO 2','gran-turismo-2'],['GRAN TURISMO 3','gran-turismo-3'],
+  ['GOLDENEYE 007','goldeneye'],['BURNOUT 3 TAKEDOWN','burnout-3-takedown'],
+  ['GRAN TURISMO',''],['GRAN TURISMO 4',''],['GRAN TURISMO 3 A-SPEC',''],
+  ['HIDDEN GAME',''],['UNRELATED GAME','']
+ ])assert.equal(matchCollection(name,category,collections,games).selected,selected,name);
+ const p=parsePost('🏎️ GRAN TURISMO 2 — Recompilation v1.0 adds new controls\nDeveloped via static recompilation.');
+ assert.equal(p.originalTitle,'GRAN TURISMO 2');
+ assert.equal(matchCollection(p.originalTitle,p.category,collections,games).selected,'gran-turismo-2');
+ assert.deepEqual(matchCollection('GRAN TURISMO 2','mods',collections,games),{selected:'',matches:[]});
+ assert.deepEqual(matchCollection('Goldeneye 007',category,collections,[...games,{title:'GoldenEye 007 Recompilation',category,collection:'gran-turismo-2'}]),{selected:'',matches:['goldeneye','gran-turismo-2']});
+});
+test('collection matching handles apostrophes, accented titles and numbered game identities',()=>{
+ const category='decompilations-recompilations';
+ const collections=[{name:"The Legend of Zelda: Majora’s Mask",slug:'majora'},{name:'Pokémon Stadium 2',slug:'stadium-2'},{name:'Pokémon Stadium',slug:'stadium'}];
+ assert.equal(matchCollection("THE LEGEND OF ZELDA: MAJORA'S MASK",category,collections,[]).selected,'majora');
+ assert.equal(matchCollection('POKEMON STADIUM 2',category,collections,[]).selected,'stadium-2');
+ assert.equal(matchCollection('POKEMON STADIUM',category,collections,[]).selected,'stadium');
 });
