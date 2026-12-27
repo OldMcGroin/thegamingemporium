@@ -109786,5 +109786,33 @@
     "image": "/Images/Games/manager-5586-05b6c8317cd8040b.webp",
     "date_added": "2026-12-27",
     "page_slug": "halo-2-for-android"
+  },
+  {
+    "id": 5587,
+    "title": "Terminator 2: Judgment Day PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/tworth801/T2Recomp",
+    "video_link": "",
+    "platform": "Arcade",
+    "genre1": "light-gun-shooter",
+    "genre2": "",
+    "series": "The Terminator",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5587-0953ae0e06729866.webp",
+    "date_added": "2026-12-27",
+    "page_slug": "terminator-2-judgment-day-pc-port"
   }
 ]
