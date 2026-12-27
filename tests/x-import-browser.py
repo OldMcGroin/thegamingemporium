@@ -46,7 +46,7 @@ with sync_playwright() as pw:
                         return route.fulfill(json={'ok': True, 'id':record['id'], 'record':{**record,'date_added':'2026-12-27'}})
                     return route.fulfill(json={'ok': True, 'enabled':True, 'branch':'main'})
                 if name == 'x-import':
-                    return route.fulfill(json={'ok': True,'text':sample,'photos':[]})
+                    raise AssertionError('Text-only importer must never call an X API endpoint')
                 filename = manager / (name or 'index.html')
                 if filename.is_file():
                     return route.fulfill(path=filename,content_type='text/html' if filename.suffix=='.html' else 'application/javascript')
@@ -54,13 +54,11 @@ with sync_playwright() as pw:
         page.route('**/*',intercept)
         page.goto('https://'+hostname+'/admin/game-manager/')
         page.get_by_role('button',name='Import from X').click(timeout=15000)
-        page.locator('#tgeXUrl').fill(url)
+        # Both routes use paste-only mode. Exercise optional attribution separately.
         if live:
-            page.locator('#tgeXFetch').click()
-        else:
-            page.locator('#tgeXPasteBox summary').click()
-            page.locator('#tgeXText').fill(sample)
-            page.locator('#tgeXParse').click()
+            page.locator('#tgeXUrl').fill(url)
+        page.locator('#tgeXText').fill(sample)
+        page.locator('#tgeXParse').click()
         page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Fields extracted')")
         assert page.locator('#tgeXTitle').input_value() == 'FlatOut PC Port'
         assert page.locator('#tgeXCategory').input_value() == 'decompilations-recompilations'
@@ -72,16 +70,17 @@ with sync_playwright() as pw:
         assert page.locator('#tgeXPublish').is_enabled() == live
         page.locator('#tgeXPublish' if live else '#tgeXDraft').click()
         page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('"+("Published to GitHub" if live else "Saved one local draft")+"')")
-        draft = page.evaluate("JSON.parse(localStorage.getItem('tge_manager_stage1_drafts')).games.find(g=>g.source_x_post)")
+        draft = page.evaluate("JSON.parse(localStorage.getItem('tge_manager_stage1_drafts')).games.find(g=>g.source_import==='x-text')")
         assert draft['title'] == 'FlatOut PC Port' and draft['id'] == 101000
         assert draft['genre1'] == 'racing' and draft['show_in_recent']
+        assert bool(draft['source_x_post']) == live
         assert len(writes) == int(live)
         if live:
             assert writes[0]['action'] == 'create' and 'allowDuplicateUrl' not in writes[0]
         page.locator('#tgeXClose').click()
         page.get_by_role('button',name='Import from X').click()
-        page.locator('#tgeXUrl').fill(url)
-        page.locator('#tgeXFetch').click()
+        page.locator('#tgeXText').fill(sample)
+        page.locator('#tgeXParse').click()
         page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Already listed')")
         page.locator('#tgeXDraft').click()
         page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('No entry created')")

@@ -1,7 +1,6 @@
 import {parsePost,postId,projectKey,canonicalProject,findDuplicate,releaseId} from './x-import-core.js';
 const $=id=>document.getElementById(id);
 const make=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el};
-const api='/admin/game-manager/x-import';
 const publisher='/admin/game-manager/publish';
 const sameOrigin={credentials:'same-origin',cache:'no-store'};
 const production=()=>['thegamingemporium.com','www.thegamingemporium.com'].includes(location.hostname);
@@ -29,10 +28,10 @@ export function mountXImporter(bridge){
  const open=make('button','🔗 Import from X');open.id='tgeXImportOpen';open.type='button';open.style.margin='10px 8px 10px 0';bar.insertAdjacentElement('afterend',open);
  const dlg=make('dialog');dlg.style.cssText='width:min(96vw,680px);max-height:90vh;overflow:auto;background:#142239;color:#fff;border:1px solid #415574;border-radius:12px;padding:18px';
  dlg.innerHTML=`<h2>Import from X</h2>
- <p class="muted">Import one of your @TheEmporium83 gaming posts. Review extracted details before saving or publishing.</p>
- <div class="field"><label for="tgeXUrl">X post URL</label><input id="tgeXUrl" type="url" placeholder="https://x.com/TheEmporium83/status/…"></div>
- <button type="button" class="primary" id="tgeXFetch">Fetch post</button>
- <details id="tgeXPasteBox"><summary>Paste post text instead (no X API credits)</summary><div class="field"><label for="tgeXText">Full post text</label><textarea id="tgeXText" rows="5" style="width:100%;font:inherit"></textarea></div><button id="tgeXParse" type="button">Extract fields</button></details>
+ <p class="muted">Paste your gaming write-up to auto-fill the game details. No X API, subscription or credits are required.</p>
+ <div class="field"><label for="tgeXText">Full post text *</label><textarea id="tgeXText" rows="7" style="width:100%;font:inherit" placeholder="Paste your gaming write-up here…"></textarea></div>
+ <div class="field"><label for="tgeXUrl">X post URL (optional)</label><input id="tgeXUrl" type="url" placeholder="https://x.com/TheEmporium83/status/…"></div>
+ <button type="button" class="primary" id="tgeXParse">Extract fields</button>
  <p id="tgeXStatus" role="status" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere"></p>
  <section id="tgeXFields" hidden>
  <div class="formgrid">
@@ -47,23 +46,23 @@ export function mountXImporter(bridge){
  <fieldset><legend>Playable native release platforms</legend><p class="muted">Confirm actual playable releases. Planned, experimental, source-only and compatibility-only builds are not automatically selected.</p><div id="tgeXPlatforms" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:5px;max-height:180px;overflow:auto"></div></fieldset>
  <p id="tgeXCaveat" class="muted"></p>
  <div class="field"><label for="tgeXNotes">Write-up / notes</label><textarea id="tgeXNotes" rows="4" maxlength="12000" style="width:100%;font:inherit"></textarea></div>
- <fieldset><legend>Artwork (optional)</legend><div id="tgeXPhotos"></div><div class="field"><label for="tgeXArtwork">Or upload your own image</label><input id="tgeXArtwork" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></div><p class="muted">Selected image is centre-cropped to 600 × 600 WebP; otherwise the usual placeholder is used.</p></fieldset>
+ <fieldset><legend>Artwork (optional)</legend><div class="field"><label for="tgeXArtwork">Upload your own image</label><input id="tgeXArtwork" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></div><p class="muted">Selected image is centre-cropped to 600 × 600 WebP; otherwise the usual placeholder is used.</p></fieldset>
  <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input id="tgeXRecent" type="checkbox" checked style="width:auto"> Show in Recent Additions</label>
  <div class="actions"><button id="tgeXDraft" type="button">Import as Draft</button><button id="tgeXPublish" type="button" class="primary" disabled>Import &amp; Publish</button></div>
  </section><button id="tgeXClose" type="button">Close</button>`;
  document.body.append(dlg);
- let parsed=null, photos=[], busy=false, canPublish=false, loadedId='';
+ let parsed=null,busy=false,canPublish=false,loadedText='',loadedUrl='';
  const status=msg=>$('tgeXStatus').textContent=msg;
  function setBusy(value){
   busy=value;
-  for(const id of ['tgeXFetch','tgeXParse','tgeXDraft','tgeXClose','tgeXUrl','tgeXText'])$(id).disabled=value;
+  for(const id of ['tgeXParse','tgeXDraft','tgeXClose','tgeXUrl','tgeXText'])$(id).disabled=value;
   $('tgeXPublish').disabled=value||!canPublish;
  }
  function reset(){
-  parsed=null;photos=[];loadedId='';$('tgeXFields').hidden=true;$('tgeXPhotos').replaceChildren();$('tgeXArtwork').value='';$('tgeXPublish').disabled=true;
+  parsed=null;loadedText='';loadedUrl='';canPublish=false;$('tgeXFields').hidden=true;$('tgeXArtwork').value='';$('tgeXPublish').disabled=true;
  }
- function show(entry,images){
-  parsed=entry;loadedId=postId(entry.source_x_post);photos=images;
+ function show(entry){
+  parsed=entry;loadedText=$('tgeXText').value;loadedUrl=$('tgeXUrl').value;
   $('tgeXTitle').value=entry.title;
   options('tgeXCategory','f_category',entry.category);
   options('tgeXPlatform','f_platform',entry.platform);
@@ -78,53 +77,35 @@ export function mountXImporter(bridge){
    const label=make('label'),check=make('input');check.type='checkbox';check.style.width='auto';check.value=name;check.checked=selected.has(releaseId(name));label.append(check,document.createTextNode(' '+name));box.append(label);
   }
   $('tgeXCaveat').textContent=entry.uncertain.length?'Requires manual verification: '+entry.uncertain.join(', ')+'. Check only if you have confirmed a playable release.':'Check that the listed release platforms are correct.';
-  const imageBox=$('tgeXPhotos');imageBox.replaceChildren();
-  const none=make('label');const no=make('input');no.type='radio';no.name='tgeXPhoto';no.value='';no.style.width='auto';no.checked=true;none.append(no,document.createTextNode(' No X photo'));imageBox.append(none);
-  for(const [i,url] of photos.entries()){
-   const label=make('label'),radio=make('input');radio.type='radio';radio.name='tgeXPhoto';radio.value=String(i);radio.style.width='auto';
-   const image=make('img');image.src=url;image.alt='Photo '+(i+1);image.loading='lazy';image.referrerPolicy='no-referrer';image.style.cssText='width:82px;height:82px;object-fit:cover;vertical-align:middle;border-radius:6px;margin:6px';
-   label.append(radio,image);imageBox.append(label);
-  }
   $('tgeXFields').hidden=false;
  }
- async function load(usePaste){
+ async function load(){
   if(busy)return;
   reset();setBusy(true);
   try{
    const url=$('tgeXUrl').value;
-   if(!postId(url))throw Error('Paste a valid X post link from @TheEmporium83.');
-   status(usePaste?'Extracting fields…':'Fetching the full X post…');
-   let result=usePaste?{text:$('tgeXText').value,photos:[]} : await post(api,{url});
-   const entry=parsePost(result.text,url);show(entry,result.photos||[]);
+   if(url.trim()&&!postId(url))throw Error('If supplied, use a valid X post link from @TheEmporium83.');
+   status('Extracting fields…');
+   const entry=parsePost($('tgeXText').value,url);show(entry);
    const latest=await bridge.latestPublished();
    const duplicate=findDuplicate([...latest,...bridge.localRecords()],entry);
    canPublish=await publishAllowed();
    status(duplicate?'Already listed: '+duplicate.title+' (ID '+duplicate.id+'). This importer will not overwrite it.':
       'Fields extracted. Review the project link, category, platform, genre, playable releases and artwork before saving.'+
       (canPublish?'':' Live publishing is unavailable on this hostname or server configuration; drafts are safe.'));
-  }catch(e){status(e.message);$('tgeXPasteBox').open=true;}
+  }catch(e){status(e.message);}
   finally{setBusy(false);}
  }
  function readEntry(){
-  if(!parsed||postId($('tgeXUrl').value)!==loadedId)throw Error('Fetch or extract the current post first.');
+  if(!parsed||$('tgeXUrl').value!==loadedUrl||$('tgeXText').value!==loadedText)throw Error('Extract the current post text first.');
   const title=$('tgeXTitle').value.trim(),link=canonicalProject($('tgeXProject').value.trim());
   const category=$('tgeXCategory').value,platform=$('tgeXPlatform').value,genre1=$('tgeXGenre').value;
   const video_link=$('tgeXVideo').value.trim();
   if(!title||title.length>250||!category||!platform||!genre1||!projectKey(link))throw Error('Review all required fields and enter a valid project URL.');
   if(video_link&&!projectKey(video_link))throw Error('Invalid video link.');
-  const release_platforms=[...$('tgeXPlatforms').querySelectorAll('input:checked')].map(c=>({id:releaseId(c.value),label:c.value,classification:c.value==='Browser'?'hosted':'downloadable',verification:'manual',evidence_url:parsed.source_x_post}));
+  const release_platforms=[...$('tgeXPlatforms').querySelectorAll('input:checked')].map(c=>({id:releaseId(c.value),label:c.value,classification:c.value==='Browser'?'hosted':'downloadable',verification:'manual',evidence_url:parsed.source_x_post||''}));
   return {title,category,platform,genre1,genre2:$('tgeXGenre2').value,link,video_link,release_platforms,notes:$('tgeXNotes').value.trim(),
-   source_x_post:parsed.source_x_post,series:'',collection:'',ai_usage:'',weight:'',hidden:false,show_in_recent:$('tgeXRecent').checked,image:'',date_added:''};
- }
- async function artwork(){
-  const local=$('tgeXArtwork').files[0];if(local)return local;
-  const value=dlg.querySelector('input[name=tgeXPhoto]:checked')?.value;
-  if(value===undefined||value==='')return null;
-  const imageUrl=photos[Number(value)];
-  if(!imageUrl)throw Error('Select valid artwork.');
-  const r=await fetch(api,{...sameOrigin,method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({imageUrl})});
-  if(!r.ok)throw Error('Could not retrieve X photo. Select no photo or upload an image manually.');
-  const blob=await r.blob();return new File([blob],'x-artwork',{type:blob.type});
+   source_x_post:parsed.source_x_post,source_import:'x-text',series:'',collection:'',ai_usage:'',weight:'',hidden:false,show_in_recent:$('tgeXRecent').checked,image:'',date_added:''};
  }
  async function save(publish){
   if(busy)return;
@@ -135,7 +116,7 @@ export function mountXImporter(bridge){
    if(publish&&!(await publishAllowed()))throw Error('Live publishing is disabled or this is a preview. Import as draft instead.');
    if(publish&&!confirm('Publish '+record.title+' to the LIVE Gaming Emporium? This creates one new game and triggers deployment.'))return;
    status('Checking current catalogue and local drafts…');
-   const file=await artwork();
+   const file=$('tgeXArtwork').files[0]||null;
    const latest=await bridge.latestPublished(),all=[...latest,...bridge.localRecords()];
    const duplicate=findDuplicate(all,record);
    if(duplicate)throw Error('Already listed: '+duplicate.title+' (ID '+duplicate.id+'). No entry created or overwritten.');
@@ -149,17 +130,17 @@ export function mountXImporter(bridge){
    }
    status('Publishing this game through the existing authenticated publisher…');
    const result=await post(publisher,req);
-   if(result.id!==record.id||result.record?.source_x_post!==record.source_x_post)throw Error('Publication could not be verified. Check Review & Publish before retrying.');
+   if(result.id!==record.id||result.record?.source_import!=='x-text'||result.record?.source_x_post!==record.source_x_post)throw Error('Publication could not be verified. Check Review & Publish before retrying.');
    status('Published to GitHub: '+record.title+'. The website deployment may take a few minutes. Do not republish.');
    if(record.image)try{await window.tgeClearPendingImage?.(record.image)}catch{}
    $('tgeXFields').hidden=true;
   }catch(e){status((staged?'Draft saved. Publication not confirmed; check Review & Publish before retrying. ':'')+e.message);}
   finally{setBusy(false);}
  }
- open.onclick=()=>{reset();status('');$('tgeXUrl').value='';$('tgeXText').value='';$('tgeXPasteBox').open=false;canPublish=false;dlg.showModal();};
+ open.onclick=()=>{reset();status('');$('tgeXUrl').value='';$('tgeXText').value='';canPublish=false;dlg.showModal();};
  $('tgeXClose').onclick=()=>dlg.close();
  dlg.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
- $('tgeXUrl').addEventListener('input',()=>{reset();status('');});
- $('tgeXFetch').onclick=()=>load(false);$('tgeXParse').onclick=()=>load(true);
+ for(const id of ['tgeXUrl','tgeXText'])$(id).addEventListener('input',()=>{reset();status('');});
+ $('tgeXParse').onclick=()=>load();
  $('tgeXDraft').onclick=()=>save(false);$('tgeXPublish').onclick=()=>save(true);
 }

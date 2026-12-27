@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {parsePost,postId,canonicalProject,findDuplicate} from '../static/admin/game-manager/x-import-core.js';
-import {extractPost,makeHandler} from '../functions/admin/game-manager/x-import.js';
 const url='https://x.com/TheEmporium83/status/2137235403518136813?s=19';
 const sample=`🏁 FLATOUT — FlatOut SDL v0.2.2 brings the classic destruction racer to modern platforms with uncapped frame rates, enhanced graphics, ultrawide support and restored four-player split-screen multiplayer!
 
@@ -58,39 +57,18 @@ test('unknown or multiple project URLs require review instead of inventing detai
  const p=parsePost('🎮 UNKNOWN — A game\nhttps://github.com/a/b\nhttps://github.com/c/d',url);
  assert.equal(p.category,'');assert.equal(p.link,'');assert.equal(p.genre1,'');assert.equal(p.platform,'');
 });
-const id=postId(url);
-const payload={data:{id,author_id:'1',text:'short',note_post:{text:'Long post https://t.co/abc',entities:{urls:[{url:'https://t.co/abc',expanded_url:'https://github.com/a/b'}]}},attachments:{media_keys:['p1','p2','p3']}},includes:{users:[{id:'1',username:'TheEmporium83'}],media:[{media_key:'p1',type:'photo',url:'https://pbs.twimg.com/media/example.jpg'},{media_key:'p2',type:'video',url:'https://pbs.twimg.com/media/video.jpg'},{media_key:'p3',type:'photo',url:'https://evil.test/image.jpg'}]}};
-test('long text, expanded URLs, owned author and photos only',()=>{
- assert.deepEqual(extractPost(payload,id),{ok:true,source:'https://x.com/TheEmporium83/status/'+id,text:'Long post https://github.com/a/b',photos:['https://pbs.twimg.com/media/example.jpg']});
- assert.throws(()=>extractPost({...payload,includes:{users:[{id:'1',username:'impostor'}]}},id),/not from/);
+test('text only: no X status link or API connection required',()=>{
+ const p=parsePost(sample);
+ assert.equal(p.title,'FlatOut PC Port');
+ assert.equal(p.link,'https://github.com/Torisutan/flatout-pc-sdl');
+ assert.equal(p.source_import,'x-text');
+ assert.equal(p.source_x_post,'');
+ assert.ok(p.release_platforms.every(r=>r.evidence_url===''));
+ assert.ok(findDuplicate([{id:1,link:'https://github.com/torisutan/flatout-pc-sdl/releases/latest'}],p));
+ assert.throws(()=>parsePost(sample,'https://x.com/other/status/123'),/post link/);
 });
-const request=(body,origin='https://preview.example.test')=>new Request('https://preview.example.test/admin/game-manager/x-import',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(body)});
-test('auth, origin and token checks fail closed without contacting X',async()=>{
- let contacts=0;const upstream=async()=>{contacts++;throw Error('unexpected network')};
- const deny=makeHandler({authenticate:async()=>({ok:false}),requestUpstream:upstream});
- assert.equal((await deny({request:request({url}),env:{}})).status,403);
- const allow=makeHandler({authenticate:async()=>({ok:true}),requestUpstream:upstream});
- assert.equal((await allow({request:request({url},'https://evil.test'),env:{}})).status,403);
- assert.equal((await allow({request:request({url}),env:{}})).status,503);
- assert.equal((await allow({request:request({imageUrl:'https://evil.test/image.png'}),env:{}})).status,400);
- assert.equal(contacts,0);
-});
-test('authenticated lookup uses official X endpoint with server-only token; returns safe structured data',async()=>{
- let calls=0;
- const handler=makeHandler({authenticate:async()=>({ok:true}),requestUpstream:async (href,options)=>{
-  calls++;const u=new URL(href);
-  assert.equal(u.origin,'https://api.x.com');assert.equal(u.pathname,'/2/tweets/'+id);
-  assert.ok(u.searchParams.get('post.fields').includes('note_post'));
-  assert.equal(options.headers.Authorization,'Bearer mock-token');assert.equal(options.redirect,'error');
-  return Response.json(payload);
- }});
- const response=await handler({request:request({url}),env:{X_IMPORT_BEARER_TOKEN:'mock-token'}});
- assert.equal(response.status,200);const text=await response.text();assert.ok(!text.includes('mock-token'));assert.equal(calls,1);
-});
-test('photo proxy uses only allowlisted CDN and does not send bearer credential',async()=>{
- const handler=makeHandler({authenticate:async()=>({ok:true}),requestUpstream:async(href,options)=>{
-  assert.equal(href,'https://pbs.twimg.com/media/example.jpg');assert.equal(options.headers,undefined);
-  assert.equal(options.redirect,'error');return new Response(new Uint8Array([255,216,255]),{headers:{'Content-Type':'image/jpeg'}});
- }});
- assert.equal((await handler({request:request({imageUrl:'https://pbs.twimg.com/media/example.jpg'}),env:{X_IMPORT_BEARER_TOKEN:'mock-token'}})).status,200);
+test('shortened or truncated project links are not guesses',()=>{
+ const p=parsePost('🏁 FLATOUT — FlatOut SDL native port\nDeveloped from the decompiled PC version.\nhttps://t.co/abc\nhttps://github.com/Torisutan/flatout…');
+ assert.equal(p.link,'');
+ assert.equal(p.projectLinks.length,0);
 });

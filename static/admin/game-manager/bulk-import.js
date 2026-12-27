@@ -141,7 +141,7 @@ import('/admin/game-manager/x-import-ui.js').then(({mountXImporter})=>mountXImpo
    games.unshift(record);inserted=true;
    localStorage.setItem(key,JSON.stringify({...stored,games:[...(stored.games||[]),record],collections:stored.collections||[]}));
    const saved=JSON.parse(localStorage.getItem(key)||'{}');
-   if(!(saved.games||[]).some(g=>g.id===record.id&&g.link===record.link&&g.source_x_post===record.source_x_post&&g.image===record.image))
+   if(!(saved.games||[]).some(g=>g.id===record.id&&g.link===record.link&&g.source_x_post===record.source_x_post&&g.source_import===record.source_import&&g.image===record.image))
     throw Error('Could not verify local draft.');
   }catch(e){
    if(inserted){const index=games.indexOf(record);if(index>=0)games.splice(index,1);

@@ -31,7 +31,7 @@ export function projectKey(value) {
 export function canonicalProject(value) {
   try {
     const u = new URL(value);
-    if (!projectKey(value)) return '';
+    if (/\.\.\.|…/u.test(String(value)) || !projectKey(value)) return '';
     if (u.hostname.replace(/^www\./,'') === 'github.com') {
       const m = u.pathname.match(/^\/([^/]+)\/([^/]+?)(?:\.git)?(?:\/releases(?:\/.*)?)?\/?$/i);
       if(m) return 'https://github.com/'+m[1]+'/'+m[2];
@@ -95,7 +95,8 @@ export const releaseId = label => label.toLowerCase().replace(/[^a-z0-9]+/g,'-')
 const titleCase = text => text.replace(/\p{L}[\p{L}\p{M}'’]*/gu, w => /^(PC|HD|VR|DX|RPG|SD|III|II|IV|VI|VII|VIII|IX|XI|XII|XIII|XIV|XV)$/i.test(w) ? w.toUpperCase() : w[0].toUpperCase()+w.slice(1).toLowerCase());
 export function parsePost(text, url) {
   const id = postId(url);
-  if (!id) throw Error('Use a post link from @TheEmporium83.');
+  if (String(url||'').trim() && !id) throw Error('If supplied, use a post link from @TheEmporium83.');
+  const source=id?sourceURL(id):'';
   const raw = String(text||'').trim();
   if (!raw || raw.length>24000) throw Error('Paste a complete post (maximum 24,000 characters).');
   const lines=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
@@ -133,7 +134,7 @@ export function parsePost(text, url) {
     const row=releaseLines.find(s=>re.test(s));
     if(!row||/\b(?:planned|coming soon|unsupported|not available|proton|wine|source.only|build from source)\b/i.test(row))continue;
     if(/\b(?:experimental|untested|unverified)\b/i.test(row)) {uncertain.push(label);continue;}
-    release_platforms.push({id:releaseId(label),label,classification:label==='Browser'?'hosted':'downloadable',verification:'manual',evidence_url:sourceURL(id)});
+    release_platforms.push({id:releaseId(label),label,classification:label==='Browser'?'hosted':'downloadable',verification:'manual',evidence_url:source});
   }
   const urls=[...new Set((raw.match(/https?:\/\/[^\s<>]+/g)||[]).map(x=>x.replace(/[),.;]+$/,'')))];
   const projects=urls.filter(x=>{try{
@@ -146,5 +147,5 @@ export function parsePost(text, url) {
   const link=github.length===1?github[0]:projectLinks.length===1?projectLinks[0]:'';
   const video_link=urls.find(x=>/^https?:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\//i.test(x))||'';
   return {title,category,platform,genre1:genres[0]||'',genre2:genres[1]||'',link,projectLinks,release_platforms,uncertain,video_link,
-    notes:raw.split(/\n(?:🌐|#)/u)[0].trim().slice(0,12000),source_x_post:sourceURL(id)};
+    notes:raw.split(/\n(?:🌐|#)/u)[0].trim().slice(0,12000),source_x_post:source,source_import:'x-text'};
 }

@@ -142,6 +142,16 @@ test('authenticated POST commits nine distinct games, and retrying the same ID n
    assert.equal(response.status,409);assert.equal((await response.json()).code,'X_IMPORT_DUPLICATE');
   }
   assert.equal(patches,oldPatches);
+  // No X link is needed for free pasted-text imports; the new marker still
+  // enforces project/release-alias duplicates server-side.
+  const textOnly=game(1004,{link:'https://github.com/example/free-text',source_import:'x-text',source_x_post:''});
+  const textResponse=await submit(textOnly);assert.equal(textResponse.status,200);
+  assert.equal((await textResponse.json()).record.source_import,'x-text');
+  const textDuplicate=await submit(game(1005,{link:'https://github.com/example/free-text/releases/latest',source_import:'x-text',source_x_post:''}));
+  assert.equal(textDuplicate.status,409);
+  assert.equal((await textDuplicate.json()).code,'X_IMPORT_DUPLICATE');
+  assert.equal(patches,oldPatches+1);
+
 
 
  }finally{globalThis.fetch=originalFetch;}
