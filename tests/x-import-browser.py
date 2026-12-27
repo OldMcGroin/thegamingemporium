@@ -59,6 +59,8 @@ with sync_playwright() as pw:
             return route.abort()
         page.route('**/*',intercept)
         page.goto('https://'+hostname+'/admin/game-manager/')
+        page.get_by_role('button',name='Import from X').wait_for(timeout=15000)
+        assert page.get_by_role('button',name='Bulk Import Games').count() == 0
         page.get_by_role('button',name='Import from X').click(timeout=15000)
         # Both routes use paste-only mode. Exercise optional attribution separately.
         if live:

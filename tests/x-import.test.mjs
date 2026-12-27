@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {parsePost,postId,canonicalProject,findDuplicate,uniqueGameTitle,matchCollection,nextCollectionGameTitle} from '../static/admin/game-manager/x-import-core.js';
 const url='https://x.com/TheEmporium83/status/2137235403518136813?s=19';
 const sample=`🏁 FLATOUT — FlatOut SDL v0.2.2 brings the classic destruction racer to modern platforms with uncapped frame rates, enhanced graphics, ultrawide support and restored four-player split-screen multiplayer!
@@ -158,4 +159,13 @@ test('collection numbering advances the existing full title sequence',()=>{
  const parsed=parsePost('🎮 HALO 2 — Recompilation v1.0 adds fixes\nDeveloped via static recompilation of the Xbox game.');
  assert.equal(parsed.title,'Halo 2 Recompilation');
  assert.equal(nextCollectionGameTitle(parsed.title,records,collection),'Halo 2 Recompilation 3');
+});
+
+test('the legacy batch-import interface is removed while the X importer loader remains',()=>{
+ const loader=readFileSync(new URL('../static/admin/game-manager/bulk-import.js',import.meta.url),'utf8');
+ assert.doesNotMatch(loader,/Bulk Import Games|tgeBulkJson|tgeBulkStage/);
+ assert.match(loader,/mountXImporter/);
+ assert.match(loader,/latestPublished,latestCollections/);
+ assert.match(loader,/tgeSaveBulkImageDraft\(file,record.id,\{square:true\}\)/);
+ assert.match(loader,/localStorage.setItem\(key,/);
 });

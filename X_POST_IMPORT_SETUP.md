@@ -1,6 +1,6 @@
 # Game Manager — free Import from X
 
-The importer is an isolated addition to the Manager's existing bulk-import UI and authenticated publisher. No catalogue or live deployment changes are included in this branch.
+The text importer uses the Manager's existing draft storage and authenticated publisher. The unused Bulk Import Games interface has been removed; the original loader path is retained for compatibility. No catalogue or live deployment changes are included in this branch.
 
 ## Use
 1. Open the protected Game Manager and choose **Import from X**.

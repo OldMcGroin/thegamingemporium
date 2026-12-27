@@ -31,7 +31,7 @@ if collections.exists():
         raise RuntimeError('Invalid collections.json')
     html = replace_array(html, 'baselineCollections', items)
 # Tie the Manager script versions to their contents, including the X import
-# modules reached by the bulk import loader. A stale browser must not load the
+# modules reached by the existing cache-versioned import loader. A stale browser must not load the
 # older paid-API dialog or miss the square-image option following deployment.
 for script, dependencies in (
     ('review-publish.js', []),
