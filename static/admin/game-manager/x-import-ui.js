@@ -1,5 +1,5 @@
 const version=new URL(import.meta.url).searchParams.get('v')||'1';
-const {parsePost,postId,projectKey,canonicalProject,findDuplicate,releaseId,uniqueGameTitle,matchCollection,nextCollectionGameTitle}=await import('./x-import-core.js?v='+encodeURIComponent(version));
+const {parsePost,postId,projectKey,importProjectURL,findDuplicate,findTruncatedProjectMatches,releaseId,uniqueGameTitle,matchCollection,nextCollectionGameTitle}=await import('./x-import-core.js?v='+encodeURIComponent(version));
 const $=id=>document.getElementById(id);
 const make=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el};
 const publisher='/admin/game-manager/publish';
@@ -42,7 +42,7 @@ export function mountXImporter(bridge){
   <div class="field"><label for="tgeXCollection">Collection (optional)</label><select id="tgeXCollection"><option value="">No collection</option></select></div>
   <p id="tgeXCollectionHint" class="muted" role="status"></p>
  </div>
- <div class="field" style="grid-column:1/-1"><label for="tgeXProject">Project URL *</label><input id="tgeXProject" type="url" list="tgeXLinks"><datalist id="tgeXLinks"></datalist></div>
+ <div class="field" style="grid-column:1/-1"><label for="tgeXProject">Project URL *</label><input id="tgeXProject" type="url" list="tgeXLinks"><datalist id="tgeXLinks"></datalist><p class="muted" id="tgeXLinkHint"></p></div>
  <div class="field"><label for="tgeXPlatform">Original platform *</label><select id="tgeXPlatform"></select></div>
  <div class="field"><label for="tgeXGenre">Genre *</label><select id="tgeXGenre"></select></div>
  <div class="field"><label for="tgeXGenre2">Second genre</label><select id="tgeXGenre2"></select></div>
@@ -99,6 +99,11 @@ export function mountXImporter(bridge){
   options('tgeXGenre2','f_genre2',entry.genre2);
   $('tgeXProject').value=entry.link;$('tgeXVideo').value=entry.video_link;$('tgeXNotes').value=entry.notes;
   $('tgeXLinks').replaceChildren(...entry.projectLinks.map(link=>new Option(link,link)));
+  $('tgeXLinkHint').textContent=entry.ambiguousLinks
+    ?'Multiple equally suitable links found. Select the intended project URL.'
+    :entry.link
+     ?'Selected '+entry.linkKind+(entry.truncatedLinks?'; shortened links were ignored.':'.')
+     :'No complete project URL found. Paste the full GitHub, release or official website link.';
   const selected=new Set(entry.release_platforms.map(p=>p.id));
   const box=$('tgeXPlatforms');box.replaceChildren();
   const names=[...new Set([...bridge.releaseRegistry(),...entry.release_platforms.map(p=>p.label),...entry.uncertain])];
@@ -120,10 +125,12 @@ export function mountXImporter(bridge){
    verifiedGames=latest;verifiedCollections=collections;
    verifiedRecords=[...latest,...bridge.localRecords()];
    const duplicate=findDuplicate(verifiedRecords,entry);
-   existingProject=Boolean(duplicate);
+   const possible=findTruncatedProjectMatches(verifiedRecords,entry);
+   existingProject=Boolean(duplicate||possible.length);
    show(entry);
    canPublish=await publishAllowed();
    status(duplicate?'Already listed: '+duplicate.title+' (ID '+duplicate.id+'). This importer will not overwrite it.':
+      possible.length?'Possible duplicate: a shortened GitHub link matches '+possible.map(g=>g.title+' (ID '+g.id+')').slice(0,5).join(', ')+'. Paste the complete GitHub project URL to confirm it is a distinct project before saving.':
       'Fields extracted. Review the project link, category, platform, genre, playable releases and artwork before saving.'+
       (canPublish?'':' Live publishing is unavailable on this hostname or server configuration; drafts are safe.'));
   }catch(e){status(e.message);}
@@ -131,7 +138,7 @@ export function mountXImporter(bridge){
  }
  function readEntry(){
   if(!parsed||$('tgeXUrl').value!==loadedUrl||$('tgeXText').value!==loadedText)throw Error('Extract the current post text first.');
-  const title=$('tgeXTitle').value.trim(),link=canonicalProject($('tgeXProject').value.trim());
+  const title=$('tgeXTitle').value.trim(),link=importProjectURL($('tgeXProject').value.trim());
   const category=$('tgeXCategory').value,platform=$('tgeXPlatform').value,genre1=$('tgeXGenre').value;
   const video_link=$('tgeXVideo').value.trim();
   if(!title||title.length>250||!category||!platform||!genre1||!projectKey(link))throw Error('Review all required fields and enter a valid project URL.');
@@ -156,6 +163,14 @@ export function mountXImporter(bridge){
    }
    const duplicate=findDuplicate(all,record);
    if(duplicate)throw Error('Already listed: '+duplicate.title+' (ID '+duplicate.id+'). No entry created or overwritten.');
+   // A website alias must not silently bypass a known repository duplicate.
+   // If the source text only shows a truncated GitHub prefix, do not guess
+   // which repository it points to: require a complete distinct GitHub link.
+   const possible=findTruncatedProjectMatches(all,parsed);
+   const sourceDuplicate=parsed.link&&projectKey(parsed.link).startsWith('github.com/')
+     ?findDuplicate(all,{link:parsed.link}):null;
+   if(!projectKey(record.link).startsWith('github.com/')&&(possible.length||sourceDuplicate))
+    throw Error('Possible duplicate of '+(sourceDuplicate?.title||possible[0].title)+'. Paste the full GitHub link to confirm a distinct project; no entry was created.');
    verifiedRecords=all;
    const unique=titleEdited||existingProject
     ?uniqueGameTitle(record.title,all,record.collection)

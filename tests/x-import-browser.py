@@ -35,13 +35,15 @@ with sync_playwright() as pw:
         latest[0].update(title='FlatOut PC Port',collection='flatout',category='decompilations-recompilations')
         latest[1].update(title='FlatOut PC Port 2',collection='flatout',category='decompilations-recompilations')
         latest[2].update(title='FlatOut PC Port 4',collection='flatout',category='decompilations-recompilations')
+        latest[3].update(title='Virtua Fighter 4 PC Port 2',link='https://github.com/mr-finster/vf4-recomp',collection='virtua-fighter-4',category='decompilations-recompilations')
+
 
         def intercept(route):
             request = route.request
             if 'raw.githubusercontent.com/OldMcGroin/thegamingemporium/main/data/games.json' in request.url:
                 return route.fulfill(json=latest,headers={'Access-Control-Allow-Origin':'*'})
             if 'raw.githubusercontent.com/OldMcGroin/thegamingemporium/main/data/collections.json' in request.url:
-                return route.fulfill(json=[{'slug':'flatout','name':'FlatOut','enabled':True}, {'slug':'flatout-2','name':'FlatOut 2','enabled':True}],headers={'Access-Control-Allow-Origin':'*'})
+                return route.fulfill(json=[{'slug':'flatout','name':'FlatOut','enabled':True}, {'slug':'flatout-2','name':'FlatOut 2','enabled':True}, {'slug':'virtua-fighter-4','name':'Virtua Fighter 4','enabled':True}],headers={'Access-Control-Allow-Origin':'*'})
             if request.url.startswith('https://'+hostname+'/admin/game-manager/'):
                 name = request.url.split('/admin/game-manager/',1)[1].split('?',1)[0]
                 if name == 'publish':
@@ -104,6 +106,28 @@ with sync_playwright() as pw:
         page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Already listed')")
         page.locator('#tgeXDraft').click()
         page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('No entry created')")
+        assert len(writes) == int(live)
+        page.locator('#tgeXClose').click()
+        page.get_by_role('button',name='Import from X').click()
+        page.locator('#tgeXText').fill('''🥋 VIRTUA FIGHTER 4 — Recomp v1.0.1 adds 120 FPS rendering.
+
+Developed as a dynamic recompilation of the arcade fighting games.
+💻 Available natively for:
+🔹 Windows.
+🔹 Linux.
+💻 SOURCE CODE:
+🔗 github.com/mr-finster/vf4…
+🌍 OFFICIAL PROJECT WEBSITE:
+🔗 vf4-recomp.pages.dev''')
+        page.locator('#tgeXParse').click()
+        page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Possible duplicate')")
+        assert page.locator('#tgeXProject').input_value() == 'https://vf4-recomp.pages.dev/'
+        assert page.locator('#tgeXGenre').input_value() == 'fighting'
+        page.locator('#tgeXDraft').click()
+        page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('no entry was created')")
+        page.locator('#tgeXProject').fill('github.com/mr-finster/vf4-recomp')
+        page.locator('#tgeXDraft').click()
+        page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Already listed')")
         assert len(writes) == int(live)
         assert not errors, errors
         print(('Production publishing (mocked)' if live else 'Preview draft')+': passed extraction, duplicate blocking, and save')
