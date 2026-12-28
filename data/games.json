@@ -110961,5 +110961,36 @@
     "date_added": "2026-12-28",
     "id": 5622,
     "page_slug": "spyro-a-hero-s-tail-recompilation"
+  },
+  {
+    "title": "Ragnarok Battle Offline Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "Windows",
+    "genre1": "beat-em-up",
+    "genre2": "rpg",
+    "link": "https://github.com/D4rkFl4sh/RBO-Rebuilt",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "⚔️ RAGNAROK BATTLE OFFLINE — RBO-Rebuilt is a native 64-bit recompilation featuring 4K resolution support, modern graphics APIs, experimental widescreen and online co-op!\n\nDeveloped by D4rkFl4sh, this unofficial project modernises French-Bread's 2004 PC beat 'em up through static recompilation and a new runtime written in Rust.\n\n🔥 FEATURES:\n\n✅ NATIVE 64-BIT RECOMPILATION — Rebuilds the original game for modern Windows systems while preserving its gameplay mechanics.\n\n✅ ENHANCED GRAPHICS — Resolutions up to 4K, experimental 16:9 widescreen and borderless fullscreen support.\n\n✅ MODERN RENDERING — Vulkan, Direct3D 11 and legacy Direct3D 9 graphics backends.\n\n✅ IMPROVED PERFORMANCE — Parallel asset processing, animation optimisations and independent 120 Hz gameplay simulation.\n\n✅ LOCAL MULTIPLAYER — Original local co-op functionality alongside configurable keyboard and controller support.\n\n✅ EXPERIMENTAL ONLINE CO-OP — Peer-to-peer networking with rollback netcode and cross-PC lobby connectivity, currently undergoing testing.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Automated local game recompilation.\n\n🔹 Optional performance diagnostics.\n\n🔹 Planned support for all three original expansions.\n\n💿 Requires your own supported copy of Ragnarok Battle Offline. No original game assets are distributed.\n\n💻 Available natively for:\n\n🔹 Windows x64.\n\nLinux and ARM64 support are planned for the future.\n\n🚧 Currently in active development, with overall project completion estimated by the developer at 67.9%.\n\n⚠️ The base campaign has been completed through to the credits, but crashes, graphical issues and performance drops remain. Online gameplay is not yet fully functional, and expansions are currently unsupported.\n\n🤖 AI DISCLOSURE — Developed with assistance from OpenAI Codex.\n\n🛠️ Created and maintained by D4rkFl4sh, with research inspiration from Theseus and Overbright.\n\n📜 Open-source project code under the MIT licence.\n\n⭐ Support the developer with a GitHub star!\n\n📦 FREE DOWNLOAD:\n\n🔗 https://github.com/D4rkFl4sh/RBO-Rebuilt/releases\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/D4rkFl4sh/RBO-Rebuilt",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5623-2f8ca938ea29b4b7.webp",
+    "date_added": "2026-12-28",
+    "id": 5623,
+    "page_slug": "ragnarok-battle-offline-recompilation"
   }
 ]
