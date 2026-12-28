@@ -111677,5 +111677,36 @@
     "date_added": "2026-12-28",
     "id": 5643,
     "page_slug": "gran-turismo-3-a-spec-pc-port"
+  },
+  {
+    "title": "Katamari Damacy Reroll Port",
+    "category": "decompilations-recompilations",
+    "platform": "PlayStation 2",
+    "genre1": "puzzle",
+    "genre2": "",
+    "link": "https://github.com/nelsonjchen/rocknreroll",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🌟 KATAMARI DAMACY REROLL — Rock and Reroll v0.1.1 Alpha brings native Apple Silicon support, smoother 60 FPS gameplay, ultrawide displays and numerous quality-of-life improvements!\n\nDeveloped by Nelson Chen, this unofficial native port uses the 2018 Windows remaster of Namco's classic 2004 PlayStation 2 action-puzzle game, combining Godot 4, C# and the Cleanroll simulation engine reimplementation.\n\n🔥 FEATURES:\n\n✅ SMOOTHER GAMEPLAY — Interpolated motion at up to 60 FPS.\n\n✅ ULTRAWIDE SUPPORT — Resizable game window with aspect ratios from 4:3 to 32:9.\n\n✅ QUALITY-OF-LIFE IMPROVEMENTS — Autosaving, quick travel menus and instant level retries.\n\n✅ ENHANCED CONTROLLER SUPPORT — Improved controller handling, automatic pausing upon disconnection and updated button prompts.\n\n✅ RESTORED PS2 FEATURES — Original-style shadows, depth-of-field effects and optional US English voiceovers from the original PS2 disc.\n\n✅ EXTENSIVE BUG FIXES — Numerous corrections to gameplay, rendering, menus, controls and saved progress.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Local two-player versus mode.\n🔹 Original and enhanced gameplay presets.\n🔹 macOS 15 and later compatibility.\n\n💻 Available natively for:\n\n🔹 macOS (Apple Silicon)\n\nAn experimental Windows x64 build is also available, but has undergone considerably less testing.\n\n💿 Requires an original Steam copy of Katamari Damacy REROLL. An original US PS2 disc is optional for additional localisation features.\n\n⚠️ Currently in alpha. The developer considers the project effectively abandoned, with no guaranteed future updates or support.\n\n🤖 AI DISCLOSURE — Most code, tools and documentation were generated using Claude and OpenAI GPT models under human direction. One widescreen image was also generated using FLUX.2.\n\n📜 GPL-3.0-only License, with separately licensed components.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/nelsonjchen/rocknreroll\n\n📦 FREE DOWNLOAD v0.1.1:\n\n🔗 https://github.com/nelsonjchen/rocknreroll/releases/tag/v0.1.1",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5644-a83260301752ae59.webp",
+    "date_added": "2026-12-28",
+    "id": 5644,
+    "page_slug": "katamari-damacy-reroll-port"
   }
 ]
