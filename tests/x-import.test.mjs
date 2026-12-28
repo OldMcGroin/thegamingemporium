@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {parsePost,postId,canonicalProject,findDuplicate,uniqueGameTitle,matchCollection,nextCollectionGameTitle} from '../static/admin/game-manager/x-import-core.js';
+import {parsePost,postId,canonicalProject,importProjectURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,uniqueGameTitle,matchCollection,nextCollectionGameTitle} from '../static/admin/game-manager/x-import-core.js';
 const url='https://x.com/TheEmporium83/status/2137235403518136813?s=19';
 const sample=`🏁 FLATOUT — FlatOut SDL v0.2.2 brings the classic destruction racer to modern platforms with uncapped frame rates, enhanced graphics, ultrawide support and restored four-player split-screen multiplayer!
 
@@ -168,4 +168,88 @@ test('the legacy batch-import interface is removed while the X importer loader r
  assert.match(loader,/latestPublished,latestCollections/);
  assert.match(loader,/tgeSaveBulkImageDraft\(file,record.id,\{square:true\}\)/);
  assert.match(loader,/localStorage.setItem\(key,/);
+});
+
+const vf4=`🥋 VIRTUA FIGHTER 4 — Virtua Fighter 4 Recomp v1.0.1 brings all five arcade versions to modern PCs with rollback netcode, enhanced resolutions, 120 FPS motion interpolation and restored VF.NET-style progression!
+
+Developed by mr-finster, Virtua Fighter 4 Recomp brings SEGA's 2001–2004 NAOMI 2 arcade fighting games natively to Windows, Linux, Steam Deck and macOS through SH-4 dynamic recompilation.
+
+💿 Requires your own original NAOMI 2 arcade ROM sets, associated CHD files and BIOS.
+
+💻 Available natively for:
+🔹 Windows 10/11 x64.
+🔹 Linux x64 and ARM64.
+🔹 Steam Deck / SteamOS.
+🔹 macOS 11+ (Intel and Apple Silicon).
+
+📦 FREE DOWNLOAD v1.0.1:
+🔗 github.com/mr-finster/vf4…
+
+💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:
+🔗 github.com/mr-finster/vf4…
+
+🌍 OFFICIAL PROJECT WEBSITE:
+🔗 vf4-recomp.pages.dev
+
+🌐 Discover more PC ports, recompilations and fan projects:
+🔗 thegamingemporium.com`;
+test('actual Virtua Fighter 4 copied-X example selects the complete official site and correct fighting genre',()=>{
+ const p=parsePost(vf4);
+ assert.equal(p.link,'https://vf4-recomp.pages.dev/');
+ assert.equal(p.linkKind,'official project website');
+ assert.equal(p.genre1,'fighting');
+ assert.equal(p.genre2,'');
+ assert.equal(p.platform,'Arcade');
+ assert.equal(p.category,'decompilations-recompilations');
+ assert.deepEqual(p.release_platforms.map(r=>r.id),['windows','linux','macos']);
+ assert.deepEqual(p.truncatedGithubPrefixes,['github.com/mr-finster/vf4']);
+ assert.equal(p.truncatedLinks,true);
+ assert.deepEqual(p.projectLinks,['https://vf4-recomp.pages.dev/']);
+ const existing={id:5290,title:'Virtua Fighter 4 PC Port 2',link:'https://github.com/mr-finster/vf4-recomp'};
+ assert.deepEqual(findTruncatedProjectMatches([existing,{id:5,link:'https://github.com/someone/vf4-recomp'}],p),[existing]);
+});
+test('prefer complete source page, otherwise release page, otherwise official website',()=>{
+ const fullSource=vf4.replace('🔗 github.com/mr-finster/vf4…\n\n🌍','🔗 github.com/mr-finster/vf4-recomp\n\n🌍');
+ assert.equal(parsePost(fullSource).link,'https://github.com/mr-finster/vf4-recomp');
+ const fullRelease=vf4.replace('🔗 github.com/mr-finster/vf4…','🔗 github.com/mr-finster/vf4-recomp/releases/tag/v1.0.1');
+ assert.equal(parsePost(fullRelease).link,'https://github.com/mr-finster/vf4-recomp/releases/tag/v1.0.1');
+ assert.equal(parsePost(fullRelease).linkKind,'GitHub releases page');
+ assert.equal(importProjectURL('github.com/mr-finster/vf4-recomp/releases/'),'https://github.com/mr-finster/vf4-recomp/releases/');
+ assert.equal(importProjectURL('https://github.com/mr-finster/vf4-recomp/releases/download/v1.0.1/test.zip'),'https://github.com/mr-finster/vf4-recomp/releases/tag/v1.0.1');
+ assert.equal(importProjectURL('github.com/mr-finster/vf4-recomp.git'),'https://github.com/mr-finster/vf4-recomp');
+ assert.equal(importProjectURL('github.com/mr-finster/vf4...'),'');
+ assert.equal(importProjectURL('github.com/mr-finster/vf4…'),'');
+ assert.equal(importProjectURL('http://invalid user.com'),'');
+ assert.equal(importProjectURL('https://example.com@evil.test'),'');
+ const p=parsePost(fullRelease);
+ assert.ok(findDuplicate([{id:5290,link:'https://github.com/mr-finster/vf4-recomp'}],p));
+});
+test('source heading outranks unrelated source links, same-rank multiple candidates are not guessed',()=>{
+ const p=parsePost('🎮 TEST — Native PC port\nOther project: https://github.com/a/b\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n🔗 github.com/main/project\n🌍 OFFICIAL PROJECT WEBSITE:\n🔗 project.pages.dev');
+ assert.equal(p.link,'https://github.com/main/project');
+ assert.equal(parsePost('🎮 TEST — Port\n💻 SOURCE CODE:\n🔗 github.com/a/b\n🔗 github.com/c/d\n🌍 OFFICIAL PROJECT WEBSITE:\n🔗 project.pages.dev').link,'');
+ assert.equal(parsePost('🎮 TEST — Port\n🔗 github.com/a/b...\n🔗 t.co/short\n🔗 thegamingemporium.com').link,'');
+ assert.equal(parsePost('🎮 SHOOTER — Recompilation\nDeveloped as a classic FPS game with 120 FPS rendering.').genre1,'first-person-shooter');
+ assert.equal(parsePost('🎮 RACER — Native port with 60FPS rendering\nDeveloped as a racing game.').genre1,'racing');
+});
+test('prefer a unique known catalogue GitHub source over the official-site fallback, but never guess a new repo',()=>{
+ const p=parsePost(vf4);
+ const record={id:5290,title:'Virtua Fighter 4 PC Port 2',link:'https://github.com/mr-finster/vf4-recomp'};
+ const recovered=suggestKnownGithubSource(p,[record]);
+ assert.equal(recovered.link,record.link);
+ assert.equal(recovered.knownSourceSuggested,true);
+ assert.equal(recovered.linkKind,'known GitHub source page');
+ assert.deepEqual(recovered.projectLinks,[record.link,'https://vf4-recomp.pages.dev/']);
+ assert.ok(findDuplicate([record],recovered));
+ const another={id:5291,link:'https://github.com/mr-finster/vf4-other'};
+ assert.equal(suggestKnownGithubSource(p,[]).link,'https://vf4-recomp.pages.dev/');
+ assert.equal(suggestKnownGithubSource(p,[record,another]).link,'https://vf4-recomp.pages.dev/');
+ assert.equal(suggestKnownGithubSource(p,[record,{id:5292,link:record.link+'/releases/latest'}]).link,record.link);
+ assert.equal(suggestKnownGithubSource(p,[{id:5293,link:record.link+'/tree/main/project'}]).link,'https://vf4-recomp.pages.dev/');
+ const distinctFull=parsePost(vf4.replace('🔗 github.com/mr-finster/vf4…','🔗 github.com/mr-finster/vf4-new'));
+ assert.equal(suggestKnownGithubSource(distinctFull,[record]).link,'https://github.com/mr-finster/vf4-new');
+ const distinctRelease=parsePost(vf4.replace('🔗 github.com/mr-finster/vf4…','🔗 github.com/mr-finster/vf4-new/releases/tag/v2.0'));
+ assert.equal(suggestKnownGithubSource(distinctRelease,[record]).link,'https://github.com/mr-finster/vf4-new/releases/tag/v2.0');
+ const multiplePrefixes={...p,truncatedGithubPrefixes:[...p.truncatedGithubPrefixes,'github.com/another/project']};
+ assert.equal(suggestKnownGithubSource(multiplePrefixes,[record]).link,p.link);
 });

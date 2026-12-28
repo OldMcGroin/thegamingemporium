@@ -28,16 +28,132 @@ export function projectKey(value) {
       (/^#(?:\/|!|gid=)/.test(u.hash)?u.hash.replace(/\/+$/,''):'');
   } catch { return ''; }
 }
+// A copied X link may have no scheme, but a truncated display string is
+// never a usable URL. Check the ellipsis BEFORE trimming punctuation.
+export function importProjectURL(value){
+  let raw=String(value||'').trim();
+  if(!raw||/\.\.\.|…/u.test(raw)||/\s/.test(raw))return '';
+  raw=raw.replace(/[),.;]+$/,'');
+  if(!/^https?:\/\//i.test(raw)){
+    if(!/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,63}(?:[/?#][^\s]*)?$/i.test(raw))return '';
+    raw='https://'+raw;
+  }
+  try{
+    const u=new URL(raw);
+    if(!projectKey(u.href)||!u.hostname.includes('.'))return '';
+    // A GitHub release asset is a download, not a release page. Derive the
+    // release tag page only from a complete, explicit asset URL.
+    if(u.hostname.replace(/^www\./i,'')==='github.com'){
+      const root=u.pathname.match(/^\/([^/]+)\/([^/]+?)(?:\.git)?\/?$/i);
+      if(root)return 'https://github.com/'+root[1]+'/'+root[2];
+      const asset=u.pathname.match(/^\/([^/]+)\/([^/]+)\/releases\/download\/([^/]+)\/.+$/i);
+      if(asset)return 'https://github.com/'+asset[1]+'/'+asset[2]+'/releases/tag/'+asset[3];
+    }
+    return u.href;
+  }catch{return '';}
+}
 export function canonicalProject(value) {
   try {
-    const u = new URL(value);
-    if (/\.\.\.|…/u.test(String(value)) || !projectKey(value)) return '';
+    const u = new URL(importProjectURL(value));
     if (u.hostname.replace(/^www\./,'') === 'github.com') {
       const m = u.pathname.match(/^\/([^/]+)\/([^/]+?)(?:\.git)?(?:\/releases(?:\/.*)?)?\/?$/i);
       if(m) return 'https://github.com/'+m[1]+'/'+m[2];
     }
     return u.href;
   } catch { return ''; }
+}
+const excludedHosts=new Set(['x.com','twitter.com','mobile.twitter.com','t.co','thegamingemporium.com','recomplauncher.com','youtube.com','youtu.be','m.youtube.com','reddit.com','discord.gg','discord.com']);
+function linkSection(line){
+  const h=line.replace(/^[^\p{L}\p{N}]+/u,'');
+  if(/^(?:source code|source repository|github (?:source|repository|project)|project source|repository)\b/i.test(h))return 'source';
+  if(/^(?:free download|download|(?:latest |official )?releases?)\b/i.test(h))return 'release';
+  if(/^(?:official (?:project )?(?:website|site|page)|project website|website)\b/i.test(h))return 'website';
+  return '';
+}
+function projectRank(link,section){
+  const u=new URL(link),host=u.hostname.replace(/^www\./i,'');
+  if(excludedHosts.has(host))return null;
+  if(host==='github.com'){
+    const parts=u.pathname.split('/').filter(Boolean);
+    if(parts.length<2||['topics','orgs','users','sponsors','search','marketplace','settings','collections'].includes(parts[0].toLowerCase()))return null;
+    if(parts[2]?.toLowerCase()==='releases')return {rank:2,kind:'GitHub releases page'};
+    if(parts.length===2||['tree','blob'].includes(parts[2]?.toLowerCase()))return {rank:section==='source'?0:1,kind:'GitHub source page'};
+    // Do not mistake issues, pull requests, or other GitHub navigation for a project.
+    return null;
+  }
+  if(section==='website')return {rank:3,kind:'official project website'};
+  return {rank:4,kind:'project link'};
+}
+export function extractPostLinks(lines){
+  const candidates=[],allUrls=[],prefixes=new Set();
+  let section='',truncated=false;
+  for(const line of lines){
+    const heading=linkSection(line);
+    if(heading)section=heading;
+    const tokens=line.match(/https?:\/\/[^\s<>]+/gi)||[];
+    // X copies links as naked domain/path strings. Treat only standalone
+    // link lines as such, never version numbers or domain-like prose.
+    const bare=line.replace(/^🔗\s*/u,'').replace(/^[-•]\s*/u,'').trim();
+    if(!tokens.length&&/^(?:[a-z0-9-]+\.)+[a-z]{2,63}(?:[/?#][^\s]*)?(?:…|\.\.\.)?$/i.test(bare))tokens.push(bare);
+    if(!tokens.length){
+      if(!heading&&bare&&bare!=='🔗')section='';
+      continue;
+    }
+    for(const token of tokens){
+      if(/\.\.\.|…/u.test(token)){
+        truncated=true;
+        const m=token.match(/^(?:https?:\/\/)?(?:www\.)?github\.com\/([a-z0-9-]+)\/([a-z0-9_.-]+?)(?:…|\.\.\.)$/i);
+        if(m&&m[2].length>=3)prefixes.add(('github.com/'+m[1]+'/'+m[2]).toLowerCase());
+        continue;
+      }
+      const link=importProjectURL(token);
+      if(!link)continue;
+      allUrls.push(link);
+      const ranked=projectRank(link,section);
+      if(ranked)candidates.push({link,...ranked});
+    }
+  }
+  const byKey=new Map();
+  for(const c of candidates){
+    const key=projectKey(c.link),prev=byKey.get(key);
+    if(!prev||c.rank<prev.rank)byKey.set(key,c);
+  }
+  const ordered=[...byKey.values()].sort((a,b)=>a.rank-b.rank);
+  const preferred=ordered.filter(c=>c.rank===ordered[0]?.rank);
+  return {link:preferred.length===1?preferred[0].link:'',linkKind:preferred.length===1?preferred[0].kind:'',
+    projectLinks:ordered.map(c=>c.link),ambiguousLinks:preferred.length>1,truncatedLinks:truncated,
+    truncatedGithubPrefixes:[...prefixes],
+    video_link:allUrls.find(x=>/^https?:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\//i.test(x))||''};
+}
+// An incomplete prefix is only a possible match, never a reconstructed URL.
+export function findTruncatedProjectMatches(records,entry){
+  const prefixes=entry.truncatedGithubPrefixes||[];
+  const byId=new Map();
+  for(const g of records){
+    const key=projectKey(g?.link);
+    if(key&&prefixes.some(p=>key.startsWith(p)))byId.set(g.id,g);
+  }
+  return [...byId.values()];
+}
+// A shortened repository name can sometimes be matched to a full source
+// address in the published catalogue. It is a suggestion, not proof of
+// identity, and must never override a complete pasted GitHub link.
+export function suggestKnownGithubSource(entry,records){
+  const prefixes=entry.truncatedGithubPrefixes||[];
+  if(!prefixes.length||entry.ambiguousLinks||
+     (entry.projectLinks||[]).some(link=>projectKey(link).startsWith('github.com/')))return entry;
+  const matches=findTruncatedProjectMatches(records,entry);
+  const known=new Map();
+  for(const record of matches){
+    const link=canonicalProject(record.link),key=projectKey(link);
+    if(!/^github\.com\/[^/]+\/[^/?#]+$/i.test(key))return entry;
+    known.set(key,link);
+  }
+  if(known.size!==1)return entry;
+  const [[key,link]]=[...known.entries()];
+  if(!prefixes.every(prefix=>key.startsWith(prefix)))return entry;
+  return {...entry,link,linkKind:'known GitHub source page',knownSourceSuggested:true,
+    projectLinks:[link,...(entry.projectLinks||[]).filter(other=>projectKey(other)!==key)]};
 }
 export function findDuplicate(records, entry) {
   const keys = new Set([entry.link, ...(entry.projectLinks||[])].map(projectKey).filter(Boolean));
@@ -187,7 +303,7 @@ const GENRES=[
  ['first-person-shooter',/\b(?:first.person shooter|FPS)\b/i],['third-person-shooter',/\bthird.person shooter\b/i],
  ['racing',/\b(?:racing|racer)\b/i],['survival-horror',/\bsurvival horror\b/i],['metroidvania',/\bmetroidvania\b/i],
  ['beat-em-up',/\bbeat.em.up\b/i],['shoot-em-up',/\bshoot.em.up\b/i],['platformer',/\bplatform(?:er|ing)\b/i],
- ['rpg',/\b(?:RPG|role.playing)\b/i],['fighting',/\bfighting game\b/i],['sports',/\bsports\b/i],
+ ['rpg',/\b(?:RPG|role.playing)\b/i],['fighting',/\bfighting games?\b/i],['sports',/\bsports\b/i],
  ['real-time-strategy',/\b(?:real.time strategy|RTS)\b/i],['strategy',/\bstrategy\b/i],['puzzle',/\bpuzzle\b/i],
  ['sandbox',/\bsandbox\b/i],['rhythm-based',/\brhythm\b/i],['adventure',/\badventure\b/i],['action',/\baction\b/i]
 ];
@@ -253,7 +369,9 @@ export function parsePost(text, url) {
   const requirement=lines.find(x=>/^(?:💿|Requires)/u.test(x))||'';
   const systemContext=intro+' '+requirement;
   const platform=ORIGINAL.find(([,r])=>r.test(systemContext))?.[0]||'';
-  const genres=GENRES.filter(([,r])=>r.test(intro+' '+detail)).map(([g])=>g);
+  // Frame-rate claims such as 120 FPS are not first-person shooter genres.
+  const genreContext=(intro+' '+detail).replace(/\b\d+(?:[.,]\d+)?\s*FPS\b/gi,'');
+  const genres=GENRES.filter(([,r])=>r.test(genreContext)).map(([g])=>g);
   const releaseIndex=lines.findIndex(x=>/available natively for\s*:/i.test(x));
   const releaseLines=[];
   if(releaseIndex>=0)for(let i=releaseIndex+1;i<lines.length;i++){
@@ -270,16 +388,7 @@ export function parsePost(text, url) {
   }
   const category=inferCategory(original,detail,intro,raw,release_platforms);
   const title=parts.length>1?formatTitle(original,detail,intro,category,platform,release_platforms):'';
-  const urls=[...new Set((raw.match(/https?:\/\/[^\s<>]+/g)||[]).map(x=>x.replace(/[),.;]+$/,'')))];
-  const projects=urls.filter(x=>{try{
-    const h=new URL(x).hostname.replace(/^www\./,'');
-    return projectKey(x)&&!['x.com','twitter.com','t.co','thegamingemporium.com','recomplauncher.com','youtube.com','youtu.be','m.youtube.com','reddit.com','discord.gg','discord.com'].includes(h);
-  }catch{return false;}});
-  const projectLinks=[...new Map(projects.map(x=>[projectKey(x),canonicalProject(x)])).values()].filter(Boolean);
-  const github=projectLinks.filter(x=>new URL(x).hostname==='github.com');
-  // If more than one plausible project destination exists, require explicit selection.
-  const link=github.length===1?github[0]:projectLinks.length===1?projectLinks[0]:'';
-  const video_link=urls.find(x=>/^https?:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\//i.test(x))||'';
-  return {title,originalTitle:parts.length>1?original:'',category,platform,genre1:genres[0]||'',genre2:genres[1]||'',link,projectLinks,release_platforms,uncertain,video_link,
+  const links=extractPostLinks(lines);
+  return {title,originalTitle:parts.length>1?original:'',category,platform,genre1:genres[0]||'',genre2:genres[1]||'',...links,release_platforms,uncertain,
     notes:raw.split(/\n(?:🌐|#)/u)[0].trim().slice(0,12000),source_x_post:source,source_import:'x-text'};
 }
