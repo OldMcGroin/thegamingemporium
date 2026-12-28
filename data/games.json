@@ -65909,7 +65909,7 @@
     "platform": "PlayStation 4",
     "genre1": "action",
     "genre2": "adventure",
-    "collection": "",
+    "collection": "gravity-rush",
     "ai_usage": "light",
     "weight": "",
     "hidden": false,
@@ -65923,7 +65923,10 @@
         "verification": "verified",
         "evidence_url": "https://github.com/LucaPazienza/gravityrush_pc/releases/download/v0.1.15/GravityRush-PC-0.1.15-Windows.zip"
       }
-    ]
+    ],
+    "series": "Gravity Rush",
+    "show_in_recent": true,
+    "page_slug": "gravity-rush-remastered-pc-port"
   },
   {
     "id": 4054,
