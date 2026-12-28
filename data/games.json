@@ -111345,5 +111345,36 @@
     "date_added": "2026-12-28",
     "id": 5633,
     "page_slug": "fairytale-fights-recompilation"
+  },
+  {
+    "title": "Blood II: The Chosen Decompilation",
+    "category": "decompilations-recompilations",
+    "platform": "Windows",
+    "genre1": "first-person-shooter",
+    "genre2": "",
+    "link": "https://github.com/nolffan/blood2src",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🩸 BLOOD II: THE CHOSEN — Decompilation and source reconstruction project brings enhanced 4K graphics, widescreen support, unlocked frame rates and restored multiplayer to the cult classic!\n\nDeveloped by nolffan, blood2src reconstructs the LithTech 1.0 engine behind Monolith Productions' 1998 PC horror first-person shooter and its 1999 expansion, The Nightmare Levels, alongside the developer's original released game source code.\n\n🔥 FEATURES:\n\n✅ ENGINE RECONSTRUCTION — An ongoing decompilation effort with 89.7% of the measured original compiled code currently matching byte-for-byte.\n\n✅ TWO BUILD OPTIONS — A faithful legacy build preserving the original experience and a modern build introducing enhancements and bug fixes.\n\n✅ ENHANCED GRAPHICS — Direct3D 9 rendering, 4K resolution, native widescreen, adjustable field of view, up to 8x anti-aliasing and 16x anisotropic filtering.\n\n✅ UNLOCKED FRAME RATES — Supports 60, 120, 144, 240 and uncapped FPS without altering gameplay speed or animations.\n\n✅ MODERN CONTROLS — Raw mouse input, WASD movement, XInput controller support and scalable menus and HUD.\n\n✅ RESTORED MULTIPLAYER — Internet multiplayer functionality restored through the 333networks master server, replacing the discontinued GameSpy service.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Restored music playback and modern audio libraries.\n🔹 Numerous original engine and gameplay bug fixes.\n🔹 Support for The Nightmare Levels expansion.\n\n💿 Requires your own European or USA disc images of Blood II: The Chosen and The Nightmare Levels.\n\n💻 Available natively for:\n\n🔹 Windows (32-bit, locally compiled)\n\nLinux and macOS gameplay is possible through Wine-compatible solutions, rather than native ports.\n\n🚧 Currently in active development. Playable builds can be compiled locally using Linux and Docker, but no precompiled public release is available yet.\n\n🛠️ Credits to nolffan, Monolith Productions, shogosrc, OpenMiles, FFmpeg and 333networks.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/nolffan/blood2src",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5634-5bd857a29e71e6bd.webp",
+    "date_added": "2026-12-28",
+    "id": 5634,
+    "page_slug": "blood-ii-the-chosen-decompilation"
   }
 ]
