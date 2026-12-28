@@ -110543,5 +110543,40 @@
     "image": "/Images/Games/manager-5608-d97157f6e7e29ee2.webp",
     "date_added": "2026-12-28",
     "page_slug": "tourist-trophy-pc-port"
+  },
+  {
+    "id": 5611,
+    "title": "Conker's Bad Fur Day Recompilation 3",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/sholdee/conker-decomp",
+    "video_link": "",
+    "platform": "Nintendo 64",
+    "genre1": "platformer",
+    "genre2": "adventure",
+    "series": "Conker",
+    "collection": "conker-s-bad-fur-day",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5611-5b5dd7d55e371a12.webp",
+    "date_added": "2026-12-28",
+    "page_slug": "conker-s-bad-fur-day-recompilation-3"
   }
 ]
