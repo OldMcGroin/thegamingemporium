@@ -110685,5 +110685,25 @@
     "image": "/Images/Games/manager-5613-03971f01d028eb3c.webp",
     "date_added": "2026-12-28",
     "page_slug": "chrono-trigger-recompilation"
+  },
+  {
+    "id": 5616,
+    "title": "Wild Arms for Android ",
+    "category": "android-ports",
+    "link": "https://github.com/basvroegop/holmcross",
+    "video_link": "",
+    "platform": "",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "Wild Arms",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5616-13da426e3c4f8362.webp",
+    "date_added": "2026-12-28",
+    "page_slug": "wild-arms-for-android"
   }
 ]
