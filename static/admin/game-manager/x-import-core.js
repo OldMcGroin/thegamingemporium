@@ -158,7 +158,16 @@ export function suggestKnownGithubSource(entry,records){
 export function findDuplicate(records, entry) {
   const keys = new Set([entry.link, ...(entry.projectLinks||[])].map(projectKey).filter(Boolean));
   const id = postId(entry.source_x_post);
-  return records.find(g => g && (keys.has(projectKey(g.link)) || (id && postId(g.source_x_post)===id))) || null;
+  return records.find(g => {
+    if(!g)return false;
+    const sameProject=keys.has(projectKey(g.link));
+    const samePost=Boolean(id&&postId(g.source_x_post)===id);
+    const sameCategory=!entry.category||!g.category||entry.category===g.category;
+    // The same project/post may be listed once in each appropriate category.
+    // Unknown categories remain conservative; a reused post for a different
+    // project is still blocked even when its category differs.
+    return (sameCategory&&(sameProject||samePost))||(samePost&&!sameProject);
+  }) || null;
 }
 // Prefer the actual project type, not a feature or supported target mentioned later.
 const CATEGORY = [
@@ -332,7 +341,7 @@ function readGameDetails(lines){
   if(start<0)return fields;
   for(const line of lines.slice(start+1)){
     if(!/^🔹\s*|^[-•]\s+/u.test(line))break;
-    const match=line.match(/^(?:🔹\s*|[-•]\s+)(Project type|Category|Original platform|Genre|Secondary genre)\s*:\s*(.*?)\s*$/iu);
+    const match=line.match(/^(?:🔹\s*|[-•]\s+)(Project type|Category|Additional categories|Original platform|Genre|Secondary genre)\s*:\s*(.*?)\s*$/iu);
     if(!match)break;
     const key=match[1].toLowerCase(),value=match[2];
     if(Object.hasOwn(fields,key)&&collectionKey(fields[key])!==collectionKey(value))fields[key]='';
@@ -386,10 +395,10 @@ function formatTitle(original,detail,intro,category,platform,release,projectType
   else if(category==='texture-packs')suffix='Texture Pack';
   else if(category==='english-translation-patches')suffix=platform?' - '+platform:'English Translation Patch';
   else if(category==='decompilations-recompilations'||category==='in-the-works'||category==='console-to-pc-port'||category==='console-ports'){
-    if(/\brecompil(?:ation|ed)\b/i.test(primary)||(!/\bport\b/i.test(primary)&&/\bstatic recompilation\b/i.test(intro)))suffix='Recompilation';
+    if(category==='console-ports'&&consoles.length)suffix=consoles.length===1?consoles[0].label+' Port':'Console Port';
+    else if(/\brecompil(?:ation|ed)\b/i.test(primary)||(!/\bport\b/i.test(primary)&&/\bstatic recompilation\b/i.test(intro)))suffix='Recompilation';
     else if(/\bdecompilation\b/i.test(primary)&&!(/\bport\b/i.test(primary)))suffix='Decompilation';
     else if(category==='in-the-works'&&/\bdecompil(?:ation|ed)\b/i.test(intro)&&!release.length)suffix='Decompilation';
-    else if(category==='console-ports'&&consoles.length===1)suffix=consoles[0].label+' Port';
     else if(systems.has('Windows')||/\bPC port\b/i.test(primary))suffix='PC Port';
     else if(systems.has('Linux'))suffix='Linux Port';
     else if(category==='decompilations-recompilations'||category==='console-to-pc-port'||category==='console-ports')suffix='Port';
@@ -437,11 +446,75 @@ export function parsePost(text, url, catalogueOptions={}) {
     release_platforms.push({id:releaseId(label),label,classification:label==='Browser'?'hosted':'downloadable',verification:'manual',evidence_url:source});
   }
   const category=explicit('category','category',inferCategory(original,fields['project type']||detail,intro,raw,release_platforms));
+  const categoryChoices=catalogueOptions.category??detailDefaults.category;
+  const additionalCategories=[];
+  const targets=new Set(release_platforms.map(r=>r.label));
+  const portProject=/\b(?:port(?:s|ed|ing)?|recompil(?:ation|ed)|decompil(?:ation|ed))\b/i.test([fields['project type'],detail,intro].join(' '));
+  const originalKey=collectionKey(platform);
+  const sameOriginal=label=>collectionKey(label)===originalKey||
+    (label==='PlayStation 1'&&originalKey==='playstation')||(label==='Wii'&&originalKey==='nintendo wii');
+  const consoleTarget=Boolean(platform&&release_platforms.some(r=>consoleLabels.has(r.label)&&!sameOriginal(r.label)));
+  const addCategory=value=>{
+    if(value&&value!==category&&!additionalCategories.includes(value))additionalCategories.push(value);
+  };
+  const noExtras=/^(?:none|not applicable|n\/a)\.?$/i.test(String(fields['additional categories']||'').trim());
+  if(Object.hasOwn(fields,'additional categories')&&!noExtras){
+    const list=fields['additional categories'].split(/[;,]/).map(s=>s.trim()).filter(Boolean);
+    if(!list.length)detailWarnings.push('additional categories');
+    for(const label of list){
+      const matched=resolveDetail(label,'category',categoryChoices);
+      if(!matched){detailWarnings.push('additional categories: '+label);continue;}
+      // Do not automatically tick a contradictory platform classification.
+      // Users can still select any category after checking the project.
+      if((matched==='android-ports'&&(!targets.has('Android')||originalKey==='android'))||
+         (matched==='browser-based'&&!targets.has('Browser'))||
+         (matched==='console-ports'&&!consoleTarget)){
+        if(matched!==category)detailWarnings.push('verify playable release for '+label);
+        continue;
+      }
+      addCategory(matched);
+    }
+  }
+  // Verified native targets merit separate platform listings, not mere
+  // compatibility claims, future plans or the original platform itself.
+  // Non-platform categories must be explicitly classified or hand-selected;
+  // an open-source licence/mod support alone does not make a new category.
+  if(!noExtras){
+    if(portProject&&platform&&originalKey!=='android'&&targets.has('Android'))
+      addCategory(resolveDetail('android-ports','category',categoryChoices));
+    if(platform&&originalKey!=='browser'&&targets.has('Browser'))
+      addCategory(resolveDetail('browser-based','category',categoryChoices));
+    if(platform&&originalKey!=='meta quest'&&targets.has('Meta Quest'))
+      addCategory(resolveDetail('vr-ports','category',categoryChoices));
+    if(portProject&&consoleTarget)addCategory(resolveDetail('console-ports','category',categoryChoices));
+  }
   const genre1=explicit('genre','genre',genres[0]||'');
   const second=explicit('secondary genre','genre',Object.hasOwn(fields,'genre')?'':genres[1]||'');
   const genre2=second===genre1?'':second;
   const title=parts.length>1?formatTitle(original,detail,intro,category,platform,release_platforms,fields['project type']):'';
+  const categoryTitles=Object.fromEntries(categoryChoices.map(o=>typeof o==='string'?o:o.value).filter(Boolean).map(c=>[c,parts.length>1?formatTitle(original,detail,intro,c,platform,release_platforms,fields['project type']):'']));
   const links=extractPostLinks(lines);
-  return {title,originalTitle:parts.length>1?original:'',category,platform,genre1,genre2,detailWarnings,...links,release_platforms,uncertain,
+  return {title,originalTitle:parts.length>1?original:'',category,additionalCategories,categoryTitles,platform,genre1,genre2,detailWarnings,...links,release_platforms,uncertain,
     notes:raw.split(/\n(?:🌐|#)/u)[0].trim().slice(0,12000),source_x_post:source,source_import:'x-text'};
+}
+
+// Prepare independent category records, without changing any existing records.
+// The supplied primary title/collection may have been edited in the dialog;
+// additional titles follow catalogue naming and collection numbering rules.
+export function planCategoryEntries(base,parsed,categories,records,collections){
+  const entries=[],skipped=[],seen=new Set();
+  for(const category of categories){
+    if(!category||seen.has(category))continue;
+    seen.add(category);
+    const primary=category===base.category;
+    const candidate={...base,category,collection:category==='decompilations-recompilations'?
+      (primary?base.collection:matchCollection(parsed.originalTitle,category,collections,records).selected):''};
+    const duplicate=findDuplicate(records,candidate);
+    if(duplicate){skipped.push({category,record:duplicate});continue;}
+    const used=[...records,...entries];
+    candidate.title=primary?uniqueGameTitle(base.title,used,candidate.collection):
+      nextCollectionGameTitle(parsed.categoryTitles?.[category]||base.title,used,candidate.collection);
+    entries.push(candidate);
+  }
+  return {entries,skipped};
 }

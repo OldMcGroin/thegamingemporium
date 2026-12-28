@@ -31,9 +31,11 @@ const xImportVersion=new URL(document.currentScript?.src||location.href).searchP
 import('/admin/game-manager/x-import-ui.js?v='+encodeURIComponent(xImportVersion)).then(({mountXImporter})=>mountXImporter({
  latestPublished,latestCollections,
  localRecords:()=>[...baseline,...games,...(JSON.parse(localStorage.getItem(key)||'{}').games||[])],
- async stage(record,file){
-  const prior=localStorage.getItem(key);let inserted=false;
+ async stageMany(records,file){
+  const prior=localStorage.getItem(key);let inserted=false,written=null;
   try{
+   if(!Array.isArray(records)||!records.length||new Set(records.map(r=>r.id)).size!==records.length||
+      records.some(r=>games.some(g=>Number(g.id)===r.id)))throw Error('Draft identifiers changed. Re-extract the post.');
    const stored=JSON.parse(prior||'{}');
    if((stored.games&&!Array.isArray(stored.games))||(stored.collections&&!Array.isArray(stored.collections)))throw Error('Existing drafts have unexpected structure.');
    // Do not discard other tabs' unsaved/newer drafts. If they differ, reload.
@@ -43,24 +45,27 @@ import('/admin/game-manager/x-import-ui.js?v='+encodeURIComponent(xImportVersion
     throw Error('Stored collection drafts differ from this open Manager. Reload before importing.');
    if(file){
     if(typeof window.tgeSaveBulkImageDraft!=='function')throw Error('Artwork storage unavailable.');
-    record.image=await window.tgeSaveBulkImageDraft(file,record.id,{square:true});
+    for(const record of records)record.image=await window.tgeSaveBulkImageDraft(file,record.id,{square:true});
    }
    if(localStorage.getItem(key)!==prior)throw Error('Drafts changed in another tab. Reload before importing.');
-   // Append only this record to the exact existing draft payload. Preserve all
-   // unrelated drafts, collection changes, and extra storage keys verbatim.
-   games.unshift(record);inserted=true;
-   localStorage.setItem(key,JSON.stringify({...stored,games:[...(stored.games||[]),record],collections:stored.collections||[]}));
+   // Commit all prepared category drafts in one local-storage write. Preserve
+   // unrelated drafts, collection changes and extra storage keys verbatim.
+   games.unshift(...records);inserted=true;
+   const payload=JSON.stringify({...stored,games:[...(stored.games||[]),...records],collections:stored.collections||[]});
+   localStorage.setItem(key,payload);written=payload;
    const saved=JSON.parse(localStorage.getItem(key)||'{}');
-   if(!(saved.games||[]).some(g=>g.id===record.id&&g.link===record.link&&g.source_x_post===record.source_x_post&&g.source_import===record.source_import&&g.image===record.image&&g.collection===record.collection))
-    throw Error('Could not verify local draft.');
+   if(!records.every(record=>(saved.games||[]).some(g=>g.id===record.id&&g.link===record.link&&g.category===record.category&&g.source_x_post===record.source_x_post&&g.source_import===record.source_import&&g.image===record.image&&g.collection===record.collection)))
+    throw Error('Could not verify all local drafts.');
   }catch(e){
-   if(inserted){const index=games.indexOf(record);if(index>=0)games.splice(index,1);
-    try{if(prior===null)localStorage.removeItem(key);else localStorage.setItem(key,prior)}catch{}
+   if(inserted){
+    for(const record of records){const index=games.indexOf(record);if(index>=0)games.splice(index,1);}
+    // Restore only our own exact write; never clobber newer work in another tab.
+    if(written!==null&&localStorage.getItem(key)===written)try{if(prior===null)localStorage.removeItem(key);else localStorage.setItem(key,prior)}catch{}
    }
-   if(record.image)try{await window.tgeClearPendingImage?.(record.image)}catch{}
+   for(const record of records)if(record.image)try{await window.tgeClearPendingImage?.(record.image)}catch{}
    throw e;
   }
-  try{refreshOptions();render();}catch(e){console.warn('X draft saved; Manager refresh failed',e)}
+  try{refreshOptions();render();}catch(e){console.warn('X drafts saved; Manager refresh failed',e)}
  },
  releaseRegistry:()=>tgeReleaseRegistry()
 })).catch(e=>console.warn('X importer unavailable',e));

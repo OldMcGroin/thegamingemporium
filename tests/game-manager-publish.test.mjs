@@ -192,6 +192,23 @@ test('authenticated POST commits nine distinct games, and retrying the same ID n
    assert.equal(body.suggestedTitle,baseTitle+' 5');
   }
   assert.equal(patches,oldPatches+6);
+  // Cross-category imports may reuse both the exact project URL and the
+  // source post. Same-category aliases and unrelated projects still fail.
+  const second=game(1015,{category:'android-ports',link:imported.link,source_import:'x-text',source_x_post:source});
+  assert.equal((await submit(second)).status,200);
+  assert.equal(records.at(-1).category,'android-ports');
+  const sameCategory=await submit(game(1016,{category:'android-ports',link:imported.link+'/releases/latest',source_import:'x-text'}));
+  assert.equal(sameCategory.status,409);assert.equal((await sameCategory.json()).code,'X_IMPORT_DUPLICATE');
+  const unrelatedPost=await submit(game(1017,{category:'mods',link:'https://github.com/example/unrelated',source_import:'x-text',source_x_post:source}));
+  assert.equal(unrelatedPost.status,409);assert.equal((await unrelatedPost.json()).code,'X_IMPORT_DUPLICATE');
+  const third=game(1018,{category:'browser-based',link:imported.link+'/releases/tag/v1',source_import:'x-text',source_x_post:source});
+  assert.equal((await submit(third)).status,200);
+  const textAcross=game(1019,{category:'mods',link:textOnly.link,source_import:'x-text'});
+  assert.equal((await submit(textAcross)).status,200);
+  const normal=await submit(game(1020,{category:'open-source',link:imported.link}));
+  assert.equal(normal.status,409);assert.equal((await normal.json()).code,'DUPLICATE_PROJECT_URL');
+  assert.equal(patches,oldPatches+9);
+
 
 
 

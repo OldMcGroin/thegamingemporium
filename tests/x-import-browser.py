@@ -131,6 +131,50 @@ Developed as a dynamic recompilation of the arcade fighting games.
         page.locator('#tgeXDraft').click()
         page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Already listed')")
         assert len(writes) == int(live)
+        # Multiple selected categories are always prepared together as drafts;
+        # the same repository in another category is not a duplicate.
+        page.locator('#tgeXClose').click()
+        page.get_by_role('button',name='Import from X').click()
+        multi = '''🚁 MULTI CATEGORY TEST — Native port of the decompiled Saturn game.
+Developed as a native PC and Android port of a Sega Saturn action game.
+🎮 GAME DETAILS:
+🔹 Project type: Decompilation and native port
+🔹 Category: Decompilations & Recompilations
+🔹 Additional categories: Android Ports
+🔹 Original platform: Sega Saturn
+🔹 Genre: Action
+💻 Available natively for:
+🔹 Windows
+🔹 Android
+💻 SOURCE CODE:
+🔗 https://github.com/test/multi-category-fixture'''
+        page.locator('#tgeXText').fill(multi)
+        page.locator('#tgeXParse').click()
+        page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Fields extracted')")
+        assert page.locator('#tgeXAdditionalCategories input[value="android-ports"]').is_checked()
+        assert 'Multi Category Test PC Port' in page.locator('#tgeXCategoryPlan').inner_text()
+        assert 'Multi Category Test for Android' in page.locator('#tgeXCategoryPlan').inner_text()
+        assert not page.locator('#tgeXPublish').is_enabled()
+        page.locator('#tgeXDraft').click()
+        page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Saved 2 local drafts')")
+        result = page.evaluate("JSON.parse(localStorage.getItem('tge_manager_stage1_drafts')).games.filter(g=>g.link==='https://github.com/test/multi-category-fixture')")
+        assert {g['category'] for g in result} == {'decompilations-recompilations','android-ports'}
+        assert len({g['id'] for g in result}) == 2
+        assert len(writes) == int(live)
+        page.locator('#tgeXClose').click()
+        page.get_by_role('button',name='Import from X').click()
+        page.locator('#tgeXText').fill(multi)
+        page.locator('#tgeXParse').click()
+        page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Already listed')")
+        assert page.locator('#tgeXCategoryPlan').inner_text().count('Already listed') == 2
+        # A manually picked category is supported, not just Android.
+        page.locator('#tgeXAdditionalCategories input[value="console-to-pc-port"]').check()
+        page.locator('#tgeXDraft').click()
+        page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Saved one local draft')")
+        result = page.evaluate("JSON.parse(localStorage.getItem('tge_manager_stage1_drafts')).games.filter(g=>g.link==='https://github.com/test/multi-category-fixture')")
+        assert {g['category'] for g in result} == {'decompilations-recompilations','android-ports','console-to-pc-port'}
+        assert len({g['id'] for g in result}) == 3
+        assert len(writes) == int(live)
         assert not errors, errors
         print(('Production publishing (mocked)' if live else 'Preview draft')+': passed extraction, duplicate blocking, and save')
         page.close()

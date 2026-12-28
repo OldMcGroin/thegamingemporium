@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {parsePost,postId,canonicalProject,importProjectURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,uniqueGameTitle,matchCollection,nextCollectionGameTitle} from '../static/admin/game-manager/x-import-core.js';
+import vm from 'node:vm';
+import {parsePost,postId,canonicalProject,importProjectURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,uniqueGameTitle,matchCollection,nextCollectionGameTitle,planCategoryEntries} from '../static/admin/game-manager/x-import-core.js';
 const url='https://x.com/TheEmporium83/status/2137235403518136813?s=19';
 const sample=`🏁 FLATOUT — FlatOut SDL v0.2.2 brings the classic destruction racer to modern platforms with uncapped frame rates, enhanced graphics, ultrawide support and restored four-player split-screen multiplayer!
 
@@ -327,4 +328,124 @@ test('explicit metadata is validated against current manager options, including 
  const duplicate=parsePost(post.replace('🔹 Genre: Visual Novel','🔹 Genre: Visual Novel\n🔹 Genre: Beat Em Up'),'',current);
  assert.equal(duplicate.genre1,'');
  assert.ok(duplicate.detailWarnings.includes('genre'));
+});
+
+
+const bulkSlash=`🚁 BULK SLASH — Native port of the decompiled Saturn game.
+Developed by wootbeer, this native port of the 1997 Sega Saturn action game supports Windows, Linux and Android.
+
+🎮 GAME DETAILS:
+
+🔹 Project type: Decompilation and native port
+🔹 Category: Decompilations & Recompilations
+🔹 Additional categories: Android Ports
+🔹 Original platform: Sega Saturn
+🔹 Genre: Action
+
+💻 Available natively for:
+🔹 Windows
+🔹 Linux
+🔹 Android
+
+💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:
+🔗 https://github.com/wootbeer/bulkslashdecomp
+
+📦 FREE DOWNLOAD:
+🔗 https://github.com/wootbeer/bulkslashdecomp/releases
+`;
+test('Bulk Slash prepares two categories with separate titles and same source, and skips existing categories',()=>{
+ const parsed=parsePost(bulkSlash,url);
+ const category='decompilations-recompilations',android='android-ports';
+ assert.equal(parsed.category,category);
+ assert.deepEqual(parsed.additionalCategories,[android]);
+ assert.equal(parsed.title,'Bulk Slash PC Port');
+ assert.equal(parsed.categoryTitles[android],'Bulk Slash for Android');
+ const base={...parsed,collection:'bulk-slash'};
+ const all=[category,...parsed.additionalCategories];
+ const plan=planCategoryEntries(base,parsed,all,[],[{name:'Bulk Slash',slug:'bulk-slash'}]);
+ assert.deepEqual(plan.entries.map(r=>[r.category,r.title,r.collection]),[
+  [category,'Bulk Slash PC Port','bulk-slash'],[android,'Bulk Slash for Android','']
+ ]);
+ assert.ok(plan.entries.every(r=>r.link==='https://github.com/wootbeer/bulkslashdecomp'&&r.source_x_post===parsed.source_x_post));
+ assert.deepEqual(plan.skipped,[]);
+ const existing={...plan.entries[0],id:5};
+ const next=planCategoryEntries(base,parsed,all,[existing],[{name:'Bulk Slash',slug:'bulk-slash'}]);
+ assert.deepEqual(next.entries.map(r=>r.category),[android]);
+ assert.deepEqual(next.skipped,[{category,record:existing}]);
+ const duplicate=planCategoryEntries(base,parsed,[...all,android],plan.entries,[]);
+ assert.equal(duplicate.entries.length,0);assert.equal(duplicate.skipped.length,2);
+});
+test('all manager categories can be additional explicit categories, distinct and validated',()=>{
+ const post=bulkSlash.replace('Additional categories: Android Ports','Additional categories: Mods; Fan Games & Homebrew; Open Source; Texture Packs; ROM Hacks; Utilities; English Translation Patches; Guides; Android Ports; Android Ports; Imaginary');
+ const parsed=parsePost(post);
+ assert.deepEqual(parsed.additionalCategories,['mods','fan-games','open-source','texture-packs','rom-hacks','utility','english-translation-patches','guides','android-ports']);
+ assert.ok(parsed.detailWarnings.includes('additional categories: Imaginary'));
+ const explicit=parsePost(bulkSlash.replace('Additional categories: Android Ports','Additional categories: Preserved Games; Abandonware; Console to PC Port; Console Ports; VR; Browser-Based; In the Works').replace('🔹 Android','🔹 Android\n🔹 Nintendo Switch\n🔹 Browser'));
+ assert.deepEqual(explicit.additionalCategories,['preserved-games','abandonware','console-to-pc-port','console-ports','vr-ports','browser-based','in-the-works','android-ports']);
+});
+test('verified native platform categories are proposed but planned/untested/compatibility release mentions are not',()=>{
+ const old=bulkSlash.replace('🔹 Additional categories: Android Ports\n','');
+ assert.deepEqual(parsePost(old).additionalCategories,['android-ports']);
+ for(const caveat of ['planned','untested','experimental','unsupported','Wine','source-only']){
+  assert.deepEqual(parsePost(old.replace('🔹 Android','🔹 Android ('+caveat+')')).additionalCategories,[]);
+ }
+ const additional=old.replace('🔹 Android','🔹 Android\n🔹 Browser\n🔹 Nintendo Switch');
+ assert.deepEqual(parsePost(additional).additionalCategories,['android-ports','browser-based','console-ports']);
+ assert.equal(parsePost(additional).categoryTitles['console-ports'],'Bulk Slash Nintendo Switch Port');
+ assert.deepEqual(parsePost(bulkSlash.replace('🔹 Android','🔹 Android (planned)')).additionalCategories,[]);
+ assert.ok(parsePost(bulkSlash.replace('🔹 Android','🔹 Android (planned)')).detailWarnings.includes('verify playable release for Android Ports'));
+ assert.deepEqual(parsePost(bulkSlash.replace('Additional categories: Android Ports','Additional categories: None')).additionalCategories,[]);
+ const incidental=old.replace('🔹 Android','').replace('Native port of the decompiled Saturn game','Native port with mod support and open-source code');
+ assert.deepEqual(parsePost(incidental).additionalCategories,[]);
+});
+test('same-category aliases remain blocked; same project in another category is allowed; reused post with unrelated project is blocked',()=>{
+ const parsed=parsePost(bulkSlash,url);
+ const record={id:1,category:'decompilations-recompilations',link:parsed.link+'/releases/latest',source_x_post:parsed.source_x_post};
+ assert.equal(findDuplicate([record],parsed),record);
+ assert.equal(findDuplicate([record],{...parsed,category:'android-ports'}),null);
+ assert.equal(findDuplicate([record],{category:'android-ports',link:'https://github.com/example/distinct',source_x_post:parsed.source_x_post}),record);
+ assert.equal(findDuplicate([{...record,category:''}],{...parsed,category:'android-ports'})?.id,1);
+});
+
+
+async function draftBridge({failImageOn=0,concurrent=false}={}){
+ const records=[{id:1,title:'Existing unrelated draft',link:'https://example.test/old'}];
+ const games=structuredClone(records),initial=JSON.stringify({games:records,collections:[],extra:'preserve'});
+ let storage=initial,stageCalls=0,bridge;
+ const cleared=[];
+ const loader=readFileSync(new URL('../static/admin/game-manager/bulk-import.js',import.meta.url),'utf8')
+  .replace(/import\('\/admin\/game-manager\/x-import-ui\.js\?v='\+encodeURIComponent\(xImportVersion\)\)/,'Promise.resolve({mountXImporter: capture})');
+ const ctx={
+  URL,location:{href:'https://preview.example.test'},document:{currentScript:{src:'https://preview.example.test/bulk-import.js?v=1'}},
+  console,baseline:[],games,collections:[],localStorage:{getItem:()=>storage,setItem:(_,v)=>{storage=v;},removeItem:()=>{storage=null;}},
+  capture:value=>{bridge=value;},refreshOptions(){},render(){},tgeReleaseRegistry:()=>[],
+  window:{async tgeSaveBulkImageDraft(file,id,options){assert.equal(options.square,true);stageCalls++;if(stageCalls===failImageOn)throw Error('Image failed');if(concurrent)storage=JSON.stringify({games:records,collections:[],extra:'other tab'});return '/images/'+id+'.webp';},
+   async tgeClearPendingImage(path){cleared.push(path);}}
+ };
+ vm.runInNewContext(loader,ctx);
+ await Promise.resolve();
+ assert.ok(bridge);
+ return {bridge,games,getStorage:()=>JSON.parse(storage),cleared};
+}
+test('multi-category staging saves all drafts with distinct image paths, preserving other drafts',async()=>{
+ const b=await draftBridge();
+ const records=[{id:2,title:'Example PC Port',category:'decompilations-recompilations',link:'https://example.test/project',collection:'example',source_import:'x-text'},
+  {id:3,title:'Example for Android',category:'android-ports',link:'https://example.test/project',collection:'',source_import:'x-text'}];
+ await b.bridge.stageMany(records,{name:'art.png'});
+ assert.deepEqual(b.getStorage().games.map(r=>r.id),[1,2,3]);
+ assert.equal(b.getStorage().extra,'preserve');
+ assert.deepEqual(records.map(r=>r.image),['/images/2.webp','/images/3.webp']);
+ assert.deepEqual(b.games.map(r=>r.id),[2,3,1]);
+ assert.deepEqual(b.cleared,[]);
+});
+test('multi-category staging rolls back failed artwork and never overwrites another tab',async()=>{
+ for(const scenario of [{failImageOn:2},{concurrent:true}]){
+  const b=await draftBridge(scenario);
+  const records=[{id:2,category:'decompilations-recompilations',link:'https://example.test/project'}, {id:3,category:'android-ports',link:'https://example.test/project'}];
+  await assert.rejects(b.bridge.stageMany(records,{name:'art.png'}));
+  assert.deepEqual(b.getStorage().games.map(r=>r.id),[1]);
+  assert.deepEqual(b.games.map(r=>r.id),[1]);
+  assert.equal(b.getStorage().extra,scenario.concurrent?'other tab':'preserve');
+  assert.ok(b.cleared.includes('/images/2.webp'));
+ }
 });
