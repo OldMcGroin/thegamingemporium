@@ -1695,5 +1695,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/marvel-vs-capcom-2-collection.webp"
+  },
+  {
+    "name": "Gravity Rush",
+    "slug": "gravity-rush",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/gravity-rush-collection.webp"
   }
 ]
