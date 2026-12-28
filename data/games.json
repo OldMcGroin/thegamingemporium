@@ -109849,5 +109849,25 @@
     "image": "/Images/Games/manager-5588-dcbb8abb4a3e4692.webp",
     "date_added": "2026-12-27",
     "page_slug": "yoshi-s-crafted-world-pc-port"
+  },
+  {
+    "id": 5590,
+    "title": "Project S-11 for Android ",
+    "category": "android-ports",
+    "link": "https://github.com/wootbeer/ps11decomp",
+    "video_link": "",
+    "platform": "",
+    "genre1": "shoot-em-up",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5590-652b72fa708cb40a.webp",
+    "date_added": "2026-12-28",
+    "page_slug": "project-s-11-for-android"
   }
 ]
