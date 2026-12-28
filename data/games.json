@@ -110146,5 +110146,33 @@
     "image": "/Images/Games/manager-5598-2f759e20fdb5a52b.webp",
     "date_added": "2026-12-28",
     "page_slug": "headhunter-redemption-pc-port"
+  },
+  {
+    "id": 5599,
+    "title": "The Matrix: Path of Neo Remastered PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/TheRealAfsan/Path-of-Neo-Remastered-Recomp",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "action",
+    "genre2": "",
+    "series": "The Matrix",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5599-626f49f3fc794cbb.webp",
+    "date_added": "2026-12-28",
+    "page_slug": "the-matrix-path-of-neo-remastered-pc-port"
   }
 ]
