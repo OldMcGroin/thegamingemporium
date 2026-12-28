@@ -111414,5 +111414,43 @@
     "date_added": "2026-12-28",
     "id": 5635,
     "page_slug": "lego-racers-2-pc-port"
+  },
+  {
+    "title": "Metal Slug 1–6, X & XX Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "Xbox 360",
+    "genre1": "run-and-gun",
+    "genre2": "",
+    "link": "https://github.com/deaconblue5/GunRun",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "💥 METAL SLUG 1–6, X & XX — GunRun v1.0.1 is out now, bringing the legendary run-and-gun series to modern PCs with true widescreen, 60 FPS, HDR and extensive gameplay improvements!\n\nDeveloped by deaconblue5, this unofficial static recompilation collection brings together nine playable titles and variants from the Neo Geo, Atomiswave and Xbox 360, all running natively through a unified launcher.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux (Steam Deck supported)\n\n🔥 FEATURES:\n\n✅ NINE PLAYABLE GAMES — Metal Slug 1, 2, 2 Turbo, X, 3, 4, 5, 6 and XX in one launcher.\n\n✅ TRUE WIDESCREEN — Expanded 16:9 and 16:10 gameplay areas without stretching the original graphics.\n\n✅ 60 FPS SUPPORT — Optional frame interpolation delivers smoother motion while preserving original gameplay speed.\n\n✅ ENHANCED GRAPHICS — HDR, RetroArch shaders, custom presets and screen borders.\n\n✅ TRAINING TOOLS — Mission selection, boss practice, rewind, fast-forward, hitbox displays and save states across supported titles.\n\n✅ GAMEPLAY IMPROVEMENTS — Reduced arcade slowdown, input latency options, rapid fire, controller rumble and Score Attack leaderboards.\n\n🔥 NEW IN v1.0.1:\n\n🔹 Red and white blood options for Metal Slug 6.\n🔹 Improved Metal Slug 6 ROM compatibility.\n\n🚧 macOS, Android, ARM Linux and online multiplayer with rollback netcode are planned.\n\n⚠️ 60 FPS support remains experimental.\n\n🤖 Developed with the assistance of AI coding tools.\n\n💿 Requires your own original game ROMs and applicable BIOS files. No game files are included.\n\n👏 Credit to deaconblue5, Tommy McLeroy, sp00nznet, PocketLucho, FluffyQuack and the Flycast, ReXGlue and Xenia contributors for their work.\n\n⭐ Support the developer by starring the GitHub repository!\n\n🔗 GitHub:\nhttps://github.com/deaconblue5/GunRun\n\n🔗 Download:\nhttps://github.com/deaconblue5/GunRun/releases/tag/v1.0.1",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5636-d52d75a2896b0519.webp",
+    "date_added": "2026-12-28",
+    "id": 5636,
+    "page_slug": "metal-slug-1-6-x-xx-recompilation"
   }
 ]
