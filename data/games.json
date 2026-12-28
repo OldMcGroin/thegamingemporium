@@ -111544,5 +111544,43 @@
     "date_added": "2026-12-28",
     "id": 5639,
     "page_slug": "phantasy-star-portable-2-infinity-recompilation"
+  },
+  {
+    "title": "Shadow Tower PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "PlayStation",
+    "genre1": "rpg",
+    "genre2": "action",
+    "link": "https://github.com/verdite-project/zeptar",
+    "video_link": "https://youtu.be/KkCWnipTI-c?is=oaizEQQUISaoyNq7",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "⚔️ SHADOW TOWER — Zeptar PC Port v0.1.0 is out now, featuring unlocked frame rates, ultrawide support, modern controls, New Game Plus and extensive modding capabilities!\n\nDeveloped by the Verdite Project team, this unofficial decompilation-based native PC port of FromSoftware's 1998 PlayStation first-person action RPG and dungeon crawler introduces modern enhancements while preserving the original experience.\n\n🔥 FEATURES:\n\n✅ ENHANCED GRAPHICS — Vulkan and OpenGL rendering, ultrawide resolutions, anti-aliasing, ambient occlusion, texture filtering and adjustable draw distances.\n\n✅ UNLOCKED FRAME RATES — High frame rates, smoother animations, adjustable field of view and customisable game speed.\n\n✅ MODERNISED CONTROLS — Keyboard and mouse support, twin-stick controller layouts, quick-item shortcuts and improved enemy tracking.\n\n✅ QUALITY-OF-LIFE IMPROVEMENTS — Seamless transitions between areas, multiple save slots, quick saving and loading, automap and minimap support.\n\n✅ EXPANDED GAMEPLAY — New Game Plus, computer-controlled opponents in Versus mode and additional equipment statistics.\n\n✅ EXTENSIVE MODDING SUPPORT — Create custom areas, creatures, weapons, spells, quests, stories and scripted gameplay mechanics.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Optional original PS1 graphics, CRT filters and film grain.\n🔹 Original, Balanced and Modern gameplay presets.\n🔹 Integrated launcher with simplified updates.\n\n💿 Requires your own North American PlayStation disc image (SLUS-00863) in BIN/CUE or ISO format. Original game assets are not included.\n\n💻 Available natively for:\n\n🔹 Windows (x64)\n🔹 Linux (x86-64)\n\n⚠️ Currently a preview release, with potential bugs and limited hardware testing.\n\n🤖 AI DISCLOSURE — The developers confirm extensive use of generative AI during development.\n\n👏 Credit to Acranon, Fatalis, Voicedrew11, PerdueEgg and the Verdite Project community.\n\n📜 Project code released under the MIT licence.\n\n⭐ Support the developers with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/verdite-project/zeptar\n\n📦 FREE DOWNLOAD v0.1.0:\n\n🔗 https://github.com/verdite-project/zeptar/releases/tag/v0.1.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5640-b5b7d247f0fe5012.webp",
+    "date_added": "2026-12-28",
+    "id": 5640,
+    "page_slug": "shadow-tower-pc-port"
   }
 ]
