@@ -1681,5 +1681,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/chrono-trigger-collection.webp"
+  },
+  {
+    "name": "Luigi's Mansion",
+    "slug": "luigi-s-mansion",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/luigi-s-mansion-collection.webp"
   }
 ]
