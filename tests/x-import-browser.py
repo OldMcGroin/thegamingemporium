@@ -24,11 +24,11 @@ Developed by Torisutan, this native port of the 2004 destruction racing classic 
 🔗 https://thegamingemporium.com"""
 url = 'https://x.com/TheEmporium83/status/2137235403518136813?s=19'
 
-def solid_png(rgb):
-    # Different tiny, original, valid PNG fixtures for the separate upload paths.
+def solid_png(rgb, width=1, height=1):
+    # Different original, valid PNG fixtures with independent aspect ratios.
     def chunk(name, data):
         return struct.pack('!I', len(data)) + name + data + struct.pack('!I', zlib.crc32(name + data) & 0xffffffff)
-    return b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('!2I5B', 1, 1, 8, 2, 0, 0, 0)) + chunk(b'IDAT', zlib.compress(bytes([0, *rgb]))) + chunk(b'IEND', b'')
+    return b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('!2I5B', width, height, 8, 2, 0, 0, 0)) + chunk(b'IDAT', zlib.compress((b'\x00' + bytes(rgb)*width)*height)) + chunk(b'IEND', b'')
 
 
 with sync_playwright() as pw:
@@ -173,7 +173,7 @@ Developed as a native PC and Android port of a Sega Saturn action game.
         # Each page keeps its own file input and edits. Phone-width form must fit
         # inside the modal without horizontal scrolling.
         assert page.locator('#tgeXDialog').evaluate('(el)=>el.scrollWidth <= el.clientWidth + 2')
-        page.locator('#tgeXArtwork').set_input_files({'name':'pc.png','mimeType':'image/png','buffer':solid_png((255,0,0))})
+        page.locator('#tgeXArtwork').set_input_files({'name':'pc.png','mimeType':'image/png','buffer':solid_png((255,0,0),1536,1073)})
         assert page.locator('#tgeXArtName').inner_text() == 'pc.png'
         page.locator('#tgeXNotes').fill('PC notes')
         page.locator('#tgeXNext').click()
@@ -186,7 +186,7 @@ Developed as a native PC and Android port of a Sega Saturn action game.
         assert not page.locator('#tgeXReleaseField_1').is_visible()
         page.locator('#tgeXTitle_1').fill('Multi Category Test Android Edition')
         page.locator('#tgeXNotes_1').fill('Android notes')
-        page.locator('#tgeXArtwork_1').set_input_files({'name':'android.png','mimeType':'image/png','buffer':solid_png((0,0,255))})
+        page.locator('#tgeXArtwork_1').set_input_files({'name':'android.png','mimeType':'image/png','buffer':solid_png((0,0,255),400,700)})
         page.locator('#tgeXPrev').click()
         assert page.locator('#tgeXNotes').input_value() == 'PC notes'
         assert page.locator('#tgeXArtwork').evaluate('(el)=>el.files[0].name') == 'pc.png'
@@ -216,6 +216,14 @@ Developed as a native PC and Android port of a Sega Saturn action game.
         assert by_cat['decompilations-recompilations']['release_platforms']
         image_bytes = [r['imageUpload']['base64'] for r in writes[-2:]] if live else page.evaluate('''async (paths)=>Promise.all(paths.map(async path=>(await window.tgeGetImageUpload(path)).base64))''', [g['image'] for g in result])
         assert all(image_bytes) and len(set(image_bytes)) == 2
+        # Decode the actual staged/published WebP bytes to verify both distinct
+        # originals retain their proportions; neither is forced into a square.
+        dimensions = page.evaluate('''async (encoded)=>Promise.all(encoded.map(async bytes=>{
+          const img=new Image();
+          await new Promise((ok,fail)=>{img.onload=ok;img.onerror=fail;img.src='data:image/webp;base64,'+bytes;});
+          return [img.naturalWidth,img.naturalHeight];
+        }))''', image_bytes)
+        assert sorted(dimensions) == sorted([[1400,978],[400,700]]), dimensions
         assert len(writes) == 3*int(live)
         page.locator('#tgeXClose').click()
         page.get_by_role('button',name='Import from X').click()

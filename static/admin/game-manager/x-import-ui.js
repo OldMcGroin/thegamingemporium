@@ -54,7 +54,7 @@ export function mountXImporter(bridge){
  #tgeXDialog #tgeXNavStatus{text-align:center;overflow-wrap:anywhere;line-height:1.35;font-size:14px}
  #tgeXDialog #tgeXCards{touch-action:pan-y pinch-zoom}
  #tgeXDialog .x-art-preview{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}
- #tgeXDialog .x-art-preview img{width:96px;height:96px;border-radius:8px;object-fit:cover;border:1px solid #415574}
+ #tgeXDialog .x-art-preview img{width:96px;height:96px;border-radius:8px;object-fit:contain;background:#0d1728;border:1px solid #415574}
  #tgeXDialog .x-art-preview span{overflow-wrap:anywhere;flex:1;min-width:100px}
  #tgeXDialog .x-form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
  #tgeXDialog .x-form-actions button,#tgeXClose{min-height:44px}
@@ -194,7 +194,7 @@ export function mountXImporter(bridge){
   <div class="field"><label for="${id('Notes')}">Write-up / notes</label><textarea ${node('Notes')} rows="4" maxlength="12000"></textarea></div>
   <fieldset><legend>Artwork (optional)</legend><div class="field"><label for="${id('Artwork')}">Upload artwork for this entry</label><input ${node('Artwork')} type="file" accept="image/jpeg,image/png,image/webp,image/avif"></div>
   <div ${node('ArtPreview')} class="x-art-preview" hidden><img ${node('ArtImage')} alt="Selected artwork preview"><span ${node('ArtName')}></span><button ${node('ClearArt')} type="button">Remove</button></div>
-  <p class="muted">Selected image is centre-cropped to 600 × 600 WebP; otherwise the usual placeholder is used.</p></fieldset>
+  <p class="muted">Artwork is resized proportionally and converted to WebP, like a normal Manager upload. The original framing is preserved in the saved image. Live cards may crop to fit their frame. Leave empty for the usual placeholder.</p></fieldset>
   <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input ${node('Recent')} type="checkbox" checked> Show in Recent Additions</label>`;
   $('tgeXCards').append(card.el);
   options(field(card,'Category'),'f_category',category);
