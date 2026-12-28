@@ -1,6 +1,8 @@
 """Browser integration against the actual manager, all network requests mocked.
 Run: python3 tests/x-import-browser.py (Chromium + Playwright required)."""
 import os
+import struct
+import zlib
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -22,11 +24,18 @@ Developed by Torisutan, this native port of the 2004 destruction racing classic 
 🔗 https://thegamingemporium.com"""
 url = 'https://x.com/TheEmporium83/status/2137235403518136813?s=19'
 
+def solid_png(rgb):
+    # Different tiny, original, valid PNG fixtures for the separate upload paths.
+    def chunk(name, data):
+        return struct.pack('!I', len(data)) + name + data + struct.pack('!I', zlib.crc32(name + data) & 0xffffffff)
+    return b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('!2I5B', 1, 1, 8, 2, 0, 0, 0)) + chunk(b'IDAT', zlib.compress(bytes([0, *rgb]))) + chunk(b'IEND', b'')
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None, args=['--no-sandbox'])
     for live in (False, True):
         hostname = 'www.thegamingemporium.com' if live else 'preview.example.test'
-        page = browser.new_page(viewport={'width': 380, 'height': 850})
+        page = browser.new_page(viewport={'width': 380, 'height': 850}, has_touch=True, is_mobile=True)
         page.on('dialog', lambda d: d.accept())
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
@@ -152,20 +161,60 @@ Developed as a native PC and Android port of a Sega Saturn action game.
         page.locator('#tgeXParse').click()
         page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Fields extracted')")
         assert page.locator('#tgeXAdditionalCategories input[value="android-ports"]').is_checked()
-        assert 'Multi Category Test PC Port' in page.locator('#tgeXCategoryPlan').inner_text()
-        assert 'Multi Category Test for Android' in page.locator('#tgeXCategoryPlan').inner_text()
+        assert not page.locator('#tgeXCategoryChooser').evaluate('(el)=>el.open')
+        assert page.locator('#tgeXTitle').is_visible()
+        assert page.locator('#tgeXTitle').input_value() == 'Multi Category Test PC Port'
+        assert not page.locator('#tgeXTitle_1').is_visible()
+        assert '1 of 2' in page.locator('#tgeXNavStatus').inner_text()
         assert not page.locator('#tgeXPublish').is_enabled()
+
+        # Each page keeps its own file input and edits. Phone-width form must fit
+        # inside the modal without horizontal scrolling.
+        assert page.locator('#tgeXDialog').evaluate('(el)=>el.scrollWidth <= el.clientWidth + 2')
+        page.locator('#tgeXArtwork').set_input_files({'name':'pc.png','mimeType':'image/png','buffer':solid_png((255,0,0))})
+        assert page.locator('#tgeXArtName').inner_text() == 'pc.png'
+        page.locator('#tgeXNotes').fill('PC notes')
+        page.locator('#tgeXNext').click()
+        assert not page.locator('#tgeXTitle').is_visible()
+        assert page.locator('#tgeXTitle_1').is_visible()
+        assert page.locator('#tgeXTitle_1').input_value() == 'Multi Category Test for Android'
+        assert '2 of 2' in page.locator('#tgeXNavStatus').inner_text()
+        assert page.locator('#tgeXArtwork_1').evaluate('(el)=>el.files.length') == 0
+        page.locator('#tgeXTitle_1').fill('Multi Category Test Android Edition')
+        page.locator('#tgeXNotes_1').fill('Android notes')
+        page.locator('#tgeXArtwork_1').set_input_files({'name':'android.png','mimeType':'image/png','buffer':solid_png((0,0,255))})
+        page.locator('#tgeXPrev').click()
+        assert page.locator('#tgeXNotes').input_value() == 'PC notes'
+        assert page.locator('#tgeXArtwork').evaluate('(el)=>el.files[0].name') == 'pc.png'
+        # Simulate the requested rightward swipe on a non-input part of the header.
+        page.locator('#tgeXNavStatus').evaluate('''(el)=>{
+          const a=new Touch({identifier:1,target:el,clientX:60,clientY:100});
+          const b=new Touch({identifier:1,target:el,clientX:210,clientY:105});
+          el.dispatchEvent(new TouchEvent('touchstart',{bubbles:true,touches:[a]}));
+          el.dispatchEvent(new TouchEvent('touchend',{bubbles:true,changedTouches:[b]}));
+        }''')
+        assert page.locator('#tgeXTitle_1').is_visible()
+        assert page.locator('#tgeXTitle_1').input_value() == 'Multi Category Test Android Edition'
+        assert page.locator('#tgeXArtwork_1').evaluate('(el)=>el.files[0].name') == 'android.png'
         page.locator('#tgeXDraft').click()
         page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Saved 2 local drafts')")
         result = page.evaluate("JSON.parse(localStorage.getItem('tge_manager_stage1_drafts')).games.filter(g=>g.link==='https://github.com/test/multi-category-fixture')")
         assert {g['category'] for g in result} == {'decompilations-recompilations','android-ports'}
         assert len({g['id'] for g in result}) == 2
+        by_cat = {g['category']:g for g in result}
+        assert by_cat['decompilations-recompilations']['notes'] == 'PC notes'
+        assert by_cat['android-ports']['notes'] == 'Android notes'
+        assert by_cat['android-ports']['title'] == 'Multi Category Test Android Edition'
+        assert by_cat['decompilations-recompilations']['image'] != by_cat['android-ports']['image']
+        image_bytes = page.evaluate('''async (paths)=>Promise.all(paths.map(async path=>(await window.tgeGetImageUpload(path)).base64))''', [g['image'] for g in result])
+        assert all(image_bytes) and len(set(image_bytes)) == 2
         assert len(writes) == int(live)
         page.locator('#tgeXClose').click()
         page.get_by_role('button',name='Import from X').click()
         page.locator('#tgeXText').fill(multi)
         page.locator('#tgeXParse').click()
         page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Already listed')")
+        page.locator('#tgeXCategoryChooser summary').click()
         assert page.locator('#tgeXCategoryPlan').inner_text().count('Already listed') == 2
         # A manually picked category is supported, not just Android.
         page.locator('#tgeXAdditionalCategories input[value="console-to-pc-port"]').check()

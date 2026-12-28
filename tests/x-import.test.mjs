@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-import {parsePost,postId,canonicalProject,importProjectURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,uniqueGameTitle,matchCollection,nextCollectionGameTitle,planCategoryEntries} from '../static/admin/game-manager/x-import-core.js';
+import {parsePost,postId,canonicalProject,importProjectURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,uniqueGameTitle,matchCollection,nextCollectionGameTitle,planCategoryEntries,planReviewedEntries} from '../static/admin/game-manager/x-import-core.js';
 const url='https://x.com/TheEmporium83/status/2137235403518136813?s=19';
 const sample=`🏁 FLATOUT — FlatOut SDL v0.2.2 brings the classic destruction racer to modern platforms with uncapped frame rates, enhanced graphics, ultrawide support and restored four-player split-screen multiplayer!
 
@@ -412,26 +412,27 @@ async function draftBridge({failImageOn=0,concurrent=false}={}){
  const records=[{id:1,title:'Existing unrelated draft',link:'https://example.test/old'}];
  const games=structuredClone(records),initial=JSON.stringify({games:records,collections:[],extra:'preserve'});
  let storage=initial,stageCalls=0,bridge;
- const cleared=[];
+ const cleared=[],uploads=[];
  const loader=readFileSync(new URL('../static/admin/game-manager/bulk-import.js',import.meta.url),'utf8')
   .replace(/import\('\/admin\/game-manager\/x-import-ui\.js\?v='\+encodeURIComponent\(xImportVersion\)\)/,'Promise.resolve({mountXImporter: capture})');
  const ctx={
   URL,location:{href:'https://preview.example.test'},document:{currentScript:{src:'https://preview.example.test/bulk-import.js?v=1'}},
   console,baseline:[],games,collections:[],localStorage:{getItem:()=>storage,setItem:(_,v)=>{storage=v;},removeItem:()=>{storage=null;}},
   capture:value=>{bridge=value;},refreshOptions(){},render(){},tgeReleaseRegistry:()=>[],
-  window:{async tgeSaveBulkImageDraft(file,id,options){assert.equal(options.square,true);stageCalls++;if(stageCalls===failImageOn)throw Error('Image failed');if(concurrent)storage=JSON.stringify({games:records,collections:[],extra:'other tab'});return '/images/'+id+'.webp';},
+  window:{async tgeSaveBulkImageDraft(file,id,options){assert.equal(options.square,true);uploads.push({name:file.name,id});stageCalls++;if(stageCalls===failImageOn)throw Error('Image failed');if(concurrent)storage=JSON.stringify({games:records,collections:[],extra:'other tab'});return '/images/'+id+'.webp';},
    async tgeClearPendingImage(path){cleared.push(path);}}
  };
  vm.runInNewContext(loader,ctx);
  await Promise.resolve();
  assert.ok(bridge);
- return {bridge,games,getStorage:()=>JSON.parse(storage),cleared};
+ return {bridge,games,getStorage:()=>JSON.parse(storage),cleared,uploads};
 }
 test('multi-category staging saves all drafts with distinct image paths, preserving other drafts',async()=>{
  const b=await draftBridge();
  const records=[{id:2,title:'Example PC Port',category:'decompilations-recompilations',link:'https://example.test/project',collection:'example',source_import:'x-text'},
   {id:3,title:'Example for Android',category:'android-ports',link:'https://example.test/project',collection:'',source_import:'x-text'}];
- await b.bridge.stageMany(records,{name:'art.png'});
+ await b.bridge.stageMany(records,[{name:'pc.png'},{name:'android.png'}]);
+ assert.deepEqual(b.uploads,[{name:'pc.png',id:2},{name:'android.png',id:3}]);
  assert.deepEqual(b.getStorage().games.map(r=>r.id),[1,2,3]);
  assert.equal(b.getStorage().extra,'preserve');
  assert.deepEqual(records.map(r=>r.image),['/images/2.webp','/images/3.webp']);
@@ -442,10 +443,39 @@ test('multi-category staging rolls back failed artwork and never overwrites anot
  for(const scenario of [{failImageOn:2},{concurrent:true}]){
   const b=await draftBridge(scenario);
   const records=[{id:2,category:'decompilations-recompilations',link:'https://example.test/project'}, {id:3,category:'android-ports',link:'https://example.test/project'}];
-  await assert.rejects(b.bridge.stageMany(records,{name:'art.png'}));
+  await assert.rejects(b.bridge.stageMany(records,[{name:'pc.png'},{name:'android.png'}]));
   assert.deepEqual(b.getStorage().games.map(r=>r.id),[1]);
   assert.deepEqual(b.games.map(r=>r.id),[1]);
   assert.equal(b.getStorage().extra,scenario.concurrent?'other tab':'preserve');
   assert.ok(b.cleared.includes('/images/2.webp'));
  }
+});
+
+
+test('per-category artwork is optional and correctly aligned even when a card has no file',async()=>{
+ const b=await draftBridge();
+ const records=[{id:2,category:'decompilations-recompilations',link:'https://example.test/project',image:''},{id:3,category:'android-ports',link:'https://example.test/project',image:''},{id:4,category:'mods',link:'https://example.test/project',image:''}];
+ await b.bridge.stageMany(records,[null,{name:'android.png'},null]);
+ assert.deepEqual(b.uploads,[{name:'android.png',id:3}]);
+ assert.deepEqual(b.getStorage().games.slice(1).map(r=>r.image),['','/images/3.webp','']);
+ const bad=await draftBridge();
+ await assert.rejects(bad.bridge.stageMany(records.map((r,i)=>({...r,id:i+10,image:''})),[{name:'mismatched.png'}]),/Artwork selection/);
+ assert.equal(bad.uploads.length,0);
+ assert.equal(bad.getStorage().games.length,1);
+});
+
+test('each reviewed category preserves independent title, collection, platform, notes and release selections',()=>{
+ const parsed=parsePost(bulkSlash,url),pc={title:'Bulk Slash PC Port',category:'decompilations-recompilations',collection:'bulk-slash',link:parsed.link,source_x_post:parsed.source_x_post,platform:'Sega Saturn',genre1:'action',notes:'PC notes',release_platforms:[{id:'windows'}]};
+ const android={...pc,title:'Bulk Slash Android Edition',category:'android-ports',collection:'should-clear',notes:'Android notes',release_platforms:[{id:'android'}]};
+ const review=[{record:pc,baseTitle:pc.title,automaticTitle:true},{record:android,baseTitle:'Bulk Slash for Android',automaticTitle:false}];
+ const existing=[{id:9,title:'Bulk Slash PC Port',category:pc.category,collection:'bulk-slash',link:'https://example.test/different'}];
+ const plan=planReviewedEntries(review,existing);
+ assert.deepEqual(plan.entries.map(r=>[r.title,r.collection,r.notes,r.release_platforms[0].id]),[
+  ['Bulk Slash PC Port 2','bulk-slash','PC notes','windows'],['Bulk Slash Android Edition','','Android notes','android']
+ ]);
+ assert.equal(pc.title,'Bulk Slash PC Port');assert.equal(android.collection,'should-clear');
+ const skip=planReviewedEntries(review,[{...pc,id:12}]);
+ assert.equal(skip.entries.length,1);assert.equal(skip.entries[0].category,'android-ports');assert.equal(skip.skipped[0].record.id,12);
+ assert.throws(()=>planReviewedEntries([...review,{...review[0]}],[]),/only once/);
+ assert.throws(()=>planReviewedEntries([review[0],{...review[1],record:{...android,link:'https://example.test/unrelated'}}],[]),/different projects/);
 });
