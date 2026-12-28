@@ -14,6 +14,10 @@
         && after === defaultForMissing[key]) return true;
     return false;
   };
+  // Older drafts may predate the published artwork. A blank image is
+  // not a removal request; only a newly selected file can replace it.
+  const keepArtwork = (original,current) => original?.image && !current?.image
+    ? {...current,image:original.image}:current;
   const changedFields = (a,b) => fields(a,b).filter(k => !eqField(k,a?.[k],b?.[k],a,b));
   const eq = (a,b) => changedFields(a,b).length === 0;
   const fields = (a,b) => [...new Set([...Object.keys(a||{}),...Object.keys(b||{})])].sort();
@@ -277,7 +281,7 @@
     const originalCollections=new Map(baselineCollections.map(c=>[c.slug,c]));
     // Review both live editor state and persisted drafts. A successful local save
     // must not disappear simply because a later UI refresh lost its in-memory copy.
-    const reviewGames=games.slice();
+    const reviewGames=games.map(g=>keepArtwork(originals.get(Number(g.id)),g));
     let savedDrafts=[];
     try {
       const raw=JSON.parse(localStorage.getItem('tge_manager_stage1_drafts')||'{}');
@@ -285,7 +289,8 @@
     } catch(error) {
       report.push({error:'Saved game drafts could not be read: '+error.message});
     }
-    for(const draft of savedDrafts){
+    for(const storedDraft of savedDrafts){
+      const draft=keepArtwork(originals.get(Number(storedDraft?.id)),storedDraft);
       if(!draft || !Number.isSafeInteger(Number(draft.id)) || !draft.title || !draft.link){
         report.push({error:'A saved game draft is invalid and needs attention.'});continue;
       }
