@@ -331,6 +331,74 @@ test('explicit metadata is validated against current manager options, including 
 });
 
 
+test('Valkyrie Profile: Lenneth selects the Android source edition rather than the earlier PlayStation game',()=>{
+ const post=`⚔️ VALKYRIE PROFILE: LENNETH — Recompilation v0.1.1 brings native PC gameplay, 60 FPS, restored PlayStation audio and a new community translation add-on supporting four additional languages!
+
+Developed by jeffboiardee, this unofficial project brings tri-Ace's classic 1999 PlayStation RPG to modern computers through static recompilation of Square Enix's 2018 Android release into C and C++.
+
+🎮 GAME DETAILS:
+
+🔹 Project type: Static Recompilation
+🔹 Category: Decompilations & Recompilations
+🔹 Original platform: Android (2018 release)
+🔹 Genre: RPG
+
+🔥 FEATURES:
+
+✅ NATIVE RECOMPILATION — Runs the original game's recompiled ARM64 code natively without an Android emulator.
+💿 Requires your own Android copy of Valkyrie Profile: Lenneth. Original game assets are not included.
+
+💻 Available natively for:
+
+🔹 Windows (x64)
+🔹 macOS (Apple Silicon, local compilation)
+
+Additional downloadable builds with limited testing:
+
+🔹 Windows (ARM64)
+🔹 Linux (x64 and ARM64)
+
+💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:
+
+🔗 https://github.com/jeffboiardee/Lenneth-Recomp
+
+📦 FREE DOWNLOAD v0.1.1:
+
+🔗 https://github.com/jeffboiardee/Lenneth-Recomp/releases/tag/v0.1.1
+
+🌍 TRANSLATION ADD-ON v1.0.1:
+
+🔗 https://github.com/WookieLordOCG/Lenneth-Recomp-Translations
+
+🔗 https://github.com/WookieLordOCG/Lenneth-Recomp-Translations/releases/tag/v1.0.1
+`;
+ const current={platform:[{value:'Android',label:'Android'},'PlayStation','Windows','iOS','PlayStation 2']};
+ for(const options of [{},current]){
+  for(const annotation of ['Android','Android (2018 release)','Android (2018)','Android (2018 mobile edition).']){
+   const p=parsePost(post.replace('Android (2018 release)',annotation),'',options);
+   assert.equal(p.platform,'Android');
+   assert.equal(p.category,'decompilations-recompilations');
+   assert.equal(p.title,'Valkyrie Profile: Lenneth Recompilation');
+   assert.equal(p.genre1,'rpg');
+   assert.equal(p.link,'https://github.com/jeffboiardee/Lenneth-Recomp');
+   assert.deepEqual(p.detailWarnings,[]);
+   assert.ok(!p.release_platforms.some(r=>r.id==='android'));
+   assert.ok(!p.additionalCategories.includes('android-ports'));
+  }
+  for(const annotation of ['Android (PlayStation release)','Android / PlayStation (2018 release)','Unknown Console (2018 release)','Android (not confirmed)']){
+   const p=parsePost(post.replace('Android (2018 release)',annotation),'',options);
+   assert.equal(p.platform,'');assert.ok(p.detailWarnings.includes('original platform'));
+  }
+ }
+ const unavailable=parsePost(post,'',{platform:['PlayStation','Windows']});
+ assert.equal(unavailable.platform,'');assert.ok(unavailable.detailWarnings.includes('original platform'));
+ assert.equal(parsePost(post.replace('Android (2018 release)','PS2 (2000 release)'),' ',current).platform,'PlayStation 2');
+ assert.equal(parsePost(post.replace('Android (2018 release)','iOS (2018 release)'),' ',current).platform,'iOS');
+ const exact=parsePost(post,'',{platform:['Android (2018 release)','Android']});
+ assert.equal(exact.platform,'Android (2018 release)');
+});
+
+
 const bulkSlash=`🚁 BULK SLASH — Native port of the decompiled Saturn game.
 Developed by wootbeer, this native port of the 1997 Sega Saturn action game supports Windows, Linux and Android.
 
