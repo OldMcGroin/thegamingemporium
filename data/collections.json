@@ -1702,5 +1702,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/gravity-rush-collection.webp"
+  },
+  {
+    "name": "Shadow Tower",
+    "slug": "shadow-tower",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/shadow-tower-collection.webp"
   }
 ]
