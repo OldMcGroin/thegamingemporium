@@ -111314,5 +111314,36 @@
     "date_added": "2026-12-28",
     "id": 5632,
     "page_slug": "mechassault-recompilation"
+  },
+  {
+    "title": "Fairytale Fights Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "Xbox 360",
+    "genre1": "adventure",
+    "genre2": "",
+    "link": "https://github.com/DraftmanCorp/Fairytale-Fights-Recompiled",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🪓 FAIRYTALE FIGHTS — Recompilation v0.2.3 is out now, bringing native PC gameplay, enhanced graphics, higher rendering resolutions and achievement support!\n\nDeveloped by DraftmanCorp, this unofficial static recompilation brings Playlogic Game Factory's 2009 Xbox 360 hack-and-slash platform adventure to modern Windows PCs using ReXGlue SDK 0.15.0.\n\n🔥 FEATURES:\n\n✅ NATIVE RECOMPILATION — Builds a native PC executable from your original Xbox 360 game files without requiring an emulator.\n\n✅ ENHANCED RESOLUTION — Customisable display resolutions with 2x, 3x and 4x native rendering scales.\n\n✅ MODERN GRAPHICS — Direct3D 12 and Vulkan rendering options, FXAA, 2x MSAA and anisotropic filtering.\n\n✅ IMPROVED PERFORMANCE — Selectable 30 or 60 FPS limits, VSync, asynchronous shader compilation and persistent shader caching.\n\n✅ MODERN CONTROLS — Configurable keyboard and controller support, alongside fullscreen and windowed display options.\n\n✅ ACHIEVEMENT SUPPORT — Imports the original game's 49 achievements, with progression tracking through RecompLauncher.\n\n🔥 NEW IN v0.2.3:\n\n🔹 Visual Studio Build Tools and Windows SDK no longer required.\n🔹 Simplified compilation using the bundled MinGW-w64 toolchain.\n🔹 Background shader cache loading reduces startup stuttering.\n\n💿 Requires your own original Xbox 360 copy of Fairytale Fights, supplied as an ISO or extracted game folder. Original game files are not included.\n\n💻 Available natively for:\n\n🔹 Windows 10/11\n\n🚧 The developer reports that the game is fully playable, although compatibility and performance improvements remain ongoing.\n\n🛠️ Credits to DraftmanCorp, ReXGlue, SDL3 and FFmpeg contributors.\n\n📜 Open-source project code under the MIT licence.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/DraftmanCorp/Fairytale-Fights-Recompiled\n\n📦 FREE DOWNLOAD v0.2.3:\n\n🔗 https://github.com/DraftmanCorp/Fairytale-Fights-Recompiled/releases/tag/0.2.3",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5633-8382352678168dd5.webp",
+    "date_added": "2026-12-28",
+    "id": 5633,
+    "page_slug": "fairytale-fights-recompilation"
   }
 ]
