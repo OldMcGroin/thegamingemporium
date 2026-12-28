@@ -85647,7 +85647,7 @@
     "genre1": "fighting",
     "genre2": "",
     "series": "",
-    "collection": "",
+    "collection": "marvel-vs-capcom-2",
     "ai_usage": "",
     "weight": "",
     "hidden": false,
@@ -85676,7 +85676,8 @@
         "verification": "verified",
         "evidence_url": "https://github.com/gibletto/mvc2-naomi-dc/releases/download/0.5/mvc2-windows-0.5.zip"
       }
-    ]
+    ],
+    "page_slug": "marvel-vs-capcom-2-pc-port"
   },
   {
     "id": 4754,
