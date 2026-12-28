@@ -110202,5 +110202,33 @@
     "image": "/Images/Games/manager-5600-7b1722b049b41680.webp",
     "date_added": "2026-12-28",
     "page_slug": "bugs-bunny-lost-in-time-reimplementation"
+  },
+  {
+    "id": 5601,
+    "title": "Golf: Tee It Up! PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/tazzkiller/GTIU_2026",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "sports",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5601-9f67fa7e225e34b5.webp",
+    "date_added": "2026-12-28",
+    "page_slug": "golf-tee-it-up-pc-port"
   }
 ]
