@@ -1688,5 +1688,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/luigi-s-mansion-collection.webp"
+  },
+  {
+    "name": "Marvel vs. Capcom 2",
+    "slug": "marvel-vs-capcom-2",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/marvel-vs-capcom-2-collection.webp"
   }
 ]
