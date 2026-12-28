@@ -33,6 +33,8 @@ try:
                 assert select.locator('option').first.get_attribute('value') == ''
                 assert select.locator('optgroup').evaluate_all('(gs) => gs.map(g => g.label)') == ['Most Used Genres','All Other Genres']
                 assert select.locator('optgroup').first.locator('option').count() == 8
+                assert select.locator('option[value="top-down-shooter"]').count() == 1
+                assert select.locator('option[value="top-down-shooter"]').text_content() == 'Top Down Shooter'
                 assert select.evaluate('(s) => new Set([...s.options].map(o => o.text)).size === s.options.length')
             assert page.locator('#f_genre1').input_value() == legacy['genre1']
             assert page.locator('#f_genre2').input_value() == (legacy.get('genre2') or '')
