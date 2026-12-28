@@ -70104,20 +70104,13 @@
     "platform": "Nintendo DS",
     "genre1": "rpg",
     "genre2": "",
-    "collection": "",
+    "collection": "chrono-trigger",
     "ai_usage": "heavy",
     "weight": "",
     "hidden": false,
     "image": "/Images/Games/manager-4207-2f133ae566a8d6cf.webp",
     "date_added": "2026-10-26",
     "release_platforms": [
-      {
-        "id": "linux",
-        "label": "Linux",
-        "classification": "downloadable",
-        "verification": "verified",
-        "evidence_url": "https://github.com/power-pudu/egg-of-time/releases/download/v1.5.1/EggOfTime-v1.5.1-linux-x64.tar.gz"
-      },
       {
         "id": "macos",
         "label": "macOS",
@@ -70126,13 +70119,23 @@
         "evidence_url": "https://github.com/power-pudu/egg-of-time#readme"
       },
       {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "verified",
+        "evidence_url": "https://github.com/power-pudu/egg-of-time/releases/download/v1.5.1/EggOfTime-v1.5.1-linux-x64.tar.gz"
+      },
+      {
         "id": "windows",
         "label": "Windows",
         "classification": "downloadable",
         "verification": "verified",
         "evidence_url": "https://github.com/power-pudu/egg-of-time/releases/download/v1.5.1/EggOfTime-v1.5.1-windows-x64.zip"
       }
-    ]
+    ],
+    "series": "Chrono Trigger",
+    "show_in_recent": true,
+    "page_slug": "chrono-trigger-ds-pc-port"
   },
   {
     "id": 4208,
