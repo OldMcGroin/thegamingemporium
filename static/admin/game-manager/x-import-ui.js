@@ -1,5 +1,5 @@
 const version=new URL(import.meta.url).searchParams.get('v')||'1';
-const {parsePost,postId,projectKey,importProjectURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,releaseId,uniqueGameTitle,matchCollection,nextCollectionGameTitle,planCategoryEntries}=await import('./x-import-core.js?v='+encodeURIComponent(version));
+const {parsePost,postId,projectKey,importProjectURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,releaseId,matchCollection,nextCollectionGameTitle,planReviewedEntries}=await import('./x-import-core.js?v='+encodeURIComponent(version));
 const $=id=>document.getElementById(id);
 const make=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el};
 const publisher='/admin/game-manager/publish';
@@ -12,8 +12,8 @@ async function requestJSON(url,options={}){
  return result;
 }
 const post=(url,body)=>requestJSON(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-function options(id,sourceId,selected){
- const target=$(id);target.replaceChildren(new Option('— Select —',''));
+function options(target,sourceId,selected){
+ target.replaceChildren(new Option('— Select —',''));
  for(const item of $(sourceId).options){
   if(item.value&&!Array.from(target.options).some(o=>o.value===item.value))target.append(new Option(item.textContent,item.value));
  }
@@ -23,60 +23,112 @@ async function publishAllowed(){
  if(!production())return false;
  try{const p=await requestJSON(publisher);return p.enabled===true&&p.branch==='main'}catch{return false;}
 }
+const categoryNames={'decompilations-recompilations':'Decompilations & Recompilations','android-ports':'Android Ports','vr-ports':'VR Ports','fan-games':'Fan Games & Homebrew','console-to-pc-port':'Console to PC Port'};
+const categoryLabel=value=>{
+ const label=[...$('f_category').options].find(o=>o.value===value)?.textContent;
+ return categoryNames[value]||(label&&label!==value?label:String(value||'').replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase()));
+};
 export function mountXImporter(bridge){
  const bar=document.querySelector('main.wrap .tabs');
  if(!bar||$('tgeXImportOpen'))return;
  const open=make('button','🔗 Import from X');open.id='tgeXImportOpen';open.type='button';open.style.margin='10px 8px 10px 0';bar.insertAdjacentElement('afterend',open);
- const dlg=make('dialog');dlg.style.cssText='width:min(96vw,680px);max-height:90vh;overflow:auto;background:#142239;color:#fff;border:1px solid #415574;border-radius:12px;padding:18px';
- dlg.innerHTML=`<h2>Import from X</h2>
+ const dlg=make('dialog');dlg.id='tgeXDialog';
+ dlg.style.cssText='width:min(calc(100vw - 20px),680px);max-width:680px;box-sizing:border-box;max-height:92vh;max-height:92dvh;overflow-y:auto;overflow-x:hidden;background:#142239;color:#fff;border:1px solid #415574;border-radius:12px;padding:18px';
+ dlg.innerHTML=`<style>
+ #tgeXDialog [hidden]{display:none!important}
+ #tgeXDialog *,#tgeXDialog *:before,#tgeXDialog *:after{box-sizing:border-box}
+ #tgeXDialog .x-review-card{min-width:0}
+ #tgeXDialog .x-review-card .formgrid{gap:12px}
+ #tgeXDialog .x-review-card .field{margin:8px 0}
+ #tgeXDialog .x-review-card input:not([type=checkbox]),#tgeXDialog .x-review-card textarea,#tgeXDialog .x-review-card select{min-width:0;width:100%;font-size:16px}
+ #tgeXDialog .x-review-card fieldset{margin:16px 0;padding:14px;min-width:0}
+ #tgeXDialog .x-release-grid,#tgeXAdditionalCategories{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+ #tgeXDialog .x-release-grid label,#tgeXAdditionalCategories label{display:flex;align-items:flex-start;gap:8px;padding:5px 0;overflow-wrap:anywhere;line-height:1.35}
+ #tgeXDialog input[type=checkbox]{width:auto;flex:none;margin-top:3px}
+ #tgeXDialog summary{cursor:pointer;padding:12px 0;font-weight:600;line-height:1.5}
+ #tgeXDialog #tgeXNav{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;background:#142239;padding:10px 0;border-bottom:1px solid #415574;touch-action:pan-y pinch-zoom}
+ #tgeXDialog #tgeXNav button{min-height:44px;padding:8px 12px}
+ #tgeXDialog #tgeXNavStatus{text-align:center;overflow-wrap:anywhere;line-height:1.35;font-size:14px}
+ #tgeXDialog #tgeXCards{touch-action:pan-y pinch-zoom}
+ #tgeXDialog .x-art-preview{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}
+ #tgeXDialog .x-art-preview img{width:96px;height:96px;border-radius:8px;object-fit:cover;border:1px solid #415574}
+ #tgeXDialog .x-art-preview span{overflow-wrap:anywhere;flex:1;min-width:100px}
+ #tgeXDialog .x-form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+ #tgeXDialog .x-form-actions button,#tgeXClose{min-height:44px}
+ #tgeXDialog .x-category-chooser{border-bottom:1px solid #415574;margin:8px 0 16px}
+ #tgeXDialog .x-card-status{overflow-wrap:anywhere}
+ @media(max-width:600px){
+  #tgeXDialog{padding:14px}
+  #tgeXDialog .x-review-card .formgrid{grid-template-columns:minmax(0,1fr);gap:8px}
+  #tgeXDialog .x-review-card .field{margin:7px 0}
+  #tgeXDialog .x-review-card fieldset{padding:12px}
+  #tgeXDialog .x-release-grid,#tgeXAdditionalCategories{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+  #tgeXDialog #tgeXNav{gap:6px}
+  #tgeXDialog #tgeXNav button{padding:8px}
+  #tgeXDialog .x-form-actions button{flex:1 1 155px}
+ }
+ </style>
+ <h2>Import from X</h2>
+ <details id="tgeXSource" open>
+ <summary>Gaming write-up</summary>
  <p class="muted">Paste your gaming write-up to auto-fill the game details. No X API, subscription or credits are required.</p>
  <div class="field"><label for="tgeXText">Full post text *</label><textarea id="tgeXText" rows="7" style="width:100%;font:inherit" placeholder="Paste your gaming write-up here…"></textarea></div>
  <div class="field"><label for="tgeXUrl">X post URL (optional)</label><input id="tgeXUrl" type="url" placeholder="https://x.com/TheEmporium83/status/…"></div>
  <button type="button" class="primary" id="tgeXParse">Extract fields</button>
+ </details>
  <p id="tgeXStatus" role="status" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere"></p>
  <section id="tgeXFields" hidden>
- <div class="formgrid">
- <div class="field"><label for="tgeXTitle">Game title *</label><input id="tgeXTitle" maxlength="250"></div>
- <div class="field"><label for="tgeXCategory">Primary category *</label><select id="tgeXCategory"></select></div>
- <div id="tgeXCollectionField" style="grid-column:1/-1;display:none">
-  <div class="field"><label for="tgeXCollection">Collection (optional)</label><select id="tgeXCollection"><option value="">No collection</option></select></div>
-  <p id="tgeXCollectionHint" class="muted" role="status"></p>
+ <div id="tgeXNav" hidden>
+  <button id="tgeXPrev" type="button" aria-label="Previous category">‹ Previous</button>
+  <strong id="tgeXNavStatus" aria-live="polite"></strong>
+  <button id="tgeXNext" type="button" aria-label="Next category">Next ›</button>
  </div>
- <div class="field" style="grid-column:1/-1"><label for="tgeXProject">Project URL *</label><input id="tgeXProject" type="url" list="tgeXLinks"><datalist id="tgeXLinks"></datalist><p class="muted" id="tgeXLinkHint"></p></div>
- <div class="field"><label for="tgeXPlatform">Original platform *</label><select id="tgeXPlatform"></select></div>
- <div class="field"><label for="tgeXGenre">Genre *</label><select id="tgeXGenre"></select></div>
- <div class="field"><label for="tgeXGenre2">Second genre</label><select id="tgeXGenre2"></select></div>
- <div class="field"><label for="tgeXVideo">Video link</label><input id="tgeXVideo" type="url"></div>
- </div>
- <fieldset><legend>Categories to prepare</legend>
- <label style="display:flex;align-items:center;gap:8px"><input id="tgeXIncludePrimary" type="checkbox" checked style="width:auto"> Include primary category</label>
- <p class="muted">Suggested additional categories are selected below. Select or remove any category. Existing listings are skipped; multiple selected categories are saved as separate drafts for review.</p>
- <div id="tgeXAdditionalCategories" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px;max-height:210px;overflow:auto"></div>
- <div id="tgeXCategoryPlan" aria-live="polite"></div></fieldset>
- <fieldset><legend>Playable native release platforms</legend><p class="muted">Confirm actual playable releases. Planned, experimental, source-only and compatibility-only builds are not automatically selected.</p><div id="tgeXPlatforms" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:5px;max-height:180px;overflow:auto"></div></fieldset>
- <p id="tgeXCaveat" class="muted"></p>
- <div class="field"><label for="tgeXNotes">Write-up / notes</label><textarea id="tgeXNotes" rows="4" maxlength="12000" style="width:100%;font:inherit"></textarea></div>
- <fieldset><legend>Artwork (optional)</legend><div class="field"><label for="tgeXArtwork">Upload your own image</label><input id="tgeXArtwork" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></div><p class="muted">Selected image is centre-cropped to 600 × 600 WebP; otherwise the usual placeholder is used.</p></fieldset>
- <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input id="tgeXRecent" type="checkbox" checked style="width:auto"> Show in Recent Additions</label>
- <div class="actions"><button id="tgeXDraft" type="button">Import as Draft</button><button id="tgeXPublish" type="button" class="primary" disabled>Import &amp; Publish</button></div>
- </section><button id="tgeXClose" type="button">Close</button>`;
+ <details class="x-category-chooser" id="tgeXCategoryChooser">
+ <summary id="tgeXCategorySummary">Choose categories</summary>
+ <label style="display:flex;align-items:center;gap:8px"><input id="tgeXIncludePrimary" type="checkbox" checked> Include primary category</label>
+ <div id="tgeXAdditionalCategories"></div>
+ <div id="tgeXCategoryPlan" aria-live="polite"></div>
+ </details>
+ <div id="tgeXCards"></div>
+ <div class="x-form-actions"><button id="tgeXDraft" type="button">Import as Draft</button><button id="tgeXPublish" type="button" class="primary" disabled>Import &amp; Publish</button></div>
+ </section><button id="tgeXClose" type="button" style="margin-top:14px">Close</button>`;
  document.body.append(dlg);
- let parsed=null,busy=false,canPublish=false,loadedText='',loadedUrl='',verifiedGames=[],verifiedCollections=[],verifiedRecords=[],titleEdited=false,existingProject=false,additionalSelected=new Set();
+ let parsed=null,busy=false,canPublish=false,loadedText='',loadedUrl='',verifiedGames=[],verifiedCollections=[],verifiedRecords=[],additionalSelected=new Set(),primary=null,active=null,extras=new Map(),sequence=0;
  const status=msg=>$('tgeXStatus').textContent=msg;
+ const field=(card,name)=>card.el.querySelector('[data-x-field="'+name+'"]');
+ const categoryOf=card=>field(card,'Category').value;
+ const allCards=()=>[...(primary?[primary]:[]),...extras.values()];
+ function selectedCards(){
+  if(!primary)return [];
+  return [...($('tgeXIncludePrimary').checked?[primary]:[]),...[...additionalSelected].filter(c=>c!==categoryOf(primary)).map(c=>extras.get(c)).filter(Boolean)];
+ }
+ function updateButtons(){
+  const cards=selectedCards(),index=cards.indexOf(active);
+  $('tgeXPrev').disabled=busy||index<=0;
+  $('tgeXNext').disabled=busy||index<0||index>=cards.length-1;
+  $('tgeXPublish').disabled=busy||!canPublish||cards.length!==1;
+  $('tgeXDraft').disabled=busy||!cards.length;
+  $('tgeXDraft').textContent=cards.length>1?'Import all selected as drafts':'Import as Draft';
+ }
  function setBusy(value){
   busy=value;
-  for(const el of dlg.querySelectorAll('input,select,textarea,button'))el.disabled=value;
-  $('tgeXPublish').disabled=value||!canPublish||selectedCategories().length!==1;
+  for(const el of dlg.querySelectorAll('input,select,textarea,button'))el.disabled=value||el.hasAttribute('data-x-fixed');
+  updateButtons();
+ }
+ function releasePreview(card){
+  if(card.previewURL){URL.revokeObjectURL(card.previewURL);card.previewURL='';}
  }
  function reset(){
-  parsed=null;loadedText='';loadedUrl='';canPublish=false;verifiedGames=[];verifiedCollections=[];verifiedRecords=[];titleEdited=false;existingProject=false;additionalSelected=new Set();$('tgeXIncludePrimary').checked=true;$('tgeXAdditionalCategories').replaceChildren();$('tgeXCategoryPlan').replaceChildren();$('tgeXFields').hidden=true;$('tgeXArtwork').value='';$('tgeXPublish').disabled=true;
+  for(const card of allCards())releasePreview(card);
+  parsed=null;loadedText='';loadedUrl='';canPublish=false;verifiedGames=[];verifiedCollections=[];verifiedRecords=[];additionalSelected=new Set();primary=null;active=null;extras=new Map();sequence=0;
+  $('tgeXIncludePrimary').checked=true;$('tgeXAdditionalCategories').replaceChildren();$('tgeXCategoryPlan').replaceChildren();$('tgeXCards').replaceChildren();$('tgeXFields').hidden=true;$('tgeXCategoryChooser').open=false;$('tgeXSource').open=true;updateButtons();
  }
- function showCollections(){
-  const select=$('tgeXCollection'),hint=$('tgeXCollectionHint'),category=$('tgeXCategory').value;
+ function baseTitle(card){return parsed?.categoryTitles?.[categoryOf(card)]||parsed?.title||'';}
+ function collectionOptions(card){
+  const select=field(card,'Collection'),hint=field(card,'CollectionHint'),category=categoryOf(card);
   const enabled=category==='decompilations-recompilations';
-  $('tgeXCollectionField').style.display=enabled?'':'none';
-  select.replaceChildren(new Option('No collection',''));
-  hint.textContent='';
+  field(card,'CollectionField').style.display=enabled?'':'none';
+  select.replaceChildren(new Option('No collection',''));hint.textContent='';
   if(!enabled)return;
   const choices=[...verifiedCollections].sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true,sensitivity:'base'}));
   for(const c of choices)select.append(new Option(c.name+(c.enabled===false?' (hidden)':''),c.slug));
@@ -89,88 +141,170 @@ export function mountXImporter(bridge){
    hint.textContent='More than one collection matches: '+result.matches.map(slug=>choices.find(c=>c.slug===slug).name).join(', ')+'. Select the correct one.';
   }else hint.textContent='No matching collection found. Select an existing collection if appropriate, or leave this game standalone.';
  }
- const categoryLabel=value=>[...$('tgeXCategory').options].find(o=>o.value===value)?.textContent||value;
- function selectedCategories(){
-  const primary=$('tgeXCategory').value;
-  return [...new Set([...(primary&&$('tgeXIncludePrimary').checked?[primary]:[]),...additionalSelected].filter(Boolean))];
+ function suggestTitle(card){
+  if(card.titleEdited)return;
+  const duplicate=findDuplicate(verifiedRecords,{...parsed,category:categoryOf(card)});
+  field(card,'Title').value=duplicate?baseTitle(card):nextCollectionGameTitle(baseTitle(card),verifiedRecords,field(card,'Collection').value);
  }
- function suggestedPrimary(records){
-  const category=$('tgeXCategory').value;
-  const base=parsed?.categoryTitles?.[category]||parsed?.title||'';
-  if(existingProject||findDuplicate(records,{...parsed,category}))return base;
-  return nextCollectionGameTitle(base,records,$('tgeXCollection').value);
+ function updateArt(card){
+  releasePreview(card);
+  const file=field(card,'Artwork').files[0]||null,box=field(card,'ArtPreview');
+  box.hidden=!file;
+  if(!file){field(card,'ArtImage').removeAttribute('src');field(card,'ArtName').textContent='';return;}
+  card.previewURL=URL.createObjectURL(file);
+  field(card,'ArtImage').src=card.previewURL;field(card,'ArtName').textContent=file.name;
  }
- function suggestTitle(){
-  if(!parsed||titleEdited)return;
-  $('tgeXTitle').value=suggestedPrimary(verifiedRecords);
+ function createCard(category,isPrimary){
+  const suffix=isPrimary?'':'_'+(++sequence),id=name=>'tgeX'+name+suffix;
+  const card={el:make('section'),titleEdited:false,previewURL:'',lastCategory:category};
+  card.el.className='x-review-card';card.el.hidden=true;
+  const node=(name)=>'id="'+id(name)+'" data-x-field="'+name+'"';
+  card.el.innerHTML=`<p ${node('CardStatus')} class="muted x-card-status" hidden></p>
+  <div class="formgrid">
+  <div class="field"><label for="${id('Title')}">Game title *</label><input ${node('Title')} maxlength="250"></div>
+  <div class="field"><label for="${id('Category')}">Category *</label><select ${node('Category')} ${isPrimary?'':'data-x-fixed disabled'}></select></div>
+  <div ${node('CollectionField')} style="grid-column:1/-1;display:none">
+   <div class="field"><label for="${id('Collection')}">Collection (optional)</label><select ${node('Collection')}><option value="">No collection</option></select></div>
+   <p ${node('CollectionHint')} class="muted"></p>
+  </div>
+  <div class="field" style="grid-column:1/-1"><label for="${id('Project')}">Project URL *</label><input ${node('Project')} type="url" list="${id('Links')}"><datalist ${node('Links')}></datalist><p class="muted" ${node('LinkHint')}></p></div>
+  <div class="field"><label for="${id('Platform')}">Original platform *</label><select ${node('Platform')}></select></div>
+  <div class="field"><label for="${id('Genre')}">Genre *</label><select ${node('Genre')}></select></div>
+  <div class="field"><label for="${id('Genre2')}">Second genre</label><select ${node('Genre2')}></select></div>
+  <div class="field"><label for="${id('Video')}">Video link</label><input ${node('Video')} type="url"></div>
+  </div>
+  <fieldset><legend>Playable native release platforms</legend><p class="muted">Confirm actual playable releases. Planned, experimental, source-only and compatibility-only builds are not automatically selected.</p><div ${node('Platforms')} class="x-release-grid"></div></fieldset>
+  <p ${node('Caveat')} class="muted"></p>
+  <div class="field"><label for="${id('Notes')}">Write-up / notes</label><textarea ${node('Notes')} rows="4" maxlength="12000"></textarea></div>
+  <fieldset><legend>Artwork (optional)</legend><div class="field"><label for="${id('Artwork')}">Upload artwork for this entry</label><input ${node('Artwork')} type="file" accept="image/jpeg,image/png,image/webp,image/avif"></div>
+  <div ${node('ArtPreview')} class="x-art-preview" hidden><img ${node('ArtImage')} alt="Selected artwork preview"><span ${node('ArtName')}></span><button ${node('ClearArt')} type="button">Remove</button></div>
+  <p class="muted">Selected image is centre-cropped to 600 × 600 WebP; otherwise the usual placeholder is used.</p></fieldset>
+  <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input ${node('Recent')} type="checkbox" checked> Show in Recent Additions</label>`;
+  $('tgeXCards').append(card.el);
+  options(field(card,'Category'),'f_category',category);
+  options(field(card,'Platform'),'f_platform',parsed.platform);
+  options(field(card,'Genre'),'f_genre1',parsed.genre1);
+  options(field(card,'Genre2'),'f_genre2',parsed.genre2);
+  field(card,'Project').value=parsed.link;field(card,'Video').value=parsed.video_link;field(card,'Notes').value=parsed.notes;
+  field(card,'Links').replaceChildren(...parsed.projectLinks.map(link=>new Option(link,link)));
+  field(card,'LinkHint').textContent=parsed.knownSourceSuggested
+   ?'Suggested the full GitHub source address already stored in the catalogue. The copied URL was shortened. Check whether this is the same project.'
+   :parsed.ambiguousLinks?'Multiple equally suitable links found. Select the intended project URL.':
+    parsed.link?'Selected '+parsed.linkKind+(parsed.truncatedLinks?'; shortened links were ignored.':'.'):
+    'No complete project URL found. Paste the full GitHub, release or official website link.';
+  const selected=new Set(parsed.release_platforms.map(p=>p.id));
+  const names=[...new Set([...bridge.releaseRegistry(),...parsed.release_platforms.map(p=>p.label),...parsed.uncertain])];
+  for(const name of names){
+   const label=make('label'),check=make('input');check.type='checkbox';check.value=name;check.checked=selected.has(releaseId(name));label.append(check,document.createTextNode(' '+name));field(card,'Platforms').append(label);
+  }
+  field(card,'Caveat').textContent=parsed.uncertain.length?'Requires manual verification: '+parsed.uncertain.join(', ')+'. Check only if you have confirmed a playable release.':'Check that the listed release platforms are correct.';
+  collectionOptions(card);suggestTitle(card);
+  field(card,'Title').addEventListener('input',()=>{card.titleEdited=true;refreshPlan();});
+  field(card,'Category').addEventListener('change',()=>{
+   // A selected additional card already owns its own fields/artwork. Do not
+   // overwrite it when changing the primary dropdown.
+   const next=categoryOf(card);
+   if(isPrimary&&additionalSelected.has(next)){
+    field(card,'Category').value=card.lastCategory;
+    status('This category already has its own review card. Use Next or remove it from the category chooser first.');
+    return;
+   }
+   card.lastCategory=next;collectionOptions(card);suggestTitle(card);renderCategoryChoices();renderNavigation();refreshPlan();
+  });
+  field(card,'Collection').addEventListener('change',()=>{
+   const selectedCollection=verifiedCollections.find(c=>c.slug===field(card,'Collection').value);
+   field(card,'CollectionHint').textContent=selectedCollection?'Selected: '+selectedCollection.name+(selectedCollection.enabled===false?' (currently hidden).':'.'):'This game will appear as a standalone entry.';
+   suggestTitle(card);refreshPlan();
+  });
+  for(const name of ['Project','Platform','Genre','Genre2','Video','Notes','Recent','Platforms'])field(card,name).addEventListener('input',refreshPlan);
+  field(card,'Artwork').addEventListener('change',()=>updateArt(card));
+  field(card,'ClearArt').onclick=()=>{field(card,'Artwork').value='';updateArt(card);};
+  return card;
  }
- function renderAdditionalCategories(){
-  const primary=$('tgeXCategory').value,box=$('tgeXAdditionalCategories');
-  additionalSelected.delete(primary);
-  box.replaceChildren();
-  for(const item of $('tgeXCategory').options){
-   if(!item.value||item.value===primary)continue;
-   const label=make('label'),check=make('input');
-   check.type='checkbox';check.value=item.value;check.style.width='auto';check.checked=additionalSelected.has(item.value);
-   check.onchange=()=>{if(check.checked)additionalSelected.add(check.value);else additionalSelected.delete(check.value);refreshPlan();};
-   label.append(check,document.createTextNode(' '+item.textContent));box.append(label);
+ function ensureExtras(){
+  for(const category of additionalSelected)if(category!==categoryOf(primary)&&!extras.has(category))extras.set(category,createCard(category,false));
+ }
+ function renderCategoryChoices(){
+  if(!primary)return;
+  const base=categoryOf(primary),box=$('tgeXAdditionalCategories');additionalSelected.delete(base);box.replaceChildren();
+  for(const item of $('f_category').options){
+   if(!item.value||item.value===base)continue;
+   const label=make('label'),check=make('input');check.type='checkbox';check.value=item.value;check.checked=additionalSelected.has(item.value);
+   check.onchange=()=>{
+    if(check.checked)additionalSelected.add(check.value);else additionalSelected.delete(check.value);
+    ensureExtras();renderNavigation();refreshPlan();
+   };
+   label.append(check,document.createTextNode(' '+categoryLabel(item.value)));box.append(label);
   }
  }
- function planFor(base,records,collections){
-  return planCategoryEntries(base,parsed,selectedCategories(),records,collections);
+ function renderNavigation(scroll=false){
+  const cards=selectedCards();
+  if(!cards.includes(active))active=cards[0]||null;
+  for(const card of allCards())card.el.hidden=card!==active;
+  $('tgeXCategorySummary').textContent='Choose categories ('+cards.length+' selected)';
+  $('tgeXNav').hidden=cards.length<2;
+  $('tgeXNavStatus').textContent=active?(cards.indexOf(active)+1)+' of '+cards.length+' · '+categoryLabel(categoryOf(active)):'';
+  updateButtons();
+  if(scroll){
+   const section=$('tgeXFields'),rect=section.getBoundingClientRect(),outer=dlg.getBoundingClientRect();
+   dlg.scrollTo({top:Math.max(0,dlg.scrollTop+rect.top-outer.top-8),behavior:'auto'});
+  }
+ }
+ function navigate(delta){
+  if(busy)return;
+  const cards=selectedCards(),next=cards[cards.indexOf(active)+delta];
+  if(next){active=next;renderNavigation(true);}
+ }
+ function readCard(card){
+  if(!parsed||$('tgeXUrl').value!==loadedUrl||$('tgeXText').value!==loadedText)throw Error('Extract the current post text first.');
+  const val=name=>field(card,name).value.trim();
+  const title=val('Title'),link=importProjectURL(val('Project')),category=val('Category'),platform=val('Platform'),genre1=val('Genre'),video_link=val('Video');
+  if(!title||title.length>250||!category||!platform||!genre1||!projectKey(link))throw Error('Review all required fields and enter a valid project URL for '+categoryLabel(category)+'.');
+  if(video_link&&!projectKey(video_link))throw Error('Invalid video link for '+categoryLabel(category)+'.');
+  const release_platforms=[...field(card,'Platforms').querySelectorAll('input:checked')].map(c=>({id:releaseId(c.value),label:c.value,classification:c.value==='Browser'?'hosted':'downloadable',verification:'manual',evidence_url:parsed.source_x_post||''}));
+  return {title,category,platform,genre1,genre2:val('Genre2'),link,video_link,release_platforms,notes:val('Notes'),source_x_post:parsed.source_x_post,source_import:'x-text',series:'',collection:category==='decompilations-recompilations'?val('Collection'):'',ai_usage:'',weight:'',hidden:false,show_in_recent:field(card,'Recent').checked,image:'',date_added:''};
+ }
+ function reviewedCards(focusInvalid=false){
+  return selectedCards().map(card=>{
+   try{return {record:readCard(card),baseTitle:baseTitle(card),automaticTitle:!card.titleEdited,card};}
+   catch(e){if(focusInvalid){active=card;renderNavigation(true);}throw e;}
+  });
  }
  function planSignature(plan){
   return JSON.stringify({entries:plan.entries.map(r=>[r.category,r.title,r.collection]),skipped:plan.skipped.map(s=>[s.category,s.record.id])});
  }
  function refreshPlan(){
-  const box=$('tgeXCategoryPlan');box.replaceChildren();
-  if(!parsed)return;
-  $('tgeXPublish').disabled=busy||!canPublish||selectedCategories().length!==1;
-  $('tgeXDraft').textContent=selectedCategories().length>1?'Import selected as drafts':'Import as Draft';
+  const box=$('tgeXCategoryPlan');box.replaceChildren();if(!parsed)return;
+  updateButtons();
+  for(const card of allCards()){field(card,'CardStatus').hidden=true;field(card,'CardStatus').textContent='';}
   try{
-   const plan=planFor(readEntry(),verifiedRecords,verifiedCollections);
+   const reviewed=reviewedCards(),plan=planReviewedEntries(reviewed,verifiedRecords);
    if(plan.entries.length){
     box.append(make('p',plan.entries.length+' new '+(plan.entries.length===1?'entry':'entries')+' to prepare:'));
     const list=make('ul');
     for(const record of plan.entries){
+     const card=reviewed.find(r=>r.record.category===record.category).card;
      const collection=verifiedCollections.find(c=>c.slug===record.collection);
+     if(!card.titleEdited)field(card,'Title').value=record.title;
+     else if(field(card,'Title').value!==record.title){field(card,'CardStatus').hidden=false;field(card,'CardStatus').textContent='Title already in use. This draft will be named '+record.title+'.';}
      list.append(make('li',categoryLabel(record.category)+': '+record.title+(collection?' — Collection: '+collection.name:'')));
     }
     box.append(list);
    }
-   for(const skip of plan.skipped)box.append(make('p','Already listed — skip '+categoryLabel(skip.category)+': '+skip.record.title+' (ID '+skip.record.id+').'));
+   for(const skip of plan.skipped){
+    const card=reviewed.find(r=>r.record.category===skip.category).card;
+    const message='Already listed — skip '+categoryLabel(skip.category)+': '+skip.record.title+' (ID '+skip.record.id+').';
+    field(card,'CardStatus').hidden=false;field(card,'CardStatus').textContent=message;box.append(make('p',message));
+   }
    if(!plan.entries.length&&!plan.skipped.length)box.append(make('p','Select at least one category.'));
-   if(selectedCategories().length>1)box.append(make('p','Multiple categories will be saved as drafts. Use Review & Publish to publish each separately.'));
-  }catch{box.append(make('p','Complete the required fields to preview entries.'));}
+   if(selectedCards().length>1)box.append(make('p','Each category has its own form and optional artwork. Swipe right for the next category, left for the previous one, or use Previous/Next. All selected new entries will be saved as drafts.'));
+  }catch(e){box.append(make('p',e.message||'Complete the required fields to preview entries.'));}
  }
  function show(entry){
   parsed=entry;loadedText=$('tgeXText').value;loadedUrl=$('tgeXUrl').value;
-  $('tgeXTitle').value=entry.title;
   additionalSelected=new Set(entry.additionalCategories||[]);$('tgeXIncludePrimary').checked=true;
-  options('tgeXCategory','f_category',entry.category);
-  showCollections();
-  suggestTitle();
-  options('tgeXPlatform','f_platform',entry.platform);
-  options('tgeXGenre','f_genre1',entry.genre1);
-  options('tgeXGenre2','f_genre2',entry.genre2);
-  $('tgeXProject').value=entry.link;$('tgeXVideo').value=entry.video_link;$('tgeXNotes').value=entry.notes;
-  $('tgeXLinks').replaceChildren(...entry.projectLinks.map(link=>new Option(link,link)));
-  $('tgeXLinkHint').textContent=entry.knownSourceSuggested
-    ?'Suggested the full GitHub source address already stored in the catalogue. The copied URL was shortened. Check whether this is the same project.'
-    :entry.ambiguousLinks
-    ?'Multiple equally suitable links found. Select the intended project URL.'
-    :entry.link
-     ?'Selected '+entry.linkKind+(entry.truncatedLinks?'; shortened links were ignored.':'.')
-     :'No complete project URL found. Paste the full GitHub, release or official website link.';
-  const selected=new Set(entry.release_platforms.map(p=>p.id));
-  const box=$('tgeXPlatforms');box.replaceChildren();
-  const names=[...new Set([...bridge.releaseRegistry(),...entry.release_platforms.map(p=>p.label),...entry.uncertain])];
-  for(const name of names){
-   const label=make('label'),check=make('input');check.type='checkbox';check.style.width='auto';check.value=name;check.checked=selected.has(releaseId(name));label.append(check,document.createTextNode(' '+name));box.append(label);
-  }
-  $('tgeXCaveat').textContent=entry.uncertain.length?'Requires manual verification: '+entry.uncertain.join(', ')+'. Check only if you have confirmed a playable release.':'Check that the listed release platforms are correct.';
-  renderAdditionalCategories();
-  $('tgeXFields').hidden=false;refreshPlan();
+  primary=createCard(entry.category,true);ensureExtras();active=primary;
+  renderCategoryChoices();$('tgeXFields').hidden=false;$('tgeXSource').open=false;renderNavigation();refreshPlan();
  }
  async function load(){
   if(busy)return;
@@ -180,69 +314,51 @@ export function mountXImporter(bridge){
    if(url.trim()&&!postId(url))throw Error('If supplied, use a valid X post link from @TheEmporium83.');
    status('Extracting fields…');
    const choices=id=>[...$(id).options].filter(o=>o.value).map(o=>({value:o.value,label:o.textContent}));
-   const entry=parsePost($('tgeXText').value,url,{
-    category:choices('f_category'),platform:choices('f_platform'),genre:choices('f_genre1')
-   });
+   const entry=parsePost($('tgeXText').value,url,{category:choices('f_category'),platform:choices('f_platform'),genre:choices('f_genre1')});
    const [latest,collections]=await Promise.all([bridge.latestPublished(),bridge.latestCollections()]);
-   verifiedGames=latest;verifiedCollections=collections;
-   verifiedRecords=[...latest,...bridge.localRecords()];
-   const duplicate=findDuplicate(verifiedRecords,entry);
-   const possible=findTruncatedProjectMatches(verifiedRecords,entry);
-   existingProject=Boolean(possible.length);
-   // Only the fresh published catalogue may provide a source suggestion.
+   verifiedGames=latest;verifiedCollections=collections;verifiedRecords=[...latest,...bridge.localRecords()];
+   const duplicate=findDuplicate(verifiedRecords,entry),possible=findTruncatedProjectMatches(verifiedRecords,entry);
    const suggestion=suggestKnownGithubSource(entry,latest);
-   show(suggestion);
-   canPublish=await publishAllowed();
+   show(suggestion);setBusy(true);canPublish=await publishAllowed();
    status(duplicate?'Already listed: '+duplicate.title+' (ID '+duplicate.id+'). That category will be skipped. Other selected categories can still be prepared.':
-      possible.length?'Possible duplicate: a shortened GitHub link matches '+possible.map(g=>g.title+' (ID '+g.id+')').slice(0,5).join(', ')+(suggestion.knownSourceSuggested?'. Its full GitHub source address has been filled in from the catalogue. If this is a different project, paste its distinct complete GitHub URL before saving.':'. Paste the complete GitHub project URL to confirm it is a distinct project before saving.'):
-      'Fields extracted. Review the project link, category, platform, genre, playable releases and artwork before saving.'+
-      (entry.detailWarnings.length?' Unrecognised Game Details fields: '+entry.detailWarnings.join(', ')+'. Select the correct values manually.':'')+
-      (canPublish?'':' Live publishing is unavailable on this hostname or server configuration; drafts are safe.'));
+    possible.length?'Possible duplicate: a shortened GitHub link matches '+possible.map(g=>g.title+' (ID '+g.id+')').slice(0,5).join(', ')+(suggestion.knownSourceSuggested?'. Its full GitHub source address has been filled in from the catalogue. If this is a different project, paste its distinct complete GitHub URL before saving.':'. Paste the complete GitHub project URL to confirm it is a distinct project before saving.'):
+    'Fields extracted. Review each category’s game details and artwork.'+
+    (entry.detailWarnings.length?' Unrecognised Game Details fields: '+entry.detailWarnings.join(', ')+'. Select the correct values manually.':'')+
+    (canPublish?'':' Live publishing is unavailable on this hostname or server configuration; drafts are safe.'));
   }catch(e){status(e.message);}
   finally{setBusy(false);refreshPlan();}
- }
- function readEntry(){
-  if(!parsed||$('tgeXUrl').value!==loadedUrl||$('tgeXText').value!==loadedText)throw Error('Extract the current post text first.');
-  const title=$('tgeXTitle').value.trim(),link=importProjectURL($('tgeXProject').value.trim());
-  const category=$('tgeXCategory').value,platform=$('tgeXPlatform').value,genre1=$('tgeXGenre').value;
-  const video_link=$('tgeXVideo').value.trim();
-  if(!title||title.length>250||!category||!platform||!genre1||!projectKey(link))throw Error('Review all required fields and enter a valid project URL.');
-  if(video_link&&!projectKey(video_link))throw Error('Invalid video link.');
-  const release_platforms=[...$('tgeXPlatforms').querySelectorAll('input:checked')].map(c=>({id:releaseId(c.value),label:c.value,classification:c.value==='Browser'?'hosted':'downloadable',verification:'manual',evidence_url:parsed.source_x_post||''}));
-  return {title,category,platform,genre1,genre2:$('tgeXGenre2').value,link,video_link,release_platforms,notes:$('tgeXNotes').value.trim(),
-   source_x_post:parsed.source_x_post,source_import:'x-text',series:'',collection:category==='decompilations-recompilations'?$('tgeXCollection').value:'',ai_usage:'',weight:'',hidden:false,show_in_recent:$('tgeXRecent').checked,image:'',date_added:''};
  }
  async function save(publish){
   if(busy)return;
   let staged=false,records=[];
   setBusy(true);
   try{
-   const base=readEntry(),categories=selectedCategories();
-   if(!categories.length)throw Error('Select at least one category to prepare.');
-   if(publish&&(categories.length!==1||!(await publishAllowed())))throw Error('Live publishing is disabled for multi-category imports or previews. Import as drafts instead.');
-   const previousPlan=planFor(base,verifiedRecords,verifiedCollections);
+   const reviewed=reviewedCards(true);
+   if(!reviewed.length)throw Error('Select at least one category to prepare.');
+   if(publish&&(reviewed.length!==1||!(await publishAllowed())))throw Error('Live publishing is disabled for multi-category imports or previews. Import as drafts instead.');
+   const previousPlan=planReviewedEntries(reviewed,verifiedRecords);
    status('Checking current catalogue and local drafts…');
-   const file=$('tgeXArtwork').files[0]||null;
    const [latest,freshCollections]=await Promise.all([bridge.latestPublished(),bridge.latestCollections()]);
    const all=[...latest,...bridge.localRecords()];
-   if(base.collection&&categories.includes(base.category)&&!freshCollections.some(c=>c.slug===base.collection))
-    throw Error('The selected collection no longer exists. Extract fields again and review.');
-   // A website alias must not silently bypass a known repository duplicate,
-   // even when a different category is selected. Use the complete source.
+   const freshPlan=planReviewedEntries(reviewed,all);
+   // Apply the original truncated/alternate website guard to every new card.
    const possible=findTruncatedProjectMatches(all,parsed);
-   const sourceDuplicate=parsed.link&&projectKey(parsed.link).startsWith('github.com/')
-     ?findDuplicate(all,{link:parsed.link}):null;
-   if(!projectKey(base.link).startsWith('github.com/')&&(possible.length||sourceDuplicate))
-    throw Error('Possible duplicate of '+(sourceDuplicate?.title||possible[0].title)+'. Paste the full GitHub link; no entry was created.');
-   const nextBase={...base};
-   if(!titleEdited&&!existingProject)nextBase.title=suggestedPrimary(all);
-   const freshPlan=planFor(nextBase,all,freshCollections);
+   const sourceDuplicate=parsed.link&&projectKey(parsed.link).startsWith('github.com/')?findDuplicate(all,{link:parsed.link}):null;
+   for(const record of freshPlan.entries){
+    if(record.collection&&!freshCollections.some(c=>c.slug===record.collection)){
+     active=reviewed.find(r=>r.record.category===record.category).card;
+     verifiedCollections=freshCollections;verifiedGames=latest;verifiedRecords=all;
+     collectionOptions(active);suggestTitle(active);renderNavigation(true);refreshPlan();
+     throw Error('The selected collection no longer exists. Review the updated collection choice and press Import again.');
+    }
+    if(!projectKey(record.link).startsWith('github.com/')&&(possible.length||sourceDuplicate)){
+     active=reviewed.find(r=>r.record.category===record.category).card;renderNavigation(true);
+     throw Error('Possible duplicate of '+(sourceDuplicate?.title||possible[0].title)+'. Paste the full GitHub link; no entry was created.');
+    }
+   }
    verifiedGames=latest;verifiedRecords=all;verifiedCollections=freshCollections;
    if(planSignature(freshPlan)!==planSignature(previousPlan)){
-    if(!titleEdited)$('tgeXTitle').value=nextBase.title;
-    refreshPlan();
-    status('The catalogue or local drafts have changed. Review the updated category plan and press Import again.');
-    return;
+    refreshPlan();status('The catalogue or local drafts have changed. Review the updated category plan and press Import again.');return;
    }
    records=freshPlan.entries;
    if(!records.length){
@@ -253,7 +369,8 @@ export function mountXImporter(bridge){
    if(publish&&!confirm('Publish '+records[0].title+' to the LIVE Gaming Emporium? This creates one new game and triggers deployment.')){status('Publication cancelled.');return;}
    let nextId=Math.max(0,...all.map(g=>Number(g.id)).filter(Number.isSafeInteger));
    for(const record of records)record.id=++nextId;
-   await bridge.stageMany(records,file);staged=true;
+   const files=records.map(record=>field(reviewed.find(r=>r.record.category===record.category).card,'Artwork').files[0]||null);
+   await bridge.stageMany(records,files);staged=true;
    if(!publish){
     const count=records.length===1?'one local draft':records.length+' local drafts';
     const skipped=freshPlan.skipped.length?' Skipped '+freshPlan.skipped.length+' existing '+(freshPlan.skipped.length===1?'listing.':'listings.'):'';
@@ -274,19 +391,32 @@ export function mountXImporter(bridge){
   }catch(e){status((staged?'Draft saved. Publication not confirmed; check Review & Publish before retrying. ':'')+e.message);}
   finally{setBusy(false);}
  }
- open.onclick=()=>{reset();status('');$('tgeXUrl').value='';$('tgeXText').value='';canPublish=false;dlg.showModal();};
+ open.onclick=()=>{reset();status('');$('tgeXUrl').value='';$('tgeXText').value='';dlg.showModal();};
  $('tgeXClose').onclick=()=>dlg.close();
  dlg.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
+ dlg.addEventListener('close',()=>{if(!dlg.open)reset();});
  for(const id of ['tgeXUrl','tgeXText'])$(id).addEventListener('input',()=>{reset();status('');});
- $('tgeXTitle').addEventListener('input',()=>{titleEdited=true;refreshPlan();});
- $('tgeXCategory').addEventListener('change',()=>{if(parsed){showCollections();suggestTitle();renderAdditionalCategories();refreshPlan();}});
- $('tgeXCollection').addEventListener('change',()=>{
-  const selected=verifiedCollections.find(c=>c.slug===$('tgeXCollection').value);
-  $('tgeXCollectionHint').textContent=selected?'Selected: '+selected.name+(selected.enabled===false?' (currently hidden).':'.'):'This game will appear as a standalone entry.';
-  suggestTitle();refreshPlan();
- });
- $('tgeXIncludePrimary').addEventListener('change',refreshPlan);
- for(const id of ['tgeXProject','tgeXPlatform','tgeXGenre','tgeXGenre2','tgeXVideo','tgeXNotes','tgeXRecent'])$(id).addEventListener('input',refreshPlan);
+ $('tgeXIncludePrimary').addEventListener('change',()=>{renderNavigation();refreshPlan();});
+ $('tgeXPrev').onclick=()=>navigate(-1);$('tgeXNext').onclick=()=>navigate(1);
+ // Keep standard vertical scrolling and input interactions intact. A clear
+ // horizontal touch gesture on the card or header switches to its neighbour.
+ let touch=null;
+ const start=e=>{
+  touch=null;
+  if(busy||selectedCards().length<2||e.touches.length!==1||e.target.closest('input,textarea,select,button,a,[contenteditable]'))return;
+  touch={x:e.touches[0].clientX,y:e.touches[0].clientY};
+ };
+ const end=e=>{
+  if(!touch)return;
+  const start=touch;touch=null;
+  if(!e.changedTouches.length)return;
+  const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;
+  if(Math.abs(dx)>=65&&Math.abs(dx)>Math.abs(dy)*1.5)navigate(dx>0?1:-1);
+ };
+ for(const el of [$('tgeXCards'),$('tgeXNav')]){
+  el.addEventListener('touchstart',start,{passive:true});el.addEventListener('touchend',end,{passive:true});
+  el.addEventListener('touchcancel',()=>{touch=null;},{passive:true});
+ }
  $('tgeXParse').onclick=()=>load();
  $('tgeXDraft').onclick=()=>save(false);$('tgeXPublish').onclick=()=>save(true);
 }

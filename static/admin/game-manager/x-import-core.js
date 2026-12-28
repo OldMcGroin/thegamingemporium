@@ -518,3 +518,24 @@ export function planCategoryEntries(base,parsed,categories,records,collections){
   }
   return {entries,skipped};
 }
+
+// A reviewed category page has its own field values and auto-title setting.
+// Recalculate against the freshest catalogue, without sharing edits between
+// cards or attaching an artwork File to a persisted record.
+export function planReviewedEntries(reviewed,records){
+  const entries=[],skipped=[],seen=new Set();
+  for(const {record,baseTitle,automaticTitle} of reviewed){
+    const category=record.category;
+    if(!category||seen.has(category))throw Error('Choose each category only once.');
+    seen.add(category);
+    const candidate={...record,collection:category==='decompilations-recompilations'?record.collection:''};
+    const duplicate=findDuplicate(records,candidate);
+    if(duplicate){skipped.push({category,record:duplicate});continue;}
+    if(findDuplicate(entries,candidate))throw Error('These category entries refer to different projects using the same X post.');
+    const used=[...records,...entries];
+    candidate.title=automaticTitle?nextCollectionGameTitle(baseTitle||record.title,used,candidate.collection):
+      uniqueGameTitle(record.title,used,candidate.collection);
+    entries.push(candidate);
+  }
+  return {entries,skipped};
+}

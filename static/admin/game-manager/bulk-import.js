@@ -31,7 +31,7 @@ const xImportVersion=new URL(document.currentScript?.src||location.href).searchP
 import('/admin/game-manager/x-import-ui.js?v='+encodeURIComponent(xImportVersion)).then(({mountXImporter})=>mountXImporter({
  latestPublished,latestCollections,
  localRecords:()=>[...baseline,...games,...(JSON.parse(localStorage.getItem(key)||'{}').games||[])],
- async stageMany(records,file){
+ async stageMany(records,artwork){
   const prior=localStorage.getItem(key);let inserted=false,written=null;
   try{
    if(!Array.isArray(records)||!records.length||new Set(records.map(r=>r.id)).size!==records.length||
@@ -43,9 +43,15 @@ import('/admin/game-manager/x-import-ui.js?v='+encodeURIComponent(xImportVersion
     throw Error('Stored drafts differ from this open Manager. Reload before importing.');
    if((stored.collections||[]).some(d=>!collections.some(c=>c.slug===d.slug&&Object.keys(d).every(k=>JSON.stringify(c[k])===JSON.stringify(d[k])))))
     throw Error('Stored collection drafts differ from this open Manager. Reload before importing.');
-   if(file){
+   // The reviewed cards supply artwork in the same order as the records.
+   // Preserve the old single-file calling convention for compatibility.
+   const files=Array.isArray(artwork)?artwork:records.map(()=>artwork||null);
+   if(files.length!==records.length)throw Error('Artwork selection no longer matches the category drafts.');
+   for(const [index,record] of records.entries()){
+    const file=files[index];
+    if(!file)continue;
     if(typeof window.tgeSaveBulkImageDraft!=='function')throw Error('Artwork storage unavailable.');
-    for(const record of records)record.image=await window.tgeSaveBulkImageDraft(file,record.id,{square:true});
+    record.image=await window.tgeSaveBulkImageDraft(file,record.id,{square:true});
    }
    if(localStorage.getItem(key)!==prior)throw Error('Drafts changed in another tab. Reload before importing.');
    // Commit all prepared category drafts in one local-storage write. Preserve
