@@ -253,3 +253,78 @@ test('prefer a unique known catalogue GitHub source over the official-site fallb
  const multiplePrefixes={...p,truncatedGithubPrefixes:[...p.truncatedGithubPrefixes,'github.com/another/project']};
  assert.equal(suggestKnownGithubSource(multiplePrefixes,[record]).link,p.link);
 });
+
+const rbo=`⚔️ RAGNAROK BATTLE OFFLINE — RBO-Rebuilt is a native 64-bit recompilation featuring 4K resolution support, modern graphics APIs, experimental widescreen and online co-op!
+
+Developed by D4rkFl4sh, this unofficial project modernises French-Bread's 2004 PC beat 'em up through static recompilation and a new runtime written in Rust.
+
+🔥 FEATURES:
+✅ IMPROVED PERFORMANCE — Independent 120 Hz gameplay simulation.
+
+💻 Available natively for:
+🔹 Windows x64.
+
+Linux and ARM64 support are planned for the future.
+
+🤖 AI DISCLOSURE — Developed with assistance from OpenAI Codex.
+
+📦 FREE DOWNLOAD:
+🔗 https://github.com/D4rkFl4sh/RBO-Rebuilt/releases
+
+💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:
+🔗 https://github.com/D4rkFl4sh/RBO-Rebuilt
+
+🌐 Discover more PC ports, recompilations and fan projects:
+🔗 https://thegamingemporium.com`;
+
+test('Ragnarok original write-up detects beat em up spellings and excludes planned Linux',()=>{
+ for(const spelling of ["beat 'em up","beat ’em up","beat-em-up","beat em up","beat-'em-up","beat 'em ups"]){
+  const p=parsePost(rbo.replace("beat 'em up",spelling));
+  assert.equal(p.title,'Ragnarok Battle Offline Recompilation');
+  assert.equal(p.genre1,'beat-em-up',spelling);
+  assert.equal(p.platform,'Windows');
+  assert.equal(p.category,'decompilations-recompilations');
+  assert.equal(p.link,'https://github.com/D4rkFl4sh/RBO-Rebuilt');
+  assert.deepEqual(p.release_platforms.map(r=>r.id),['windows']);
+ }
+ for(const spelling of ["shoot 'em up","shoot ’em up","shoot-em-up","shoot em ups"])
+  assert.equal(parsePost(rbo.replace("beat 'em up",spelling)).genre1,'shoot-em-up');
+});
+
+test('explicit Game Details fields override incidental prose; secondary genre is optional',()=>{
+ const details=`🎮 GAME DETAILS:
+
+🔹 Project type: Static recompilation.
+🔹 Category: Decompilations & Recompilations.
+🔹 Original platform: Windows.
+🔹 Genre: Beat 'em Up.
+
+`;
+ const p=parsePost(rbo.replace('🔥 FEATURES:',details+'🔥 FEATURES:').replace("2004 PC beat 'em up","2004 arcade action racing game"));
+ assert.equal(p.genre1,'beat-em-up'); assert.equal(p.genre2,'');
+ assert.equal(p.platform,'Windows'); assert.equal(p.category,'decompilations-recompilations');
+ assert.equal(p.title,'Ragnarok Battle Offline Recompilation');
+ assert.equal(p.link,'https://github.com/D4rkFl4sh/RBO-Rebuilt');
+ assert.deepEqual(p.detailWarnings,[]);
+ const q=parsePost(rbo.replace('🔥 FEATURES:',details+'🔹 Secondary genre: RPG.\n\n🔥 FEATURES:'));
+ assert.equal(q.genre2,'rpg');
+});
+
+test('explicit metadata is validated against current manager options, including uncommon genres and platforms',()=>{
+ const current={
+  category:[{label:'Fan Games & Homebrew',value:'fan-games'},'abandonware'],
+  genre:[{label:'Visual Novel',value:'visual-novel'},{label:'Beat Em Up',value:'beat-em-up'}],
+  platform:['Amiga','Windows']
+ };
+ const post='🎮 EXAMPLE — A game\nDeveloped as a Windows action game.\n🎮 GAME DETAILS:\n🔹 Category: Fan Games & Homebrew\n🔹 Original platform: Amiga\n🔹 Genre: Visual Novel\n🔹 Secondary genre: None\n🔥 FEATURES:\n✅ Genre: Racing';
+ const p=parsePost(post,'',current);
+ assert.equal(p.category,'fan-games');assert.equal(p.platform,'Amiga');
+ assert.equal(p.genre1,'visual-novel');assert.equal(p.genre2,'');
+ assert.deepEqual(p.detailWarnings,[]);
+ const bad=parsePost(post.replace('Visual Novel','Imaginary Genre').replace('Amiga','Unknown Console').replace('Fan Games & Homebrew','Unknown category'),'',current);
+ assert.equal(bad.genre1,'');assert.equal(bad.platform,'');assert.equal(bad.category,'');
+ assert.deepEqual(bad.detailWarnings,['original platform','category','genre']);
+ const duplicate=parsePost(post.replace('🔹 Genre: Visual Novel','🔹 Genre: Visual Novel\n🔹 Genre: Beat Em Up'),'',current);
+ assert.equal(duplicate.genre1,'');
+ assert.ok(duplicate.detailWarnings.includes('genre'));
+});

@@ -122,7 +122,10 @@ export function mountXImporter(bridge){
    const url=$('tgeXUrl').value;
    if(url.trim()&&!postId(url))throw Error('If supplied, use a valid X post link from @TheEmporium83.');
    status('Extracting fields…');
-   const entry=parsePost($('tgeXText').value,url);
+   const choices=id=>[...$(id).options].filter(o=>o.value).map(o=>({value:o.value,label:o.textContent}));
+   const entry=parsePost($('tgeXText').value,url,{
+    category:choices('f_category'),platform:choices('f_platform'),genre:choices('f_genre1')
+   });
    const [latest,collections]=await Promise.all([bridge.latestPublished(),bridge.latestCollections()]);
    verifiedGames=latest;verifiedCollections=collections;
    verifiedRecords=[...latest,...bridge.localRecords()];
@@ -136,6 +139,7 @@ export function mountXImporter(bridge){
    status(duplicate?'Already listed: '+duplicate.title+' (ID '+duplicate.id+'). This importer will not overwrite it.':
       possible.length?'Possible duplicate: a shortened GitHub link matches '+possible.map(g=>g.title+' (ID '+g.id+')').slice(0,5).join(', ')+(suggestion.knownSourceSuggested?'. Its full GitHub source address has been filled in from the catalogue. If this is a different project, paste its distinct complete GitHub URL before saving.':'. Paste the complete GitHub project URL to confirm it is a distinct project before saving.'):
       'Fields extracted. Review the project link, category, platform, genre, playable releases and artwork before saving.'+
+      (entry.detailWarnings.length?' Unrecognised Game Details fields: '+entry.detailWarnings.join(', ')+'. Select the correct values manually.':'')+
       (canPublish?'':' Live publishing is unavailable on this hostname or server configuration; drafts are safe.'));
   }catch(e){status(e.message);}
   finally{setBusy(false);}

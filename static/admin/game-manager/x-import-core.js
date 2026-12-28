@@ -302,11 +302,54 @@ const ORIGINAL = [
 const GENRES=[
  ['first-person-shooter',/\b(?:first.person shooter|FPS)\b/i],['third-person-shooter',/\bthird.person shooter\b/i],
  ['racing',/\b(?:racing|racer)\b/i],['survival-horror',/\bsurvival horror\b/i],['metroidvania',/\bmetroidvania\b/i],
- ['beat-em-up',/\bbeat.em.up\b/i],['shoot-em-up',/\bshoot.em.up\b/i],['platformer',/\bplatform(?:er|ing)\b/i],
+ ['beat-em-up',/\bbeat[\s'’‘ʼ-]*em[\s-]+ups?\b/i],['shoot-em-up',/\bshoot[\s'’‘ʼ-]*em[\s-]+ups?\b/i],['platformer',/\bplatform(?:er|ing)\b/i],
  ['rpg',/\b(?:RPG|role.playing)\b/i],['fighting',/\bfighting games?\b/i],['sports',/\bsports\b/i],
  ['real-time-strategy',/\b(?:real.time strategy|RTS)\b/i],['strategy',/\bstrategy\b/i],['puzzle',/\bpuzzle\b/i],
  ['sandbox',/\bsandbox\b/i],['rhythm-based',/\brhythm\b/i],['adventure',/\badventure\b/i],['action',/\baction\b/i]
 ];
+// The optional write-up section uses explicit labels, not incidental words in
+// feature descriptions. Validate against the Manager's current select options.
+const detailAliases={
+  category:{'decompilations and recompilations':'decompilations recompilations',
+    'fan games and homebrew':'fan games','vr':'vr ports','utilities':'utility',
+    'console to pc ports':'console to pc port'},
+  platform:{'pc':'windows','playstation 1':'playstation','ps1':'playstation',
+    'psx':'playstation','ps2':'playstation 2','ps3':'playstation 3',
+    'ps4':'playstation 4','ps5':'playstation 5','n64':'nintendo 64',
+    'game boy colour':'game boy color'},
+  genre:{'role playing game':'rpg','role playing':'rpg','beatemup':'beat em up',
+    'beat em ups':'beat em up','shoot em ups':'shoot em up','fps':'first person shooter',
+    'sport':'sports','tower defense':'tower defence'}
+};
+const detailDefaults={
+  category:[...CATEGORY.map(([value])=>value),'in-the-works','abandonware'],
+  platform:ORIGINAL.map(([value])=>value),
+  genre:GENRES.map(([value])=>value)
+};
+function readGameDetails(lines){
+  const start=lines.findIndex(line=>/^(?:🎮\s*)?GAME DETAILS\s*:\s*$/iu.test(line));
+  const fields={};
+  if(start<0)return fields;
+  for(const line of lines.slice(start+1)){
+    if(!/^🔹\s*|^[-•]\s+/u.test(line))break;
+    const match=line.match(/^(?:🔹\s*|[-•]\s+)(Project type|Category|Original platform|Genre|Secondary genre)\s*:\s*(.*?)\s*$/iu);
+    if(!match)break;
+    const key=match[1].toLowerCase(),value=match[2];
+    if(Object.hasOwn(fields,key)&&collectionKey(fields[key])!==collectionKey(value))fields[key]='';
+    else fields[key]=value;
+  }
+  return fields;
+}
+function resolveDetail(raw,kind,available){
+  const key=collectionKey(raw);
+  if(!key)return '';
+  const choices=(available??detailDefaults[kind]).map(value=>typeof value==='string'?{value,label:value}:value);
+  const exact=choices.find(o=>collectionKey(o.value)===key||collectionKey(o.label)===key);
+  if(exact)return exact.value;
+  const alias=detailAliases[kind][key];
+  if(alias)return choices.find(o=>collectionKey(o.value)===alias||collectionKey(o.label)===alias)?.value||'';
+  return '';
+}
 export const RELEASE = [
  ['Windows',/\bWindows\b/i],['Linux',/\bLinux\b/i],['macOS',/\b(?:macOS|Mac OS)\b/i],['Android',/\bAndroid\b/i],
  ['iOS',/\biOS\b/i],['Nintendo Switch 2',/\b(?:Nintendo )?Switch 2\b/i],['Nintendo Switch',/\b(?:Nintendo )?Switch(?! 2)\b/i],
@@ -329,10 +372,10 @@ function recoverTitle(original,context){
   const matches=context.match(new RegExp('(?<![\\p{L}\\p{N}])'+escaped+'(?![\\p{L}\\p{N}])','giu'))||[];
   return matches.find(t=>t!==t.toUpperCase()&&t!==t.toLowerCase()&&/^[\p{Lu}\d]/u.test(t))||titleCase(original);
 }
-function formatTitle(original,detail,intro,category,platform,release){
+function formatTitle(original,detail,intro,category,platform,release,projectType){
   if(!original)return '';
   const title=recoverTitle(original,detail+' '+intro);
-  const primary=detail.split(/\b(?:v?\d+\.\d+|brings|adds|introduces|delivers|released)\b/i)[0];
+  const primary=projectType||detail.split(/\b(?:v?\d+\.\d+|brings|adds|introduces|delivers|released)\b/i)[0];
   const systems=new Set(release.map(p=>p.label));
   const consoles=release.filter(p=>consoleLabels.has(p.label));
   let suffix='';
@@ -354,7 +397,7 @@ function formatTitle(original,detail,intro,category,platform,release){
   if(!suffix||normalizedTitle(title).endsWith(normalizedTitle(suffix)))return title;
   return title+(suffix.startsWith(' - ')?suffix:' '+suffix);
 }
-export function parsePost(text, url) {
+export function parsePost(text, url, catalogueOptions={}) {
   const id = postId(url);
   if (String(url||'').trim() && !id) throw Error('If supplied, use a post link from @TheEmporium83.');
   const source=id?sourceURL(id):'';
@@ -368,7 +411,14 @@ export function parsePost(text, url) {
   // Only derive original system from the introduction or explicit original copy requirement.
   const requirement=lines.find(x=>/^(?:💿|Requires)/u.test(x))||'';
   const systemContext=intro+' '+requirement;
-  const platform=ORIGINAL.find(([,r])=>r.test(systemContext))?.[0]||'';
+  const fields=readGameDetails(lines),detailWarnings=[];
+  const explicit=(field,kind,fallback)=>{
+    if(!Object.hasOwn(fields,field))return fallback;
+    const matched=resolveDetail(fields[field],kind,catalogueOptions[kind]);
+    if(!matched&&!(field==='secondary genre'&&/^(?:none|not applicable|n\/a)$/i.test(fields[field].trim())))detailWarnings.push(field);
+    return matched;
+  };
+  const platform=explicit('original platform','platform',ORIGINAL.find(([,r])=>r.test(systemContext))?.[0]||'');
   // Frame-rate claims such as 120 FPS are not first-person shooter genres.
   const genreContext=(intro+' '+detail).replace(/\b\d+(?:[.,]\d+)?\s*FPS\b/gi,'');
   const genres=GENRES.filter(([,r])=>r.test(genreContext)).map(([g])=>g);
@@ -386,9 +436,12 @@ export function parsePost(text, url) {
     if(/\b(?:experimental|untested|unverified)\b/i.test(row)) {uncertain.push(label);continue;}
     release_platforms.push({id:releaseId(label),label,classification:label==='Browser'?'hosted':'downloadable',verification:'manual',evidence_url:source});
   }
-  const category=inferCategory(original,detail,intro,raw,release_platforms);
-  const title=parts.length>1?formatTitle(original,detail,intro,category,platform,release_platforms):'';
+  const category=explicit('category','category',inferCategory(original,fields['project type']||detail,intro,raw,release_platforms));
+  const genre1=explicit('genre','genre',genres[0]||'');
+  const second=explicit('secondary genre','genre',Object.hasOwn(fields,'genre')?'':genres[1]||'');
+  const genre2=second===genre1?'':second;
+  const title=parts.length>1?formatTitle(original,detail,intro,category,platform,release_platforms,fields['project type']):'';
   const links=extractPostLinks(lines);
-  return {title,originalTitle:parts.length>1?original:'',category,platform,genre1:genres[0]||'',genre2:genres[1]||'',...links,release_platforms,uncertain,
+  return {title,originalTitle:parts.length>1?original:'',category,platform,genre1,genre2,detailWarnings,...links,release_platforms,uncertain,
     notes:raw.split(/\n(?:🌐|#)/u)[0].trim().slice(0,12000),source_x_post:source,source_import:'x-text'};
 }

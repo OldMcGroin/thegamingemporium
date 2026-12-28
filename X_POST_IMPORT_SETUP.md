@@ -11,6 +11,21 @@ The text importer uses the Manager's existing draft storage and authenticated pu
 
 Metadata extraction is deterministic, tailored to the user's gaming write-up format, and is not an independent analysis of linked project files. Required fields must be reviewed. Planned, source-only, compatibility-only and explicitly experimental releases are not automatically selected. No automatic edits to existing records; duplicate project URLs (including GitHub release/root aliases) and already-imported X status IDs, when provided, are blocked. Existing normal Manager publishing and its explicit duplicate override remain unchanged. Collection assignments from the importer are validated against the latest catalogue before saving and the exact Git commit before publication.
 
+## Recommended write-up format
+
+Immediately after the developer/introduction paragraph and before the features, add a short explicitly labelled section:
+
+```text
+🎮 GAME DETAILS:
+
+🔹 Project type: Static recompilation
+🔹 Category: Decompilations & Recompilations
+🔹 Original platform: Windows
+🔹 Genre: Beat 'em Up
+```
+
+Include `🔹 Secondary genre: …` only if verified. The headline identifies the original game; the project type helps name the entry. Category, original platform and genres use the Manager's current dropdown options. Explicit recognised labels take precedence over prose; unknown/conflicting labels are left for review. Existing unstructured write-ups continue to work, including common spellings of beat 'em up and shoot 'em up. Keep the existing native release list (one platform per bullet) and complete labelled source, release and official website URLs. Planned or compatibility-only platforms belong outside the playable release list. Collections and sequence numbers are still resolved by the Manager.
+
 ## No configuration required
 No additional API keys, paid services, billing or Cloudflare bindings. The importer uses the existing catalogue validation, image storage, authenticated GitHub publishing endpoint and deployment workflow. The X link, if supplied, is only stored as reference text; it is not fetched.
 
