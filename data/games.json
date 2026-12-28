@@ -110916,5 +110916,50 @@
     "image": "/Images/Games/manager-5620-75164e81966b1c96.webp",
     "date_added": "2026-12-28",
     "page_slug": "luigi-s-mansion-recompilation-2"
+  },
+  {
+    "title": "Spyro: A Hero's Tail Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "Xbox",
+    "genre1": "adventure",
+    "genre2": "platformer",
+    "link": "https://github.com/fthomys/heros-tail-recompiled",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🟣 SPYRO: A HERO'S TAIL — Hero's Tail Recompiled v0.1.1 is available now, featuring uncapped frame rates, ultrawide support, enhanced textures and RecompLauncher integration!\n\nDeveloped by fthomys, this unofficial project brings Eurocom's 2004 original Xbox adventure natively to Windows, Linux and macOS through x86 static recompilation.\n\n🔥 FEATURES:\n\n✅ ENHANCED GRAPHICS — Higher resolutions, anti-aliasing, 21:9 ultrawide support and frame rates of up to 240 FPS or uncapped.\n\n✅ MODERN RENDERING — Vulkan, Direct3D 12 and Metal graphics backends with automatic hardware-based graphics configuration.\n\n✅ TEXTURE ENHANCEMENTS — Custom texture pack support and optional 4x texture upscaling.\n\n✅ MODERNISED CONTROLS — Native keyboard and mouse support, remappable inputs and Xbox, PlayStation and Nintendo Switch controller compatibility.\n\n✅ SAVE GAME IMPORTING — Import existing original Xbox and European PlayStation 2 saves, with automatic save backups.\n\n✅ INTEGRATED LAUNCHER — Automated game extraction, recompilation, graphical configuration and update installation.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Skippable cutscenes and accelerated dialogue.\n\n🔹 Expanded in-game settings available in six languages.\n\n🔹 RecompLauncher integration introduced in v0.1.1.\n\n💿 Requires your own original European or North American Xbox copy of Spyro: A Hero's Tail. No original game code or assets are distributed.\n\n💻 Available natively for:\n\n🔹 Windows 10/11 x64.\n🔹 Linux x64 (AppImage).\n🔹 macOS Apple Silicon (M1 or newer).\n\n🚧 Currently in public beta.\n\n⚠️ Every level, boss and minigame has undergone preliminary testing on Windows and macOS, but a complete playthrough has not yet been verified.\n\n🤖 AI DISCLOSURE — The developer confirms that most of the project code was written using Anthropic's Claude Code, with human oversight and gameplay testing.\n\n🛠️ Developed by fthomys using XboxRecomp.\n\n📜 Open-source project code under the GPL-3.0-or-later licence.\n\n⭐ Support the developer with a GitHub star!\n\n📦 FREE DOWNLOAD v0.1.1:\n\n🔗 https://github.com/fthomys/heros-tail-recompiled/releases/tag/v0.1.1\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/fthomys/heros-tail-recompiled",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5622-aac6d9a19150ecff.webp",
+    "date_added": "2026-12-28",
+    "id": 5622,
+    "page_slug": "spyro-a-hero-s-tail-recompilation"
   }
 ]
