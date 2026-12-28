@@ -75,6 +75,11 @@ with sync_playwright() as pw:
         page.goto('https://'+hostname+'/admin/game-manager/')
         page.get_by_role('button',name='Import from X').wait_for(timeout=15000)
         assert page.get_by_role('button',name='Bulk Import Games').count() == 0
+        # A registered genre is selectable before any project uses it.
+        for dropdown in ('f_genre1', 'f_genre2'):
+            option=page.locator(f'#{dropdown} option[value="top-down-shooter"]')
+            assert option.count() == 1 and option.text_content() == 'Top Down Shooter'
+
         page.get_by_role('button',name='Import from X').click(timeout=15000)
         # Both routes use paste-only mode. Exercise optional attribution separately.
         if live:
@@ -282,6 +287,26 @@ Developed as a static recompilation of the arcade fighting game.
         assert len(entries['collections']) == 0
         assert entries['games'][-1]['title'].startswith('Marvel Vs. Capcom 2 Recompilation')
         assert entries['games'][-1]['collection'] == ''
+        assert len(writes) == 3*int(live)
+        page.locator('#tgeXClose').click()
+        page.get_by_role('button',name='Import from X').click()
+        page.locator('#tgeXText').fill('''💥 EXPENDABLE: MILLENNIUM SOLDIER — Invaluable v0.9 adds modern twin-stick controls.
+Developed by PaulloDEC, this unofficial decompilation-based PC port modernises Rage Software's 1999 top-down run-and-gun shooter, combining reconstructed C code with a new OpenGL renderer and SDL3.
+💻 Available natively for:
+🔹 Windows (x86)
+Steam Deck and Linux are supported through Proton.
+💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:
+🔗 https://github.com/PaulloDEC/Invaluable''')
+        page.locator('#tgeXParse').click()
+        page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Fields extracted')")
+        assert page.locator('#tgeXGenre').input_value() == 'top-down-shooter'
+        assert page.locator('#tgeXGenre option:checked').text_content() == 'Top Down Shooter'
+        assert page.locator('#tgeXGenre2').input_value() == ''
+        page.locator('#tgeXDraft').click()
+        page.wait_for_function("document.getElementById('tgeXActionStatus').textContent.includes('Saved one local draft')")
+        entry=page.evaluate("JSON.parse(localStorage.getItem('tge_manager_stage1_drafts')).games.find(g=>g.link==='https://github.com/PaulloDEC/Invaluable')")
+        assert entry['genre1'] == 'top-down-shooter' and entry['genre2'] == ''
+        assert entry['release_platforms'][0]['id'] == 'windows' and len(entry['release_platforms']) == 1
         assert len(writes) == 3*int(live)
         assert not errors, errors
         print(('Production publishing (mocked)' if live else 'Preview draft')+': passed extraction, duplicate blocking, and save')

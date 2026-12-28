@@ -43,6 +43,8 @@ function tgeGenreGroups(records,extra=[]){
   group.variants.set(raw,(group.variants.get(raw)||0)+count);
  }
  for(const game of records){add(game.genre1,1);add(game.genre2,1);}
+ // Registered genres are selectable before the first matching record is published.
+ add('top-down-shooter',0);
  for(const raw of extra)add(raw,0);
  const alphabetical=(a,b)=>a.label.localeCompare(b.label,'en')||a.key.localeCompare(b.key,'en');
  const entries=[...groups.values()].map(group=>{
