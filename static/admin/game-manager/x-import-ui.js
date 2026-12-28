@@ -1,5 +1,5 @@
 const version=new URL(import.meta.url).searchParams.get('v')||'1';
-const {parsePost,postId,projectKey,importProjectURL,findDuplicate,findTruncatedProjectMatches,releaseId,uniqueGameTitle,matchCollection,nextCollectionGameTitle}=await import('./x-import-core.js?v='+encodeURIComponent(version));
+const {parsePost,postId,projectKey,importProjectURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,releaseId,uniqueGameTitle,matchCollection,nextCollectionGameTitle}=await import('./x-import-core.js?v='+encodeURIComponent(version));
 const $=id=>document.getElementById(id);
 const make=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el};
 const publisher='/admin/game-manager/publish';
@@ -99,7 +99,9 @@ export function mountXImporter(bridge){
   options('tgeXGenre2','f_genre2',entry.genre2);
   $('tgeXProject').value=entry.link;$('tgeXVideo').value=entry.video_link;$('tgeXNotes').value=entry.notes;
   $('tgeXLinks').replaceChildren(...entry.projectLinks.map(link=>new Option(link,link)));
-  $('tgeXLinkHint').textContent=entry.ambiguousLinks
+  $('tgeXLinkHint').textContent=entry.knownSourceSuggested
+    ?'Suggested the full GitHub source address already stored in the catalogue. The copied URL was shortened. Check whether this is the same project.'
+    :entry.ambiguousLinks
     ?'Multiple equally suitable links found. Select the intended project URL.'
     :entry.link
      ?'Selected '+entry.linkKind+(entry.truncatedLinks?'; shortened links were ignored.':'.')
@@ -127,10 +129,12 @@ export function mountXImporter(bridge){
    const duplicate=findDuplicate(verifiedRecords,entry);
    const possible=findTruncatedProjectMatches(verifiedRecords,entry);
    existingProject=Boolean(duplicate||possible.length);
-   show(entry);
+   // Only the fresh published catalogue may provide a source suggestion.
+   const suggestion=suggestKnownGithubSource(entry,latest);
+   show(suggestion);
    canPublish=await publishAllowed();
    status(duplicate?'Already listed: '+duplicate.title+' (ID '+duplicate.id+'). This importer will not overwrite it.':
-      possible.length?'Possible duplicate: a shortened GitHub link matches '+possible.map(g=>g.title+' (ID '+g.id+')').slice(0,5).join(', ')+'. Paste the complete GitHub project URL to confirm it is a distinct project before saving.':
+      possible.length?'Possible duplicate: a shortened GitHub link matches '+possible.map(g=>g.title+' (ID '+g.id+')').slice(0,5).join(', ')+(suggestion.knownSourceSuggested?'. Its full GitHub source address has been filled in from the catalogue. If this is a different project, paste its distinct complete GitHub URL before saving.':'. Paste the complete GitHub project URL to confirm it is a distinct project before saving.'):
       'Fields extracted. Review the project link, category, platform, genre, playable releases and artwork before saving.'+
       (canPublish?'':' Live publishing is unavailable on this hostname or server configuration; drafts are safe.'));
   }catch(e){status(e.message);}

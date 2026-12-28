@@ -121,8 +121,10 @@ Developed as a dynamic recompilation of the arcade fighting games.
 🔗 vf4-recomp.pages.dev''')
         page.locator('#tgeXParse').click()
         page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Possible duplicate')")
-        assert page.locator('#tgeXProject').input_value() == 'https://vf4-recomp.pages.dev/'
+        assert page.locator('#tgeXProject').input_value() == 'https://github.com/mr-finster/vf4-recomp'
+        assert 'already stored in the catalogue' in page.locator('#tgeXLinkHint').inner_text()
         assert page.locator('#tgeXGenre').input_value() == 'fighting'
+        page.locator('#tgeXProject').fill('https://vf4-recomp.pages.dev/')
         page.locator('#tgeXDraft').click()
         page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('no entry was created')")
         page.locator('#tgeXProject').fill('github.com/mr-finster/vf4-recomp')

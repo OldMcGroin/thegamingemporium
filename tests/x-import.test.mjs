@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {parsePost,postId,canonicalProject,importProjectURL,findDuplicate,findTruncatedProjectMatches,uniqueGameTitle,matchCollection,nextCollectionGameTitle} from '../static/admin/game-manager/x-import-core.js';
+import {parsePost,postId,canonicalProject,importProjectURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,uniqueGameTitle,matchCollection,nextCollectionGameTitle} from '../static/admin/game-manager/x-import-core.js';
 const url='https://x.com/TheEmporium83/status/2137235403518136813?s=19';
 const sample=`🏁 FLATOUT — FlatOut SDL v0.2.2 brings the classic destruction racer to modern platforms with uncapped frame rates, enhanced graphics, ultrawide support and restored four-player split-screen multiplayer!
 
@@ -231,4 +231,25 @@ test('source heading outranks unrelated source links, same-rank multiple candida
  assert.equal(parsePost('🎮 TEST — Port\n🔗 github.com/a/b...\n🔗 t.co/short\n🔗 thegamingemporium.com').link,'');
  assert.equal(parsePost('🎮 SHOOTER — Recompilation\nDeveloped as a classic FPS game with 120 FPS rendering.').genre1,'first-person-shooter');
  assert.equal(parsePost('🎮 RACER — Native port with 60FPS rendering\nDeveloped as a racing game.').genre1,'racing');
+});
+test('prefer a unique known catalogue GitHub source over the official-site fallback, but never guess a new repo',()=>{
+ const p=parsePost(vf4);
+ const record={id:5290,title:'Virtua Fighter 4 PC Port 2',link:'https://github.com/mr-finster/vf4-recomp'};
+ const recovered=suggestKnownGithubSource(p,[record]);
+ assert.equal(recovered.link,record.link);
+ assert.equal(recovered.knownSourceSuggested,true);
+ assert.equal(recovered.linkKind,'known GitHub source page');
+ assert.deepEqual(recovered.projectLinks,[record.link,'https://vf4-recomp.pages.dev/']);
+ assert.ok(findDuplicate([record],recovered));
+ const another={id:5291,link:'https://github.com/mr-finster/vf4-other'};
+ assert.equal(suggestKnownGithubSource(p,[]).link,'https://vf4-recomp.pages.dev/');
+ assert.equal(suggestKnownGithubSource(p,[record,another]).link,'https://vf4-recomp.pages.dev/');
+ assert.equal(suggestKnownGithubSource(p,[record,{id:5292,link:record.link+'/releases/latest'}]).link,record.link);
+ assert.equal(suggestKnownGithubSource(p,[{id:5293,link:record.link+'/tree/main/project'}]).link,'https://vf4-recomp.pages.dev/');
+ const distinctFull=parsePost(vf4.replace('🔗 github.com/mr-finster/vf4…','🔗 github.com/mr-finster/vf4-new'));
+ assert.equal(suggestKnownGithubSource(distinctFull,[record]).link,'https://github.com/mr-finster/vf4-new');
+ const distinctRelease=parsePost(vf4.replace('🔗 github.com/mr-finster/vf4…','🔗 github.com/mr-finster/vf4-new/releases/tag/v2.0'));
+ assert.equal(suggestKnownGithubSource(distinctRelease,[record]).link,'https://github.com/mr-finster/vf4-new/releases/tag/v2.0');
+ const multiplePrefixes={...p,truncatedGithubPrefixes:[...p.truncatedGithubPrefixes,'github.com/another/project']};
+ assert.equal(suggestKnownGithubSource(multiplePrefixes,[record]).link,p.link);
 });

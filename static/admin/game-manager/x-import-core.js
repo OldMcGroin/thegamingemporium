@@ -135,6 +135,26 @@ export function findTruncatedProjectMatches(records,entry){
   }
   return [...byId.values()];
 }
+// A shortened repository name can sometimes be matched to a full source
+// address in the published catalogue. It is a suggestion, not proof of
+// identity, and must never override a complete pasted GitHub link.
+export function suggestKnownGithubSource(entry,records){
+  const prefixes=entry.truncatedGithubPrefixes||[];
+  if(!prefixes.length||entry.ambiguousLinks||
+     (entry.projectLinks||[]).some(link=>projectKey(link).startsWith('github.com/')))return entry;
+  const matches=findTruncatedProjectMatches(records,entry);
+  const known=new Map();
+  for(const record of matches){
+    const link=canonicalProject(record.link),key=projectKey(link);
+    if(!/^github\.com\/[^/]+\/[^/?#]+$/i.test(key))return entry;
+    known.set(key,link);
+  }
+  if(known.size!==1)return entry;
+  const [[key,link]]=[...known.entries()];
+  if(!prefixes.every(prefix=>key.startsWith(prefix)))return entry;
+  return {...entry,link,linkKind:'known GitHub source page',knownSourceSuggested:true,
+    projectLinks:[link,...(entry.projectLinks||[]).filter(other=>projectKey(other)!==key)]};
+}
 export function findDuplicate(records, entry) {
   const keys = new Set([entry.link, ...(entry.projectLinks||[])].map(projectKey).filter(Boolean));
   const id = postId(entry.source_x_post);
