@@ -110578,5 +110578,33 @@
     "image": "/Images/Games/manager-5611-5b5dd7d55e371a12.webp",
     "date_added": "2026-12-28",
     "page_slug": "conker-s-bad-fur-day-recompilation-3"
+  },
+  {
+    "id": 5612,
+    "title": "The Incredible Hulk PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/GenryTheFox0/Project-Gamma",
+    "video_link": "",
+    "platform": "Xbox 360",
+    "genre1": "action",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5612-7d2c6785ba4bd00d.webp",
+    "date_added": "2026-12-28",
+    "page_slug": "the-incredible-hulk-pc-port"
   }
 ]
