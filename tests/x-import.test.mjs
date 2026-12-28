@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-import {parsePost,postId,canonicalProject,importProjectURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,uniqueGameTitle,matchCollection,nextCollectionGameTitle,planCategoryEntries,planReviewedEntries} from '../static/admin/game-manager/x-import-core.js';
+import {parsePost,postId,canonicalProject,importProjectURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,uniqueGameTitle,matchCollection,nextCollectionGameTitle,planCategoryEntries,planReviewedEntries,categoryUsesPlatforms,publishPreparedEntries} from '../static/admin/game-manager/x-import-core.js';
 const url='https://x.com/TheEmporium83/status/2137235403518136813?s=19';
 const sample=`🏁 FLATOUT — FlatOut SDL v0.2.2 brings the classic destruction racer to modern platforms with uncapped frame rates, enhanced graphics, ultrawide support and restored four-player split-screen multiplayer!
 
@@ -464,18 +464,71 @@ test('per-category artwork is optional and correctly aligned even when a card ha
  assert.equal(bad.getStorage().games.length,1);
 });
 
-test('each reviewed category preserves independent title, collection, platform, notes and release selections',()=>{
+test('reviewed categories preserve independent edits and only decompilation records retain platform metadata',()=>{
  const parsed=parsePost(bulkSlash,url),pc={title:'Bulk Slash PC Port',category:'decompilations-recompilations',collection:'bulk-slash',link:parsed.link,source_x_post:parsed.source_x_post,platform:'Sega Saturn',genre1:'action',notes:'PC notes',release_platforms:[{id:'windows'}]};
  const android={...pc,title:'Bulk Slash Android Edition',category:'android-ports',collection:'should-clear',notes:'Android notes',release_platforms:[{id:'android'}]};
  const review=[{record:pc,baseTitle:pc.title,automaticTitle:true},{record:android,baseTitle:'Bulk Slash for Android',automaticTitle:false}];
  const existing=[{id:9,title:'Bulk Slash PC Port',category:pc.category,collection:'bulk-slash',link:'https://example.test/different'}];
  const plan=planReviewedEntries(review,existing);
- assert.deepEqual(plan.entries.map(r=>[r.title,r.collection,r.notes,r.release_platforms[0].id]),[
-  ['Bulk Slash PC Port 2','bulk-slash','PC notes','windows'],['Bulk Slash Android Edition','','Android notes','android']
+ assert.deepEqual(plan.entries.map(r=>[r.title,r.collection,r.notes,r.platform,r.release_platforms[0]?.id||'']),[
+  ['Bulk Slash PC Port 2','bulk-slash','PC notes','Sega Saturn','windows'],['Bulk Slash Android Edition','','Android notes','','']
  ]);
  assert.equal(pc.title,'Bulk Slash PC Port');assert.equal(android.collection,'should-clear');
  const skip=planReviewedEntries(review,[{...pc,id:12}]);
  assert.equal(skip.entries.length,1);assert.equal(skip.entries[0].category,'android-ports');assert.equal(skip.skipped[0].record.id,12);
  assert.throws(()=>planReviewedEntries([...review,{...review[0]}],[]),/only once/);
  assert.throws(()=>planReviewedEntries([review[0],{...review[1],record:{...android,link:'https://example.test/unrelated'}}],[]),/different projects/);
+});
+
+
+test('platform metadata is exclusive to Decompilations & Recompilations',()=>{
+ const decomp='decompilations-recompilations';
+ assert.equal(categoryUsesPlatforms(decomp),true);
+ for(const category of ['android-ports','mods','fan-games','open-source','console-ports','browser-based','guides','in-the-works','vr-ports','console-to-pc-port','rom-hacks','preserved-games']){
+  assert.equal(categoryUsesPlatforms(category),false);
+  const record={category,title:'Example',link:'https://example.test/project',platform:'Windows',release_platforms:[{id:'linux'}],collection:'example'};
+  const plan=planReviewedEntries([{record,automaticTitle:false}],[]);
+  assert.equal(plan.entries[0].platform,'');
+  assert.deepEqual(plan.entries[0].release_platforms,[]);
+  assert.equal(plan.entries[0].collection,'');
+  assert.equal(record.platform,'Windows');
+ }
+});
+const publishRecords=()=>['decompilations-recompilations','android-ports','mods'].map((category,i)=>({
+ id:i+1,title:'Example '+(i+1),category,link:'https://example.test/project',source_x_post:'',source_import:'x-text',collection:'',image:i===1?'':'/images/'+(i+1)+'.webp'
+}));
+test('multi-entry publication sends each staged record and artwork sequentially',async()=>{
+ const records=publishRecords(),calls=[],cleared=[],progress=[];
+ const result=await publishPreparedEntries(records,{
+  readImage:async path=>({base64:path}),
+  clearImage:async path=>cleared.push(path),
+  onProgress:(i,n,r)=>progress.push([i,n,r.id]),
+  send:async req=>{calls.push(req);return {id:req.record.id,record:{...req.record,date_added:'2026-12-28'}};}
+ });
+ assert.equal(result.failed,null);assert.deepEqual(result.confirmed,records);
+ assert.deepEqual(calls.map(r=>[r.record.id,r.imageUpload?.base64||'',r.action]),[[1,'/images/1.webp','create'],[2,'','create'],[3,'/images/3.webp','create']]);
+ assert.deepEqual(cleared,['/images/1.webp','/images/3.webp']);
+ assert.deepEqual(progress,[[1,3,1],[2,3,2],[3,3,3]]);
+});
+test('failed or uncertain publication stops without retrying or clearing unfinished artwork',async()=>{
+ for(const failure of ['network','ambiguous','artwork']){
+  const records=publishRecords(),calls=[],cleared=[];
+  records[1].image='/images/2.webp';
+  const result=await publishPreparedEntries(records,{
+   readImage:async path=>failure==='artwork'&&path===records[1].image?null:{base64:path},
+   clearImage:async path=>cleared.push(path),
+   send:async req=>{
+    calls.push(req.record.id);
+    if(req.record.id===2){
+     if(failure==='network')throw Error('Network failed');
+     if(failure==='ambiguous')return {id:2,record:{...req.record,title:'Unexpected title'}};
+    }
+    return {id:req.record.id,record:{...req.record}};
+   }
+  });
+  assert.deepEqual(result.confirmed,[records[0]]);
+  assert.equal(result.failed.record.id,2);
+  assert.deepEqual(calls,failure==='artwork'?[1]:[1,2]);
+  assert.deepEqual(cleared,['/images/1.webp']);
+ }
 });

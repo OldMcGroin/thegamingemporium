@@ -140,7 +140,7 @@ Developed as a dynamic recompilation of the arcade fighting games.
         page.locator('#tgeXDraft').click()
         page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Already listed')")
         assert len(writes) == int(live)
-        # Multiple selected categories are always prepared together as drafts;
+        # Multiple selected categories can publish together on production;
         # the same repository in another category is not a duplicate.
         page.locator('#tgeXClose').click()
         page.get_by_role('button',name='Import from X').click()
@@ -166,7 +166,9 @@ Developed as a native PC and Android port of a Sega Saturn action game.
         assert page.locator('#tgeXTitle').input_value() == 'Multi Category Test PC Port'
         assert not page.locator('#tgeXTitle_1').is_visible()
         assert '1 of 2' in page.locator('#tgeXNavStatus').inner_text()
-        assert not page.locator('#tgeXPublish').is_enabled()
+        assert page.locator('#tgeXPublish').is_enabled() == live
+        assert page.locator('#tgeXPlatformField').is_visible()
+        assert page.locator('#tgeXReleaseField').is_visible()
 
         # Each page keeps its own file input and edits. Phone-width form must fit
         # inside the modal without horizontal scrolling.
@@ -180,6 +182,8 @@ Developed as a native PC and Android port of a Sega Saturn action game.
         assert page.locator('#tgeXTitle_1').input_value() == 'Multi Category Test for Android'
         assert '2 of 2' in page.locator('#tgeXNavStatus').inner_text()
         assert page.locator('#tgeXArtwork_1').evaluate('(el)=>el.files.length') == 0
+        assert not page.locator('#tgeXPlatformField_1').is_visible()
+        assert not page.locator('#tgeXReleaseField_1').is_visible()
         page.locator('#tgeXTitle_1').fill('Multi Category Test Android Edition')
         page.locator('#tgeXNotes_1').fill('Android notes')
         page.locator('#tgeXArtwork_1').set_input_files({'name':'android.png','mimeType':'image/png','buffer':solid_png((0,0,255))})
@@ -196,8 +200,8 @@ Developed as a native PC and Android port of a Sega Saturn action game.
         assert page.locator('#tgeXTitle_1').is_visible()
         assert page.locator('#tgeXTitle_1').input_value() == 'Multi Category Test Android Edition'
         assert page.locator('#tgeXArtwork_1').evaluate('(el)=>el.files[0].name') == 'android.png'
-        page.locator('#tgeXDraft').click()
-        page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Saved 2 local drafts')")
+        page.locator('#tgeXPublish' if live else '#tgeXDraft').click()
+        page.wait_for_function("document.getElementById('tgeXActionStatus').textContent.includes("+repr('Published to GitHub: 2 entries' if live else 'Saved 2 local drafts')+")")
         result = page.evaluate("JSON.parse(localStorage.getItem('tge_manager_stage1_drafts')).games.filter(g=>g.link==='https://github.com/test/multi-category-fixture')")
         assert {g['category'] for g in result} == {'decompilations-recompilations','android-ports'}
         assert len({g['id'] for g in result}) == 2
@@ -206,9 +210,13 @@ Developed as a native PC and Android port of a Sega Saturn action game.
         assert by_cat['android-ports']['notes'] == 'Android notes'
         assert by_cat['android-ports']['title'] == 'Multi Category Test Android Edition'
         assert by_cat['decompilations-recompilations']['image'] != by_cat['android-ports']['image']
-        image_bytes = page.evaluate('''async (paths)=>Promise.all(paths.map(async path=>(await window.tgeGetImageUpload(path)).base64))''', [g['image'] for g in result])
+        assert by_cat['android-ports']['platform'] == ''
+        assert by_cat['android-ports']['release_platforms'] == []
+        assert by_cat['decompilations-recompilations']['platform'] == 'Sega Saturn'
+        assert by_cat['decompilations-recompilations']['release_platforms']
+        image_bytes = [r['imageUpload']['base64'] for r in writes[-2:]] if live else page.evaluate('''async (paths)=>Promise.all(paths.map(async path=>(await window.tgeGetImageUpload(path)).base64))''', [g['image'] for g in result])
         assert all(image_bytes) and len(set(image_bytes)) == 2
-        assert len(writes) == int(live)
+        assert len(writes) == 3*int(live)
         page.locator('#tgeXClose').click()
         page.get_by_role('button',name='Import from X').click()
         page.locator('#tgeXText').fill(multi)
@@ -223,7 +231,7 @@ Developed as a native PC and Android port of a Sega Saturn action game.
         result = page.evaluate("JSON.parse(localStorage.getItem('tge_manager_stage1_drafts')).games.filter(g=>g.link==='https://github.com/test/multi-category-fixture')")
         assert {g['category'] for g in result} == {'decompilations-recompilations','android-ports','console-to-pc-port'}
         assert len({g['id'] for g in result}) == 3
-        assert len(writes) == int(live)
+        assert len(writes) == 3*int(live)
         assert not errors, errors
         print(('Production publishing (mocked)' if live else 'Preview draft')+': passed extraction, duplicate blocking, and save')
         page.close()
