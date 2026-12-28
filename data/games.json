@@ -110705,5 +110705,54 @@
     "image": "/Images/Games/manager-5616-13da426e3c4f8362.webp",
     "date_added": "2026-12-28",
     "page_slug": "wild-arms-for-android"
+  },
+  {
+    "id": 5615,
+    "title": "Wild Arms PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/basvroegop/holmcross",
+    "video_link": "",
+    "platform": "PlayStation",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "Wild Arms",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5615-d2ebd15f857f8bc4.webp",
+    "date_added": "2026-12-28",
+    "page_slug": "wild-arms-pc-port"
   }
 ]
