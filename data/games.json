@@ -111585,5 +111585,28 @@
     "date_added": "2026-12-28",
     "id": 5640,
     "page_slug": "shadow-tower-pc-port"
+  },
+  {
+    "title": "God of War: Sons of Sparta PC Port 2",
+    "category": "console-to-pc-port",
+    "platform": "",
+    "genre1": "platformer",
+    "genre2": "action",
+    "link": "https://github.com/OverkillLabs3/SoS-PS5",
+    "video_link": "",
+    "release_platforms": [],
+    "notes": "⚔️ GOD OF WAR: SONS OF SPARTA — PS5 Native Port v0.5.0 is out now, introducing Linux and macOS builds, HDR support, substantial performance improvements and a redesigned launcher!\n\nDeveloped by OverkillLabs3, this unofficial compatibility-layer-based PC port of Mega Cat Studios' 2026 PlayStation 5 action platformer uses AnyPS5 to execute the original x86-64 game code without CPU emulation on x86-64 PCs.\n\n🔥 NEW FEATURES & IMPROVEMENTS:\n\n✅ NEW PLATFORMS — Experimental Linux AppImage and macOS builds, both featuring the redesigned launcher.\n\n✅ PERFORMANCE GAINS — Developer testing on an RTX 5070 Ti shows the first boss battle improving from approximately 66 FPS to 84–89 FPS.\n\n✅ HDR SUPPORT — Enhanced brightness for lighting, fire and particle effects on compatible Windows displays.\n\n✅ REDESIGNED LAUNCHER — Integrated settings, automatic update support and a detailed performance overlay.\n\n✅ IMPROVED CONTROLLER RESPONSE — Controller inputs are now read directly when requested by the game.\n\n✅ DLC SUPPORT — Compatibility with the original Digital Deluxe Edition Upgrade.\n\n🔥 ADDITIONAL IMPROVEMENTS:\n\n🔹 Reduced texture memory consumption.\n🔹 Improved resource management and stability.\n🔹 Fixed several crashes and loading issues.\n\n💿 Requires your own decrypted PS5 game files (PPSA28997, version 01.008.001). Original game files are not included.\n\n💻 Available natively for:\n\n🔹 Windows\n\n🚧 Experimental native Linux and Rosetta 2-based macOS builds are also available.\n\n⚠️ Later areas remain untested. HDR is currently Windows-exclusive.\n\n👏 Credit to OverkillLabs3, jeffrey12cali and the AnyPS5 contributors.\n\n📜 Project code released under the GPL-2.0 licence.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/OverkillLabs3/SoS-PS5\n\n📦 FREE DOWNLOAD v0.5.0:\n\n🔗 https://github.com/OverkillLabs3/SoS-PS5/releases/tag/sos-v0.5.0\n\n🚀 RECOMPLAUNCHER:\n\n🔗 https://recomplauncher.com/game/sos-ps5",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5641-59e708e13ed7398c.webp",
+    "date_added": "2026-12-28",
+    "id": 5641,
+    "page_slug": "god-of-war-sons-of-sparta-pc-port-2"
   }
 ]
