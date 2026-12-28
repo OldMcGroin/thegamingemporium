@@ -111276,5 +111276,43 @@
     "date_added": "2026-12-28",
     "id": 5631,
     "page_slug": "gravity-rush-remastered-pc-port-2"
+  },
+  {
+    "title": "Mechassault Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "Xbox",
+    "genre1": "third-person-shooter",
+    "genre2": "",
+    "link": "https://github.com/CaiusCodes/MechAssault-Xbox-PC-Recomp",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🤖 MECHASSAULT — Xbox PC Recompilation v0.8.8 is out now, featuring uncapped frame rates, ultrawide support, enhanced graphics, intelligent multiplayer bots and Steam Deck compatibility!\n\nDeveloped by CaiusCodes, this unofficial static recompilation brings Day 1 Studios' 2002 original Xbox third-person shooter to modern computers using XboxXBE-Recomp.\n\n🔥 FEATURES:\n\n✅ ENHANCED GRAPHICS — Up to four times the original resolution, widescreen and ultrawide support, uncapped frame rates, FSR upscaling and extended draw distances.\n\n✅ MODERN CONTROLS — Fully remappable keyboard and mouse controls, native controller support, adjustable sensitivity and device-specific button prompts.\n\n✅ CUSTOMISABLE CAMERA — Original, first-person and both over-the-shoulder perspectives, with adjustable field of view and camera distance.\n\n✅ EXPANDED MULTIPLAYER — Two-player split-screen, LAN and virtual LAN multiplayer, enhanced network synchronisation and matches featuring up to seven computer-controlled opponents.\n\n✅ GRINDER+ MODE — Battle increasingly difficult waves of enemy BattleMechs, featuring bosses, repairs and cooperative multiplayer.\n\n✅ CAMPAIGN EXTRAS — Mission unlocks, quick restarts, cheats, real-time 3D BattleMech previews and original Xbox downloadable content import.\n\n🔥 NEW IN v0.8.8:\n\n🔹 Smarter bots with improved combat tactics and distinct difficulty levels.\n🔹 Redesigned settings menu and improved multiplayer lobby interface.\n🔹 Corrected BattleMech shadows and reduced bot self-destruction.\n\n💿 Requires your own original Xbox copy of MechAssault. The 2003 Rev 1 edition is required for all features. No original game code or assets are distributed.\n\n💻 Available natively for:\n\n🔹 Windows (x64)\n🔹 Linux (x86-64)\n🔹 Steam Deck / SteamOS\n\n⚠️ Not every campaign mission has been fully tested. Online multiplayer is available through virtual LAN rather than Xbox Live.\n\n🤖 AI DISCLOSURE — The developer confirms significant AI assistance during development, particularly for implementing features and fixing bugs. Optional experimental AI texture upscaling is also available.\n\n🛠️ Credits to CaiusCodes, TGP482 for XboxXBE-Recomp and the SDL3 contributors.\n\n📜 Open-source project code released under The Unlicense.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/CaiusCodes/MechAssault-Xbox-PC-Recomp\n\n📦 FREE DOWNLOAD v0.8.8:\n\n🔗 https://github.com/CaiusCodes/MechAssault-Xbox-PC-Recomp/releases/tag/v0.8.8\n\n🚀 RECOMPLAUNCHER:\n\n🔗 https://recomplauncher.com/game/mechassault-xbox-pc-recomp",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5632-c28d7d4ff13ecbc1.webp",
+    "date_added": "2026-12-28",
+    "id": 5632,
+    "page_slug": "mechassault-recompilation"
   }
 ]
