@@ -347,8 +347,12 @@ const ORIGINAL = [
 // an explicit shooter descriptor; run-and-gun and twin-stick alone can refer
 // to other genres or merely a project's new controls.
 const TOP_DOWN_SHOOTER=/\btop[\s\u2010-\u2015-]*down[\s\u2010-\u2015-]+(?:(?:run[\s\u2010-\u2015-]+(?:and|&|n)[\s\u2010-\u2015-]+gun|twin[\s\u2010-\u2015-]+stick|arcade|action)[\s\u2010-\u2015-]+)*shooters?\b(?![\s-]+(?:controls?|elements?|mechanics|style|inspired|features?|modes?|camera|perspective)\b)/i;
+// Run-and-gun is a distinct genre; merely advertising run-and-gun
+// gameplay or controls is not sufficient. A clearly top-down description
+// remains Top Down Shooter rather than injecting a second genre.
+const RUN_AND_GUN=/\brun[\s\u2010-\u2015-]+(?:and|&|['’]?n['’]?)[\s\u2010-\u2015-]+gun[\s\u2010-\u2015-]+(?:action[\s-]+(?:shooting[\s-]+games?|shooters?|games?)|shooters?|games?|series|franchise|classics?|titles?|platformers?)\b(?![\s-]+(?:controls?|elements?|mechanics|style|inspired|features?|modes?)\b)/i;
 const GENRES=[
- ['top-down-shooter',TOP_DOWN_SHOOTER],
+ ['top-down-shooter',TOP_DOWN_SHOOTER],['run-and-gun',RUN_AND_GUN],
  ['first-person-shooter',/\b(?:first.person shooter|FPS)\b/i],['third-person-shooter',/\bthird.person shooter\b/i],
  ['racing',/\b(?:racing|racer)\b/i],['survival-horror',/\bsurvival horror\b/i],['metroidvania',/\bmetroidvania\b/i],
  ['beat-em-up',/\bbeat[\s'’‘ʼ-]*em[\s-]+ups?\b/i],['shoot-em-up',/\bshoot[\s'’‘ʼ-]*em[\s-]+ups?\b/i],['platformer',/\bplatform(?:er|ing)\b/i],
@@ -372,7 +376,11 @@ const detailAliases={
     'topdown shooter':'top down shooter','top down shooters':'top down shooter',
     'topdown shooters':'top down shooter','top down run and gun shooter':'top down shooter',
     'topdown run and gun shooter':'top down shooter','top down run n gun shooter':'top down shooter',
-    'top down twin stick shooter':'top down shooter','topdown twin stick shooter':'top down shooter'}
+    'top down twin stick shooter':'top down shooter','topdown twin stick shooter':'top down shooter',
+    'run n gun':'run and gun','runandgun':'run and gun','run and gun shooter':'run and gun',
+    'run and gun shooters':'run and gun','run n gun shooter':'run and gun','run and gun series':'run and gun',
+    'run and gun action shooter':'run and gun','run and gun action shooting game':'run and gun',
+    'side scrolling run and gun':'run and gun','side scrolling run and gun shooter':'run and gun'}
 };
 const detailDefaults={
   category:[...CATEGORY.map(([value])=>value),'in-the-works'],
@@ -456,8 +464,9 @@ function naturalGameGenres(intro,available){
   const pairs=[...context.matchAll(re)].map(m=>[resolveDetail(m[1],'genre',available),(m[2]||m[3])?resolveDetail(m[2]||m[3],'genre',available):'']);
   // The genre noun can stand on its own (e.g. "1999 top-down run-and-gun
   // shooter, combining ...") without a redundant "game" or "classic".
-  if(!pairs.length&&TOP_DOWN_SHOOTER.test(intro)){
-    const value=resolveDetail('top-down-shooter','genre',available);
+  if(!pairs.length){
+    const distinctive=TOP_DOWN_SHOOTER.test(intro)?'top-down-shooter':RUN_AND_GUN.test(intro)?'run-and-gun':'';
+    const value=resolveDetail(distinctive,'genre',available);
     if(value)pairs.push([value,'']);
   }
   if(!pairs.length)return null;
@@ -477,7 +486,7 @@ export const RELEASE = [
 ];
 export const releaseId = label => label.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const titleCase = text => text.replace(/\p{L}[\p{L}\p{M}'’]*/gu, (w,index) => {
-  if(/^(PC|HD|VR|DX|RPG|SD|SDL|NES|SNES|DS|GTA|FIFA|UEFA|WWF|WWE|PSP|PS|II|III|IV|VI|VII|VIII|IX|XI|XII|XIII|XIV|XV)$/i.test(w))return w.toUpperCase();
+  if(/^(PC|HD|VR|DX|RPG|SD|SDL|NES|SNES|DS|GTA|FIFA|UEFA|WWF|WWE|PSP|PS|II|III|IV|VI|VII|VIII|IX|XI|XII|XIII|XIV|XV|XX)$/i.test(w))return w.toUpperCase();
   if(index>0&&!/[:—–]\s*$/.test(text.slice(0,index))&&/^(?:a|an|the|of|and|in|on|for|to|with)$/i.test(w))return w.toLowerCase();
   if(w!==w.toUpperCase()&&w!==w.toLowerCase())return w; // already mixed-case
   return w[0].toUpperCase()+w.slice(1).toLowerCase();
@@ -543,7 +552,9 @@ export function parsePost(text, url, catalogueOptions={}) {
   const platform=explicit('original platform','platform',naturalPlatform??(ORIGINAL.find(([,r])=>r.test(systemContext))?.[0]||''));
   // Frame-rate claims such as 120 FPS are not first-person shooter genres.
   const genreContext=(intro+' '+detail).replace(/\b\d+(?:[.,]\d+)?\s*FPS\b/gi,'');
-  const genres=GENRES.filter(([g,r])=>r.test(genreContext)&&(g!=='top-down-shooter'||resolveDetail(g,'genre',catalogueOptions.genre))).map(([g])=>g);
+  const genres=GENRES.filter(([g,r])=>r.test(genreContext)&&
+    (!['top-down-shooter','run-and-gun'].includes(g)||resolveDetail(g,'genre',catalogueOptions.genre))&&
+    (g!=='run-and-gun'||!TOP_DOWN_SHOOTER.test(genreContext))).map(([g])=>g);
   const releaseIndex=lines.findIndex(x=>/available natively for\s*:/i.test(x));
   const releaseLines=[];
   if(releaseIndex>=0)for(let i=releaseIndex+1;i<lines.length;i++){
@@ -604,7 +615,7 @@ export function parsePost(text, url, catalogueOptions={}) {
   const naturalGenres=naturalGameGenres(intro,catalogueOptions.genre);
   if(!Object.hasOwn(fields,'genre')&&naturalGenres?.conflicting)detailWarnings.push('conflicting genre descriptions');
   const genre1=explicit('genre','genre',naturalGenres?naturalGenres.genre1:genres[0]||'');
-  const second=explicit('secondary genre','genre',Object.hasOwn(fields,'genre')?'':naturalGenres?naturalGenres.genre2:genres[1]||'');
+  const second=explicit('secondary genre','genre',Object.hasOwn(fields,'genre')?'':naturalGenres?naturalGenres.genre2: ['run-and-gun','top-down-shooter'].includes(genre1)?'':genres[1]||'');
   const genre2=second===genre1?'':second;
   const title=parts.length>1?formatTitle(original,detail,intro,category,platform,release_platforms,fields['project type']):'';
   const categoryTitles=Object.fromEntries(categoryChoices.map(o=>typeof o==='string'?o:o.value).filter(Boolean).map(c=>[c,parts.length>1?formatTitle(original,detail,intro,c,platform,release_platforms,fields['project type']):'']));
