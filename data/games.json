@@ -111037,5 +111037,28 @@
     "date_added": "2026-12-28",
     "id": 5624,
     "page_slug": "bulk-slash-pc-port"
+  },
+  {
+    "title": "Bulk Slash for Android",
+    "category": "android-ports",
+    "platform": "",
+    "genre1": "third-person-shooter",
+    "genre2": "action",
+    "link": "https://github.com/wootbeer/bulkslashdecomp",
+    "video_link": "",
+    "release_platforms": [],
+    "notes": "🤖 BULK SLASH — Decompilation and native port v1.0.0 is out now, featuring up to 8K resolution, ultrawide support, enhanced graphics and native Android compatibility!\n\nDeveloped by wootbeer, this unofficial project fully decompiles CAProduction and Hudson Soft's 1997 Sega Saturn mech action game into readable C, bringing it to modern platforms through SDL3.\n\n🎮 GAME DETAILS:\n\n🔹 Project type: Decompilation and Native Port\n🔹 Category: Decompilations & Recompilations\n🔹 Additional categories: Android Ports\n🔹 Original platform: Sega Saturn\n🔹 Genre: Third-Person Shooter\n🔹 Secondary genre: Action\n\n🔥 FEATURES:\n\n✅ COMPLETE MATCHING DECOMPILATION — All 14 original game programs compile back into byte-matching binaries, with the entire game playable from beginning to end.\n\n✅ UP TO 8K RESOLUTION — High-resolution rendering, anti-aliasing, automatic resolution scaling and support for 16:9, 21:9 and 32:9 displays.\n\n✅ HIGH FRAME RATE SUPPORT — Smooth motion at your display's refresh rate, adjustable field of view and extended draw distances.\n\n✅ ENHANCED VISUALS — Bloom, explosion lighting, ambient occlusion, water reflections, motion blur and improved texture filtering.\n\n✅ IMPROVED AUDIO — 5.1 and 7.1 surround sound, headphone mode, enhanced bass and independent volume controls.\n\n✅ MODERNISED CONTROLS — Dual-stick controls, keyboard and mouse support, full button remapping, rumble and Android touchscreen controls.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Custom Android GPU drivers, including Turnip.\n🔹 Original and Modern graphics presets.\n🔹 Built-in cheats, FPS counter and portable installation.\n\n💿 Requires your own Bulk Slash Japanese disc image or a copy with English translation patch 1.001 applied. Supports CHD, CUE, ISO and BIN formats. No original game data is distributed.\n\n💻 Available natively for:\n\n🔹 Windows 10/11 (x64)\n🔹 Linux (x86-64)\n🔹 Android 11+ (64-bit)\n\n⚙️ Requires Vulkan-compatible graphics. Android requires Vulkan 1.1.\n\n⚠️ Android has been tested on the Retroid Pocket 6. Steam Deck installation instructions are provided, but compatibility remains untested.\n\n🛠️ Credits to wootbeer, SDL3, libadrenotools, SaturnRecomp and Hyllian's xBR.\n\n📜 Open-source project code under the GPL-3.0 licence.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/wootbeer/bulkslashdecomp\n\n📦 FREE DOWNLOAD v1.0.0:\n\n🔗 https://github.com/wootbeer/bulkslashdecomp/releases/tag/v1.0.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5625-c46f96a452a2a4ad.webp",
+    "date_added": "2026-12-28",
+    "id": 5625,
+    "page_slug": "bulk-slash-for-android"
   }
 ]
