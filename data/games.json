@@ -109869,5 +109869,47 @@
     "image": "/Images/Games/manager-5590-652b72fa708cb40a.webp",
     "date_added": "2026-12-28",
     "page_slug": "project-s-11-for-android"
+  },
+  {
+    "id": 5589,
+    "title": "Project S-11 Recompilation",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/wootbeer/ps11decomp",
+    "video_link": "",
+    "platform": "Game Boy Color",
+    "genre1": "shoot-em-up",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5589-eeb272b71c479aa3.webp",
+    "date_added": "2026-12-28",
+    "page_slug": "project-s-11-recompilation"
   }
 ]
