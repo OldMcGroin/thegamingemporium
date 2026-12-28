@@ -109959,5 +109959,40 @@
     "image": "/Images/Games/manager-5592-51073c2a875097e9.webp",
     "date_added": "2026-12-28",
     "page_slug": "pure-for-android"
+  },
+  {
+    "id": 5593,
+    "title": "The Last Story PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/thebradshaw/laststory-native",
+    "video_link": "",
+    "platform": "Wii",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5593-91afdfd137fefb79.webp",
+    "date_added": "2026-12-28",
+    "page_slug": "the-last-story-pc-port"
   }
 ]
