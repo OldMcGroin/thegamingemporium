@@ -111167,5 +111167,50 @@
     "date_added": "2026-12-28",
     "id": 5628,
     "page_slug": "marvel-vs-capcom-2-for-android"
+  },
+  {
+    "title": "Daytona USA Recompilation 2",
+    "category": "decompilations-recompilations",
+    "platform": "Windows",
+    "genre1": "racing",
+    "genre2": "",
+    "link": "https://github.com/MDashK/Daytona-USA-PC-Recomp",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "ps-vita",
+        "label": "PS Vita",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "xbox-360",
+        "label": "Xbox 360",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🏁 DAYTONA USA — PC Recompilation v1.0 is out now, delivering native Windows, PS Vita and Xbox 360 ports with 60 FPS racing, widescreen support and enhanced OpenGL rendering!\n\nDeveloped by MDashK, this unofficial project modernises SEGA's 1996 Windows 95 adaptation of Daytona USA through static recompilation using the pcrecomp toolchain.\n\n🎮 GAME DETAILS:\n\n🔹 Project type: Static Recompilation\n🔹 Category: Decompilations & Recompilations\n🔹 Additional categories: Console Ports\n🔹 Original platform: PC\n🔹 Genre: Racing\n\n🔥 FEATURES:\n\n✅ NATIVE RECOMPILATION — Successfully translates 2,125 functions into C with zero lifting errors, running natively without an emulator.\n\n✅ 60 FPS RACING — Upgraded 60 Hz gameplay logic delivers smoother racing, vehicle movement and camera transitions while preserving the original gameplay speed.\n\n✅ ENHANCED OPENGL RENDERING — Replaces the original software renderer with hardware-accelerated graphics at your chosen window resolution.\n\n✅ TRUE WIDESCREEN — Native 16:9 Hor+ support delivers an expanded field of view, extended horizontal rendering and repositioned HUD elements.\n\n✅ NATIVE CONSOLE PORTS — PS Vita runs races at a steady 60 FPS, while Xbox 360 supports both original 20 FPS and enhanced 60 FPS racing.\n\n✅ MODERNISED EXPERIENCE — Improved frame pacing, corrected vehicle shadows, controller support, configurable audio and display settings.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Switch between original and enhanced frame rates.\n🔹 Optional texture smoothing.\n🔹 Integrated conversion tool supporting regional PC releases.\n\n💿 Requires your own original 1996 Daytona USA PC CD or BIN/CUE disc image. Original game files are not included.\n\n💻 Available natively for:\n\n🔹 Windows (x86)\n🔹 PS Vita\n🔹 Xbox 360 (RGH/JTAG)\n\n⚠️ This project targets the original 1996 Windows release, not Daytona USA Deluxe.\n\n🛠️ Credits to MDashK, sp00nznet for pcrecomp and the VitaSDK and vitaGL contributors.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/MDashK/Daytona-USA-PC-Recomp\n\n📦 FREE DOWNLOAD v1.0:\n\n🔗 https://github.com/MDashK/Daytona-USA-PC-Recomp/releases/tag/v1.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "daytona-usa",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5629-283554ac1cb5cf49.webp",
+    "date_added": "2026-12-28",
+    "id": 5629,
+    "page_slug": "daytona-usa-recompilation-2"
   }
 ]
