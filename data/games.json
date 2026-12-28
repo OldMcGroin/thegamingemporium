@@ -111708,5 +111708,36 @@
     "date_added": "2026-12-28",
     "id": 5644,
     "page_slug": "katamari-damacy-reroll-port"
+  },
+  {
+    "title": "Evil Twin: Cyprien's Chronicles PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "Windows",
+    "genre1": "platformer",
+    "genre2": "",
+    "link": "https://github.com/tworth801/eviltwin-recomp",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "😈 EVIL TWIN: CYPRIEN'S CHRONICLES — Evil Twin Modern v0.9.5 brings the cult classic back with widescreen support, improved controls, enhanced graphics and rebalanced combat!\n\nDeveloped by tworth801, this unofficial native 64-bit Windows port of In Utero's 2001 dark fantasy 3D platformer uses the original PC version, reverse engineering and a modern C++20, SDL2 and Direct3D 11 implementation.\n\n🔥 FEATURES:\n\n✅ MODERN GRAPHICS — Widescreen, unrestricted resolutions, MSAA, SMAA and 16x anisotropic filtering.\n\n✅ IMPROVED FRAME RATES — Rendering frame rate independent of the original game simulation.\n\n✅ ENHANCED CONTROLS — Freely adjustable camera, modern controller support and keyboard/mouse controls.\n\n✅ REFINED PLATFORMING — Automatic ledge grabbing, improved movement responsiveness and more accessible jumping.\n\n✅ REBALANCED COMBAT — Lock-on targeting, stronger charged attacks and improved enemy hit detection.\n\n✅ MODERN SAVE SYSTEM — Three save slots, manual saving and automatic saves at checkpoints.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Optional navigation compass and mission notebook.\n🔹 Built-in cheats and graphical settings.\n🔹 Original levels, cutscenes and all eight boss encounters implemented.\n\n💻 Available natively for:\n\n🔹 Windows\n\n💿 Requires your own copy of the original PC version. Both discs are recommended for complete spoken dialogue. No original game assets are included.\n\n⚠️ Still in development. A complete start-to-finish playthrough has not yet been verified.\n\n📜 MIT License.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/tworth801/eviltwin-recomp\n\n📦 FREE DOWNLOAD v0.9.5:\n\n🔗 https://github.com/tworth801/eviltwin-recomp/releases/tag/v0.9.5",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5645-970af74b7633e89c.webp",
+    "date_added": "2026-12-28",
+    "id": 5645,
+    "page_slug": "evil-twin-cyprien-s-chronicles-pc-port"
   }
 ]
