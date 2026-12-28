@@ -24,11 +24,13 @@ function tgeGenreKey(value){
   'first-person-shooters':'first-person-shooter','third-person-shooters':'third-person-shooter',
   'role-playing-game':'rpg','role-playing-games':'rpg','role-playing':'rpg',
   'sport':'sports','party-games':'party-game','card-games':'card-game',
-  'on-rails-shooter':'rail-shooter','tower-defense':'tower-defence'
+  'on-rails-shooter':'rail-shooter','tower-defense':'tower-defence',
+  'run-&-gun':'run-and-gun','run-n-gun':'run-and-gun','runandgun':'run-and-gun'
  };
  return Object.prototype.hasOwnProperty.call(aliases,key)?aliases[key]:key;
 }
 function tgeGenreLabel(key){
+ if(key==='run-and-gun')return 'Run & Gun';
  const acronyms={rpg:'RPG',fmv:'FMV',mmo:'MMO',mmorpg:'MMORPG',mmofps:'MMOFPS',fps:'FPS'};
  return key.split('-').map(word=>Object.prototype.hasOwnProperty.call(acronyms,word)?acronyms[word]:word.charAt(0).toUpperCase()+word.slice(1)).join('-').replace(/-/g,' ')
   .replace(/\b(First|Third) Person Shooter\b/g,'$1-Person Shooter');
@@ -45,6 +47,7 @@ function tgeGenreGroups(records,extra=[]){
  for(const game of records){add(game.genre1,1);add(game.genre2,1);}
  // Registered genres are selectable before the first matching record is published.
  add('top-down-shooter',0);
+ add('run-and-gun',0);
  for(const raw of extra)add(raw,0);
  const alphabetical=(a,b)=>a.label.localeCompare(b.label,'en')||a.key.localeCompare(b.key,'en');
  const entries=[...groups.values()].map(group=>{
