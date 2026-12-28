@@ -4,7 +4,7 @@
     <div class="game-page__media">
       {{ $img := partial "resolve-game-image.html" . }}
       {{ if $img }}
-        <img class="game-page__image" src="{{ $img }}" alt="{{ .Title }}" loading="lazy" decoding="async">
+        <img class="game-page__image" src="{{ $img }}" alt="{{ .Title }}" loading="lazy" decoding="async"{{ if hasPrefix $img "/Images/Games/manager-" }} onerror="if(window.tgeRetryGameArtwork){if(window.tgeRetryGameArtwork(this))return;}this.onerror=null;this.src='/Images/placeholder.jpg';"{{ end }}>
       {{ end }}
     </div>
 

@@ -2,6 +2,7 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 import json
+import base64
 import threading
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
@@ -60,7 +61,51 @@ try:
             assert page.locator('#f_genre1').input_value() == 'Genre Smoke Test'
             assert page.locator('#f_genre2').input_value() == 'Genre Smoke Test'
             assert page.evaluate("tgeGenreGroups(games).other.find(g => g.key === 'genre-smoke-test').count") == 2
-            print(f'{engine.name} {viewport}: passed')
+            # A freshly deployed X import is still shadowed by an older local
+            # draft with a blank image. Inject only a synthetic test record,
+            # without changing the repository catalogue or contacting GitHub.
+            artwork_path = '/Images/Games/manager-999999-0123456789abcdef.webp'
+            artwork_game = {
+                'id': 999999, 'title': 'Artwork regression fixture',
+                'category': 'decompilations-recompilations',
+                'link': 'https://example.test/artwork-regression', 'genre1': 'action',
+                'platform': 'Windows', 'image': artwork_path, 'source_import': 'x-text',
+                'date_added': '2026-12-28', 'hidden': False, 'collection': ''
+            }
+            html = (root / 'static/admin/game-manager/index.html').read_text(encoding='utf-8')
+            assert html.count('const baseline=[') == 1
+            html = html.replace('const baseline=[', 'const baseline=[' + json.dumps(artwork_game) + ',', 1)
+            page.route(origin + '/admin/game-manager/', lambda r: r.fulfill(
+                body=html, content_type='text/html; charset=utf-8'))
+            # A failed initial image load gets a cache-busted retry. Serve a
+            # tiny valid PNG as the mock response (no real game artwork).
+            image_bytes = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAAFElEQVR4nGPkStnCAANMDEgAhQMAKdwBKJ2UlMUAAAAASUVORK5CYII=')
+            image_requests = []
+            def serve_artwork(route):
+                image_requests.append(route.request.url)
+                if len(image_requests) == 1:
+                    route.fulfill(status=404, body='Not yet deployed')
+                else:
+                    route.fulfill(body=image_bytes, content_type='image/png')
+            page.route(origin + artwork_path + '*', serve_artwork)
+            page.evaluate("draft => localStorage.setItem('tge_manager_stage1_drafts', JSON.stringify({games:[draft],collections:[]}))",
+                          {**artwork_game, 'image': ''})
+            page.reload()
+            page.evaluate("id => tgeOpenAt(games.findIndex(g => g.id === id))", artwork_game['id'])
+            page.wait_for_function("document.querySelector('#imagePreview img')?.naturalWidth > 0")
+            assert len(image_requests) >= 2
+            assert 'artworkRetry=' in image_requests[1]
+            collection_slug = page.evaluate("collections[0].slug")
+            page.evaluate("slug => { document.getElementById('f_collection').value=slug; tgeSyncSearchFields(); }", collection_slug)
+            page.evaluate('saveGame()')
+            page.wait_for_function("!document.getElementById('gameDialog').open")
+            saved = page.evaluate("id => JSON.parse(localStorage.getItem('tge_manager_stage1_drafts')).games.find(g => g.id === id)", artwork_game['id'])
+            assert saved['image'] == artwork_path
+            assert saved['collection'] == collection_slug
+            page.reload()
+            page.evaluate("id => tgeOpenAt(games.findIndex(g => g.id === id))", artwork_game['id'])
+            page.wait_for_function("document.querySelector('#imagePreview img')?.naturalWidth > 0")
+            print(f'{engine.name} {viewport}: genre and artwork checks passed')
             browser.close()
 finally:
     server.shutdown()

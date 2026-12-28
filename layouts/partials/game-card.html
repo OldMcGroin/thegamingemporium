@@ -70,7 +70,7 @@ Image strategy (scales to thousands of items):
            loading="lazy"
            decoding="async"
            onload="this.parentElement.classList.remove('is-missing');"
-           onerror="{{ if $g.image }}this.onerror=null;this.parentElement.classList.add('is-missing');this.src='/Images/placeholder.jpg';{{ else }}this.onerror=null; this.src='/Images/Games/{{ $slug }}.jpg'; this.onerror=function(){ this.src='/Images/Games/{{ $slug }}.jpeg'; this.onerror=function(){ this.src='/Images/Games/{{ $slug }}.png'; this.onerror=function(){ this.parentElement.classList.add('is-missing'); this.src='/Images/placeholder.jpg'; this.onerror=null; }; }; };{{ end }}" />
+           onerror="{{ if $g.image }}{{ if hasPrefix $g.image "/Images/Games/manager-" }}if(window.tgeRetryGameArtwork){if(window.tgeRetryGameArtwork(this))return;}{{ end }}this.onerror=null;this.parentElement.classList.add('is-missing');this.src='/Images/placeholder.jpg';{{ else }}this.onerror=null; this.src='/Images/Games/{{ $slug }}.jpg'; this.onerror=function(){ this.src='/Images/Games/{{ $slug }}.jpeg'; this.onerror=function(){ this.src='/Images/Games/{{ $slug }}.png'; this.onerror=function(){ this.parentElement.classList.add('is-missing'); this.src='/Images/placeholder.jpg'; this.onerror=null; }; }; };{{ end }}" />
       <div class="game-card__imageFallback">Add image</div>
     </div>
     <div class="game-card__body">

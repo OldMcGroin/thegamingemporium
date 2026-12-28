@@ -285,6 +285,14 @@ export async function onRequestPost({request,env}){
    list[idx]={...found[0],...record};
    // Editing an existing game must never silently assign or change its date.
    if(type==='game'){
+    // The Manager has no game-artwork removal control. A blank or omitted
+    // image on a metadata-only edit is not consent to remove the artwork.
+    // A replacement must include verified bytes for its new immutable path.
+    if(!imageUpload){
+     if(record.image&&record.image!==found[0].image)
+      return reply({ok:false,code:'GAME_ARTWORK_UPLOAD_REQUIRED',message:'Existing artwork was not changed. Select replacement artwork and save again, or refresh the Manager to keep the published image.'},409);
+     if(found[0].image)list[idx].image=found[0].image;
+    }
     // Pin a previously valid address on rename and keep assigned slugs immutable.
     const slug=allocateGamePageSlug(list[idx],list,found[0]);
     list[idx].page_slug=slug;

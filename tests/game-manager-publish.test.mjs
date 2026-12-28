@@ -61,6 +61,18 @@ test('existing published record can still be edited, but stale conflicting edit 
   assert.equal(b.storage().games.length,1);
  }
 });
+test('blank or omitted artwork in a stale X draft is not treated as removal in Review & Publish',async()=>{
+ const base=published(game(100,{source_import:'x-text',image:'/Images/Games/manager-100-0123456789abcdef.webp'}));
+ for(const image of ['',undefined]){
+  const draft={...base,collection:'example',image};
+  const b=browser({baseline:[base],drafts:[draft],remote:[base]});
+  await b.review();
+  assert.match(b.text(),/1 local changes found/);
+  assert.match(b.text(),/collection/);
+  assert.doesNotMatch(b.text(),/manager-100-0123456789abcdef/);
+  assert.equal(b.buttons().find(x=>x.textContent==='Publish this game').disabled,false);
+ }
+});
 test('authentication rejects missing credentials before any GitHub lookup',async()=>{
  const env={ACCESS_TEAM_DOMAIN:'example.cloudflareaccess.com',ACCESS_AUD:'test',GAME_MANAGER_ADMIN_EMAIL:'admin@example.test',GAME_MANAGER_GITHUB_BRANCH:'main',GAME_MANAGER_PUBLISH_ENABLED:'true',GAME_MANAGER_PRODUCTION_APPROVED:'true'};
  const request=new Request('https://example.test/admin/game-manager/publish?gameIds=100');
@@ -100,7 +112,7 @@ test('authenticated POST commits nine distinct games, and retrying the same ID n
  const base=enc({alg:'RS256',kid:jwk.kid})+'.'+enc({iss:'https://'+env.ACCESS_TEAM_DOMAIN,aud:env.ACCESS_AUD,email:env.GAME_MANAGER_ADMIN_EMAIL,iat:now,exp:now+300});
  const token=base+'.'+Buffer.from(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',privateKey,new TextEncoder().encode(base))).toString('base64url');
  const originalFetch=globalThis.fetch;
- const sha='a'.repeat(40);let records=[],staged=[],commits=0,patches=0;
+ const sha='a'.repeat(40);let records=[],staged=[],commits=0,patches=0,treeEntries=[];
  globalThis.fetch=async(url,options={})=>{
   const method=options.method??'GET';
   if(url.includes('/cdn-cgi/access/certs'))return Response.json({keys:[jwk]});
@@ -112,8 +124,14 @@ test('authenticated POST commits nine distinct games, and retrying the same ID n
 
   if(url.includes('/git/ref/heads/main'))return Response.json({object:{sha}});
   if(url.includes('/git/commits/')&&method==='GET')return Response.json({tree:{sha}});
-  if(url.endsWith('/git/blobs')&&method==='POST'){staged=JSON.parse(JSON.parse(options.body).content);return Response.json({sha});}
-  if(url.endsWith('/git/trees')&&method==='POST')return Response.json({sha});
+  if(url.includes('/contents/static/Images/Games/manager-'))return new Response('{}',{status:404});
+  if(url.endsWith('/git/blobs')&&method==='POST'){
+   const body=JSON.parse(options.body);
+   if(body.encoding==='utf-8')staged=JSON.parse(body.content);
+   else assert.equal(body.encoding,'base64');
+   return Response.json({sha});
+  }
+  if(url.endsWith('/git/trees')&&method==='POST'){treeEntries=JSON.parse(options.body).tree;return Response.json({sha});}
   if(url.endsWith('/git/commits')&&method==='POST'){commits++;return Response.json({sha});}
   if(url.endsWith('/git/refs/heads/main')&&method==='PATCH'){assert.equal(JSON.parse(options.body).force,false);patches++;records=staged;return Response.json({object:{sha}});}
   assert.fail('Unexpected mocked request '+url);
@@ -208,6 +226,33 @@ test('authenticated POST commits nine distinct games, and retrying the same ID n
   const normal=await submit(game(1020,{category:'open-source',link:imported.link}));
   assert.equal(normal.status,409);assert.equal((await normal.json()).code,'DUPLICATE_PROJECT_URL');
   assert.equal(patches,oldPatches+9);
+  // Import with real WebP-header bytes; then change the collection, without
+  // sending the original browser-local image bytes again.
+  const path='/Images/Games/manager-1030-0123456789abcdef.webp';
+  const picture={mime:'image/webp',base64:Buffer.from('RIFF1234WEBPVP8 '+ '0'.repeat(40)).toString('base64')};
+  const request=body=>onRequestPost({request:new Request('https://example.test/admin/game-manager/publish',{method:'POST',headers:{'Cf-Access-Jwt-Assertion':token},body:JSON.stringify(body)}),env});
+  const create=await request({type:'game',action:'create',record:game(1030,{source_import:'x-text',image:path}),imageUpload:picture});
+  assert.equal(create.status,200);
+  assert.ok(treeEntries.some(x=>x.path==='static'+path));
+  let saved=(await create.json()).record;
+  for(const image of [path,'',undefined]){
+   const edit=await request({type:'game',action:'update',before:saved,record:{...saved,image,collection:'existing-game',hidden:!saved.hidden}});
+   assert.equal(edit.status,200);
+   saved=(await edit.json()).record;
+   assert.equal(saved.image,path);
+   assert.equal(saved.collection,'existing-game');
+   assert.equal(treeEntries.length,1); // only catalogue; no image upload
+  }
+  const replacement='/Images/Games/manager-1030-fedcba9876543210.webp';
+  const priorPatches=patches;
+  const unsafe=await request({type:'game',action:'update',before:saved,record:{...saved,image:replacement}});
+  assert.equal(unsafe.status,409);
+  assert.equal((await unsafe.json()).code,'GAME_ARTWORK_UPLOAD_REQUIRED');
+  assert.equal(patches,priorPatches);
+  const replace=await request({type:'game',action:'update',before:saved,record:{...saved,image:replacement},imageUpload:picture});
+  assert.equal(replace.status,200);
+  assert.equal((await replace.json()).record.image,replacement);
+  assert.ok(treeEntries.some(x=>x.path==='static'+replacement));
 
 
 
@@ -227,3 +272,93 @@ test('server-assigned page slug reconciles without losing draft while deployment
  assert.equal(deployed.storage().games.length,0);
 });
 
+
+test('published artwork preview loads the saved path even if IndexedDB has been cleared or stalls',async()=>{
+ const html=readFileSync(new URL('../static/admin/game-manager/index.html',import.meta.url),'utf8');
+ const start=html.indexOf('async function showExistingGameArtwork(g){');
+ const end=html.indexOf('\nfunction nextUniqueGameId()',start);
+ assert.ok(start>=0&&end>start);
+ const path='/Images/Games/manager-100-0123456789abcdef.webp';
+ const g=game(100,{source_import:'x-text',image:path});
+ let pendingReads=0;
+ const target={replaceChildren(img){this.img=img;img.parentNode=this}};
+ const context={
+  editing:100,baseline:[g],$:()=>target,slug:s=>s.toLowerCase(),document:{createElement:()=>({})},
+  window:{tgeGetImageUpload:()=>{pendingReads++;return new Promise(()=>{})}},
+  Date,setTimeout,clearTimeout,console
+ };
+ vm.createContext(context);
+ vm.runInContext(html.slice(start,end),context);
+ await context.showExistingGameArtwork(g);
+ assert.equal(pendingReads,0);
+ assert.equal(target.img.src,path);
+ target.img.onerror();
+ assert.match(target.img.src,/\?artworkRetry=\d+$/);
+ target.img.onerror();
+ assert.equal(target.img.src,'https://raw.githubusercontent.com/OldMcGroin/thegamingemporium/main/static'+path);
+ target.img.onerror();
+ assert.match(target.textContent,/saved artwork is retained/);
+ assert.equal(g.image,path);
+});
+
+test('local artwork preview still loads draft bytes, and late image failures never overwrite a replacement selection',async()=>{
+ const html=readFileSync(new URL('../static/admin/game-manager/index.html',import.meta.url),'utf8');
+ const start=html.indexOf('async function showExistingGameArtwork(g){');
+ const end=html.indexOf('\nfunction nextUniqueGameId()',start);
+ const g=game(101,{image:'/Images/Games/manager-101-0123456789abcdef.webp'});
+ const target={replaceChildren(img){this.img=img;img.parentNode=this}};
+ const context={editing:101,baseline:[],$:()=>target,slug:s=>s.toLowerCase(),document:{createElement:()=>({})},window:{tgeGetImageUpload:async()=>({base64:'fixture'})},Date,setTimeout,clearTimeout,console};
+ vm.createContext(context);
+ vm.runInContext(html.slice(start,end),context);
+ await context.showExistingGameArtwork(g);
+ assert.equal(target.img.src,'data:image/webp;base64,fixture');
+ const old=target.img;
+ old.parentNode=null;
+ target.textContent='Replacement artwork';
+ old.onerror();
+ assert.equal(target.textContent,'Replacement artwork');
+});
+
+test('public game artwork retries the exact uploaded path on transient failures before the placeholder',()=>{
+ const source=readFileSync(new URL('../assets/js/game-artwork-retry.js',import.meta.url),'utf8');
+ const tasks=[],window={};
+ vm.runInNewContext(source,{window,Date,setTimeout:(run,delay)=>tasks.push({run,delay})});
+ const original='/Images/Games/manager-5640-b5b7d247f0fe5012.webp';
+ const img={src:original,dataset:{},naturalWidth:0,isConnected:true,getAttribute(){return this.src}};
+ assert.equal(window.tgeRetryGameArtwork(img),true);
+ assert.equal(img.src,original);
+ assert.equal(tasks[0].delay,250);
+ tasks.shift().run();
+ assert.match(img.src,/^\/Images\/Games\/manager-5640-b5b7d247f0fe5012\.webp\?tgeArtworkRetry=\d+-1$/);
+ assert.equal(window.tgeRetryGameArtwork(img),true);
+ assert.equal(tasks[0].delay,1800);
+ tasks.shift().run();
+ assert.match(img.src,/\?tgeArtworkRetry=\d+-2$/);
+ assert.equal(window.tgeRetryGameArtwork(img),false);
+ assert.equal(tasks.length,0);
+ // Legacy slug or genuinely missing artwork does not repeatedly retry.
+ for(const path of ['/Images/Games/shadow-tower-recompilation.webp','/Images/placeholder.jpg','https://other.example/manager-5640-b5b7d247f0fe5012.webp']){
+  const legacy={...img,src:path,dataset:{}};
+  assert.equal(window.tgeRetryGameArtwork(legacy),false);
+ }
+});
+
+test('public retries never overwrite a recovered image or an image that changed while waiting',()=>{
+ const src=readFileSync(new URL('../assets/js/game-artwork-retry.js',import.meta.url),'utf8');
+ const tasks=[],window={};
+ vm.runInNewContext(src,{window,Date,setTimeout:(run)=>tasks.push(run)});
+ const path='/Images/Games/manager-5640-b5b7d247f0fe5012.webp';
+ for(const change of [img=>{img.naturalWidth=1079},img=>{img.src='/Images/Games/manager-5640-61bc379e34152da2.webp'},img=>{img.isConnected=false}]){
+  const img={src:path,dataset:{},naturalWidth:0,isConnected:true,getAttribute(){return this.src}};
+  assert.equal(window.tgeRetryGameArtwork(img),true);
+  change(img);const expected=img.src;
+  tasks.shift()();
+  assert.equal(img.src,expected);
+ }
+ const layout=readFileSync(new URL('../layouts/_default/baseof.html',import.meta.url),'utf8');
+ assert.ok(layout.indexOf('game-artwork-retry.js')<layout.indexOf('</head>'));
+ for(const path of ['../layouts/partials/game-card.html','../layouts/game/single.html']){
+  const layout=readFileSync(new URL(path,import.meta.url),'utf8');
+  assert.match(layout,/onerror="[^\n]*tgeRetryGameArtwork\(this\)[^\n]*placeholder\.jpg/);
+ }
+});
