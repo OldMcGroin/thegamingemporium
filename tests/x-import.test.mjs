@@ -829,3 +829,81 @@ test('Top Down Shooter is registered in both Manager genre selectors before any 
  assert.equal(withGame.popular.filter(g=>g.key==='top-down-shooter').length,1);
  assert.equal(withGame.popular.find(g=>g.key==='top-down-shooter').count,2);
 });
+
+const legoRacers2=`🏁 LEGO RACERS 2 — PC Port v0.1.0-beta.3 is out now, featuring native Linux support, widescreen graphics, uncapped frame rates and cross-platform multiplayer!
+
+Developed by Torisutan, this unofficial decompilation-based port of Attention to Detail's 2001 arcade racing game uses SDL3 to modernise the original Windows version, with Vulkan and OpenGL rendering.
+
+💻 Available natively for:
+
+🔹 Windows (32-bit and 64-bit)
+🔹 Linux (x64 and ARM64)
+
+🔥 FEATURES:
+✅ UNCAPPED FRAME RATES — Play above the original 30 FPS limit without altering gameplay speed.
+
+💿 Requires your own copy of LEGO Racers 2 for PC. Original game files are not included.
+
+🔗 Project:
+https://github.com/Torisutan/racers2-pc-sdl
+
+🔗 Download:
+https://github.com/Torisutan/racers2-pc-sdl/releases/tag/v0.1.0-beta.3
+
+🔗 Original decompilation project:
+https://github.com/Torisutan/racers2-pc-decomp
+
+🌐 Discover more PC ports, recompilations and fan projects:
+
+🔗 https://thegamingemporium.com`;
+
+test('LEGO Racers 2 selects the labelled SDL port, not the upstream decompilation or its duplicate',()=>{
+ const options={genre:[{value:'arcade-racing',label:'Arcade Racing'},'racing'],platform:['Windows','Arcade','Linux']};
+ const p=parsePost(legoRacers2,'',options);
+ const port='https://github.com/Torisutan/racers2-pc-sdl',upstream='https://github.com/Torisutan/racers2-pc-decomp';
+ assert.equal(p.link,port);
+ assert.equal(p.linkKind,'GitHub source page');
+ assert.deepEqual(p.projectLinks,[port]);
+ assert.equal(p.ambiguousLinks,false);
+ assert.equal(p.category,'decompilations-recompilations');
+ assert.equal(p.title,'Lego Racers 2 PC Port');
+ assert.equal(p.platform,'Windows');
+ assert.equal(p.genre1,'arcade-racing');
+ assert.equal(p.genre2,'');
+ assert.deepEqual(p.release_platforms.map(r=>r.id),['windows','linux']);
+ assert.equal(findDuplicate([{id:1,category:p.category,link:upstream}],p),null);
+ assert.ok(findDuplicate([{id:2,category:p.category,link:port+'/releases/latest'}],p));
+ // Heading formats are interchangeable, even with scheme-less copied X URLs.
+ for(const heading of ['Project','Main project','Primary project URL','Official project link','GitHub','Source code']){
+  const another=parsePost(legoRacers2.replace('Project:\n'+port,heading+': github.com/Torisutan/racers2-pc-sdl'));
+  assert.equal(another.link,port,heading);
+  assert.equal(another.ambiguousLinks,false);
+ }
+ // Download page or labelled official site remains the fallback if the
+ // primary source link is unavailable; never choose the upstream repo.
+ const noSource=legoRacers2.replace(port+'\n\n🔗 Download:', 'github.com/Torisutan/racers2-pc-s…\n\n🔗 Download:');
+ assert.equal(parsePost(noSource).link,port+'/releases/tag/v0.1.0-beta.3');
+ const noGithub=noSource.replace(port+'/releases/tag/v0.1.0-beta.3','https://racers2.example.test/download').replace('🌐 Discover more','🌍 Official project website:\nhttps://racers2.example.test\n\n🌐 Discover more');
+ assert.equal(parsePost(noGithub).link,'https://racers2.example.test/');
+ const truncatedUpstream=parsePost(legoRacers2.replace(upstream,'github.com/Torisutan/racers2-pc-d…'));
+ assert.equal(truncatedUpstream.link,port);assert.deepEqual(truncatedUpstream.truncatedGithubPrefixes,[]);
+ const reordered=legoRacers2.replace('🔗 Original decompilation project:\n'+upstream,'').replace('🔗 Project:', '🔗 Original decompilation project:\n'+upstream+'\n\n🔗 Project:');
+ assert.equal(parsePost(reordered).link,port);
+ assert.equal(parsePost('🎮 TEST — Native PC port\n🔗 Project:\nhttps://github.com/test/one\nhttps://github.com/test/two').link,'');
+ assert.equal(parsePost('🎮 TEST — Native PC port\n🔗 Original decompilation project:\n'+upstream).link,'');
+ // Inline prose must not inherit the preceding Project heading.
+ const incidental=parsePost('🎮 TEST — Native PC port\n🔗 Project: '+port+'\nThanks to another developer at https://github.com/example/other');
+ assert.equal(incidental.link,port);
+});
+
+test('named original version being modernised wins over an arcade genre adjective',()=>{
+ for(const term of ['modernise','modernize','modernised','modernized','modernising','modernizing']){
+  const p=parsePost(legoRacers2.replace('modernise',term));
+  assert.equal(p.platform,'Windows',term);
+ }
+ const conflict=parsePost(legoRacers2.replace('with Vulkan','and derived from the Android release, with Vulkan'));
+ assert.equal(conflict.platform,'');
+ assert.ok(conflict.detailWarnings.includes('conflicting original platform descriptions'));
+ const override=parsePost(legoRacers2.replace('🔥 FEATURES:','🎮 GAME DETAILS:\n🔹 Original platform: PlayStation\n🔥 FEATURES:'));
+ assert.equal(override.platform,'PlayStation');
+});

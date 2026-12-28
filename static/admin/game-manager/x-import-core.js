@@ -65,23 +65,29 @@ export function canonicalProject(value) {
 const excludedHosts=new Set(['x.com','twitter.com','mobile.twitter.com','t.co','thegamingemporium.com','recomplauncher.com','youtube.com','youtu.be','m.youtube.com','reddit.com','discord.gg','discord.com']);
 function linkSection(line){
   const h=line.replace(/^[^\p{L}\p{N}]+/u,'');
-  if(/^(?:source code|source repository|github (?:source|repository|project)|project source|repository)\b/i.test(h))return 'source';
+  // Attribution, dependencies and upstream repositories are not alternate
+  // URLs for the project being featured. Check these explicit labels first.
+  if(/^(?:(?:original|upstream|base|underlying|related|other|separate)\s+(?:(?:decompilation|recompilation|engine|source|port|game)\s+)?(?:project|repository|repo|source code|website|links?|url)|(?:translation|language|texture|mod)\s+add[- ]on(?:\s+v?[\d.]+)?|dependencies|dependency)\s*:/i.test(h))return 'related';
+  if(/^(?:(?:main|primary|official)\s+)?project(?:\s+(?:url|link|repository|page))?\s*:/i.test(h))return 'project';
+  if(/^(?:source code|source repository|github (?:source|repository|project)|project source|repository)\b/i.test(h)||
+     /^github\s*:/i.test(h))return 'source';
   if(/^(?:free download|download|(?:latest |official )?releases?)\b/i.test(h))return 'release';
   if(/^(?:official (?:project )?(?:website|site|page)|project website|website)\b/i.test(h))return 'website';
   return '';
 }
 function projectRank(link,section){
   const u=new URL(link),host=u.hostname.replace(/^www\./i,'');
-  if(excludedHosts.has(host))return null;
+  if(section==='related'||excludedHosts.has(host))return null;
   if(host==='github.com'){
     const parts=u.pathname.split('/').filter(Boolean);
     if(parts.length<2||['topics','orgs','users','sponsors','search','marketplace','settings','collections'].includes(parts[0].toLowerCase()))return null;
     if(parts[2]?.toLowerCase()==='releases')return {rank:2,kind:'GitHub releases page'};
-    if(parts.length===2||['tree','blob'].includes(parts[2]?.toLowerCase()))return {rank:section==='source'?0:1,kind:'GitHub source page'};
+    if(parts.length===2||['tree','blob'].includes(parts[2]?.toLowerCase()))return {rank:['source','project'].includes(section)?0:1,kind:'GitHub source page'};
     // Do not mistake issues, pull requests, or other GitHub navigation for a project.
     return null;
   }
   if(section==='website')return {rank:3,kind:'official project website'};
+  if(section==='project')return {rank:3,kind:'labelled project link'};
   return {rank:4,kind:'project link'};
 }
 export function extractPostLinks(lines){
@@ -91,9 +97,13 @@ export function extractPostLinks(lines){
     const heading=linkSection(line);
     if(heading)section=heading;
     const tokens=line.match(/https?:\/\/[^\s<>]+/gi)||[];
-    // X copies links as naked domain/path strings. Treat only standalone
-    // link lines as such, never version numbers or domain-like prose.
-    const bare=line.replace(/^🔗\s*/u,'').replace(/^[-•]\s*/u,'').trim();
+    // X copies links as naked domain/path strings. Accept standalone URL
+    // lines or the value of a recognised heading, not domain-like prose.
+    const inline=heading&&line.includes(':')?line.slice(line.indexOf(':')+1):line;
+    const bare=inline.trim().replace(/^🔗\s*/u,'').replace(/^[-•]\s*/u,'').trim();
+    // An unlabelled sentence containing a URL should not inherit the
+    // previous section's priority (or its related-project exclusion).
+    if(!heading&&tokens.length&&!/^https?:\/\//i.test(bare))section='';
     if(!tokens.length&&/^(?:[a-z0-9-]+\.)+[a-z]{2,63}(?:[/?#][^\s]*)?(?:…|\.\.\.)?$/i.test(bare))tokens.push(bare);
     if(!tokens.length){
       if(!heading&&bare&&bare!=='🔗')section='';
@@ -101,6 +111,7 @@ export function extractPostLinks(lines){
     }
     for(const token of tokens){
       if(/\.\.\.|…/u.test(token)){
+        if(section==='related')continue;
         truncated=true;
         const m=token.match(/^(?:https?:\/\/)?(?:www\.)?github\.com\/([a-z0-9-]+)\/([a-z0-9_.-]+?)(?:…|\.\.\.)$/i);
         if(m&&m[2].length>=3)prefixes.add(('github.com/'+m[1]+'/'+m[2]).toLowerCase());
@@ -421,7 +432,7 @@ function naturalSourcePlatform(intro,available){
   const matchSources=pattern=>[...intro.matchAll(pattern)].map(m=>platformValue(m[1])).filter(Boolean);
   // A strong source clause must not be swallowed by an earlier generic
   // "recompilation of [game name]" phrase in the same sentence.
-  const strong=matchSources(/\b(?:based on|derived from|built from|developed from|recompiles|rebuilds|ports)\s+([^,;!?\n]{1,85}?)\s+(?:version|release|edition|adaptation|build)\b/giu);
+  const strong=matchSources(/\b(?:based on|derived from|built from|developed from|recompiles|rebuilds|ports|moderni[sz](?:e[sd]?|ing))\s+([^,;!?\n]{1,85}?)\s+(?:version|release|edition|adaptation|build)\b/giu);
   const sources=strong.length?strong:matchSources(/\b(?:recompilation of|decompilation of|port of)\s+([^,;!?\n]{1,85}?)\s+(?:version|release|edition|adaptation|build)\b/giu);
   // A named source edition is more specific than the original game's first
   // launch (e.g. Android Lenneth rather than the earlier PlayStation game).
