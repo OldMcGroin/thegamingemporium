@@ -111376,5 +111376,43 @@
     "date_added": "2026-12-28",
     "id": 5634,
     "page_slug": "blood-ii-the-chosen-decompilation"
+  },
+  {
+    "title": "Lego Racers 2 PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "Windows",
+    "genre1": "arcade-racing",
+    "genre2": "",
+    "link": "https://github.com/Torisutan/racers2-pc-sdl",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🏁 LEGO RACERS 2 — PC Port v0.1.0-beta.3 is out now, featuring native Linux support, widescreen graphics, uncapped frame rates and cross-platform multiplayer!\n\nDeveloped by Torisutan, this unofficial decompilation-based port of Attention to Detail's 2001 arcade racing game uses SDL3 to modernise the original Windows version, with Vulkan and OpenGL rendering.\n\n💻 Available natively for:\n\n🔹 Windows (32-bit and 64-bit)\n🔹 Linux (x64 and ARM64)\n\n🔥 FEATURES:\n\n✅ MODERN RENDERING — Vulkan and OpenGL support, alongside the original DirectX 8 renderer on 32-bit Windows.\n\n✅ WIDESCREEN SUPPORT — Modern resolutions with correctly proportioned menus and HUD elements.\n\n✅ UNCAPPED FRAME RATES — Play above the original 30 FPS limit without altering gameplay speed.\n\n✅ CROSS-PLATFORM MULTIPLAYER — LAN racing for up to eight players across Windows and Linux.\n\n✅ IMPROVED CONTROLS — Controller support and mouse navigation throughout menus.\n\n✅ FAITHFUL RECONSTRUCTION — The underlying decompilation has achieved byte-identical matching for 99.2% of the original game's functions.\n\n⚠️ Currently in beta. Internet multiplayer is unavailable in this release, while save functionality, split-screen multiplayer and physical controllers require further testing.\n\n🤖 The developer has confirmed extensive use of AI-assisted coding.\n\n💿 Requires your own copy of LEGO Racers 2 for PC. Original game files are not included.\n\n👏 Credit to Torisutan for the development and preservation work.\n\n⭐ Support the developer by starring the GitHub repository!\n\n🔗 Project:\nhttps://github.com/Torisutan/racers2-pc-sdl\n\n🔗 Download:\nhttps://github.com/Torisutan/racers2-pc-sdl/releases/tag/v0.1.0-beta.3\n\n🔗 Original decompilation project:\nhttps://github.com/Torisutan/racers2-pc-decomp",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5635-c9b1291bb2584541.webp",
+    "date_added": "2026-12-28",
+    "id": 5635,
+    "page_slug": "lego-racers-2-pc-port"
   }
 ]
