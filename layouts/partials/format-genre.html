@@ -2,6 +2,8 @@
 {{- $gl := lower $g -}}
 {{- if eq $gl "rpg" -}}
 RPG
+{{- else if eq $gl "run-and-gun" -}}
+Run & Gun
 {{- else -}}
 {{- (replace $g "-" " ") | title | replaceRE "\bPc\b" "PC" -}}
 {{- end -}}
