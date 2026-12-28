@@ -111452,5 +111452,28 @@
     "date_added": "2026-12-28",
     "id": 5636,
     "page_slug": "metal-slug-1-6-x-xx-recompilation"
+  },
+  {
+    "title": "Quadverse Mod",
+    "category": "mods",
+    "platform": "",
+    "genre1": "first-person-shooter",
+    "genre2": "",
+    "link": "https://github.com/klotzbrocken/Quadverse",
+    "video_link": "",
+    "release_platforms": [],
+    "notes": "💥 QUADVERSE — v0.7.0 brings 11 legendary first-person shooters together in one multiplayer arena, where every player experiences a different gaming era!\n\nDeveloped by klotzbrocken, this unofficial crossover mod is built upon id Software's 1999 PC first-person shooter Quake III Arena, using Quake3e, ioquake3 and Vulkan rendering.\n\n🔥 FEATURES:\n\n✅ ELEVEN GAMING ERAS — Doom II, Quake, Quake II, Quake III Arena, Duke Nukem 3D, Unreal Tournament, Unreal Tournament 2004, Turok 2, Hexen II, Wolfenstein: Enemy Territory and Star Trek: Elite Force II.\n\n✅ UNIQUE CROSSOVER GAMEPLAY — Each player experiences their own era's graphics, weapons, sounds, movement and HUD within the same arena.\n\n✅ 42 CLASSIC MAPS — Battle across converted arenas from the supported games.\n\n✅ CROSS-PLATFORM MULTIPLAYER — Compete against bots or join network matches with up to eight players across Windows and macOS.\n\n✅ ERA-SWITCHING MECHANICS — Getting eliminated can transport you into your opponent's gaming era.\n\n✅ CUSTOMISABLE COMBAT — Choose between balanced weapons and original weapon behaviour, alongside optional HD texture packs.\n\n🔥 NEW IN v0.7.0:\n\n🔹 Four additional gaming eras.\n🔹 Reborn and Exile gameplay modes, alongside a redesigned Multiverse mode.\n🔹 Portable installations and automatic update support on macOS.\n\n💿 Requires your own copy of Quake III Arena and at least one other supported game. No original game assets are included.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 macOS (Apple Silicon)\n\n⚠️ Early development release. The Windows build has limited testing and has primarily been tested through CrossOver.\n\n🤖 AI DISCLOSURE — The developer confirms extensive use of Claude for coding, with human-led design, development decisions and playtesting.\n\n📜 Open-source project under the GPL-2.0-or-later licence.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/klotzbrocken/Quadverse\n\n📦 FREE DOWNLOAD v0.7.0:\n\n🔗 https://github.com/klotzbrocken/Quadverse/releases/tag/v0.7.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5637-9c270f41da80ab82.webp",
+    "date_added": "2026-12-28",
+    "id": 5637,
+    "page_slug": "quadverse-mod"
   }
 ]
