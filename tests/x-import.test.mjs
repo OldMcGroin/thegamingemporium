@@ -97,6 +97,37 @@ test('catalogue naming and category examples follow the explicit project type',(
   assert.equal(p.category,category,name);
  }
 });
+test('console-port titles name all confirmed native consoles, whether primary or additional',()=>{
+ const make=(platforms,category='Decompilations & Recompilations')=>[
+  '🏁 DAYTONA USA — Native port of the decompiled racing game',
+  'Developed as a native port of Daytona USA, the original arcade racing game.',
+  '🎮 GAME DETAILS:',
+  '🔹 Project type: Native port of a decompilation',
+  '🔹 Category: '+category,
+  '🔹 Original platform: Arcade',
+  '🔹 Genre: Racing',
+  '💻 Available natively for:',
+  ...platforms.map(s=>'🔹 '+s),
+  '🚧 PlayStation 5 is planned for the future.',
+  '💻 SOURCE CODE:',
+  '🔗 https://github.com/test/daytona-fixture'
+ ].join('\n');
+ const p=parsePost(make(['Windows','PS Vita','Xbox 360','Android']));
+ assert.equal(p.title,'Daytona USA PC Port');
+ assert.ok(p.additionalCategories.includes('console-ports'));
+ assert.equal(p.categoryTitles['console-ports'],'Daytona USA PS Vita and Xbox 360 Port');
+ assert.equal(p.categoryTitles['android-ports'],'Daytona USA for Android');
+ assert.equal(parsePost(make(['PS Vita','Xbox 360'],'Console Ports')).title,'Daytona USA PS Vita and Xbox 360 Port');
+ assert.equal(parsePost(make(['PS Vita','Xbox 360','PS Vita'])).categoryTitles['console-ports'],'Daytona USA PS Vita and Xbox 360 Port');
+ assert.equal(parsePost(make(['Nintendo Switch','PS Vita','Xbox 360'])).categoryTitles['console-ports'],'Daytona USA Nintendo Switch, PS Vita and Xbox 360 Port');
+ assert.equal(parsePost(make(['PS Vita','Xbox 360 (planned)','PSP (experimental)','PlayStation 4 (source-only)','PlayStation 3 (unsupported)'])).categoryTitles['console-ports'],'Daytona USA PS Vita Port');
+ assert.equal(parsePost(make(['Windows','Android'],'Console Ports')).title,'Daytona USA Console Port');
+ // The review planner keeps the ordinary distinct-project numbering rule.
+ const base={...p,title:p.categoryTitles['console-ports'],category:'console-ports',collection:''};
+ const plan=planReviewedEntries([{record:base,baseTitle:base.title,automaticTitle:true}],
+  [{id:1,title:base.title,category:'console-ports',link:'https://example.test/other-port'}]);
+ assert.equal(plan.entries[0].title,'Daytona USA PS Vita and Xbox 360 Port 2');
+});
 test('distinct projects with the same title receive the next numbered name',()=>{
  const records=[{title:'FlatOut PC Port'},{title:' FLATOUT  PC PORT 2 '}];
  assert.equal(uniqueGameTitle('FlatOut PC Port',records),'FlatOut PC Port 3');

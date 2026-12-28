@@ -421,7 +421,7 @@ function formatTitle(original,detail,intro,category,platform,release,projectType
   const title=recoverTitle(original,detail+' '+intro);
   const primary=projectType||detail.split(/\b(?:v?\d+\.\d+|brings|adds|introduces|delivers|released)\b/i)[0];
   const systems=new Set(release.map(p=>p.label));
-  const consoles=release.filter(p=>consoleLabels.has(p.label));
+  const consoles=[...new Set(release.filter(p=>consoleLabels.has(p.label)).map(p=>p.label))];
   let suffix='';
   if(category==='android-ports')suffix='for Android';
   else if(category==='browser-based')suffix='in Browser';
@@ -430,7 +430,12 @@ function formatTitle(original,detail,intro,category,platform,release,projectType
   else if(category==='texture-packs')suffix='Texture Pack';
   else if(category==='english-translation-patches')suffix=platform?' - '+platform:'English Translation Patch';
   else if(category==='decompilations-recompilations'||category==='in-the-works'||category==='console-to-pc-port'||category==='console-ports'){
-    if(category==='console-ports'&&consoles.length)suffix=consoles.length===1?consoles[0].label+' Port':'Console Port';
+    if(category==='console-ports'){
+      // Name every confirmed console release in the single console-category
+      // listing. Do not infer platform names from planned or incidental prose.
+      const names=consoles.length>1?consoles.slice(0,-1).join(', ')+' and '+consoles[consoles.length-1]:consoles[0];
+      suffix=names?names+' Port':'Console Port';
+    }
     else if(/\brecompil(?:ation|ed)\b/i.test(primary)||(!/\bport\b/i.test(primary)&&/\bstatic recompilation\b/i.test(intro)))suffix='Recompilation';
     else if(/\bdecompilation\b/i.test(primary)&&!(/\bport\b/i.test(primary)))suffix='Decompilation';
     else if(category==='in-the-works'&&/\bdecompil(?:ation|ed)\b/i.test(intro)&&!release.length)suffix='Decompilation';
