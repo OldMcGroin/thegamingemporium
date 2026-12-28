@@ -128,6 +128,58 @@ test('console-port titles name all confirmed native consoles, whether primary or
   [{id:1,title:base.title,category:'console-ports',link:'https://example.test/other-port'}]);
  assert.equal(plan.entries[0].title,'Daytona USA PS Vita and Xbox 360 Port 2');
 });
+test('reader-facing Daytona write-up supplies project type, source platform, genre, additional consoles and URL without Game Details',()=>{
+ const post=`🏁 DAYTONA USA — Static recompilation brings the arcade racer to modern systems with 60 FPS and enhanced graphics!
+
+Developed by MDashK, this unofficial static recompilation of Daytona USA is based on the 1996 Windows 95 adaptation of SEGA’s classic racing game, using the pcrecomp toolchain.
+
+🔥 FEATURES:
+✅ ENHANCED GRAPHICS — Mod support and improved visual effects.
+
+💻 Available natively for:
+🔹 Windows
+🔹 PS Vita
+🔹 Xbox 360
+
+🚧 Nintendo Switch is planned for the future.
+💻 SOURCE CODE:
+🔗 https://github.com/test/daytona-fixture`;
+ const p=parsePost(post);
+ assert.equal(p.title,'Daytona USA Recompilation');
+ assert.equal(p.platform,'Windows');
+ assert.equal(p.genre1,'racing');
+ assert.equal(p.genre2,'');
+ assert.equal(p.category,'decompilations-recompilations');
+ assert.deepEqual(p.additionalCategories,['console-ports']);
+ assert.equal(p.categoryTitles['console-ports'],'Daytona USA PS Vita and Xbox 360 Port');
+ assert.equal(p.link,'https://github.com/test/daytona-fixture');
+ assert.deepEqual(p.detailWarnings,[]);
+});
+test('natural source clauses distinguish source editions from older games and newer targets',()=>{
+ const post=(intro)=>'⚔️ LEN NETH — Static recompilation brings native PC gameplay and 60 FPS.\n'+intro+'\n💻 Available natively for:\n🔹 Windows\n🔹 Linux';
+ const intro='Developed by a contributor, this unofficial static recompilation of the classic 1999 PlayStation RPG is based on the 2018 Android release of the role-playing game, bringing it to Windows and Linux.';
+ const p=parsePost(post(intro));
+ assert.equal(p.platform,'Android');assert.equal(p.genre1,'rpg');assert.equal(p.genre2,'');
+ assert.equal(parsePost(post("Developed by a contributor through static recompilation of Square Enix’s 2018 Android release of the classic PlayStation RPG.")).platform,'Android');
+ assert.equal(parsePost(post('Developed as a port to Nintendo Switch of a racing game originally released for PlayStation 2 in 2002.')).platform,'PlayStation 2');
+ const conflicted=parsePost(post('Developed as a static recompilation based on the Android release and derived from the Windows version of a racing game.'));
+ assert.equal(conflicted.platform,'');assert.ok(conflicted.detailWarnings.includes('conflicting original platform descriptions'));
+ const old=parsePost(post(intro)+'\n🎮 GAME DETAILS:\n🔹 Original platform: PlayStation\n🔹 Genre: Fighting');
+ assert.equal(old.platform,'PlayStation');assert.equal(old.genre1,'fighting');
+});
+test('natural genre phrases keep a deliberate secondary genre and use actual Manager options',()=>{
+ const options={platform:['Amiga','Windows'],genre:[{label:'Visual Novel',value:'visual-novel'},'adventure','racing','action','beat-em-up','rpg']};
+ const make=(intro)=>'🎮 EXAMPLE — Recompilation v1.0 adds action features and 120 FPS.\n'+intro+'\n💻 Available natively for:\n🔹 Windows';
+ const p=parsePost(make('Developed as a static recompilation based on the Amiga version of a visual novel title with adventure elements.'),'',options);
+ assert.equal(p.platform,'Amiga');assert.equal(p.genre1,'visual-novel');assert.equal(p.genre2,'adventure');
+ const r=parsePost(make("Developed as a static recompilation based on the Windows release of a beat 'em up with RPG elements."),'',options);
+ assert.equal(r.genre1,'beat-em-up');assert.equal(r.genre2,'rpg');
+ const n=parsePost(make('Developed as a native port based on the Windows release of a racing game with action-heavy combat features.'),'',options);
+ assert.equal(n.genre1,'racing');assert.equal(n.genre2,'');
+ const ambiguous=parsePost(make('Developed as a project based on the Windows release, described as a racing game and an action title.'),'',options);
+ assert.equal(ambiguous.genre1,'');assert.ok(ambiguous.detailWarnings.includes('conflicting genre descriptions'));
+ assert.equal(parsePost('🎮 EXAMPLE — Abandonware release\nA preserved older racing game.').category,'abandonware');
+});
 test('distinct projects with the same title receive the next numbered name',()=>{
  const records=[{title:'FlatOut PC Port'},{title:' FLATOUT  PC PORT 2 '}];
  assert.equal(uniqueGameTitle('FlatOut PC Port',records),'FlatOut PC Port 3');

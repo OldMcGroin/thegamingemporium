@@ -12,23 +12,28 @@ The text importer uses the Manager's existing draft storage and authenticated pu
 
 Metadata extraction is deterministic, tailored to the user's gaming write-up format, and is not an independent analysis of linked project files. Required fields must be reviewed. Planned, source-only, compatibility-only and explicitly experimental releases are not automatically selected. No automatic edits to existing records; duplicate project URLs (including GitHub release/root aliases) are blocked within the same category, as are repeated X posts in that category. Across different categories, the same canonical project and X post are permitted; using a previously imported X post for a different project remains blocked. The separate authenticated publishing endpoint enforces the same rules against fresh GitHub data. Existing normal Manager publishing and its explicit duplicate override remain unchanged. Collection assignments from the importer are validated against the latest catalogue before saving and the exact Git commit before publication.
 
-## Recommended write-up format
+## Recommended public write-up format
 
-Immediately after the developer/introduction paragraph and before the features, add a short explicitly labelled section:
+The public post should read naturally on X. A separate Game Details block is no longer required. Identify the project type in the headline, the developer, precise source edition and genre in the introduction, and the independently playable targets in the existing native release list.
+
+Example (illustrative extraction format):
 
 ```text
-🎮 GAME DETAILS:
+🏁 DAYTONA USA — Static recompilation brings the arcade racer to modern systems!
 
-🔹 Project type: Static recompilation
-🔹 Category: Decompilations & Recompilations
-🔹 Additional categories: Android Ports
-🔹 Original platform: Windows
-🔹 Genre: Beat 'em Up
+Developed by MDashK, this unofficial static recompilation of Daytona USA is based on the 1996 Windows 95 adaptation of SEGA’s classic racing game, using the pcrecomp toolchain.
+
+💻 Available natively for:
+🔹 Windows
+🔹 PS Vita
+🔹 Xbox 360
 ```
 
-Include `🔹 Additional categories: …` only when the project independently qualifies for other existing categories; separate multiple names with semicolons. Omit the line if there are no other verified categories. Confirmed native Android ports, browser builds, Meta Quest builds and ports to consoles other than the original system can also be suggested from the real release-platform list. Do not classify a project as a mod merely for supporting mods, as Open Source merely because its decompilation is licensed, or in a platform category merely for planned/compatibility-only support. Every existing category is manually selectable. The Bulk Slash native PC/Android port, for example, can prepare **Bulk Slash PC Port** in Decompilations & Recompilations and **Bulk Slash for Android** in Android Ports from one write-up and the same complete repository URL.
+This recognises Windows as the source platform, racing as the primary genre, Decompilations & Recompilations as the project category and Console Ports as a separate category titled Daytona USA PS Vita and Xbox 360 Port. A clear phrase such as “based on the 2018 Android release” takes precedence over a mention of the earlier PlayStation game or target platforms. Use the actual source edition, not the earliest game's platform if a different edition is being recompiled. An explicit genre phrase such as “a beat 'em up with RPG elements” can identify both genres; do not add a secondary genre unless genuinely applicable. Prefer exact current genre/platform terms where they fit naturally. Keep the existing per-platform native release list, separating planned, experimental and compatibility-only builds, and complete labelled source/release/official website URLs.
 
-Include `🔹 Secondary genre: …` only if verified. The headline identifies the original game; the project type helps name the entry. Category, original platform and genres use the Manager's current dropdown options. Explicit recognised labels take precedence over prose; unknown/conflicting labels are left for review. Original platform accepts a recognised platform with an unambiguous trailing release-year qualifier (e.g. Android (2018 release)); the actual dropdown value is saved. Prefer the exact platform name in Game Details and describe the source edition in the introduction. Existing unstructured write-ups continue to work, including common spellings of beat 'em up and shoot 'em up. Keep the existing native release list (one platform per bullet) and complete labelled source, release and official website URLs. Planned or compatibility-only platforms belong outside the playable release list. Collections and sequence numbers are still resolved by the Manager.
+Category follows the verified project type and confirmed playable targets. Include the real project type early (e.g. static recompilation, decompilation, native port, mod, ROM hack, fan game, browser port, guide or utility). Independently qualifying non-platform category combinations which cannot be inferred safely can still be selected in the Manager's category chooser; a licence or mod support alone never establishes an additional category. Review unfamiliar or ambiguous metadata manually. No X API is used.
+
+Older posts and explicit Manager-only Game Details blocks remain supported. If an explicitly labelled field is supplied, it takes precedence over prose, and unrecognised/conflicting values are left for review. Collections and sequence numbers remain managed by the importer.
 
 ## No configuration required
 No additional API keys, paid services, billing or Cloudflare bindings. The importer uses the existing catalogue validation, image storage, authenticated GitHub publishing endpoint and deployment workflow. The X link, if supplied, is only stored as reference text; it is not fetched.
