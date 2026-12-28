@@ -167,7 +167,8 @@ test('the legacy batch-import interface is removed while the X importer loader r
  assert.doesNotMatch(loader,/Bulk Import Games|tgeBulkJson|tgeBulkStage/);
  assert.match(loader,/mountXImporter/);
  assert.match(loader,/latestPublished,latestCollections/);
- assert.match(loader,/tgeSaveBulkImageDraft\(file,record.id,\{square:true\}\)/);
+ assert.match(loader,/tgeSaveBulkImageDraft\(file,record.id\)/);
+ assert.doesNotMatch(loader,/square:\s*true/);
  assert.match(loader,/localStorage.setItem\(key,/);
 });
 
@@ -487,7 +488,7 @@ async function draftBridge({failImageOn=0,concurrent=false}={}){
   URL,location:{href:'https://preview.example.test'},document:{currentScript:{src:'https://preview.example.test/bulk-import.js?v=1'}},
   console,baseline:[],games,collections:[],localStorage:{getItem:()=>storage,setItem:(_,v)=>{storage=v;},removeItem:()=>{storage=null;}},
   capture:value=>{bridge=value;},refreshOptions(){},render(){},tgeReleaseRegistry:()=>[],
-  window:{async tgeSaveBulkImageDraft(file,id,options){assert.equal(options.square,true);uploads.push({name:file.name,id});stageCalls++;if(stageCalls===failImageOn)throw Error('Image failed');if(concurrent)storage=JSON.stringify({games:records,collections:[],extra:'other tab'});return '/images/'+id+'.webp';},
+  window:{async tgeSaveBulkImageDraft(file,id,options){assert.equal(options,undefined);uploads.push({name:file.name,id});stageCalls++;if(stageCalls===failImageOn)throw Error('Image failed');if(concurrent)storage=JSON.stringify({games:records,collections:[],extra:'other tab'});return '/images/'+id+'.webp';},
    async tgeClearPendingImage(path){cleared.push(path);}}
  };
  vm.runInNewContext(loader,ctx);
@@ -598,5 +599,37 @@ test('failed or uncertain publication stops without retrying or clearing unfinis
   assert.equal(result.failed.record.id,2);
   assert.deepEqual(calls,failure==='artwork'?[1]:[1,2]);
   assert.deepEqual(cleared,['/images/1.webp']);
+ }
+});
+
+
+// Exercise the same conversion helper that normal uploads and the importer
+// both use. Capture canvas geometry: the four destination coordinates keep
+// the whole original instead of specifying a square source rectangle.
+test('import artwork is saved proportionally for landscape, portrait and small images, without cropping or enlargement',async()=>{
+ const code=readFileSync(new URL('../static/admin/game-manager/image-drafts.js',import.meta.url),'utf8');
+ for(const [width,height,expectedWidth,expectedHeight] of [[1536,1073,1400,978],[400,700,400,700],[1080,1920,788,1400],[600,600,600,600]]){
+  const file={type:'image/jpeg',size:1000};
+  const source={complete:true,naturalWidth:width,naturalHeight:height};
+  const drawCalls=[],exports=[],stored=new Map();
+  const canvas={width:0,height:0,getContext:()=>({drawImage:(...args)=>drawCalls.push(args)}),toBlob(cb,type,quality){
+   exports.push({width:canvas.width,height:canvas.height,type,quality});
+   cb({type,size:100});
+  }};
+  const db={close(){},transaction(){
+   const tx={objectStore:()=>({put(value,key){stored.set(key,value);queueMicrotask(()=>tx.oncomplete());}})};
+   return tx;
+  }};
+  const window={saveGame(){},saveCollection(){}};
+  const document={getElementById:id=>id==='f_image'?{files:[file]}:null,querySelector:selector=>selector==='#imagePreview img'?source:null,createElement:tag=>{assert.equal(tag,'canvas');return canvas;}};
+  const indexedDB={open(){const req={result:db};queueMicrotask(()=>req.onsuccess());return req;}};
+  class FileReader{readAsDataURL(){this.result='data:image/webp;base64,fixture';queueMicrotask(()=>this.onload());}}
+  const crypto={getRandomValues:a=>a.fill(7)};
+  vm.runInNewContext(code,{window,document,indexedDB,FileReader,crypto});
+  const path=await window.tgeSaveBulkImageDraft(file,123);
+  assert.match(path,/\/Images\/Games\/manager-123-[a-f0-9]{16}\.webp$/);
+  assert.equal(stored.get(path),'fixture');
+  assert.deepEqual(drawCalls,[[source,0,0,expectedWidth,expectedHeight]]);
+  assert.deepEqual(exports,[{width:expectedWidth,height:expectedHeight,type:'image/webp',quality:0.82}]);
  }
 });

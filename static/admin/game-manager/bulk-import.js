@@ -51,7 +51,8 @@ import('/admin/game-manager/x-import-ui.js?v='+encodeURIComponent(xImportVersion
     const file=files[index];
     if(!file)continue;
     if(typeof window.tgeSaveBulkImageDraft!=='function')throw Error('Artwork storage unavailable.');
-    record.image=await window.tgeSaveBulkImageDraft(file,record.id,{square:true});
+    // Match ordinary Manager uploads: never destructively square-crop the artwork.
+    record.image=await window.tgeSaveBulkImageDraft(file,record.id);
    }
    if(localStorage.getItem(key)!==prior)throw Error('Drafts changed in another tab. Reload before importing.');
    // Commit all prepared category drafts in one local-storage write. Preserve
