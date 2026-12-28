@@ -111608,5 +111608,36 @@
     "date_added": "2026-12-28",
     "id": 5641,
     "page_slug": "god-of-war-sons-of-sparta-pc-port-2"
+  },
+  {
+    "title": "World Racing 2: Champion Edition Reimplimentation",
+    "category": "decompilations-recompilations",
+    "platform": "Windows",
+    "genre1": "racing",
+    "genre2": "",
+    "link": "https://github.com/gitlgn/openWR2CE",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🏁 WORLD RACING 2: CHAMPION EDITION — openWR2CE v0.9.0-beta is out now, featuring a rebuilt engine, ray tracing, dynamic weather and restored content from the N.I.C.E. series!\n\nDeveloped by gitlgn, this unofficial engine recreation of Synetic's 2005 racing game is based on the 2022 Windows Champion Edition, with optional integration of N.I.C.E. and N.I.C.E. 2 (BreakNeck).\n\n🔥 FEATURES:\n\n✅ REBUILT GAME ENGINE — All six original environments, 73 career missions and reconstructed driving physics.\n\n✅ MODERNISED GRAPHICS — Vulkan rendering, HDR lighting, ray tracing on compatible hardware, improved shadows, reflections and vegetation.\n\n✅ DYNAMIC WEATHER — Night racing, changing weather, rain, snow, reflective puddles and functional vehicle headlights.\n\n✅ CLASSIC CONTENT EXPANSION — Import 31 tracks from N.I.C.E. 2 and 25 from N.I.C.E., alongside their original careers and vehicles.\n\n✅ RESTORED HIDDEN CONTENT — Previously inaccessible vehicles, an unfinished Austrian circuit and 31 traffic vehicles made playable.\n\n✅ ENHANCED RACING — Improved opponent behaviour, custom championships, additional race types and experimental eight-player LAN multiplayer.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Switch between original and modern graphics.\n🔹 Enhanced vehicle damage, photo mode and cinematic replays.\n🔹 Steering wheel support and customisable driving assists.\n\n💿 Requires your own installation of World Racing 2: Champion Edition. N.I.C.E. and N.I.C.E. 2 are optional for their additional content. No original game assets are included.\n\n💻 Available natively for:\n\n🔹 Windows 10/11 (64-bit)\n\n🚧 Linux can currently be built from source, with limited software-rendering tests.\n\n⚠️ First beta release. LAN multiplayer and hardware compatibility require further testing.\n\n🤖 AI DISCLOSURE — Development using Claude Opus 5.5/5.6 was disclosed in the release announcement.\n\n📜 Open-source project under the GPL-3.0-or-later licence.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/gitlgn/openWR2CE\n\n📦 FREE DOWNLOAD v0.9.0-beta:\n\n🔗 https://github.com/gitlgn/openWR2CE/releases/tag/v0.9.0-beta",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5642-44a7294bcbcc1b7e.webp",
+    "date_added": "2026-12-28",
+    "id": 5642,
+    "page_slug": "world-racing-2-champion-edition-reimplimentation"
   }
 ]
