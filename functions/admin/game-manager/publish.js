@@ -292,12 +292,12 @@ export async function onRequestPost({request,env}){
     else delete list[idx].date_added;
    }
   }
-  // X imports never override duplicates (including release/repository aliases).
+  // X imports never override same-category duplicates (including release/repository aliases).
   // Normal Manager publishing and its explicit duplicate override remain unchanged.
   if(type==='game'&&action==='create'&&(record.source_import==='x-text'||record.source_x_post)){
    if(record.source_x_post&&!postId(record.source_x_post))return reply({ok:false,message:'Invalid X import source.'},400);
    const duplicate=findDuplicate(file.list.filter(g=>g.id!==record.id),record);
-   if(duplicate)return reply({ok:false,code:'X_IMPORT_DUPLICATE',message:'This X post or project is already listed. No changes were made.',matches:[{id:duplicate.id,title:duplicate.title}]},409);
+   if(duplicate)return reply({ok:false,code:'X_IMPORT_DUPLICATE',message:'This project is already listed in this category, or this X post identifies another project. No changes were made.',matches:[{id:duplicate.id,title:duplicate.title}]},409);
    const suggestedTitle=uniqueGameTitle(record.title,file.list.filter(g=>g.id!==record.id),record.collection);
    if(suggestedTitle!==record.title)return reply({ok:false,code:'X_IMPORT_TITLE_CONFLICT',message:'A different project already uses this title. Suggested title: '+suggestedTitle+'. Review your draft and retry. No changes were made.',suggestedTitle},409);
   }
@@ -305,7 +305,12 @@ export async function onRequestPost({request,env}){
   // Edits that retain their original project URL are exempt: old catalogue
   // duplicates must not block unrelated corrections to an existing game.
   if(type==='game'&&(action==='create'||normalizedProjectUrl(before?.link)!==normalizedProjectUrl(record.link))){
-   const matches=duplicateProjectUrls(file.list,record);
+   // The stricter X importer has already checked canonical same-category
+   // URL/post duplicates above. Other-category listings of the very same
+   // project are intentional; normal Manager duplicate confirmation is intact.
+   const crossCategoryImport=action==='create'&&(record.source_import==='x-text'||record.source_x_post);
+   const scope=crossCategoryImport?file.list.filter(g=>!g.category||g.category===record.category):file.list;
+   const matches=duplicateProjectUrls(scope,record);
    if(matches.length&&body.allowDuplicateUrl!==true)
     return reply({ok:false,code:'DUPLICATE_PROJECT_URL',message:'This project URL is already used by another game. Confirm Publish Anyway to proceed.',matches},409);
   }
