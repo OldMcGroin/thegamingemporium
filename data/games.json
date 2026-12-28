@@ -110014,5 +110014,47 @@
     "image": "/Images/Games/manager-5595-ab96ed4b21c93cd3.webp",
     "date_added": "2026-12-28",
     "page_slug": "mega-man-x-dos-for-android"
+  },
+  {
+    "id": 5594,
+    "title": "Mega Man X DOS PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/wootbeer/mmxdos",
+    "video_link": "",
+    "platform": "DOS",
+    "genre1": "action",
+    "genre2": "platformer",
+    "series": "Mega Man",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5594-57e8429eedd793f7.webp",
+    "date_added": "2026-12-28",
+    "page_slug": "mega-man-x-dos-pc-port"
   }
 ]
