@@ -1667,5 +1667,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/halo-2-collection.webp"
+  },
+  {
+    "name": "Killzone HD",
+    "slug": "killzone-hd",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/killzone-hd-collection.webp"
   }
 ]
