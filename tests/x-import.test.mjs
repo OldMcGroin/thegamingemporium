@@ -907,3 +907,67 @@ test('named original version being modernised wins over an arcade genre adjectiv
  const override=parsePost(legoRacers2.replace('🔥 FEATURES:','🎮 GAME DETAILS:\n🔹 Original platform: PlayStation\n🔥 FEATURES:'));
  assert.equal(override.platform,'PlayStation');
 });
+
+const gunRun=`💥 METAL SLUG 1–6, X & XX — GunRun v1.0.1 is out now, bringing the legendary run-and-gun series to modern PCs with true widescreen, 60 FPS, HDR and extensive gameplay improvements!
+
+Developed by deaconblue5, this unofficial static recompilation collection brings together nine playable titles and variants from the Neo Geo, Atomiswave and Xbox 360, all running natively through a unified launcher.
+
+💻 Available natively for:
+🔹 Windows
+🔹 Linux (Steam Deck supported)
+
+🔥 FEATURES:
+✅ NINE PLAYABLE GAMES — Metal Slug 1, 2, 2 Turbo, X, 3, 4, 5, 6 and XX in one launcher.
+✅ 60 FPS SUPPORT — Optional frame interpolation delivers smoother motion while preserving original gameplay speed.
+🚧 macOS, Android, ARM Linux and online multiplayer with rollback netcode are planned.
+⚠️ 60 FPS support remains experimental.
+
+🔗 GitHub:
+https://github.com/deaconblue5/GunRun
+
+🔗 Download:
+https://github.com/deaconblue5/GunRun/releases/tag/v1.0.1
+
+🌐 Discover more PC ports, recompilations and fan projects:
+🔗 https://thegamingemporium.com`;
+
+test('Metal Slug GunRun selects the Run & Gun genre from a natural headline or introduction',()=>{
+ const options={genre:[{value:'run-and-gun',label:'Run & Gun'},'top-down-shooter','shoot-em-up','first-person-shooter','action','rpg']};
+ for(const choices of [{},options]){
+  for(const term of ['run-and-gun series','run & gun series','run-and-gun shooter','run and gun action shooting game',"run ’n’ gun games",'side-scrolling run-and-gun shooter']){
+   const p=parsePost(gunRun.replace('run-and-gun series',term),'',choices);
+   assert.equal(p.genre1,'run-and-gun',term);assert.equal(p.genre2,'',term);
+   assert.equal(p.title,'Metal Slug 1–6, X & XX Recompilation');
+   assert.equal(p.category,'decompilations-recompilations');
+   assert.equal(p.link,'https://github.com/deaconblue5/GunRun');
+   assert.deepEqual(p.release_platforms.map(r=>r.id),['windows','linux']);
+  }
+ }
+ const intro=gunRun.replace('run-and-gun series','series').replace('collection brings together','collection of SNK’s run-and-gun shooters brings together');
+ assert.equal(parsePost(intro,'',options).genre1,'run-and-gun');
+ const labelled=gunRun.replace('🔥 FEATURES:','🎮 GAME DETAILS:\n🔹 Genre: Run & Gun\n🔥 FEATURES:');
+ assert.equal(parsePost(labelled,'',options).genre1,'run-and-gun');
+ const secondary=intro.replace('run-and-gun shooters','run & gun game with RPG elements');
+ assert.equal(parsePost(secondary,'',options).genre2,'rpg');
+ const explicit=gunRun.replace('🔥 FEATURES:','🎮 GAME DETAILS:\n🔹 Genre: Action\n🔥 FEATURES:');
+ assert.equal(parsePost(explicit,'',options).genre1,'action');
+ const topDown=parsePost(expendable,'',options);
+ assert.equal(topDown.genre1,'top-down-shooter');assert.equal(topDown.genre2,'');
+ for(const term of ['run-and-gun controls','run-and-gun gameplay','run-and-gun-inspired features']){
+  assert.notEqual(parsePost(gunRun.replace('run-and-gun series',term),'',options).genre1,'run-and-gun');
+ }
+ assert.equal(parsePost(gunRun,'',{genre:['racing','shoot-em-up']}).genre1,'');
+});
+
+test('Run & Gun is permanently registered and uses the canonical key without inflating genre popularity',()=>{
+ const html=readFileSync(new URL('../static/admin/game-manager/index.html',import.meta.url),'utf8');
+ const start=html.indexOf('function tgeGenreKey('),end=html.indexOf('// End genre popularity helpers.',start);
+ const context=vm.createContext({});
+ vm.runInContext(html.slice(start,end),context);
+ const groups=vm.runInContext("tgeGenreGroups([{genre1:'racing'}])",context);
+ const genre=groups.other.find(g=>g.key==='run-and-gun');
+ assert.equal(genre.label,'Run & Gun');assert.equal(genre.value,'run-and-gun');assert.equal(genre.count,0);
+ const used=vm.runInContext("tgeGenreGroups([{genre1:'run-and-gun',genre2:'Run & Gun'}])",context);
+ assert.equal(used.popular.filter(g=>g.key==='run-and-gun').length,1);
+ assert.equal(used.popular.find(g=>g.key==='run-and-gun').count,2);
+});
