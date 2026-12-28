@@ -110754,5 +110754,33 @@
     "image": "/Images/Games/manager-5615-d2ebd15f857f8bc4.webp",
     "date_added": "2026-12-28",
     "page_slug": "wild-arms-pc-port"
+  },
+  {
+    "id": 5617,
+    "title": "Star Wars: Rogue Squadron III – Rebel Strike MacOS Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Solid07/red_three_mac",
+    "video_link": "",
+    "platform": "GameCube",
+    "genre1": "action",
+    "genre2": "space-combat-simulator",
+    "series": "Star Wars",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5617-c5d6c2d5da2a5eef.webp",
+    "date_added": "2026-12-28",
+    "page_slug": "star-wars-rogue-squadron-iii-rebel-strike-macos-port"
   }
 ]
