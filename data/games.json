@@ -110626,5 +110626,61 @@
     "image": "/Images/Games/manager-5614-82302d7c8f371d18.webp",
     "date_added": "2026-12-28",
     "page_slug": "chrono-trigger-for-android"
+  },
+  {
+    "id": 5613,
+    "title": "Chrono Trigger Recompilation",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/jeff-strutb/chronotrigger",
+    "video_link": "",
+    "platform": "SNES",
+    "genre1": "rpg",
+    "genre2": "",
+    "series": "Chrono Trigger",
+    "collection": "chrono-trigger",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "ios",
+        "label": "iOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5613-03971f01d028eb3c.webp",
+    "date_added": "2026-12-28",
+    "page_slug": "chrono-trigger-recompilation"
   }
 ]
