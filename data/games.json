@@ -110174,5 +110174,33 @@
     "image": "/Images/Games/manager-5599-626f49f3fc794cbb.webp",
     "date_added": "2026-12-28",
     "page_slug": "the-matrix-path-of-neo-remastered-pc-port"
+  },
+  {
+    "id": 5600,
+    "title": "Bugs Bunny: Lost in Time Reimplementation",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Cpt-Proton/bblit-back-on-track",
+    "video_link": "",
+    "platform": "Windows",
+    "genre1": "platformer",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5600-7b1722b049b41680.webp",
+    "date_added": "2026-12-28",
+    "page_slug": "bugs-bunny-lost-in-time-reimplementation"
   }
 ]
