@@ -60,9 +60,10 @@ test('groups have exactly eight ranked genres, remaining genres alphabetical, an
   assert.equal(select.options[0].value, '');
   assert.deepEqual(groupsIn(select), [
    ['Most Used Genres', Array.from({ length: 8 }, (_, i) => 'Genre '+i)],
-   ['All Other Genres', ['Genre 8', 'Genre 9']]
+   ['All Other Genres', ['Genre 8', 'Genre 9', 'Top Down Shooter']]
   ]);
-  assert.equal(new Set(select.options.map(o => o.value)).size, 11);
+  assert.equal(new Set(select.options.map(o => o.value)).size, 12);
+  assert.equal(select.options.find(o => o.value === 'top-down-shooter')?.text, 'Top Down Shooter');
  }
 });
 

@@ -763,3 +763,69 @@ test('collection suggestions preserve title words and sequel numbers and exclude
  ];
  assert.deepEqual(findRelatedProjects('Halo 2',entry,records).map(x=>x.record.id),[1]);
 });
+
+const expendable=`💥 EXPENDABLE: MILLENNIUM SOLDIER — Invaluable v0.9 is out now, featuring ultrawide support, high frame rates, enhanced OpenGL graphics and modern twin-stick controls!
+
+Developed by PaulloDEC, this unofficial decompilation-based PC port modernises Rage Software's 1999 top-down run-and-gun shooter, combining reconstructed C code with a new OpenGL renderer and SDL3.
+
+🔥 FEATURES:
+✅ HIGH FRAME RATE SUPPORT — Frame interpolation delivers smooth motion at 60, 120, 144 FPS and beyond without altering the original gameplay speed.
+✅ TWIN-STICK CONTROLS — Independently control movement and aiming, with remappable keyboard, mouse and controller inputs.
+
+💿 Requires your own modern Steam or GOG copy of Expendable. No original game data is included.
+
+💻 Available natively for:
+🔹 Windows (x86)
+
+Steam Deck and Linux are supported through Proton, with Steam Deck compatibility thoroughly tested by the developer.
+
+💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:
+🔗 https://github.com/PaulloDEC/Invaluable
+
+📦 FREE DOWNLOAD v0.9:
+🔗 https://github.com/PaulloDEC/Invaluable/releases/tag/v0.9
+
+🌐 Discover more PC ports, recompilations and fan projects:
+🔗 https://thegamingemporium.com`;
+
+test('Expendable natural introduction identifies Top Down Shooter, not control schemes or FPS',()=>{
+ const choices={genre:[{value:'top-down-shooter',label:'Top Down Shooter'},'shoot-em-up','first-person-shooter','twin-stick-shooter','action','rpg']};
+ for(const options of [{},choices]){
+  for(const term of ['top-down run-and-gun shooter','top-down shooter','top down shooter','topdown shooter','top-down run & gun shooter','top-down twin-stick shooter','top–down run–and–gun shooter','top-down shooters']){
+   const p=parsePost(expendable.replace('top-down run-and-gun shooter',term),'',options);
+   assert.equal(p.genre1,'top-down-shooter',term);
+   assert.equal(p.genre2,'',term);
+   assert.equal(p.title,'Expendable: Millennium Soldier PC Port');
+   assert.equal(p.category,'decompilations-recompilations');
+   assert.equal(p.platform,'Windows');
+   assert.equal(p.link,'https://github.com/PaulloDEC/Invaluable');
+   assert.deepEqual(p.release_platforms.map(r=>r.id),['windows']);
+   assert.deepEqual(p.detailWarnings,[]);
+  }
+ }
+ const explicit=parsePost(expendable.replace('🔥 FEATURES:','🎮 GAME DETAILS:\n🔹 Genre: Action\n🔥 FEATURES:'),'',choices);
+ assert.equal(explicit.genre1,'action');
+ const alias=parsePost(expendable.replace('🔥 FEATURES:','🎮 GAME DETAILS:\n🔹 Genre: Top-down run-and-gun shooter\n🔥 FEATURES:'),'',choices);
+ assert.equal(alias.genre1,'top-down-shooter');
+ const secondary=parsePost(expendable.replace('top-down run-and-gun shooter','top-down shooter with RPG elements'),'',choices);
+ assert.equal(secondary.genre1,'top-down-shooter');assert.equal(secondary.genre2,'rpg');
+ for(const term of ['side-scrolling run-and-gun shooter','shooter','game with twin-stick controls','game with top-down shooter controls','game with an overhead camera']){
+  assert.notEqual(parsePost(expendable.replace('top-down run-and-gun shooter',term),'',choices).genre1,'top-down-shooter',term);
+ }
+ assert.equal(parsePost(expendable,'',{genre:['racing','shoot-em-up']}).genre1,'');
+});
+
+test('Top Down Shooter is registered in both Manager genre selectors before any catalogue entry uses it',()=>{
+ const html=readFileSync(new URL('../static/admin/game-manager/index.html',import.meta.url),'utf8');
+ const start=html.indexOf('function tgeGenreKey('),end=html.indexOf('// End genre popularity helpers.',start);
+ assert.ok(start>=0&&end>start);
+ const context=vm.createContext({});
+ vm.runInContext(html.slice(start,end),context);
+ const groups=vm.runInContext("tgeGenreGroups([{genre1:'racing',genre2:'action'}])",context);
+ const genre=groups.other.find(g=>g.key==='top-down-shooter');
+ assert.equal(genre.label,'Top Down Shooter');assert.equal(genre.value,'top-down-shooter');assert.equal(genre.count,0);
+ assert.equal(groups.popular.find(g=>g.key==='racing').count,1);
+ const withGame=vm.runInContext("tgeGenreGroups([{genre1:'top-down-shooter',genre2:'top-down-shooter'}])",context);
+ assert.equal(withGame.popular.filter(g=>g.key==='top-down-shooter').length,1);
+ assert.equal(withGame.popular.find(g=>g.key==='top-down-shooter').count,2);
+});

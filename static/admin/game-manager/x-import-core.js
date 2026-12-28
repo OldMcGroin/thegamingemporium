@@ -332,7 +332,12 @@ const ORIGINAL = [
  ['Sega Megadrive',/\b(?:Mega Drive|Megadrive|Sega Genesis)\b/i],
  ['Arcade',/\barcade\b/i],['DOS',/\b(?:MS-DOS|DOS)\b/i],['Windows',/\b(?:Windows|PC)\b/i]
 ];
+// Top-down is a camera/genre classification, not a control scheme. Require
+// an explicit shooter descriptor; run-and-gun and twin-stick alone can refer
+// to other genres or merely a project's new controls.
+const TOP_DOWN_SHOOTER=/\btop[\s\u2010-\u2015-]*down[\s\u2010-\u2015-]+(?:(?:run[\s\u2010-\u2015-]+(?:and|&|n)[\s\u2010-\u2015-]+gun|twin[\s\u2010-\u2015-]+stick|arcade|action)[\s\u2010-\u2015-]+)*shooters?\b(?![\s-]+(?:controls?|elements?|mechanics|style|inspired|features?|modes?|camera|perspective)\b)/i;
 const GENRES=[
+ ['top-down-shooter',TOP_DOWN_SHOOTER],
  ['first-person-shooter',/\b(?:first.person shooter|FPS)\b/i],['third-person-shooter',/\bthird.person shooter\b/i],
  ['racing',/\b(?:racing|racer)\b/i],['survival-horror',/\bsurvival horror\b/i],['metroidvania',/\bmetroidvania\b/i],
  ['beat-em-up',/\bbeat[\s'’‘ʼ-]*em[\s-]+ups?\b/i],['shoot-em-up',/\bshoot[\s'’‘ʼ-]*em[\s-]+ups?\b/i],['platformer',/\bplatform(?:er|ing)\b/i],
@@ -352,7 +357,11 @@ const detailAliases={
     'game boy colour':'game boy color'},
   genre:{'role playing game':'rpg','role playing':'rpg','beatemup':'beat em up',
     'beat em ups':'beat em up','shoot em ups':'shoot em up','fps':'first person shooter',
-    'sport':'sports','tower defense':'tower defence'}
+    'sport':'sports','tower defense':'tower defence',
+    'topdown shooter':'top down shooter','top down shooters':'top down shooter',
+    'topdown shooters':'top down shooter','top down run and gun shooter':'top down shooter',
+    'topdown run and gun shooter':'top down shooter','top down run n gun shooter':'top down shooter',
+    'top down twin stick shooter':'top down shooter','topdown twin stick shooter':'top down shooter'}
 };
 const detailDefaults={
   category:[...CATEGORY.map(([value])=>value),'in-the-works'],
@@ -434,6 +443,12 @@ function naturalGameGenres(intro,available){
   const context=collectionKey(intro.replace(/\b\d+(?:[.,]\d+)?\s*FPS\b/gi,''));
   const re=new RegExp('(?:^| )('+pattern+')(?: (?:game|title|classic)(?: with ('+pattern+') elements)?| with ('+pattern+') elements)(?= |$)','gu');
   const pairs=[...context.matchAll(re)].map(m=>[resolveDetail(m[1],'genre',available),(m[2]||m[3])?resolveDetail(m[2]||m[3],'genre',available):'']);
+  // The genre noun can stand on its own (e.g. "1999 top-down run-and-gun
+  // shooter, combining ...") without a redundant "game" or "classic".
+  if(!pairs.length&&TOP_DOWN_SHOOTER.test(intro)){
+    const value=resolveDetail('top-down-shooter','genre',available);
+    if(value)pairs.push([value,'']);
+  }
   if(!pairs.length)return null;
   const primary=[...new Set(pairs.map(p=>p[0]).filter(Boolean))];
   const secondary=[...new Set(pairs.map(p=>p[1]).filter(Boolean))];
@@ -517,7 +532,7 @@ export function parsePost(text, url, catalogueOptions={}) {
   const platform=explicit('original platform','platform',naturalPlatform??(ORIGINAL.find(([,r])=>r.test(systemContext))?.[0]||''));
   // Frame-rate claims such as 120 FPS are not first-person shooter genres.
   const genreContext=(intro+' '+detail).replace(/\b\d+(?:[.,]\d+)?\s*FPS\b/gi,'');
-  const genres=GENRES.filter(([,r])=>r.test(genreContext)).map(([g])=>g);
+  const genres=GENRES.filter(([g,r])=>r.test(genreContext)&&(g!=='top-down-shooter'||resolveDetail(g,'genre',catalogueOptions.genre))).map(([g])=>g);
   const releaseIndex=lines.findIndex(x=>/available natively for\s*:/i.test(x));
   const releaseLines=[];
   if(releaseIndex>=0)for(let i=releaseIndex+1;i<lines.length;i++){
