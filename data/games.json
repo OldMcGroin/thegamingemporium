@@ -111639,5 +111639,43 @@
     "date_added": "2026-12-28",
     "id": 5642,
     "page_slug": "world-racing-2-champion-edition-reimplimentation"
+  },
+  {
+    "title": "Gran Turismo 3: A-Spec PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "PlayStation 2",
+    "genre1": "racing",
+    "genre2": "",
+    "link": "https://github.com/VeganPizza40/GT3-Race-Edition",
+    "video_link": "https://youtu.be/K5gNczLp86k?is=2xJnzR1O7fh58pM4",
+    "release_platforms": [
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🏁 GRAN TURISMO 3: A-SPEC — Race Edition v1.0.1 Beta transforms the PS2 classic into a modern racing simulator with 32-car grids, smarter opponents, multiclass racing and dynamic day/night cycles!\n\nDeveloped by VeganPizza40, this unofficial native port and enhancement of Polyphony Digital's 2001 PlayStation 2 racing simulation game builds upon Matthew Pulsipher's GT3 Revisited engine reimplementation.\n\n🔥 FEATURES:\n\n✅ 32-CAR GRIDS — Compete against significantly larger fields of opponents.\n\n✅ REBUILT OPPONENT AI — Computer-controlled drivers learn tracks, defend positions and achieve approximately 9% faster lap times.\n\n✅ ADVANCED TYRE STRATEGY — Three tyre wear models, strategic pit stops and individual opponent strategies.\n\n✅ MULTICLASS RACING — Compete across four vehicle classes simultaneously, with optional Balance of Performance.\n\n✅ DYNAMIC DAY/NIGHT CYCLES — Adjustable time progression, functioning headlights and circuit floodlights.\n\n✅ GRAN TURISMO 4 CONTENT — Import 96 additional cars and 58 track layouts from your own GT4 disc.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Custom championships and full race weekends.\n🔹 Two-player split-screen with AI opponents.\n🔹 Custom track support and camera editing.\n\n🔥 NEW IN v1.0.1:\n\n🔹 Replay crash fixes and improved controller support.\n🔹 Improved trackside rendering and reduced scenery flickering.\n🔹 Adjustable controller rumble and improved audio efficiency.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 macOS (Apple Silicon)\n\n💿 Requires your own Gran Turismo 3 A-Spec ISO or CHD. Gran Turismo 4 is optional. US editions have been tested. No original game assets or PS2 BIOS are included or required respectively.\n\n⚠️ Currently in beta, with limited Windows testing. Online multiplayer is not yet available.\n\n🤖 AI DISCLOSURE — The developer confirms AI was used during development.\n\n📜 MIT License.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/VeganPizza40/GT3-Race-Edition\n\n📦 FREE DOWNLOAD v1.0.1:\n\n🔗 https://github.com/VeganPizza40/GT3-Race-Edition/releases/tag/v1.0.1",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5643-e5797f8de3786164.webp",
+    "date_added": "2026-12-28",
+    "id": 5643,
+    "page_slug": "gran-turismo-3-a-spec-pc-port"
   }
 ]
