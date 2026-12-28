@@ -8,6 +8,41 @@ export function postId(value) {
   } catch { return ''; }
 }
 export const sourceURL = id => 'https://x.com/TheEmporium83/status/' + id;
+// Recognise public repository paths without assuming that arbitrary URLs are
+// code repositories. GitLab supports nested group namespaces; preserve
+// distinct source-tree paths rather than collapsing independent subprojects.
+const repositoryNames={'gitlab.com':'GitLab','codeberg.org':'Codeberg','bitbucket.org':'Bitbucket','git.sr.ht':'SourceHut'};
+function otherRepository(u){
+  const host=u.hostname.replace(/^www\./i,''),name=repositoryNames[host];
+  if(!Object.hasOwn(repositoryNames,host))return null;
+  const parts=u.pathname.split('/').filter(Boolean);
+  if(parts.length<2||['explore','groups','users','dashboard','help','search','account','projects','repositories','api','-'].includes(parts[0].toLowerCase()))return null;
+  let rootParts=parts.slice(0,2),action='',tail=[];
+  if(host==='gitlab.com'){
+    const dash=parts.indexOf('-');
+    const oldAction=parts.length>2&&['blob','tree','releases','issues','merge_requests','commit','commits','archive'].includes(parts[2]);
+    const split=dash>=2?dash:oldAction?2:parts.length;
+    rootParts=parts.slice(0,split);
+    if(split<parts.length){
+      const offset=parts[split]==='-'?split+1:split;
+      action=parts[offset]||'';tail=parts.slice(offset+1);
+      if(!action)return null;
+    }
+  }else if(parts.length>2){action=parts[2];tail=parts.slice(3);}
+  if(host==='git.sr.ht'&&!rootParts[0].startsWith('~'))return null;
+  rootParts[rootParts.length-1]=rootParts.at(-1).replace(/\.git$/i,'');
+  if(rootParts.some(part=>!/^~?[a-z0-9_.-]+$/i.test(part)||part==='.'||part==='..'))return null;
+  const root='/'+rootParts.join('/');
+  if(!action)return {name,root,type:'source',canonicalRoot:true};
+  if(action==='releases'||(host==='bitbucket.org'&&action==='downloads'))return {name,root,type:'release',canonicalRoot:true,tail};
+  if(['tree','blob','src','raw'].includes(action))return {name,root,type:'source',canonicalRoot:false};
+  return null; // issue trackers, commits, account pages and other navigation
+}
+function sourceForgeProject(u){
+  if(u.hostname.replace(/^www\./i,'')!=='sourceforge.net')return null;
+  const match=u.pathname.match(/^\/projects\/([a-z0-9_.-]+)(?:\/(files)(?:\/.*)?)?\/?$/i);
+  return match?{root:'/projects/'+match[1],type:match[2]?'release':'source'}:null;
+}
 export function projectKey(value) {
   try {
     const u = new URL(String(value).trim());
@@ -19,6 +54,10 @@ export function projectKey(value) {
       if (match) return host + '/' + match[1].toLowerCase() + '/' + match[2].toLowerCase();
       path = path.replace(/^\/([^/]+)\/([^/]+)/, (_,o,r)=>'/' + o.toLowerCase() + '/' + r.toLowerCase());
     }
+    const repository=otherRepository(u),sourceForge=sourceForgeProject(u);
+    if(repository?.canonicalRoot)return host+repository.root.toLowerCase();
+    if(repository)path=repository.root.toLowerCase()+path.slice(repository.root.length);
+    if(sourceForge)return host+sourceForge.root.toLowerCase();
     for (const name of [...u.searchParams.keys()]) {
       if (/^(utm_.+|fbclid|gclid|dclid|msclkid|twclid|igshid|mc_cid|mc_eid|ref|ref_src|spref|share_id)$/i.test(name)
         || (host==='github.com'&&name==='tab')) u.searchParams.delete(name);
@@ -49,6 +88,21 @@ export function importProjectURL(value){
       const asset=u.pathname.match(/^\/([^/]+)\/([^/]+)\/releases\/download\/([^/]+)\/.+$/i);
       if(asset)return 'https://github.com/'+asset[1]+'/'+asset[2]+'/releases/tag/'+asset[3];
     }
+    const repository=otherRepository(u),sourceForge=sourceForgeProject(u);
+    if(repository?.type==='source'&&repository.canonicalRoot)return 'https://'+u.hostname.replace(/^www\./i,'')+repository.root;
+    if(repository?.name==='GitLab'&&repository.type==='release'&&repository.tail?.[1]==='downloads'&&repository.tail.length>2)
+      return 'https://gitlab.com'+repository.root+'/-/releases/'+repository.tail[0];
+    if(repository?.name==='Codeberg'&&repository.type==='release'&&repository.tail?.[0]==='download'&&repository.tail.length>2)
+      return 'https://codeberg.org'+repository.root+'/releases/tag/'+repository.tail[1];
+    if(repository?.name==='Bitbucket'&&repository.type==='release'&&repository.tail?.length)
+      return 'https://bitbucket.org'+repository.root+'/downloads/';
+    // SourceForge's latest/download and individual file download routes are
+    // direct transfers. Keep the corresponding browsable files listing.
+    if(sourceForge?.type==='release'&&/\/download\/?$/i.test(u.pathname)){
+      const remainder=u.pathname.slice(sourceForge.root.length).replace(/\/download\/?$/i,'');
+      const parent=remainder.replace(/\/[^/]+$/,'');
+      return 'https://sourceforge.net'+sourceForge.root+(parent||'/files')+'/';
+    }
     return u.href;
   }catch{return '';}
 }
@@ -59,6 +113,9 @@ export function canonicalProject(value) {
       const m = u.pathname.match(/^\/([^/]+)\/([^/]+?)(?:\.git)?(?:\/releases(?:\/.*)?)?\/?$/i);
       if(m) return 'https://github.com/'+m[1]+'/'+m[2];
     }
+    const repository=otherRepository(u),sourceForge=sourceForgeProject(u);
+    if(repository?.canonicalRoot)return 'https://'+u.hostname.replace(/^www\./i,'')+repository.root;
+    if(sourceForge)return 'https://sourceforge.net'+sourceForge.root;
     return u.href;
   } catch { return ''; }
 }
@@ -69,9 +126,11 @@ function linkSection(line){
   // URLs for the project being featured. Check these explicit labels first.
   if(/^(?:(?:original|upstream|base|underlying|related|other|separate)\s+(?:(?:decompilation|recompilation|engine|source|port|game)\s+)?(?:project|repository|repo|source code|website|links?|url)|(?:translation|language|texture|mod)\s+add[- ]on(?:\s+v?[\d.]+)?|dependencies|dependency)\s*:/i.test(h))return 'related';
   if(/^(?:(?:main|primary|official)\s+)?project(?:\s+(?:url|link|repository|page))?\s*:/i.test(h))return 'project';
-  if(/^(?:source code|source repository|github (?:source|repository|project)|project source|repository)\b/i.test(h)||
-     /^github\s*:/i.test(h))return 'source';
-  if(/^(?:free download|download|(?:latest |official )?releases?)\b/i.test(h))return 'release';
+  if(/^(?:source code|source repository|(?:github|gitlab|codeberg|bitbucket|sourcehut) (?:source|repository|project)|project source|repository)\b/i.test(h)||
+     /^(?:github|gitlab|codeberg|bitbucket|sourcehut)\s*:/i.test(h))return 'source';
+  if(/^sourceforge\s*:/i.test(h))return 'project';
+  if(/^(?:free download|download)\b/i.test(h))return 'download';
+  if(/^(?:latest |official )?releases?\b/i.test(h))return 'release';
   if(/^(?:official (?:project )?(?:website|site|page)|project website|website)\b/i.test(h))return 'website';
   return '';
 }
@@ -86,9 +145,30 @@ function projectRank(link,section){
     // Do not mistake issues, pull requests, or other GitHub navigation for a project.
     return null;
   }
+  if(Object.hasOwn(repositoryNames,host)){
+    const info=otherRepository(u);
+    if(!info)return null;
+    return info.type==='release'?{rank:2,kind:info.name+' releases page'}:
+      {rank:['source','project'].includes(section)?0:1,kind:info.name+' source page'};
+  }
+  if(host==='sourceforge.net'){
+    const info=sourceForgeProject(u);
+    if(info)return info.type==='release'?{rank:2,kind:'SourceForge files page'}:{rank:['source','project'].includes(section)?0:1,kind:'SourceForge project page'};
+  }
+  // The write-up may point to a self-hosted or unfamiliar source forge.
+  // An explicit source heading still outranks download and generic links.
+  if(section==='source')return {rank:0,kind:'source code page'};
   if(section==='website')return {rank:3,kind:'official project website'};
   if(section==='project')return {rank:3,kind:'labelled project link'};
-  return {rank:4,kind:'project link'};
+  if(section==='release')return {rank:2,kind:'labelled releases page'};
+  if(section==='download')return {rank:4,kind:'download link'};
+  return {rank:5,kind:'project link'};
+}
+export function isSourceRepositoryURL(value){
+  try{
+    const u=new URL(importProjectURL(value)),host=u.hostname.replace(/^www\./i,'');
+    return host==='github.com'?Boolean(projectRank(u.href,'')):Boolean(otherRepository(u));
+  }catch{return false;}
 }
 export function extractPostLinks(lines){
   const candidates=[],allUrls=[],prefixes=new Set();
@@ -148,11 +228,11 @@ export function findTruncatedProjectMatches(records,entry){
 }
 // A shortened repository name can sometimes be matched to a full source
 // address in the published catalogue. It is a suggestion, not proof of
-// identity, and must never override a complete pasted GitHub link.
+// identity, and must never override a complete pasted source repository.
 export function suggestKnownGithubSource(entry,records){
   const prefixes=entry.truncatedGithubPrefixes||[];
   if(!prefixes.length||entry.ambiguousLinks||
-     (entry.projectLinks||[]).some(link=>projectKey(link).startsWith('github.com/')))return entry;
+     entry.linkKind==='source code page'||(entry.projectLinks||[]).some(isSourceRepositoryURL))return entry;
   const matches=findTruncatedProjectMatches(records,entry);
   const known=new Map();
   for(const record of matches){
