@@ -111143,5 +111143,28 @@
     "date_added": "2026-12-28",
     "id": 5627,
     "page_slug": "marvel-vs-capcom-2-recompilation"
+  },
+  {
+    "title": "Marvel Vs. Capcom 2 for Android",
+    "category": "android-ports",
+    "platform": "",
+    "genre1": "fighting",
+    "genre2": "",
+    "link": "https://github.com/dalves408/mvsc2-recomp",
+    "video_link": "",
+    "release_platforms": [],
+    "notes": "🥊 MARVEL VS. CAPCOM 2 — Recompilation v1.1.2 is out now, introducing native Linux and Android ports, cross-platform online multiplayer and customisable touchscreen controls!\n\nDeveloped by dalves408, this unofficial project brings Capcom's classic 2000 crossover fighting game to modern platforms through static recompilation of the original Xbox version using XboxRecomp.\n\n🎮 GAME DETAILS:\n\n🔹 Project type: Static Recompilation\n🔹 Category: Decompilations & Recompilations\n🔹 Additional categories: Android Ports\n🔹 Original platform: Xbox\n🔹 Genre: Fighting\n\n🔥 NEW FEATURES & IMPROVEMENTS:\n\n✅ NATIVE LINUX PORT — Standalone AppImage featuring Vulkan rendering and dedicated GPU selection on supported laptops.\n\n✅ NATIVE ANDROID PORT — Play on compatible Android smartphones, tablets and handheld gaming devices.\n\n✅ CROSS-PLATFORM MULTIPLAYER — Windows, Linux and Android players can compete and spectate together through rollback netcode.\n\n✅ CUSTOMISABLE TOUCH CONTROLS — Move, resize, add, remove or disable touchscreen buttons, with an online lobby interface designed for mobile devices.\n\n✅ IMPROVED CONTROLLER SUPPORT — In-game screens now display button prompts specific to Xbox, PlayStation and Nintendo controllers.\n\n✅ ENHANCED ONLINE SERVERS — Server resource monitoring, player latency statistics, AI-controlled opponents and server update notifications.\n\n🔥 ADDITIONAL IMPROVEMENTS:\n\n🔹 Fixed audio-related crashes.\n🔹 Resolved spectator synchronisation issues.\n🔹 Added convenient Android problem reporting.\n\nExisting features include high-resolution textures, advanced sprite filters, custom soundtracks, 60 FPS gameplay and public online lobbies supporting up to 16 participants.\n\n💿 Requires your own original Xbox NTSC-U copy of Marvel vs. Capcom 2 (CC-007). No original game data is distributed.\n\n💻 Available natively for:\n\n🔹 Windows (x64)\n🔹 Linux (x86-64)\n🔹 Android 10+ (ARM64)\n\n⚠️ Linux and Android builds have received limited hardware testing. Steam Deck compatibility remains untested.\n\nOnline players must use the same project version.\n\n🛠️ Credits to dalves408, sp00nznet for XboxRecomp and the SDL3 contributors.\n\n📜 Open-source project code under the MIT licence.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/dalves408/mvsc2-recomp\n\n📦 FREE DOWNLOAD v1.1.2:\n\n🔗 https://github.com/dalves408/mvsc2-recomp/releases/tag/v1.1.2",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5628-185c2cf9ce9b7582.webp",
+    "date_added": "2026-12-28",
+    "id": 5628,
+    "page_slug": "marvel-vs-capcom-2-for-android"
   }
 ]
