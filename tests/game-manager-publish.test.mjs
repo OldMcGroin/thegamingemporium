@@ -318,3 +318,47 @@ test('local artwork preview still loads draft bytes, and late image failures nev
  old.onerror();
  assert.equal(target.textContent,'Replacement artwork');
 });
+
+test('public game artwork retries the exact uploaded path on transient failures before the placeholder',()=>{
+ const source=readFileSync(new URL('../assets/js/game-artwork-retry.js',import.meta.url),'utf8');
+ const tasks=[],window={};
+ vm.runInNewContext(source,{window,Date,setTimeout:(run,delay)=>tasks.push({run,delay})});
+ const original='/Images/Games/manager-5640-b5b7d247f0fe5012.webp';
+ const img={src:original,dataset:{},naturalWidth:0,isConnected:true,getAttribute(){return this.src}};
+ assert.equal(window.tgeRetryGameArtwork(img),true);
+ assert.equal(img.src,original);
+ assert.equal(tasks[0].delay,250);
+ tasks.shift().run();
+ assert.match(img.src,/^\/Images\/Games\/manager-5640-b5b7d247f0fe5012\.webp\?tgeArtworkRetry=\d+-1$/);
+ assert.equal(window.tgeRetryGameArtwork(img),true);
+ assert.equal(tasks[0].delay,1800);
+ tasks.shift().run();
+ assert.match(img.src,/\?tgeArtworkRetry=\d+-2$/);
+ assert.equal(window.tgeRetryGameArtwork(img),false);
+ assert.equal(tasks.length,0);
+ // Legacy slug or genuinely missing artwork does not repeatedly retry.
+ for(const path of ['/Images/Games/shadow-tower-recompilation.webp','/Images/placeholder.jpg','https://other.example/manager-5640-b5b7d247f0fe5012.webp']){
+  const legacy={...img,src:path,dataset:{}};
+  assert.equal(window.tgeRetryGameArtwork(legacy),false);
+ }
+});
+
+test('public retries never overwrite a recovered image or an image that changed while waiting',()=>{
+ const src=readFileSync(new URL('../assets/js/game-artwork-retry.js',import.meta.url),'utf8');
+ const tasks=[],window={};
+ vm.runInNewContext(src,{window,Date,setTimeout:(run)=>tasks.push(run)});
+ const path='/Images/Games/manager-5640-b5b7d247f0fe5012.webp';
+ for(const change of [img=>{img.naturalWidth=1079},img=>{img.src='/Images/Games/manager-5640-61bc379e34152da2.webp'},img=>{img.isConnected=false}]){
+  const img={src:path,dataset:{},naturalWidth:0,isConnected:true,getAttribute(){return this.src}};
+  assert.equal(window.tgeRetryGameArtwork(img),true);
+  change(img);const expected=img.src;
+  tasks.shift()();
+  assert.equal(img.src,expected);
+ }
+ const layout=readFileSync(new URL('../layouts/_default/baseof.html',import.meta.url),'utf8');
+ assert.ok(layout.indexOf('game-artwork-retry.js')<layout.indexOf('</head>'));
+ for(const path of ['../layouts/partials/game-card.html','../layouts/game/single.html']){
+  const layout=readFileSync(new URL(path,import.meta.url),'utf8');
+  assert.match(layout,/onerror="[^\n]*tgeRetryGameArtwork\(this\)[^\n]*placeholder\.jpg/);
+ }
+});
