@@ -89634,7 +89634,7 @@
     "genre1": "first-person-shooter",
     "genre2": "",
     "series": "Killzone",
-    "collection": "",
+    "collection": "killzone-hd",
     "ai_usage": "",
     "weight": "",
     "release_platforms": [
@@ -89656,7 +89656,8 @@
     "hidden": false,
     "show_in_recent": true,
     "image": "/Images/Games/manager-4891-7115f29daac79822.webp",
-    "date_added": "2026-11-23"
+    "date_added": "2026-11-23",
+    "page_slug": "killzone-hd-pc-port"
   },
   {
     "id": 4892,
