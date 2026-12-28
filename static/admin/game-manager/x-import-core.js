@@ -182,6 +182,7 @@ const CATEGORY = [
  ['guides', /\b(?:installation guide|setup guide|tutorial|walkthrough)\b/i],
  ['utility', /\b(?:utility|toolkit|launcher|conversion tool|editor)\b/i],
  ['preserved-games', /\b(?:preserved game|preserved prototype|lost prototype|game preservation project|revived online game)\b/i],
+ ['abandonware', /\babandonware\b/i],
  ['decompilations-recompilations', /\b(?:decompil(?:ed|ation)|recompil(?:ed|ation)|static recompilation|reverse engineer(?:ed|ing))\b/i],
  ['console-ports', /\b(?:console port|port (?:to|for) (?:Nintendo Switch(?: 2)?|PS Vita|PlayStation [1-5]|PS[1-5]|PSP|Nintendo 64|N64|Wii(?: U)?|GameCube|Nintendo 3DS|Xbox(?: 360)?)|(?:Nintendo Switch(?: 2)?|PS Vita|PlayStation [1-5]|PS[1-5]|PSP|Nintendo 64|N64|Wii(?: U)?|GameCube|Nintendo 3DS|Xbox(?: 360)?) port)\b/i],
  ['console-to-pc-port', /\b(?:PC port|native port|emulation port|emulation wrapper|compatibility wrapper|Windows port|Linux port)\b/i],
@@ -354,7 +355,7 @@ const detailAliases={
     'sport':'sports','tower defense':'tower defence'}
 };
 const detailDefaults={
-  category:[...CATEGORY.map(([value])=>value),'in-the-works','abandonware'],
+  category:[...CATEGORY.map(([value])=>value),'in-the-works'],
   platform:[...ORIGINAL.map(([value])=>value),'Android','iOS'],
   genre:GENRES.map(([value])=>value)
 };
@@ -394,6 +395,50 @@ function resolveDetail(raw,kind,available){
   }
   return '';
 }
+// Reader-facing prose can state the same metadata without a database-style
+// block. Recognise explicit source-edition clauses before the legacy
+// heuristic, so target platforms or the game's first release cannot override
+// the particular source version being recompiled or ported.
+function naturalSourcePlatform(intro,available){
+  function platformValue(raw){
+    let value=String(raw).trim()
+      .replace(/^(?:(?:the|an?|original)\s+)+/i,'')
+      .replace(/^.{1,55}['’]s\s+(?=(?:19|20)\d{2}\s)/u,'')
+      .replace(/^(?:19|20)\d{2}\s+/,'')
+      .replace(/\s+in\s+(?:19|20)\d{2}$/i,'');
+    if(/^windows\s+(?:95|98|2000|ME|NT|XP|Vista|7|8(?:\.1)?|10|11)$/i.test(value))value='Windows';
+    return resolveDetail(value,'platform',available);
+  }
+  const matchSources=pattern=>[...intro.matchAll(pattern)].map(m=>platformValue(m[1])).filter(Boolean);
+  // A strong source clause must not be swallowed by an earlier generic
+  // "recompilation of [game name]" phrase in the same sentence.
+  const strong=matchSources(/\b(?:based on|derived from|built from|developed from|recompiles|rebuilds|ports)\s+([^,;!?\n]{1,85}?)\s+(?:version|release|edition|adaptation|build)\b/giu);
+  const sources=strong.length?strong:matchSources(/\b(?:recompilation of|decompilation of|port of)\s+([^,;!?\n]{1,85}?)\s+(?:version|release|edition|adaptation|build)\b/giu);
+  // A named source edition is more specific than the original game's first
+  // launch (e.g. Android Lenneth rather than the earlier PlayStation game).
+  if(sources.length){const distinct=[...new Set(sources)];return distinct.length===1?distinct[0]:'';}
+  const original=[...intro.matchAll(/\b(?:originally|first)\s+(?:released|launched|published|developed)\s+(?:for|on)\s+([^,;.!?\n]{1,55})(?=[,;.!?\n]|$)/giu)]
+    .map(m=>platformValue(m[1])).filter(Boolean);
+  if(original.length){const distinct=[...new Set(original)];return distinct.length===1?distinct[0]:'';}
+  return null; // No explicit natural-language source claim: use legacy inference.
+}
+// Prefer the genre of the original game in the introduction, not a feature
+// in the headline. A secondary genre requires an explicit "with … elements"
+// phrase. Use the actual Manager options, including uncommon genre names.
+function naturalGameGenres(intro,available){
+  const choices=(available??detailDefaults.genre).map(o=>typeof o==='string'?{value:o,label:o}:o);
+  const known=[...new Set([...choices.flatMap(o=>[collectionKey(o.value),collectionKey(o.label)]),...Object.keys(detailAliases.genre)])]
+    .filter(k=>k&&resolveDetail(k,'genre',available)).sort((a,b)=>b.length-a.length);
+  if(!known.length)return null;
+  const pattern=known.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+  const context=collectionKey(intro.replace(/\b\d+(?:[.,]\d+)?\s*FPS\b/gi,''));
+  const re=new RegExp('(?:^| )('+pattern+')(?: (?:game|title|classic)(?: with ('+pattern+') elements)?| with ('+pattern+') elements)(?= |$)','gu');
+  const pairs=[...context.matchAll(re)].map(m=>[resolveDetail(m[1],'genre',available),(m[2]||m[3])?resolveDetail(m[2]||m[3],'genre',available):'']);
+  if(!pairs.length)return null;
+  const primary=[...new Set(pairs.map(p=>p[0]).filter(Boolean))];
+  const secondary=[...new Set(pairs.map(p=>p[1]).filter(Boolean))];
+  return {genre1:primary.length===1?primary[0]:'',genre2:primary.length===1&&secondary.length===1&&secondary[0]!==primary[0]?secondary[0]:'',conflicting:primary.length>1||secondary.length>1};
+}
 export const RELEASE = [
  ['Windows',/\bWindows\b/i],['Linux',/\bLinux\b/i],['macOS',/\b(?:macOS|Mac OS)\b/i],['Android',/\bAndroid\b/i],
  ['iOS',/\biOS\b/i],['Nintendo Switch 2',/\b(?:Nintendo )?Switch 2\b/i],['Nintendo Switch',/\b(?:Nintendo )?Switch(?! 2)\b/i],
@@ -421,7 +466,7 @@ function formatTitle(original,detail,intro,category,platform,release,projectType
   const title=recoverTitle(original,detail+' '+intro);
   const primary=projectType||detail.split(/\b(?:v?\d+\.\d+|brings|adds|introduces|delivers|released)\b/i)[0];
   const systems=new Set(release.map(p=>p.label));
-  const consoles=release.filter(p=>consoleLabels.has(p.label));
+  const consoles=[...new Set(release.filter(p=>consoleLabels.has(p.label)).map(p=>p.label))];
   let suffix='';
   if(category==='android-ports')suffix='for Android';
   else if(category==='browser-based')suffix='in Browser';
@@ -430,7 +475,12 @@ function formatTitle(original,detail,intro,category,platform,release,projectType
   else if(category==='texture-packs')suffix='Texture Pack';
   else if(category==='english-translation-patches')suffix=platform?' - '+platform:'English Translation Patch';
   else if(category==='decompilations-recompilations'||category==='in-the-works'||category==='console-to-pc-port'||category==='console-ports'){
-    if(category==='console-ports'&&consoles.length)suffix=consoles.length===1?consoles[0].label+' Port':'Console Port';
+    if(category==='console-ports'){
+      // Name every confirmed console release in the single console-category
+      // listing. Do not infer platform names from planned or incidental prose.
+      const names=consoles.length>1?consoles.slice(0,-1).join(', ')+' and '+consoles[consoles.length-1]:consoles[0];
+      suffix=names?names+' Port':'Console Port';
+    }
     else if(/\brecompil(?:ation|ed)\b/i.test(primary)||(!/\bport\b/i.test(primary)&&/\bstatic recompilation\b/i.test(intro)))suffix='Recompilation';
     else if(/\bdecompilation\b/i.test(primary)&&!(/\bport\b/i.test(primary)))suffix='Decompilation';
     else if(category==='in-the-works'&&/\bdecompil(?:ation|ed)\b/i.test(intro)&&!release.length)suffix='Decompilation';
@@ -462,7 +512,9 @@ export function parsePost(text, url, catalogueOptions={}) {
     if(!matched&&!(field==='secondary genre'&&/^(?:none|not applicable|n\/a)$/i.test(fields[field].trim())))detailWarnings.push(field);
     return matched;
   };
-  const platform=explicit('original platform','platform',ORIGINAL.find(([,r])=>r.test(systemContext))?.[0]||'');
+  const naturalPlatform=naturalSourcePlatform(intro,catalogueOptions.platform);
+  if(!Object.hasOwn(fields,'original platform')&&naturalPlatform==='')detailWarnings.push('conflicting original platform descriptions');
+  const platform=explicit('original platform','platform',naturalPlatform??(ORIGINAL.find(([,r])=>r.test(systemContext))?.[0]||''));
   // Frame-rate claims such as 120 FPS are not first-person shooter genres.
   const genreContext=(intro+' '+detail).replace(/\b\d+(?:[.,]\d+)?\s*FPS\b/gi,'');
   const genres=GENRES.filter(([,r])=>r.test(genreContext)).map(([g])=>g);
@@ -523,8 +575,10 @@ export function parsePost(text, url, catalogueOptions={}) {
       addCategory(resolveDetail('vr-ports','category',categoryChoices));
     if(portProject&&consoleTarget)addCategory(resolveDetail('console-ports','category',categoryChoices));
   }
-  const genre1=explicit('genre','genre',genres[0]||'');
-  const second=explicit('secondary genre','genre',Object.hasOwn(fields,'genre')?'':genres[1]||'');
+  const naturalGenres=naturalGameGenres(intro,catalogueOptions.genre);
+  if(!Object.hasOwn(fields,'genre')&&naturalGenres?.conflicting)detailWarnings.push('conflicting genre descriptions');
+  const genre1=explicit('genre','genre',naturalGenres?naturalGenres.genre1:genres[0]||'');
+  const second=explicit('secondary genre','genre',Object.hasOwn(fields,'genre')?'':naturalGenres?naturalGenres.genre2:genres[1]||'');
   const genre2=second===genre1?'':second;
   const title=parts.length>1?formatTitle(original,detail,intro,category,platform,release_platforms,fields['project type']):'';
   const categoryTitles=Object.fromEntries(categoryChoices.map(o=>typeof o==='string'?o:o.value).filter(Boolean).map(c=>[c,parts.length>1?formatTitle(original,detail,intro,c,platform,release_platforms,fields['project type']):'']));
