@@ -21,6 +21,8 @@
       } catch (e) {}
     })();
   </script>
+  {{/* Install the bounded same-origin artwork retry before images can load. */}}
+  <script>{{ readFile "assets/js/game-artwork-retry.js" | safeJS }}</script>
   {{ partial "social-meta.html" . }}
 
   {{/* Fingerprinted CSS so mobile browsers (and Cloudflare) always pick up the latest styles */}}
