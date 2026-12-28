@@ -46062,18 +46062,18 @@
     "date_added": "2026-09-22",
     "release_platforms": [
       {
-        "id": "linux",
-        "label": "Linux",
-        "classification": "downloadable",
-        "verification": "verified",
-        "evidence_url": "https://github.com/JFryy/reshadowtower/releases/download/v0.3.1/ReShadowTower-0.3.1-x86_64.AppImage"
-      },
-      {
         "id": "macos",
         "label": "macOS",
         "classification": "source",
         "verification": "verified",
         "evidence_url": "https://github.com/JFryy/reshadowtower#readme"
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "verified",
+        "evidence_url": "https://github.com/JFryy/reshadowtower/releases/download/v0.3.1/ReShadowTower-0.3.1-x86_64.AppImage"
       },
       {
         "id": "windows",
@@ -46082,7 +46082,10 @@
         "verification": "verified",
         "evidence_url": "https://github.com/JFryy/reshadowtower/releases/download/v0.3.1/ReShadowTower-0.3.1-windows-x64-setup.exe"
       }
-    ]
+    ],
+    "collection": "shadow-tower",
+    "show_in_recent": true,
+    "page_slug": "shadow-tower-recompilation"
   },
   {
     "id": 3129,
