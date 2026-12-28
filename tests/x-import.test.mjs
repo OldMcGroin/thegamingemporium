@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-import {parsePost,postId,canonicalProject,importProjectURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,uniqueGameTitle,matchCollection,findRelatedProjects,nextCollectionGameTitle,planCategoryEntries,planReviewedEntries,categoryUsesPlatforms,publishPreparedEntries} from '../static/admin/game-manager/x-import-core.js';
+import {parsePost,postId,canonicalProject,importProjectURL,projectKey,isSourceRepositoryURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,uniqueGameTitle,matchCollection,findRelatedProjects,nextCollectionGameTitle,planCategoryEntries,planReviewedEntries,categoryUsesPlatforms,publishPreparedEntries} from '../static/admin/game-manager/x-import-core.js';
 const url='https://x.com/TheEmporium83/status/2137235403518136813?s=19';
 const sample=`🏁 FLATOUT — FlatOut SDL v0.2.2 brings the classic destruction racer to modern platforms with uncapped frame rates, enhanced graphics, ultrawide support and restored four-player split-screen multiplayer!
 
@@ -970,4 +970,95 @@ test('Run & Gun is permanently registered and uses the canonical key without inf
  const used=vm.runInContext("tgeGenreGroups([{genre1:'run-and-gun',genre2:'Run & Gun'}])",context);
  assert.equal(used.popular.filter(g=>g.key==='run-and-gun').length,1);
  assert.equal(used.popular.find(g=>g.key==='run-and-gun').count,2);
+});
+
+const infinityPlus1=`⚔️ PHANTASY STAR PORTABLE 2 INFINITY — InfinityPlus1 (∞+1) is out now, featuring native PC gameplay, 60 FPS, restored online multiplayer and dedicated server hosting!
+
+Developed by rolandhazoto, this unofficial static recompilation of Alfa System and SEGA's 2011 PSP action RPG builds a native PC executable from your own game files, alongside a clean-room multiplayer client and server.
+
+🔥 FEATURES:
+✅ ENHANCED GRAPHICS — High resolutions, 60 FPS, Direct3D 11, OpenGL, FXAA, extended draw distances and HD texture pack support.
+✅ RESTORED ONLINE MULTIPLAYER — Join online lobbies, form parties, complete missions together and communicate through chat and Simple Mail.
+
+💿 Requires your own Phantasy Star Portable 2 Infinity PSP disc image (NPJH-50332) and the English translation patch, unless already patched. Original game files are not included.
+
+💻 Available natively for:
+🔹 Windows 10/11 (64-bit)
+
+🚧 Experimental native Linux and Steam Deck builds are available but have not yet been tested on physical Linux hardware.
+
+⭐ Support the developer with a GitLab star!
+
+💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:
+🔗 https://gitlab.com/rolandhazoto/Plus1
+
+📦 FREE DOWNLOAD:
+🔗 https://sourceforge.net/projects/plus1/files/latest/download
+
+🌐 Discover more PC ports, recompilations and fan projects:
+🔗 https://thegamingemporium.com`;
+
+test('Phantasy Star Portable 2 Infinity prefers its GitLab source over the SourceForge direct download',()=>{
+ const source='https://gitlab.com/rolandhazoto/Plus1',files='https://sourceforge.net/projects/plus1/files/';
+ const p=parsePost(infinityPlus1);
+ assert.equal(p.link,source);
+ assert.equal(p.linkKind,'GitLab source page');
+ assert.equal(p.ambiguousLinks,false);
+ assert.deepEqual(p.projectLinks,[source,files]);
+ assert.equal(p.title,'Phantasy Star Portable 2 Infinity Recompilation');
+ assert.equal(p.platform,'PSP');
+ assert.equal(p.genre1,'rpg');assert.equal(p.genre2,'action');
+ assert.equal(p.category,'decompilations-recompilations');
+ assert.deepEqual(p.release_platforms.map(r=>r.id),['windows']);
+ assert.equal(parsePost(infinityPlus1.replace(source,'gitlab.com/rolandhazoto/Plus1')).link,source);
+ assert.equal(parsePost(infinityPlus1.replace('💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n🔗 '+source,'🔗 GitLab: gitlab.com/rolandhazoto/Plus1')).link,source);
+ const noSource=infinityPlus1.replace(source,'gitlab.com/rolandhazoto/Plu…');
+ assert.equal(parsePost(noSource).link,files);
+ assert.equal(parsePost(noSource).linkKind,'SourceForge files page');
+ assert.ok(findDuplicate([{id:1,category:p.category,link:'https://gitlab.com/ROLANDHAZOTO/plus1/-/releases/v1'}],p));
+ assert.ok(findDuplicate([{id:2,category:p.category,link:'https://sourceforge.net/projects/plus1/'}],p));
+ assert.equal(findDuplicate([{id:3,category:p.category,link:'https://gitlab.com/rolandhazoto/Plus1/-/tree/main/another-project'}],p),null);
+ assert.equal(findDuplicate([{id:4,category:p.category,link:'https://gitlab.com/rolandhazoto/other'}],p),null);
+});
+
+test('hosted source repositories, release pages and direct downloads have provider-independent priorities',()=>{
+ const make=(body)=>'🎮 TEST — Native PC port\n'+body;
+ const cases=[
+  ['GitLab','https://gitlab.com/group/subgroup/Project','https://gitlab.com/group/subgroup/Project/-/releases/v1','https://gitlab.com/group/subgroup/Project/-/releases/v1/downloads/game.zip'],
+  ['Codeberg','https://codeberg.org/owner/Project','https://codeberg.org/owner/Project/releases/tag/v1','https://codeberg.org/owner/Project/releases/download/v1/game.zip'],
+  ['Bitbucket','https://bitbucket.org/owner/project','https://bitbucket.org/owner/project/downloads/','https://bitbucket.org/owner/project/downloads/game.zip']
+ ];
+ for(const [name,source,releases,asset] of cases){
+  const pair=make('🔗 '+name+':\n'+source+'\n📦 DOWNLOAD:\n'+asset+'\n🌍 OFFICIAL WEBSITE:\nhttps://project.example.test');
+  const p=parsePost(pair);
+  assert.equal(p.link,source,name);assert.equal(p.linkKind,name+' source page');
+  assert.equal(importProjectURL(asset),releases,name);
+  assert.equal(canonicalProject(releases),source,name);
+  assert.equal(projectKey(releases),projectKey(source),name);
+  assert.equal(isSourceRepositoryURL(source),true,name);
+  assert.equal(isSourceRepositoryURL(releases),true,name);
+  const fallback=parsePost(pair.replace(source,'https://t.co/short'));
+  assert.equal(fallback.link,releases,name);
+  assert.equal(parsePost(make(source+'\n'+asset)).link,source,name);
+ }
+ assert.equal(parsePost(make('🔗 SourceHut: git.sr.ht/~owner/project\n📦 Download: https://downloads.example.test/game.zip')).link,'https://git.sr.ht/~owner/project');
+ assert.equal(parsePost(make('💻 SOURCE CODE:\nhttps://forge.example.test/owner/project\n📦 DOWNLOAD:\nhttps://downloads.example.test/game.zip')).link,'https://forge.example.test/owner/project');
+ assert.equal(parsePost(make('📦 RELEASES:\nhttps://forge.example.test/project/releases\n🌍 OFFICIAL WEBSITE:\nhttps://project.example.test')).link,'https://forge.example.test/project/releases');
+ assert.equal(parsePost(make('📦 DOWNLOAD:\nhttps://downloads.example.test/game.zip\n🌍 OFFICIAL WEBSITE:\nhttps://project.example.test')).link,'https://project.example.test/');
+ assert.equal(parsePost(make('📦 DOWNLOAD: https://downloads.example.test/game.zip\nThanks to https://unrelated.example.test')).link,'https://downloads.example.test/game.zip');
+ assert.equal(importProjectURL('https://sourceforge.net/projects/plus1/files/v1/game.zip/download'),'https://sourceforge.net/projects/plus1/files/v1/');
+ assert.equal(parsePost(make('https://sourceforge.net/projects/plus1/\nhttps://sourceforge.net/projects/plus1/files/latest/download')).link,'https://sourceforge.net/projects/plus1/');
+ assert.equal(isSourceRepositoryURL('https://sourceforge.net/projects/plus1/files/'),false);
+});
+
+test('non-GitHub source detection never guesses between equally ranked repositories or navigation links',()=>{
+ const make=(body)=>'🎮 TEST — Native PC port\n'+body;
+ assert.equal(parsePost(make('💻 SOURCE CODE:\nhttps://gitlab.com/owner/one\nhttps://codeberg.org/owner/two')).ambiguousLinks,true);
+ assert.equal(parsePost(make('💻 SOURCE CODE:\nhttps://gitlab.com/owner/one\nhttps://codeberg.org/owner/two')).link,'');
+ assert.equal(parsePost(make('https://gitlab.com/users/sign_in\nhttps://gitlab.com/group/sub/project/-/issues/10\nhttps://codeberg.org/owner/project/issues/1')).link,'');
+ assert.equal(parsePost(make('🔗 GitLab: https://gitlab.com/owner/project\n🔗 Original decompilation project: https://codeberg.org/owner/base')).link,'https://gitlab.com/owner/project');
+ assert.equal(isSourceRepositoryURL('https://gitlab.com/owner/project/-/issues'),false);
+ const p=parsePost(make('💻 SOURCE CODE:\nhttps://gitlab.com/owner/project\nhttps://github.com/owner/pr…'));
+ const known={id:1,link:'https://github.com/owner/project'};
+ assert.equal(suggestKnownGithubSource(p,[known]).link,p.link);
 });
