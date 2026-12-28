@@ -45,6 +45,9 @@ with sync_playwright() as pw:
         latest[1].update(title='FlatOut PC Port 2',collection='flatout',category='decompilations-recompilations')
         latest[2].update(title='FlatOut PC Port 4',collection='flatout',category='decompilations-recompilations')
         latest[3].update(title='Virtua Fighter 4 PC Port 2',link='https://github.com/mr-finster/vf4-recomp',collection='virtua-fighter-4',category='decompilations-recompilations')
+        latest[4].update(title='Marvel Vs. Capcom 2 PC Port',link='https://github.com/gibletto/mvc2-naomi-dc',category='decompilations-recompilations')
+        latest[5].update(title='Marvel vs. Capcom: Clash of Super Heroes Recompilation',link='https://example.test/mvc1',category='decompilations-recompilations')
+        latest[6].update(title='Marvel Vs. Capcom 2 for Android',link='https://example.test/mvc2-android',category='android-ports')
 
 
         def intercept(route):
@@ -239,6 +242,46 @@ Developed as a native PC and Android port of a Sega Saturn action game.
         result = page.evaluate("JSON.parse(localStorage.getItem('tge_manager_stage1_drafts')).games.filter(g=>g.link==='https://github.com/test/multi-category-fixture')")
         assert {g['category'] for g in result} == {'decompilations-recompilations','android-ports','console-to-pc-port'}
         assert len({g['id'] for g in result}) == 3
+        assert len(writes) == 3*int(live)
+        # A distinct project for the same game must suggest grouping, without
+        # creating a collection, changing another title, or blocking the import.
+        page.locator('#tgeXClose').click()
+        page.get_by_role('button',name='Import from X').click()
+        related_post = '''🎮 MARVEL VS. CAPCOM 2 — Recompilation v0.1.0.
+Developed as a static recompilation of the arcade fighting game.
+🎮 GAME DETAILS:
+🔹 Project type: Static recompilation
+🔹 Category: Decompilations & Recompilations
+🔹 Original platform: Arcade
+🔹 Genre: Fighting
+💻 SOURCE CODE:
+🔗 https://github.com/test/mvc2-recomp'''
+        page.locator('#tgeXText').fill(related_post)
+        page.locator('#tgeXParse').click()
+        page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Fields extracted')")
+        notice=page.locator('#tgeXCollectionSuggestion')
+        assert notice.is_visible()
+        assert 'Collection suggestion' in notice.inner_text()
+        assert 'Marvel Vs. Capcom 2 PC Port' in notice.inner_text()
+        assert 'Clash of Super Heroes' not in notice.inner_text()
+        assert 'for Android' not in notice.inner_text()
+        assert page.locator('#tgeXCollection').input_value() == ''
+        page.locator('#tgeXCategory').select_option('mods')
+        assert not notice.is_visible()
+        page.locator('#tgeXCategory').select_option('decompilations-recompilations')
+        assert notice.is_visible()
+        # A project arriving while the card is open is surfaced before saving.
+        latest[7].update(title='Marvel Vs. Capcom 2 Linux Port',link='https://example.test/mvc2-linux',category='decompilations-recompilations')
+        page.locator('#tgeXDraft').click()
+        page.wait_for_function("document.getElementById('tgeXActionStatus').textContent.includes('catalogue or local drafts have changed')")
+        assert 'Marvel Vs. Capcom 2 Linux Port' in notice.inner_text()
+        page.locator('#tgeXDraft').click()
+        page.wait_for_function("document.getElementById('tgeXActionStatus').textContent.includes('Saved one local draft')")
+        assert 'Collection suggestion' in page.locator('#tgeXActionStatus').inner_text()
+        entries=page.evaluate("JSON.parse(localStorage.getItem('tge_manager_stage1_drafts'))")
+        assert len(entries['collections']) == 0
+        assert entries['games'][-1]['title'].startswith('Marvel Vs. Capcom 2 Recompilation')
+        assert entries['games'][-1]['collection'] == ''
         assert len(writes) == 3*int(live)
         assert not errors, errors
         print(('Production publishing (mocked)' if live else 'Preview draft')+': passed extraction, duplicate blocking, and save')

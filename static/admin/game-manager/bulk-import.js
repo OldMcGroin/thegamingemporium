@@ -31,6 +31,7 @@ const xImportVersion=new URL(document.currentScript?.src||location.href).searchP
 import('/admin/game-manager/x-import-ui.js?v='+encodeURIComponent(xImportVersion)).then(({mountXImporter})=>mountXImporter({
  latestPublished,latestCollections,
  localRecords:()=>[...baseline,...games,...(JSON.parse(localStorage.getItem(key)||'{}').games||[])],
+ localDraftRecords:()=>JSON.parse(localStorage.getItem(key)||'{}').games||[],
  async stageMany(records,artwork){
   const prior=localStorage.getItem(key);let inserted=false,written=null;
   try{

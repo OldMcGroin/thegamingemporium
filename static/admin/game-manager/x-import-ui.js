@@ -1,5 +1,5 @@
 const version=new URL(import.meta.url).searchParams.get('v')||'1';
-const {parsePost,postId,projectKey,importProjectURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,releaseId,matchCollection,nextCollectionGameTitle,planReviewedEntries,categoryUsesPlatforms,publishPreparedEntries}=await import('./x-import-core.js?v='+encodeURIComponent(version));
+const {parsePost,postId,projectKey,importProjectURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,releaseId,matchCollection,findRelatedProjects,nextCollectionGameTitle,planReviewedEntries,categoryUsesPlatforms,publishPreparedEntries}=await import('./x-import-core.js?v='+encodeURIComponent(version));
 const $=id=>document.getElementById(id);
 const make=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el};
 const publisher='/admin/game-manager/publish';
@@ -60,6 +60,10 @@ export function mountXImporter(bridge){
  #tgeXDialog .x-form-actions button,#tgeXClose{min-height:44px}
  #tgeXDialog .x-category-chooser{border-bottom:1px solid #415574;margin:8px 0 16px}
  #tgeXDialog .x-card-status{overflow-wrap:anywhere}
+ #tgeXDialog .x-collection-suggestion{margin:12px 0;padding:12px;border:1px solid #d5a44c;border-radius:8px;background:#3b2c16;color:#ffe5ae;overflow-wrap:anywhere;line-height:1.45}
+ #tgeXDialog .x-collection-suggestion p{margin:6px 0}
+ #tgeXDialog .x-collection-suggestion ul{margin:8px 0;padding-left:22px}
+ #tgeXDialog .x-collection-suggestion li+li{margin-top:5px}
  @media(max-width:600px){
   #tgeXDialog{padding:14px}
   #tgeXDialog .x-review-card .formgrid{grid-template-columns:minmax(0,1fr);gap:8px}
@@ -97,7 +101,7 @@ export function mountXImporter(bridge){
  <p id="tgeXPublishHint" class="muted" style="overflow-wrap:anywhere"></p>
  </section><p id="tgeXActionStatus" role="status" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere" hidden></p><button id="tgeXClose" type="button" style="margin-top:14px">Close</button>`;
  document.body.append(dlg);
- let parsed=null,busy=false,publishState={enabled:false,reason:''},loadedText='',loadedUrl='',verifiedGames=[],verifiedCollections=[],verifiedRecords=[],additionalSelected=new Set(),primary=null,active=null,extras=new Map(),sequence=0;
+ let parsed=null,busy=false,publishState={enabled:false,reason:''},loadedText='',loadedUrl='',verifiedGames=[],verifiedCollections=[],verifiedDrafts=[],verifiedRecords=[],additionalSelected=new Set(),primary=null,active=null,extras=new Map(),sequence=0;
  const status=msg=>$('tgeXStatus').textContent=msg;
  function saveStatus(msg){
   status(msg);$('tgeXActionStatus').textContent=msg;$('tgeXActionStatus').hidden=!msg;
@@ -131,7 +135,7 @@ export function mountXImporter(bridge){
  }
  function reset(){
   for(const card of allCards())releasePreview(card);
-  parsed=null;loadedText='';loadedUrl='';publishState={enabled:false,reason:''};verifiedGames=[];verifiedCollections=[];verifiedRecords=[];additionalSelected=new Set();primary=null;active=null;extras=new Map();sequence=0;
+  parsed=null;loadedText='';loadedUrl='';publishState={enabled:false,reason:''};verifiedGames=[];verifiedCollections=[];verifiedDrafts=[];verifiedRecords=[];additionalSelected=new Set();primary=null;active=null;extras=new Map();sequence=0;
   $('tgeXActionStatus').textContent='';$('tgeXActionStatus').hidden=true;
   $('tgeXIncludePrimary').checked=true;$('tgeXAdditionalCategories').replaceChildren();$('tgeXCategoryPlan').replaceChildren();$('tgeXCards').replaceChildren();$('tgeXFields').hidden=true;$('tgeXCategoryChooser').open=false;$('tgeXSource').open=true;updateButtons();
  }
@@ -152,6 +156,41 @@ export function mountXImporter(bridge){
   }else if(result.matches.length){
    hint.textContent='More than one collection matches: '+result.matches.map(slug=>choices.find(c=>c.slug===slug).name).join(', ')+'. Select the correct one.';
   }else hint.textContent='No matching collection found. Select an existing collection if appropriate, or leave this game standalone.';
+ }
+ function relatedTo(card){
+  if(!parsed||categoryOf(card)!=='decompilations-recompilations')return [];
+  const entry={category:categoryOf(card),link:importProjectURL(field(card,'Project').value),source_x_post:parsed.source_x_post,collection:field(card,'Collection').value};
+  // Keep the normal duplicate warning authoritative when this project is
+  // already listed, rather than suggesting a second listing for it.
+  const related=findRelatedProjects(parsed.originalTitle,entry,verifiedGames,verifiedDrafts);
+  return related.length&&findDuplicate(verifiedRecords,entry)?[]:related;
+ }
+ function showCollectionSuggestion(card){
+  const box=field(card,'CollectionSuggestion'),related=relatedTo(card);
+  box.replaceChildren();box.hidden=!related.length;
+  if(!related.length)return;
+  const selected=field(card,'Collection').value;
+  box.append(make('strong',selected?'Related projects outside this collection':'Collection suggestion'));
+  box.append(make('p',related.length+' other '+(related.length===1?'project':'projects')+' with a matching game title '+(related.length===1?'was':'were')+' found:'));
+  const list=make('ul');
+  for(const {record,localDraft} of related){
+   const current=verifiedCollections.find(c=>c.slug===record.collection);
+   const detail=(localDraft?' · Local draft':'')+(record.hidden?' · Hidden':'')+(record.collection?' · Collection: '+(current?.name||record.collection):' · No collection');
+   list.append(make('li',record.title+' (ID '+record.id+')'+detail));
+  }
+  box.append(list);
+  const hasCollection=related.some(({record})=>record.collection)||matchCollection(parsed.originalTitle,categoryOf(card),verifiedCollections,verifiedGames).matches.length;
+  box.append(make('p',selected?'After saving, you can assign the related projects to this collection in the Games tab.':
+   hasCollection?'Choose an existing collection above if appropriate. You can group any remaining projects from the Games tab.':
+    'After saving, use Collections → + New Collection to create and publish a collection for this game, then assign these projects and the new entry to it.'));
+ }
+ function relatedSignature(reviewed){
+  return JSON.stringify(reviewed.map(({card})=>[categoryOf(card),relatedTo(card).map(({record,localDraft})=>[record.id,record.title,record.collection||'',Boolean(record.hidden),localDraft])]));
+ }
+ function collectionReminder(reviewed,records){
+  const card=reviewed.find(r=>r.record.category==='decompilations-recompilations'&&records.some(g=>g.category===r.record.category))?.card;
+  if(!card||!relatedTo(card).length)return '';
+  return ' Collection suggestion: '+relatedTo(card).map(({record})=>record.title).join(', ')+'. Review the related projects in the Games and Collections tabs.';
  }
  function suggestTitle(card){
   if(card.titleEdited)return;
@@ -182,6 +221,7 @@ export function mountXImporter(bridge){
   <div ${node('CollectionField')} style="grid-column:1/-1;display:none">
    <div class="field"><label for="${id('Collection')}">Collection (optional)</label><select ${node('Collection')}><option value="">No collection</option></select></div>
    <p ${node('CollectionHint')} class="muted"></p>
+   <div ${node('CollectionSuggestion')} class="x-collection-suggestion" role="status" aria-live="polite" hidden></div>
   </div>
   <div class="field" style="grid-column:1/-1"><label for="${id('Project')}">Project URL *</label><input ${node('Project')} type="url" list="${id('Links')}"><datalist ${node('Links')}></datalist><p class="muted" ${node('LinkHint')}></p></div>
   <div class="field" ${node('PlatformField')}><label for="${id('Platform')}">Original platform *</label><select ${node('Platform')}></select></div>
@@ -292,7 +332,7 @@ export function mountXImporter(bridge){
  function refreshPlan(){
   const box=$('tgeXCategoryPlan');box.replaceChildren();if(!parsed)return;
   updateButtons();
-  for(const card of allCards()){field(card,'CardStatus').hidden=true;field(card,'CardStatus').textContent='';}
+  for(const card of allCards()){field(card,'CardStatus').hidden=true;field(card,'CardStatus').textContent='';showCollectionSuggestion(card);}
   try{
    const reviewed=reviewedCards(),plan=planReviewedEntries(reviewed,verifiedRecords);
    if(plan.entries.length){
@@ -332,7 +372,7 @@ export function mountXImporter(bridge){
    const choices=id=>[...$(id).options].filter(o=>o.value).map(o=>({value:o.value,label:o.textContent}));
    const entry=parsePost($('tgeXText').value,url,{category:choices('f_category'),platform:choices('f_platform'),genre:choices('f_genre1')});
    const [latest,collections]=await Promise.all([bridge.latestPublished(),bridge.latestCollections()]);
-   verifiedGames=latest;verifiedCollections=collections;verifiedRecords=[...latest,...bridge.localRecords()];
+   verifiedGames=latest;verifiedCollections=collections;verifiedDrafts=bridge.localDraftRecords();verifiedRecords=[...latest,...bridge.localRecords()];
    const duplicate=findDuplicate(verifiedRecords,entry),possible=findTruncatedProjectMatches(verifiedRecords,entry);
    const suggestion=suggestKnownGithubSource(entry,latest);
    show(suggestion);setBusy(true);publishState=await publishingStatus();
@@ -355,10 +395,10 @@ export function mountXImporter(bridge){
     publishState=await publishingStatus();
     if(!publishState.enabled)throw Error(publishState.reason);
    }
-   const previousPlan=planReviewedEntries(reviewed,verifiedRecords);
+   const previousPlan=planReviewedEntries(reviewed,verifiedRecords),previousRelated=relatedSignature(reviewed);
    saveStatus('Checking current catalogue and local drafts…');
    const [latest,freshCollections]=await Promise.all([bridge.latestPublished(),bridge.latestCollections()]);
-   const all=[...latest,...bridge.localRecords()];
+   const all=[...latest,...bridge.localRecords()],freshDrafts=bridge.localDraftRecords();
    const freshPlan=planReviewedEntries(reviewed,all);
    // Apply the original truncated/alternate website guard to every new card.
    const possible=findTruncatedProjectMatches(all,parsed);
@@ -366,7 +406,7 @@ export function mountXImporter(bridge){
    for(const record of freshPlan.entries){
     if(record.collection&&!freshCollections.some(c=>c.slug===record.collection)){
      active=reviewed.find(r=>r.record.category===record.category).card;
-     verifiedCollections=freshCollections;verifiedGames=latest;verifiedRecords=all;
+     verifiedCollections=freshCollections;verifiedGames=latest;verifiedDrafts=freshDrafts;verifiedRecords=all;
      collectionOptions(active);suggestTitle(active);renderNavigation(true);refreshPlan();
      throw Error('The selected collection no longer exists. Review the updated collection choice and press Import again.');
     }
@@ -375,8 +415,8 @@ export function mountXImporter(bridge){
      throw Error('Possible duplicate of '+(sourceDuplicate?.title||possible[0].title)+'. Paste the full GitHub link; no entry was created.');
     }
    }
-   verifiedGames=latest;verifiedRecords=all;verifiedCollections=freshCollections;
-   if(planSignature(freshPlan)!==planSignature(previousPlan)){
+   verifiedGames=latest;verifiedRecords=all;verifiedCollections=freshCollections;verifiedDrafts=freshDrafts;
+   if(planSignature(freshPlan)!==planSignature(previousPlan)||previousRelated!==relatedSignature(reviewed)){
     refreshPlan();saveStatus('The catalogue or local drafts have changed. Review the updated category plan and press Import again.');return;
    }
    records=freshPlan.entries;
@@ -385,6 +425,7 @@ export function mountXImporter(bridge){
     throw Error(duplicate?'Already listed: '+duplicate.title+' (ID '+duplicate.id+'). No entry created or overwritten.':'No entries selected.');
    }
    if(records.some(r=>!r.title||r.title.length>250))throw Error('Review all generated game titles.');
+   const reminder=collectionReminder(reviewed,records);
    if(publish&&!confirm('Publish '+records.length+' new '+(records.length===1?'entry':'entries')+' to the LIVE Gaming Emporium?\n\n'+records.map(r=>'• '+r.title+' — '+categoryLabel(r.category)).join('\n')+'\n\nThis triggers deployment. Entries are saved as drafts first; if a publication fails, the remaining drafts are preserved.')){saveStatus('Publication cancelled.');return;}
    let nextId=Math.max(0,...all.map(g=>Number(g.id)).filter(Number.isSafeInteger));
    for(const record of records)record.id=++nextId;
@@ -394,7 +435,7 @@ export function mountXImporter(bridge){
    if(!publish){
     const count=records.length===1?'one local draft':records.length+' local drafts';
     const skipped=freshPlan.skipped.length?' Skipped '+freshPlan.skipped.length+' existing '+(freshPlan.skipped.length===1?'listing.':'listings.'):'';
-    saveStatus('Saved '+count+'. Review & Publish will list '+(records.length===1?'it':'them')+'; nothing was published.'+skipped);
+    saveStatus('Saved '+count+'. Review & Publish will list '+(records.length===1?'it':'them')+'; nothing was published.'+skipped+reminder);
     $('tgeXFields').hidden=true;return;
    }
    const result=await publishPreparedEntries(records,{
@@ -406,7 +447,7 @@ export function mountXImporter(bridge){
    if(result.failed){
     saveStatus(result.confirmed.length+' of '+records.length+' confirmed published. Stopped at '+result.failed.record.title+': '+result.failed.message+' The entries were saved as local drafts. Check Review & Publish before retrying; remaining entries are preserved.');
    }else{
-    saveStatus('Published to GitHub: '+(records.length===1?records[0].title:records.length+' entries')+'. The website deployment may take a few minutes. Do not republish.');
+    saveStatus('Published to GitHub: '+(records.length===1?records[0].title:records.length+' entries')+'. The website deployment may take a few minutes. Do not republish.'+reminder);
    }
    $('tgeXFields').hidden=true;
   }catch(e){

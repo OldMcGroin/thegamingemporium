@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-import {parsePost,postId,canonicalProject,importProjectURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,uniqueGameTitle,matchCollection,nextCollectionGameTitle,planCategoryEntries,planReviewedEntries,categoryUsesPlatforms,publishPreparedEntries} from '../static/admin/game-manager/x-import-core.js';
+import {parsePost,postId,canonicalProject,importProjectURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,uniqueGameTitle,matchCollection,findRelatedProjects,nextCollectionGameTitle,planCategoryEntries,planReviewedEntries,categoryUsesPlatforms,publishPreparedEntries} from '../static/admin/game-manager/x-import-core.js';
 const url='https://x.com/TheEmporium83/status/2137235403518136813?s=19';
 const sample=`🏁 FLATOUT — FlatOut SDL v0.2.2 brings the classic destruction racer to modern platforms with uncapped frame rates, enhanced graphics, ultrawide support and restored four-player split-screen multiplayer!
 
@@ -632,4 +632,51 @@ test('import artwork is saved proportionally for landscape, portrait and small i
   assert.deepEqual(drawCalls,[[source,0,0,expectedWidth,expectedHeight]]);
   assert.deepEqual(exports,[{width:expectedWidth,height:expectedHeight,type:'image/webp',quality:0.82}]);
  }
+});
+
+
+test('collection suggestions find distinct same-game projects before a collection exists',()=>{
+ const category='decompilations-recompilations';
+ const entry={category,title:'Marvel Vs. Capcom 2 Recompilation',link:'https://github.com/test/mvc2-recomp',collection:''};
+ const published=[
+  {id:4752,title:'Marvel Vs. Capcom 2 PC Port',category,link:'https://github.com/gibletto/mvc2-naomi-dc'},
+  {id:2954,title:'Marvel vs. Capcom: Clash of Super Heroes Recompilation',category,link:'https://example.test/mvc1'},
+  {id:1,title:'Marvel Vs. Capcom 3 Recompilation',category,link:'https://example.test/mvc3'},
+  {id:2,title:'Marvel Vs. Capcom 2 PC Port 2',category,link:'https://example.test/mvc2-second',hidden:true,collection:'mvc2'},
+  {id:3,title:'Marvel Vs. Capcom 2 Recompilation',category:'android-ports',link:'https://example.test/mvc2-android'},
+  {id:4,title:'Marvel Vs. Capcom 2 Recompilation 2',category,link:'https://github.com/test/mvc2-recomp/releases/tag/v1'},
+  {id:5,title:'Marvel Vs. Capcom 2: Special Edition Recompilation',category,link:'https://example.test/mvc2-special'}
+ ];
+ const drafts=[
+  {...published[0],title:'Old local copy'},
+  {id:6,title:'Marvel vs Capcom 2 Decompilation 3',category,link:'https://example.test/mvc2-third'},
+  {id:7,title:'Marvel vs Capcom 2 Recompiled',category,link:'https://example.test/mvc2-edit'}
+ ];
+ const snapshot=JSON.stringify({published,drafts,entry});
+ const related=findRelatedProjects('MARVEL VS. CAPCOM 2',entry,published,drafts);
+ const ids=related.map(x=>x.record.id).sort((a,b)=>a-b);
+ assert.deepEqual(ids,[2,6,7,4752]);
+ // A fresh catalogue lookup before saving can reveal a newly added project.
+ const newer=[...published,{id:8,title:'Marvel Vs. Capcom 2 Linux Port',category,link:'https://example.test/mvc2-linux'}];
+ assert.deepEqual(findRelatedProjects('MARVEL VS. CAPCOM 2',entry,newer,drafts).map(x=>x.record.id).sort((a,b)=>a-b),[2,6,7,8,4752]);
+ assert.equal(related.find(x=>x.record.id===4752).record.title,'Marvel Vs. Capcom 2 PC Port');
+ assert.equal(related.find(x=>x.record.id===4752).localDraft,false);
+ assert.equal(related.find(x=>x.record.id===6).localDraft,true);
+ assert.equal(related.find(x=>x.record.id===2).record.hidden,true);
+ assert.deepEqual(findRelatedProjects('MARVEL VS. CAPCOM 2',{...entry,collection:'mvc2'},published,drafts).map(x=>x.record.id).sort((a,b)=>a-b),[6,7,4752]);
+ assert.deepEqual(findRelatedProjects('MARVEL VS. CAPCOM 2',{...entry,category:'mods'},published,drafts),[]);
+ assert.deepEqual(findRelatedProjects('MARVEL VS. CAPCOM',entry,published,drafts),[]);
+ assert.deepEqual(findRelatedProjects('MARVEL VS. CAPCOM 2',{...entry,id:6},published,drafts).map(x=>x.record.id).sort((a,b)=>a-b),[2,7,4752]);
+ assert.equal(JSON.stringify({published,drafts,entry}),snapshot);
+});
+test('collection suggestions preserve title words and sequel numbers and exclude repeated X posts',()=>{
+ const category='decompilations-recompilations',source_x_post=url;
+ const entry={category,link:'https://example.test/new',source_x_post};
+ const records=[
+  {id:1,title:'Halo 2 Recompilation 7',category,link:'https://example.test/halo2-old'},
+  {id:2,title:'Halo 2 PC Port',category,link:'https://example.test/halo2-same-post',source_x_post},
+  {id:3,title:'Halo PC Port 2',category,link:'https://example.test/halo'},
+  {id:4,title:'Halo 3 PC Port',category,link:'https://example.test/halo3'}
+ ];
+ assert.deepEqual(findRelatedProjects('Halo 2',entry,records).map(x=>x.record.id),[1]);
 });

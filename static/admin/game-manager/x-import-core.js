@@ -237,6 +237,29 @@ export function matchCollection(originalTitle,category,collections,games){
   const slugs=[...matches].sort();
   return {selected:slugs.length===1?slugs[0]:'',matches:slugs};
 }
+// Suggest grouping separately from automatic collection selection. A project
+// can have a different type suffix and still represent the very same game.
+// The original headline is the game identity; never discard sequel numbers
+// or subtitles simply to manufacture a match.
+export function findRelatedProjects(originalTitle,entry,published,drafts=[]){
+  if(entry?.category!=='decompilations-recompilations')return [];
+  const key=collectionKey(originalTitle);
+  if(!key)return [];
+  const seen=new Set(),related=[];
+  for(const [records,localDraft] of [[published,false],[drafts,true]]){
+    for(const record of records){
+      const id=Number(record?.id);
+      if(!Number.isSafeInteger(id)||id<1||seen.has(id))continue;
+      // The fresh published entry wins over a stale local copy of that ID.
+      seen.add(id);
+      if(record.category!==entry.category||id===Number(entry.id))continue;
+      if(collectionKey(record.title)!==key&&collectionKey(memberGameTitle(record.title))!==key)continue;
+      if((entry.collection&&entry.collection===record.collection)||findDuplicate([record],entry))continue;
+      related.push({record,localDraft});
+    }
+  }
+  return related.sort((a,b)=>a.record.title.localeCompare(b.record.title,'en',{numeric:true,sensitivity:'base'})||Number(a.record.id)-Number(b.record.id));
+}
 export function normalizedTitle(value){
   return String(value||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('en');
 }
