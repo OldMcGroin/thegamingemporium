@@ -111060,5 +111060,43 @@
     "date_added": "2026-12-28",
     "id": 5625,
     "page_slug": "bulk-slash-for-android"
+  },
+  {
+    "title": "Valkyrie Profile: Lenneth Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "Android",
+    "genre1": "rpg",
+    "genre2": "",
+    "link": "https://github.com/jeffboiardee/Lenneth-Recomp",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "⚔️ VALKYRIE PROFILE: LENNETH — Recompilation v0.1.1 brings native PC gameplay, 60 FPS, restored PlayStation audio and a new community translation add-on supporting four additional languages!\n\nDeveloped by jeffboiardee, this unofficial project brings tri-Ace's classic 1999 PlayStation RPG to modern computers through static recompilation of Square Enix's 2018 Android release into C and C++.\n\n🎮 GAME DETAILS:\n\n🔹 Project type: Static Recompilation\n🔹 Category: Decompilations & Recompilations\n🔹 Original platform: Android (2018 release)\n🔹 Genre: RPG\n\n🔥 FEATURES:\n\n✅ NATIVE RECOMPILATION — Runs the original game's recompiled ARM64 code natively without an Android emulator.\n\n✅ ENHANCED GRAPHICS — 60 FPS support and customisable texture filtering for backgrounds and character sprites.\n\n✅ ORIGINAL PLAYSTATION AUDIO — Import original sound effects, music and Japanese voices from your own PlayStation discs, alongside custom soundtrack support.\n\n✅ MODERN CONTROLS — Remappable keyboard and controller inputs, adjustable settings and controller vibration.\n\n✅ CHEATS & UNLOCKS — Instant battle victories, unlimited health, character and ability unlocks, and expanded collection options.\n\n✅ COMMUNITY TRANSLATIONS — WookieLordOCG's separate translation add-on v1.0.1 introduces French, Spanish, Italian and German translations covering dialogue, menus, tutorials and text-based images.\n\n🔥 NEW IN v0.1.1:\n\n🔹 Adjustable controller vibration.\n🔹 Improved inventory sorting and equipment management for inactive party members.\n🔹 Character skill selections remembered when changing weapon types.\n\n💿 Requires your own Android copy of Valkyrie Profile: Lenneth. Original game assets are not included.\n\n💻 Available natively for:\n\n🔹 Windows (x64)\n🔹 macOS (Apple Silicon, local compilation)\n\nAdditional downloadable builds with limited testing:\n\n🔹 Windows (ARM64)\n🔹 Linux (x64 and ARM64)\n\n🚧 Early playable release. Later chapters and endings require further validation.\n\n⚠️ The Windows-only translation add-on has been tested with the Crunchyroll edition. Square Enix edition compatibility remains unverified.\n\n🤖 AI DISCLOSURE — The separate translation add-on was created with AI assistance. French has received some player testing; Spanish, Italian and German still require native-speaker reviews.\n\n🛠️ Credits to jeffboiardee for the recompilation and WookieLordOCG for the translation add-on.\n\n📜 Recompilation project code under the MIT licence.\n\n⭐ Support the developers with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/jeffboiardee/Lenneth-Recomp\n\n📦 FREE DOWNLOAD v0.1.1:\n\n🔗 https://github.com/jeffboiardee/Lenneth-Recomp/releases/tag/v0.1.1\n\n🌍 TRANSLATION ADD-ON v1.0.1:\n\n🔗 https://github.com/WookieLordOCG/Lenneth-Recomp-Translations\n\n🔗 https://github.com/WookieLordOCG/Lenneth-Recomp-Translations/releases/tag/v1.0.1",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5626-b4609596ceb5c994.webp",
+    "date_added": "2026-12-28",
+    "id": 5626,
+    "page_slug": "valkyrie-profile-lenneth-recompilation"
   }
 ]
