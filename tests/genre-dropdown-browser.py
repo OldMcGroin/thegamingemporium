@@ -35,6 +35,8 @@ try:
                 assert select.locator('optgroup').first.locator('option').count() == 8
                 assert select.locator('option[value="top-down-shooter"]').count() == 1
                 assert select.locator('option[value="top-down-shooter"]').text_content() == 'Top Down Shooter'
+                assert select.locator('option[value="run-and-gun"]').count() == 1
+                assert select.locator('option[value="run-and-gun"]').text_content() == 'Run & Gun'
                 assert select.evaluate('(s) => new Set([...s.options].map(o => o.text)).size === s.options.length')
             assert page.locator('#f_genre1').input_value() == legacy['genre1']
             assert page.locator('#f_genre2').input_value() == (legacy.get('genre2') or '')
