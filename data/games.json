@@ -111513,5 +111513,36 @@
     "date_added": "2026-12-28",
     "id": 5638,
     "page_slug": "fire-emblem-path-of-radiance-pc-port"
+  },
+  {
+    "title": "Phantasy Star Portable 2 Infinity Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "PSP",
+    "genre1": "rpg",
+    "genre2": "action",
+    "link": "https://gitlab.com/rolandhazoto/Plus1",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "⚔️ PHANTASY STAR PORTABLE 2 INFINITY — InfinityPlus1 (∞+1) is out now, featuring native PC gameplay, 60 FPS, restored online multiplayer and dedicated server hosting!\n\nDeveloped by rolandhazoto, this unofficial static recompilation of Alfa System and SEGA's 2011 PSP action RPG builds a native PC executable from your own game files, alongside a clean-room multiplayer client and server.\n\n🔥 FEATURES:\n\n✅ ENHANCED GRAPHICS — High resolutions, 60 FPS, Direct3D 11, OpenGL, FXAA, extended draw distances and HD texture pack support.\n\n✅ RESTORED ONLINE MULTIPLAYER — Join online lobbies, form parties, complete missions together and communicate through chat and Simple Mail.\n\n✅ DEDICATED SERVER HOSTING — Host your own customisable server with player management, adjustable experience and item drop rates, and browser-based administration.\n\n✅ DIRECT MULTIPLAYER — Connect up to four players directly over local or virtual networks without a dedicated server.\n\n✅ LOCAL MULTIPLAYER — Play with up to four players on one PC, each with their own game window, controller and save data.\n\n✅ MODERNISED CONTROLS — Enhanced lock-on mechanics, remappable controls, improved menus, keyboard text input and adjustable HUD scaling.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Optional English voices imported from the original US release.\n🔹 PSP and PPSSPP save importing with the required save-data keys.\n🔹 Experimental 120 FPS support.\n\n💿 Requires your own Phantasy Star Portable 2 Infinity PSP disc image (NPJH-50332) and the English translation patch, unless already patched. Original game files are not included.\n\n💻 Available natively for:\n\n🔹 Windows 10/11 (64-bit)\n\n🚧 Experimental native Linux and Steam Deck builds are available but have not yet been tested on physical Linux hardware.\n\n🤖 AI DISCLOSURE — Most project code and documentation was written using Claude Code, with human-led decision-making and testing.\n\n👏 Credit to rolandhazoto, zmbkilla, sp00nznet and the PSP2i community.\n\n📜 Project code released under the MIT licence.\n\n⭐ Support the developer with a GitLab star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://gitlab.com/rolandhazoto/Plus1\n\n📦 FREE DOWNLOAD:\n\n🔗 https://sourceforge.net/projects/plus1/files/latest/download",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5639-fb8e34edcc5cd766.webp",
+    "date_added": "2026-12-28",
+    "id": 5639,
+    "page_slug": "phantasy-star-portable-2-infinity-recompilation"
   }
 ]
