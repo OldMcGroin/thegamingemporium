@@ -63929,7 +63929,7 @@
     "platform": "GameCube",
     "genre1": "action",
     "genre2": "adventure",
-    "collection": "",
+    "collection": "luigi-s-mansion",
     "ai_usage": "heavy",
     "weight": "",
     "hidden": false,
@@ -63957,7 +63957,10 @@
         "verification": "verified",
         "evidence_url": "https://github.com/rob646464/luigis-mansion-recompiled/releases/download/v1.1.6/LuigisMansionRecompiled-1.1.6-windows-x64.zip"
       }
-    ]
+    ],
+    "series": "",
+    "show_in_recent": true,
+    "page_slug": "luigi-s-mansion-recompilation"
   },
   {
     "id": 3982,
