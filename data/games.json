@@ -109994,5 +109994,25 @@
     "image": "/Images/Games/manager-5593-91afdfd137fefb79.webp",
     "date_added": "2026-12-28",
     "page_slug": "the-last-story-pc-port"
+  },
+  {
+    "id": 5595,
+    "title": "Mega Man X DOS for Android ",
+    "category": "android-ports",
+    "link": "https://github.com/wootbeer/mmxdos",
+    "video_link": "",
+    "platform": "",
+    "genre1": "action",
+    "genre2": "platformer",
+    "series": "Mega Man",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5595-ab96ed4b21c93cd3.webp",
+    "date_added": "2026-12-28",
+    "page_slug": "mega-man-x-dos-for-android"
   }
 ]
