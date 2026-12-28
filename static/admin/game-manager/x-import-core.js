@@ -332,7 +332,7 @@ const detailAliases={
 };
 const detailDefaults={
   category:[...CATEGORY.map(([value])=>value),'in-the-works','abandonware'],
-  platform:ORIGINAL.map(([value])=>value),
+  platform:[...ORIGINAL.map(([value])=>value),'Android','iOS'],
   genre:GENRES.map(([value])=>value)
 };
 function readGameDetails(lines){
@@ -353,10 +353,22 @@ function resolveDetail(raw,kind,available){
   const key=collectionKey(raw);
   if(!key)return '';
   const choices=(available??detailDefaults[kind]).map(value=>typeof value==='string'?{value,label:value}:value);
-  const exact=choices.find(o=>collectionKey(o.value)===key||collectionKey(o.label)===key);
-  if(exact)return exact.value;
-  const alias=detailAliases[kind][key];
-  if(alias)return choices.find(o=>collectionKey(o.value)===alias||collectionKey(o.label)===alias)?.value||'';
+  const match=key=>{
+    const exact=choices.find(o=>collectionKey(o.value)===key||collectionKey(o.label)===key);
+    if(exact)return exact.value;
+    const alias=detailAliases[kind][key];
+    return alias?choices.find(o=>collectionKey(o.value)===alias||collectionKey(o.label)===alias)?.value||'':'';
+  };
+  const exact=match(key);
+  if(exact)return exact;
+  // A dated source edition is still the explicitly named original platform.
+  // Strip only an unambiguous trailing year/release qualifier, never an
+  // alternate platform or an arbitrary parenthetical description.
+  if(kind==='platform'){
+    const base=String(raw).trim().replace(/\s*\((?:19|20)\d{2}(?:\s+(?:(?:original|mobile|digital)\s+)?(?:release|edition|version|port|remaster))?\)\s*[.!]?\s*$/i,'');
+    const baseKey=collectionKey(base);
+    if(baseKey&&baseKey!==key)return match(baseKey);
+  }
   return '';
 }
 export const RELEASE = [
