@@ -110111,5 +110111,40 @@
     "image": "/Images/Games/manager-5597-8b5a7f74a65c13a5.webp",
     "date_added": "2026-12-28",
     "page_slug": "skyrim-mad-god-overhaul-vr"
+  },
+  {
+    "id": 5598,
+    "title": "Headhunter: Redemption PC Port",
+    "category": "decompilations-recompilations",
+    "link": "https://github.com/Atecep/Headhunter-Redemption-PC-Port",
+    "video_link": "",
+    "platform": "Xbox",
+    "genre1": "action",
+    "genre2": "",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5598-2f759e20fdb5a52b.webp",
+    "date_added": "2026-12-28",
+    "page_slug": "headhunter-redemption-pc-port"
   }
 ]
