@@ -498,6 +498,12 @@ export function parsePost(text, url, catalogueOptions={}) {
     notes:raw.split(/\n(?:🌐|#)/u)[0].trim().slice(0,12000),source_x_post:source,source_import:'x-text'};
 }
 
+// Platform metadata belongs exclusively to Decompilations & Recompilations.
+export const categoryUsesPlatforms=category=>category==='decompilations-recompilations';
+function categoryMetadata(record){
+  return categoryUsesPlatforms(record.category)?record:{...record,collection:'',platform:'',release_platforms:[]};
+}
+
 // Prepare independent category records, without changing any existing records.
 // The supplied primary title/collection may have been edited in the dialog;
 // additional titles follow catalogue naming and collection numbering rules.
@@ -507,8 +513,8 @@ export function planCategoryEntries(base,parsed,categories,records,collections){
     if(!category||seen.has(category))continue;
     seen.add(category);
     const primary=category===base.category;
-    const candidate={...base,category,collection:category==='decompilations-recompilations'?
-      (primary?base.collection:matchCollection(parsed.originalTitle,category,collections,records).selected):''};
+    const candidate=categoryMetadata({...base,category,collection:categoryUsesPlatforms(category)?
+      (primary?base.collection:matchCollection(parsed.originalTitle,category,collections,records).selected):''});
     const duplicate=findDuplicate(records,candidate);
     if(duplicate){skipped.push({category,record:duplicate});continue;}
     const used=[...records,...entries];
@@ -528,7 +534,7 @@ export function planReviewedEntries(reviewed,records){
     const category=record.category;
     if(!category||seen.has(category))throw Error('Choose each category only once.');
     seen.add(category);
-    const candidate={...record,collection:category==='decompilations-recompilations'?record.collection:''};
+    const candidate=categoryMetadata({...record,collection:categoryUsesPlatforms(category)?record.collection:''});
     const duplicate=findDuplicate(records,candidate);
     if(duplicate){skipped.push({category,record:duplicate});continue;}
     if(findDuplicate(entries,candidate))throw Error('These category entries refer to different projects using the same X post.');
@@ -538,4 +544,30 @@ export function planReviewedEntries(reviewed,records){
     entries.push(candidate);
   }
   return {entries,skipped};
+}
+
+// Publish staged records in sequence, stopping on any failure or uncertain
+// response. Never automatically retry a write; the review screen reconciles
+// the local drafts against the authoritative catalogue.
+export async function publishPreparedEntries(records,{send,readImage,clearImage=async()=>{},onProgress=()=>{}}){
+  const confirmed=[];
+  for(const [index,record] of records.entries()){
+    try{
+      onProgress(index+1,records.length,record);
+      const req={type:'game',action:'create',record};
+      if(record.image){
+        req.imageUpload=await readImage(record.image);
+        if(!req.imageUpload)throw Error('Artwork could not be verified.');
+      }
+      const result=await send(req),published=result?.record;
+      if(result?.id!==record.id||published?.id!==record.id||published.title!==record.title||
+         published.link!==record.link||published.source_import!=='x-text'||
+         published.source_x_post!==record.source_x_post||published.category!==record.category||
+         String(published.collection||'')!==String(record.collection||'')||
+         String(published.image||'')!==String(record.image||''))throw Error('Publication could not be verified.');
+      confirmed.push(record);
+      if(record.image)try{await clearImage(record.image)}catch{}
+    }catch(error){return {confirmed,failed:{record,message:error?.message||String(error)}};}
+  }
+  return {confirmed,failed:null};
 }

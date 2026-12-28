@@ -1,5 +1,5 @@
 const version=new URL(import.meta.url).searchParams.get('v')||'1';
-const {parsePost,postId,projectKey,importProjectURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,releaseId,matchCollection,nextCollectionGameTitle,planReviewedEntries}=await import('./x-import-core.js?v='+encodeURIComponent(version));
+const {parsePost,postId,projectKey,importProjectURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,releaseId,matchCollection,nextCollectionGameTitle,planReviewedEntries,categoryUsesPlatforms,publishPreparedEntries}=await import('./x-import-core.js?v='+encodeURIComponent(version));
 const $=id=>document.getElementById(id);
 const make=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el};
 const publisher='/admin/game-manager/publish';
@@ -7,7 +7,7 @@ const sameOrigin={credentials:'same-origin',cache:'no-store'};
 const production=()=>['thegamingemporium.com','www.thegamingemporium.com'].includes(location.hostname);
 async function requestJSON(url,options={}){
  const response=await fetch(url,{...sameOrigin,...options});
- let result;try{result=await response.json()}catch{throw Error('Server response unavailable. Try an authenticated deployment.');}
+ let result;try{result=await response.json()}catch{throw Error('The server did not return a valid response. Check your Manager sign-in and retry.');}
  if(!response.ok||!result.ok)throw Error(result.message||'Request failed (HTTP '+response.status+').');
  return result;
 }
@@ -19,9 +19,12 @@ function options(target,sourceId,selected){
  }
  target.value=selected||'';
 }
-async function publishAllowed(){
- if(!production())return false;
- try{const p=await requestJSON(publisher);return p.enabled===true&&p.branch==='main'}catch{return false;}
+async function publishingStatus(){
+ if(!production())return {enabled:false,reason:'Live publishing is available only in the live Manager at thegamingemporium.com. Save drafts here instead.'};
+ try{
+  const p=await requestJSON(publisher);
+  return p.enabled===true&&p.branch==='main'?{enabled:true,reason:''}:{enabled:false,reason:'Live publishing is not enabled for the approved production branch. You can save drafts instead.'};
+ }catch{return {enabled:false,reason:'Unable to verify live publishing. Check your Manager sign-in and try again, or save drafts.'};}
 }
 const categoryNames={'decompilations-recompilations':'Decompilations & Recompilations','android-ports':'Android Ports','vr-ports':'VR Ports','fan-games':'Fan Games & Homebrew','console-to-pc-port':'Console to PC Port'};
 const categoryLabel=value=>{
@@ -91,10 +94,14 @@ export function mountXImporter(bridge){
  </details>
  <div id="tgeXCards"></div>
  <div class="x-form-actions"><button id="tgeXDraft" type="button">Import as Draft</button><button id="tgeXPublish" type="button" class="primary" disabled>Import &amp; Publish</button></div>
- </section><button id="tgeXClose" type="button" style="margin-top:14px">Close</button>`;
+ <p id="tgeXPublishHint" class="muted" style="overflow-wrap:anywhere"></p>
+ </section><p id="tgeXActionStatus" role="status" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere" hidden></p><button id="tgeXClose" type="button" style="margin-top:14px">Close</button>`;
  document.body.append(dlg);
- let parsed=null,busy=false,canPublish=false,loadedText='',loadedUrl='',verifiedGames=[],verifiedCollections=[],verifiedRecords=[],additionalSelected=new Set(),primary=null,active=null,extras=new Map(),sequence=0;
+ let parsed=null,busy=false,publishState={enabled:false,reason:''},loadedText='',loadedUrl='',verifiedGames=[],verifiedCollections=[],verifiedRecords=[],additionalSelected=new Set(),primary=null,active=null,extras=new Map(),sequence=0;
  const status=msg=>$('tgeXStatus').textContent=msg;
+ function saveStatus(msg){
+  status(msg);$('tgeXActionStatus').textContent=msg;$('tgeXActionStatus').hidden=!msg;
+ }
  const field=(card,name)=>card.el.querySelector('[data-x-field="'+name+'"]');
  const categoryOf=card=>field(card,'Category').value;
  const allCards=()=>[...(primary?[primary]:[]),...extras.values()];
@@ -106,7 +113,11 @@ export function mountXImporter(bridge){
   const cards=selectedCards(),index=cards.indexOf(active);
   $('tgeXPrev').disabled=busy||index<=0;
   $('tgeXNext').disabled=busy||index<0||index>=cards.length-1;
-  $('tgeXPublish').disabled=busy||!canPublish||cards.length!==1;
+  // A fresh server-side authorisation check is mandatory before every write.
+  // On the live host, allow a retry if the initial status request failed.
+  $('tgeXPublish').disabled=busy||!production()||!cards.length;
+  $('tgeXPublish').textContent=cards.length>1?'Import & Publish all selected':'Import & Publish';
+  $('tgeXPublishHint').textContent=publishState.reason||(cards.length>1?'Publish all selected new entries after one confirmation.':'');
   $('tgeXDraft').disabled=busy||!cards.length;
   $('tgeXDraft').textContent=cards.length>1?'Import all selected as drafts':'Import as Draft';
  }
@@ -120,7 +131,8 @@ export function mountXImporter(bridge){
  }
  function reset(){
   for(const card of allCards())releasePreview(card);
-  parsed=null;loadedText='';loadedUrl='';canPublish=false;verifiedGames=[];verifiedCollections=[];verifiedRecords=[];additionalSelected=new Set();primary=null;active=null;extras=new Map();sequence=0;
+  parsed=null;loadedText='';loadedUrl='';publishState={enabled:false,reason:''};verifiedGames=[];verifiedCollections=[];verifiedRecords=[];additionalSelected=new Set();primary=null;active=null;extras=new Map();sequence=0;
+  $('tgeXActionStatus').textContent='';$('tgeXActionStatus').hidden=true;
   $('tgeXIncludePrimary').checked=true;$('tgeXAdditionalCategories').replaceChildren();$('tgeXCategoryPlan').replaceChildren();$('tgeXCards').replaceChildren();$('tgeXFields').hidden=true;$('tgeXCategoryChooser').open=false;$('tgeXSource').open=true;updateButtons();
  }
  function baseTitle(card){return parsed?.categoryTitles?.[categoryOf(card)]||parsed?.title||'';}
@@ -154,6 +166,10 @@ export function mountXImporter(bridge){
   card.previewURL=URL.createObjectURL(file);
   field(card,'ArtImage').src=card.previewURL;field(card,'ArtName').textContent=file.name;
  }
+ function platformVisibility(card){
+  const show=categoryUsesPlatforms(categoryOf(card));
+  for(const name of ['PlatformField','ReleaseField','Caveat'])field(card,name).hidden=!show;
+ }
  function createCard(category,isPrimary){
   const suffix=isPrimary?'':'_'+(++sequence),id=name=>'tgeX'+name+suffix;
   const card={el:make('section'),titleEdited:false,previewURL:'',lastCategory:category};
@@ -168,12 +184,12 @@ export function mountXImporter(bridge){
    <p ${node('CollectionHint')} class="muted"></p>
   </div>
   <div class="field" style="grid-column:1/-1"><label for="${id('Project')}">Project URL *</label><input ${node('Project')} type="url" list="${id('Links')}"><datalist ${node('Links')}></datalist><p class="muted" ${node('LinkHint')}></p></div>
-  <div class="field"><label for="${id('Platform')}">Original platform *</label><select ${node('Platform')}></select></div>
+  <div class="field" ${node('PlatformField')}><label for="${id('Platform')}">Original platform *</label><select ${node('Platform')}></select></div>
   <div class="field"><label for="${id('Genre')}">Genre *</label><select ${node('Genre')}></select></div>
   <div class="field"><label for="${id('Genre2')}">Second genre</label><select ${node('Genre2')}></select></div>
   <div class="field"><label for="${id('Video')}">Video link</label><input ${node('Video')} type="url"></div>
   </div>
-  <fieldset><legend>Playable native release platforms</legend><p class="muted">Confirm actual playable releases. Planned, experimental, source-only and compatibility-only builds are not automatically selected.</p><div ${node('Platforms')} class="x-release-grid"></div></fieldset>
+  <fieldset ${node('ReleaseField')}><legend>Playable native release platforms</legend><p class="muted">Confirm actual playable releases. Planned, experimental, source-only and compatibility-only builds are not automatically selected.</p><div ${node('Platforms')} class="x-release-grid"></div></fieldset>
   <p ${node('Caveat')} class="muted"></p>
   <div class="field"><label for="${id('Notes')}">Write-up / notes</label><textarea ${node('Notes')} rows="4" maxlength="12000"></textarea></div>
   <fieldset><legend>Artwork (optional)</legend><div class="field"><label for="${id('Artwork')}">Upload artwork for this entry</label><input ${node('Artwork')} type="file" accept="image/jpeg,image/png,image/webp,image/avif"></div>
@@ -198,7 +214,7 @@ export function mountXImporter(bridge){
    const label=make('label'),check=make('input');check.type='checkbox';check.value=name;check.checked=selected.has(releaseId(name));label.append(check,document.createTextNode(' '+name));field(card,'Platforms').append(label);
   }
   field(card,'Caveat').textContent=parsed.uncertain.length?'Requires manual verification: '+parsed.uncertain.join(', ')+'. Check only if you have confirmed a playable release.':'Check that the listed release platforms are correct.';
-  collectionOptions(card);suggestTitle(card);
+  collectionOptions(card);platformVisibility(card);suggestTitle(card);
   field(card,'Title').addEventListener('input',()=>{card.titleEdited=true;refreshPlan();});
   field(card,'Category').addEventListener('change',()=>{
    // A selected additional card already owns its own fields/artwork. Do not
@@ -209,7 +225,7 @@ export function mountXImporter(bridge){
     status('This category already has its own review card. Use Next or remove it from the category chooser first.');
     return;
    }
-   card.lastCategory=next;collectionOptions(card);suggestTitle(card);renderCategoryChoices();renderNavigation();refreshPlan();
+   card.lastCategory=next;collectionOptions(card);platformVisibility(card);suggestTitle(card);renderCategoryChoices();renderNavigation();refreshPlan();
   });
   field(card,'Collection').addEventListener('change',()=>{
    const selectedCollection=verifiedCollections.find(c=>c.slug===field(card,'Collection').value);
@@ -258,10 +274,10 @@ export function mountXImporter(bridge){
  function readCard(card){
   if(!parsed||$('tgeXUrl').value!==loadedUrl||$('tgeXText').value!==loadedText)throw Error('Extract the current post text first.');
   const val=name=>field(card,name).value.trim();
-  const title=val('Title'),link=importProjectURL(val('Project')),category=val('Category'),platform=val('Platform'),genre1=val('Genre'),video_link=val('Video');
-  if(!title||title.length>250||!category||!platform||!genre1||!projectKey(link))throw Error('Review all required fields and enter a valid project URL for '+categoryLabel(category)+'.');
+  const title=val('Title'),link=importProjectURL(val('Project')),category=val('Category'),platform=categoryUsesPlatforms(category)?val('Platform'):'',genre1=val('Genre'),video_link=val('Video');
+  if(!title||title.length>250||!category||(categoryUsesPlatforms(category)&&!platform)||!genre1||!projectKey(link))throw Error('Review all required fields and enter a valid project URL for '+categoryLabel(category)+'.');
   if(video_link&&!projectKey(video_link))throw Error('Invalid video link for '+categoryLabel(category)+'.');
-  const release_platforms=[...field(card,'Platforms').querySelectorAll('input:checked')].map(c=>({id:releaseId(c.value),label:c.value,classification:c.value==='Browser'?'hosted':'downloadable',verification:'manual',evidence_url:parsed.source_x_post||''}));
+  const release_platforms=categoryUsesPlatforms(category)?[...field(card,'Platforms').querySelectorAll('input:checked')].map(c=>({id:releaseId(c.value),label:c.value,classification:c.value==='Browser'?'hosted':'downloadable',verification:'manual',evidence_url:parsed.source_x_post||''})):[];
   return {title,category,platform,genre1,genre2:val('Genre2'),link,video_link,release_platforms,notes:val('Notes'),source_x_post:parsed.source_x_post,source_import:'x-text',series:'',collection:category==='decompilations-recompilations'?val('Collection'):'',ai_usage:'',weight:'',hidden:false,show_in_recent:field(card,'Recent').checked,image:'',date_added:''};
  }
  function reviewedCards(focusInvalid=false){
@@ -297,7 +313,7 @@ export function mountXImporter(bridge){
     field(card,'CardStatus').hidden=false;field(card,'CardStatus').textContent=message;box.append(make('p',message));
    }
    if(!plan.entries.length&&!plan.skipped.length)box.append(make('p','Select at least one category.'));
-   if(selectedCards().length>1)box.append(make('p','Each category has its own form and optional artwork. Swipe right for the next category, left for the previous one, or use Previous/Next. All selected new entries will be saved as drafts.'));
+   if(selectedCards().length>1)box.append(make('p','Each category has its own form and optional artwork. Swipe right for the next category, left for the previous one, or use Previous/Next. Save all selected as drafts or publish the reviewed new entries together on the live Manager.'));
   }catch(e){box.append(make('p',e.message||'Complete the required fields to preview entries.'));}
  }
  function show(entry){
@@ -319,25 +335,28 @@ export function mountXImporter(bridge){
    verifiedGames=latest;verifiedCollections=collections;verifiedRecords=[...latest,...bridge.localRecords()];
    const duplicate=findDuplicate(verifiedRecords,entry),possible=findTruncatedProjectMatches(verifiedRecords,entry);
    const suggestion=suggestKnownGithubSource(entry,latest);
-   show(suggestion);setBusy(true);canPublish=await publishAllowed();
+   show(suggestion);setBusy(true);publishState=await publishingStatus();
    status(duplicate?'Already listed: '+duplicate.title+' (ID '+duplicate.id+'). That category will be skipped. Other selected categories can still be prepared.':
     possible.length?'Possible duplicate: a shortened GitHub link matches '+possible.map(g=>g.title+' (ID '+g.id+')').slice(0,5).join(', ')+(suggestion.knownSourceSuggested?'. Its full GitHub source address has been filled in from the catalogue. If this is a different project, paste its distinct complete GitHub URL before saving.':'. Paste the complete GitHub project URL to confirm it is a distinct project before saving.'):
     'Fields extracted. Review each category’s game details and artwork.'+
     (entry.detailWarnings.length?' Unrecognised Game Details fields: '+entry.detailWarnings.join(', ')+'. Select the correct values manually.':'')+
-    (canPublish?'':' Live publishing is unavailable on this hostname or server configuration; drafts are safe.'));
+    (publishState.enabled?'':' '+publishState.reason));
   }catch(e){status(e.message);}
   finally{setBusy(false);refreshPlan();}
  }
  async function save(publish){
   if(busy)return;
   let staged=false,records=[];
-  setBusy(true);
+  setBusy(true);saveStatus('Checking selected entries…');
   try{
    const reviewed=reviewedCards(true);
    if(!reviewed.length)throw Error('Select at least one category to prepare.');
-   if(publish&&(reviewed.length!==1||!(await publishAllowed())))throw Error('Live publishing is disabled for multi-category imports or previews. Import as drafts instead.');
+   if(publish){
+    publishState=await publishingStatus();
+    if(!publishState.enabled)throw Error(publishState.reason);
+   }
    const previousPlan=planReviewedEntries(reviewed,verifiedRecords);
-   status('Checking current catalogue and local drafts…');
+   saveStatus('Checking current catalogue and local drafts…');
    const [latest,freshCollections]=await Promise.all([bridge.latestPublished(),bridge.latestCollections()]);
    const all=[...latest,...bridge.localRecords()];
    const freshPlan=planReviewedEntries(reviewed,all);
@@ -358,7 +377,7 @@ export function mountXImporter(bridge){
    }
    verifiedGames=latest;verifiedRecords=all;verifiedCollections=freshCollections;
    if(planSignature(freshPlan)!==planSignature(previousPlan)){
-    refreshPlan();status('The catalogue or local drafts have changed. Review the updated category plan and press Import again.');return;
+    refreshPlan();saveStatus('The catalogue or local drafts have changed. Review the updated category plan and press Import again.');return;
    }
    records=freshPlan.entries;
    if(!records.length){
@@ -366,29 +385,34 @@ export function mountXImporter(bridge){
     throw Error(duplicate?'Already listed: '+duplicate.title+' (ID '+duplicate.id+'). No entry created or overwritten.':'No entries selected.');
    }
    if(records.some(r=>!r.title||r.title.length>250))throw Error('Review all generated game titles.');
-   if(publish&&!confirm('Publish '+records[0].title+' to the LIVE Gaming Emporium? This creates one new game and triggers deployment.')){status('Publication cancelled.');return;}
+   if(publish&&!confirm('Publish '+records.length+' new '+(records.length===1?'entry':'entries')+' to the LIVE Gaming Emporium?\n\n'+records.map(r=>'• '+r.title+' — '+categoryLabel(r.category)).join('\n')+'\n\nThis triggers deployment. Entries are saved as drafts first; if a publication fails, the remaining drafts are preserved.')){saveStatus('Publication cancelled.');return;}
    let nextId=Math.max(0,...all.map(g=>Number(g.id)).filter(Number.isSafeInteger));
    for(const record of records)record.id=++nextId;
    const files=records.map(record=>field(reviewed.find(r=>r.record.category===record.category).card,'Artwork').files[0]||null);
+   saveStatus('Saving '+records.length+' local '+(records.length===1?'draft':'drafts')+' and artwork…');
    await bridge.stageMany(records,files);staged=true;
    if(!publish){
     const count=records.length===1?'one local draft':records.length+' local drafts';
     const skipped=freshPlan.skipped.length?' Skipped '+freshPlan.skipped.length+' existing '+(freshPlan.skipped.length===1?'listing.':'listings.'):'';
-    status('Saved '+count+'. Review & Publish will list '+(records.length===1?'it':'them')+'; nothing was published.'+skipped);
+    saveStatus('Saved '+count+'. Review & Publish will list '+(records.length===1?'it':'them')+'; nothing was published.'+skipped);
     $('tgeXFields').hidden=true;return;
    }
-   const record=records[0],req={type:'game',action:'create',record};
-   if(record.image){
-    req.imageUpload=await window.tgeGetImageUpload?.(record.image);
-    if(!req.imageUpload)throw Error('Artwork could not be verified.');
+   const result=await publishPreparedEntries(records,{
+    send:req=>post(publisher,req),
+    readImage:path=>window.tgeGetImageUpload?.(path),
+    clearImage:path=>window.tgeClearPendingImage?.(path),
+    onProgress:(index,total,record)=>saveStatus('Publishing '+index+' of '+total+': '+record.title+'…')
+   });
+   if(result.failed){
+    saveStatus(result.confirmed.length+' of '+records.length+' confirmed published. Stopped at '+result.failed.record.title+': '+result.failed.message+' The entries were saved as local drafts. Check Review & Publish before retrying; remaining entries are preserved.');
+   }else{
+    saveStatus('Published to GitHub: '+(records.length===1?records[0].title:records.length+' entries')+'. The website deployment may take a few minutes. Do not republish.');
    }
-   status('Publishing this game through the existing authenticated publisher…');
-   const result=await post(publisher,req);
-   if(result.id!==record.id||result.record?.source_import!=='x-text'||result.record?.source_x_post!==record.source_x_post||result.record?.category!==record.category||String(result.record?.collection||'')!==record.collection)throw Error('Publication could not be verified. Check Review & Publish before retrying.');
-   status('Published to GitHub: '+record.title+'. The website deployment may take a few minutes. Do not republish.');
-   if(record.image)try{await window.tgeClearPendingImage?.(record.image)}catch{}
    $('tgeXFields').hidden=true;
-  }catch(e){status((staged?'Draft saved. Publication not confirmed; check Review & Publish before retrying. ':'')+e.message);}
+  }catch(e){
+   saveStatus((staged?'Drafts saved. Publication not confirmed; check Review & Publish before retrying. ':'')+e.message);
+   if(staged)$('tgeXFields').hidden=true;
+  }
   finally{setBusy(false);}
  }
  open.onclick=()=>{reset();status('');$('tgeXUrl').value='';$('tgeXText').value='';dlg.showModal();};
