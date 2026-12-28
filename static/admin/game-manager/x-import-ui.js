@@ -1,5 +1,5 @@
 const version=new URL(import.meta.url).searchParams.get('v')||'1';
-const {parsePost,postId,projectKey,importProjectURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,releaseId,matchCollection,findRelatedProjects,nextCollectionGameTitle,planReviewedEntries,categoryUsesPlatforms,publishPreparedEntries}=await import('./x-import-core.js?v='+encodeURIComponent(version));
+const {parsePost,postId,projectKey,importProjectURL,isSourceRepositoryURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,releaseId,matchCollection,findRelatedProjects,nextCollectionGameTitle,planReviewedEntries,categoryUsesPlatforms,publishPreparedEntries}=await import('./x-import-core.js?v='+encodeURIComponent(version));
 const $=id=>document.getElementById(id);
 const make=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el};
 const publisher='/admin/game-manager/publish';
@@ -247,7 +247,7 @@ export function mountXImporter(bridge){
    ?'Suggested the full GitHub source address already stored in the catalogue. The copied URL was shortened. Check whether this is the same project.'
    :parsed.ambiguousLinks?'Multiple equally suitable links found. Select the intended project URL.':
     parsed.link?'Selected '+parsed.linkKind+(parsed.truncatedLinks?'; shortened links were ignored.':'.'):
-    'No complete project URL found. Paste the full GitHub, release or official website link.';
+    'No complete project URL found. Paste the full source repository, release or official website link.';
   const selected=new Set(parsed.release_platforms.map(p=>p.id));
   const names=[...new Set([...bridge.releaseRegistry(),...parsed.release_platforms.map(p=>p.label),...parsed.uncertain])];
   for(const name of names){
@@ -402,7 +402,7 @@ export function mountXImporter(bridge){
    const freshPlan=planReviewedEntries(reviewed,all);
    // Apply the original truncated/alternate website guard to every new card.
    const possible=findTruncatedProjectMatches(all,parsed);
-   const sourceDuplicate=parsed.link&&projectKey(parsed.link).startsWith('github.com/')?findDuplicate(all,{link:parsed.link}):null;
+   const sourceDuplicate=parsed.link&&isSourceRepositoryURL(parsed.link)?findDuplicate(all,{link:parsed.link}):null;
    for(const record of freshPlan.entries){
     if(record.collection&&!freshCollections.some(c=>c.slug===record.collection)){
      active=reviewed.find(r=>r.record.category===record.category).card;
@@ -410,9 +410,9 @@ export function mountXImporter(bridge){
      collectionOptions(active);suggestTitle(active);renderNavigation(true);refreshPlan();
      throw Error('The selected collection no longer exists. Review the updated collection choice and press Import again.');
     }
-    if(!projectKey(record.link).startsWith('github.com/')&&(possible.length||sourceDuplicate)){
+    if(!isSourceRepositoryURL(record.link)&&(possible.length||sourceDuplicate)){
      active=reviewed.find(r=>r.record.category===record.category).card;renderNavigation(true);
-     throw Error('Possible duplicate of '+(sourceDuplicate?.title||possible[0].title)+'. Paste the full GitHub link; no entry was created.');
+     throw Error('Possible duplicate of '+(sourceDuplicate?.title||possible[0].title)+'. Paste the full source repository link; no entry was created.');
     }
    }
    verifiedGames=latest;verifiedRecords=all;verifiedCollections=freshCollections;verifiedDrafts=freshDrafts;
