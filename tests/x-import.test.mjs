@@ -156,7 +156,7 @@ Developed by MDashK, this unofficial static recompilation of Daytona USA is base
  assert.deepEqual(p.detailWarnings,[]);
 });
 test('natural source clauses distinguish source editions from older games and newer targets',()=>{
- const post=(intro)=>'⚔️ LEN NETH — Static recompilation brings native PC gameplay and 60 FPS.\n'+intro+'\n💻 Available natively for:\n🔹 Windows\n🔹 Linux';
+ const post=(intro)=>'⚔️ LENNETH — Static recompilation brings native PC gameplay and 60 FPS.\n'+intro+'\n💻 Available natively for:\n🔹 Windows\n🔹 Linux';
  const intro='Developed by a contributor, this unofficial static recompilation of the classic 1999 PlayStation RPG is based on the 2018 Android release of the role-playing game, bringing it to Windows and Linux.';
  const p=parsePost(post(intro));
  assert.equal(p.platform,'Android');assert.equal(p.genre1,'rpg');assert.equal(p.genre2,'');

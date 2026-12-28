@@ -379,7 +379,7 @@ export function mountXImporter(bridge){
    status(duplicate?'Already listed: '+duplicate.title+' (ID '+duplicate.id+'). That category will be skipped. Other selected categories can still be prepared.':
     possible.length?'Possible duplicate: a shortened GitHub link matches '+possible.map(g=>g.title+' (ID '+g.id+')').slice(0,5).join(', ')+(suggestion.knownSourceSuggested?'. Its full GitHub source address has been filled in from the catalogue. If this is a different project, paste its distinct complete GitHub URL before saving.':'. Paste the complete GitHub project URL to confirm it is a distinct project before saving.'):
     'Fields extracted. Review each category’s game details and artwork.'+
-    (entry.detailWarnings.length?' Unrecognised Game Details fields: '+entry.detailWarnings.join(', ')+'. Select the correct values manually.':'')+
+    (entry.detailWarnings.length?' Details requiring review: '+entry.detailWarnings.join(', ')+'. Select the correct values manually.':'')+
     (publishState.enabled?'':' '+publishState.reason));
   }catch(e){status(e.message);}
   finally{setBusy(false);refreshPlan();}
