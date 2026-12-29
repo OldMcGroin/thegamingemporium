@@ -112016,5 +112016,36 @@
     "date_added": "2026-12-29",
     "id": 5654,
     "page_slug": "star-wars-episode-i-jedi-power-battles-reimplementation"
+  },
+  {
+    "title": "Kirby's Epic Yarn Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "Wii",
+    "genre1": "platformer",
+    "genre2": "",
+    "link": "https://github.com/celeron633/KEY-Recomp",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🧶 KIRBY'S EPIC YARN — KEY-Recomp v0.1 is out now, featuring native Windows execution, up to 8x internal resolution and AMD FSR upscaling!\n\nDeveloped by celeron633, this unofficial static recompilation of Good-Feel and HAL Laboratory's 2010 Nintendo Wii platformer uses WiiCompiled and a custom Direct3D 11 renderer specifically optimised for Windows.\n\n🔥 FEATURES:\n\n✅ NATIVE PC EXECUTION — Recompiled PowerPC game code targeting Windows x64.\n\n✅ CUSTOM GRAPHICS RENDERER — Direct3D 11 rendering optimised to reduce CPU and GPU overhead.\n\n✅ ENHANCED RESOLUTION — Up to 8x internal resolution scaling, FXAA and 4x MSAA anti-aliasing.\n\n✅ AMD FSR SUPPORT — Integrated FSR 1 upscaling and sharpening with real-time toggling.\n\n✅ CUSTOMISABLE CONTROLS — Remappable keyboard and controller bindings, pointer emulation, motion controls and gyro calibration.\n\n✅ AUTOMATED INSTALLER — Automatically downloads the required tools and recompiles your game locally.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Borderless fullscreen and in-game settings menu.\n🔹 Stereo audio support.\n🔹 English and Simplified Chinese interface support.\n\n📊 Developer benchmarking achieved an average of 59.94 FPS at 1440p with 2x internal resolution on an RTX 3060.\n\n💿 Requires your own US Nintendo Wii disc dump (RK5E01, Revision 0). No original game assets are included.\n\n💻 Available natively for:\n\n🔹 Windows\n\n🚧 Currently an early preview. Full game completion remains unverified, with potential rendering glitches, crashes and controller compatibility issues.\n\n🛠️ Credits to WiiCompiled, RivierGrullon and Swiftshine for their underlying projects.\n\n📜 Licensed under GPL-3.0.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/celeron633/KEY-Recomp\n\n📦 FREE DOWNLOAD v0.1:\n\n🔗 https://github.com/celeron633/KEY-Recomp/releases/tag/v0.1",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "kirby-s-epic-yarn",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5655-0368b9b14d5f7e26.webp",
+    "date_added": "2026-12-29",
+    "id": 5655,
+    "page_slug": "kirby-s-epic-yarn-recompilation"
   }
 ]
