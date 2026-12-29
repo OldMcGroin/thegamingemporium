@@ -112473,5 +112473,36 @@
     "date_added": "2026-12-29",
     "id": 5671,
     "page_slug": "diamonds-more-diamonds-for-android"
+  },
+  {
+    "title": "Final Fantasy Crystal Chronicles Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "GameCube",
+    "genre1": "rpg",
+    "genre2": "",
+    "link": "https://github.com/ffccmmorpg/FFCCOnline",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "⚔️ FINAL FANTASY CRYSTAL CHRONICLES — FFCCOnline Recompilation v0.2.2 brings the GameCube classic natively to PC with expanded online multiplayer, widescreen and up to 240Hz gameplay!\n\nDeveloped by the FFCCOnline team, this unofficial static recompilation of Square Enix's 2003 Nintendo GameCube RPG builds upon Luis Cota's WiiCompiled port.\n\n🔥 FEATURES:\n\n✅ ONLINE MULTIPLAYER — Create caravans with friends, share progress and join ongoing sessions without restarting.\n\n✅ SHARED ONLINE WORLD — Meet up to 16 characters in towns and encounter other caravans as translucent ghosts during missions.\n\n✅ LOCAL CO-OP — Up to four players on one screen with individual menus, without requiring Game Boy Advance systems.\n\n✅ HIGH FRAME RATES — Up to 240Hz rendering while preserving the original gameplay logic.\n\n✅ ENHANCED GRAPHICS — Widescreen, increased rendering resolutions and optional upgraded textures from the Android remaster.\n\n✅ QUALITY-OF-LIFE IMPROVEMENTS — Shared loot options, multiplayer enemy scaling, improved spell coordination and automatic save backups.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Self-hosted multiplayer servers.\n🔹 Improved rendering performance and shader preparation.\n🔹 Keyboard and gamepad support.\n\n⚠️ Currently in development, with some graphical effects and original handheld features still missing.\n\n💿 Requires your own European GameCube disc image (GCCP01). The Android remaster's OBB file is optional for enhanced textures. Original game files are not included.\n\n💻 Available natively for:\n\n🔹 Windows 10/11 (64-bit)\n\n🤖 AI DISCLOSURE — The developers confirm that practically all additions in this fork were created using Claude Code, with human direction and playtesting.\n\n⭐ Support the developers with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/ffccmmorpg/FFCCOnline\n\n📦 FREE DOWNLOAD v0.2.2:\n\n🔗 https://github.com/ffccmmorpg/FFCCOnline/releases/tag/v0.2.2",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Final Fantasy",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5672-873a1902c59570c0.webp",
+    "date_added": "2026-12-29",
+    "id": 5672,
+    "page_slug": "final-fantasy-crystal-chronicles-recompilation"
   }
 ]
