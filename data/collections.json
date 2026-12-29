@@ -1716,5 +1716,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/final-fantasy-10-collection.webp"
+  },
+  {
+    "name": "Resistance: Fall of Man",
+    "slug": "resistance-fall-of-man",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/resistance-fall-of-man-collection.webp"
   }
 ]
