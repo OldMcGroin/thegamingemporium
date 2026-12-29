@@ -430,6 +430,27 @@ Developed by wesleyxdz, this unofficial console-to-console port of Square Enix's
         assert page.locator('#tgeXGenre2').input_value() == ''
         assert page.locator('#tgeXSelectionCount').inner_text() == 'Entries to import (1 selected)'
         assert len(writes)==4*int(live)
+        # Source-level reconstruction is recognised even without the literal
+        # words decompilation/recompilation in the headline or introduction.
+        page.locator('#tgeXClose').click()
+        page.get_by_role('button',name='Import from X').click()
+        page.locator('#tgeXText').fill('''💥 METAL SLUG 2 — MS2EX v0.2.0 is out now, bringing the arcade classic natively to PC with widescreen support, up to 240Hz, online co-op and optional slowdown removal!
+Developed by Andreas711, this unofficial source-level reconstruction of SNK's 1998 Neo Geo arcade run & gun game translates the original 68000 game code and Z80 sound driver into portable C++20, without CPU emulation.
+⚠️ Linux and macOS builds remain untested.
+💻 Available natively for:
+🔹 Windows 10/11 (64-bit)
+💻 SOURCE CODE:
+🔗 https://github.com/Andreas711/MS2EX''')
+        page.locator('#tgeXParse').click()
+        page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Fields extracted')")
+        assert page.locator('#tgeXTitle').input_value() == 'Metal Slug 2 PC Port'
+        assert page.locator('#tgeXCategory').input_value() == 'decompilations-recompilations'
+        assert page.locator('#tgeXPlatform').input_value() == 'Neo Geo'
+        assert page.locator('#tgeXGenre').input_value() == 'run-and-gun'
+        assert page.locator('#tgeXPlatforms input:checked').count() == 1
+        assert page.locator('#tgeXPlatforms input[value="Windows"]').is_checked()
+        assert page.locator('#tgeXSelectionCount').inner_text() == 'Entries to import (1 selected)'
+        assert len(writes)==4*int(live)
         assert not errors, errors
         print(('Production publishing (mocked)' if live else 'Preview draft')+': passed extraction, duplicate blocking, and save')
         page.close()
