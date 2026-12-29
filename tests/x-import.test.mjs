@@ -1062,3 +1062,85 @@ test('non-GitHub source detection never guesses between equally ranked repositor
  const known={id:1,link:'https://github.com/owner/project'};
  assert.equal(suggestKnownGithubSource(p,[known]).link,p.link);
 });
+
+test('StarCraft 64 N64-to-PS2 preview is a Console To Console port, not a second decompilation listing',()=>{
+ const post=`🚀 STARCRAFT 64 — PlayStation 2 Recompilation v0.4.0 brings Blizzard's legendary strategy game to Sony's console with native rendering, DualShock 2 controls and custom graphics settings!
+
+Developed by Santolege, this unofficial static recompilation of Blizzard Entertainment and Mass Media's 2000 Nintendo 64 real-time strategy game builds upon n0madic's StarCraft64-recomp and N64Recomp.
+
+🔥 FEATURES:
+✅ NATIVE PS2 EXECUTION — Recompiled game code targeting the PlayStation 2 Emotion Engine processor.
+✅ NATIVE GRAPHICS — Rendering through the PS2 Graphics Synthesizer.
+🎮 Target platform: PlayStation 2.
+💿 Requires your own original North American StarCraft 64 ROM in big-endian Z64 format. An offline BPS patch installer generates the PS2 disc image.
+⚠️ Currently a Stage 4 preview tested in PCSX2. Physical PS2 compatibility, complete campaigns and multiplayer remain unverified.
+💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:
+🔗 https://github.com/Santolege/StarCraft64PS2
+📦 FREE DOWNLOAD v0.4.0:
+🔗 https://github.com/Santolege/StarCraft64PS2/releases/tag/v0.4.0
+🌐 Discover more PC ports, recompilations and fan projects:
+🔗 https://thegamingemporium.com
+#StarCraft #StarCraft64 #Nintendo64 #N64 #PS2 #RTS #StaticRecompilation #ConsolePort`;
+ const p=parsePost(post);
+ assert.equal(p.title,'StarCraft 64 PlayStation 2 Port');
+ assert.equal(p.category,'console-ports');
+ assert.equal(p.platform,'Nintendo 64');
+ assert.equal(p.genre1,'real-time-strategy');
+ assert.equal(p.link,'https://github.com/Santolege/StarCraft64PS2');
+ assert.deepEqual(p.additionalCategories,[]);
+ assert.deepEqual(p.release_platforms,[]);
+ const plan=planCategoryEntries({...p,collection:'starcraft-64'},p,[p.category,...p.additionalCategories],[],[]);
+ assert.equal(plan.entries.length,1);
+ assert.equal(plan.entries[0].category,'console-ports');
+ assert.equal(plan.entries[0].platform,'');
+ assert.equal(plan.entries[0].collection,'');
+ assert.deepEqual(plan.entries[0].release_platforms,[]);
+});
+
+test('direct cross-console targets generalise across console families, aliases and explicit category labels',()=>{
+ const examples=[
+  ['PS2','N64','PlayStation 2','Nintendo 64'],
+  ['PS Vita','PlayStation Portable','PS Vita','PSP'],
+  ['Sega Genesis','SNES','Sega Megadrive','SNES'],
+  ['Nintendo Switch 2','Nintendo Switch','Nintendo Switch 2','Nintendo Switch'],
+  ['Xbox One','Xbox 360','Xbox One','Xbox 360'],
+  ['Wii U','GameCube','Wii U','GameCube'],
+  ['PS2','PS1','PlayStation 2','PlayStation'],
+  ['Sega Saturn','Neo Geo','Sega Saturn','Neo Geo'],
+  ['PC Engine','NES','PC Engine','NES'],
+ ];
+ for(const [target,source,label,original] of examples){
+  const post=`🎮 EXAMPLE — Native port v1.0\nDeveloped as a port from ${source} to ${target}.\n🎮 Target platform: ${target}.\nhttps://github.com/test/example`;
+  const p=parsePost(post);
+  assert.equal(p.platform,original,source+' to '+target);
+  assert.equal(p.category,'console-ports',source+' to '+target);
+  assert.equal(p.title,'Example '+label+' Port');
+  assert.deepEqual(p.additionalCategories,[]);
+ }
+ const multi=parsePost('🎮 EXAMPLE — PS Vita and Xbox 360 Port v1.0\nDeveloped as a port of the PSP racing game.\nhttps://github.com/test/example');
+ assert.equal(multi.title,'Example PS Vita and Xbox 360 Port');
+ const explicit=parsePost('🎮 EXAMPLE — PS2 Recompilation\nDeveloped as a static recompilation of the N64 racing game.\n🎮 GAME DETAILS:\n🔹 Category: Decompilations & Recompilations\n🔹 Additional categories: Decompilations & Recompilations\n🔹 Original platform: Nintendo 64\n🔹 Genre: Racing');
+ assert.equal(explicit.category,'console-ports');
+ assert.deepEqual(explicit.additionalCategories,[]);
+ assert.equal(parsePost('🎮 EXAMPLE — PS2 Port\n🎮 GAME DETAILS:\n🔹 Category: Console To Console Ports\n🔹 Original platform: Nintendo 64').category,'console-ports');
+});
+
+test('same-console recompilations, future targets, unrelated reference consoles and genuine multi-platform projects retain their categories',()=>{
+ const make=(detail,intro,extra='')=>parsePost(`🎮 EXAMPLE — ${detail}\n${intro}\n${extra}\nhttps://github.com/test/example`);
+ const same=make('PS2 Recompilation','Developed as a static recompilation of the original PlayStation 2 racing game.','🎮 Target platform: PS2.');
+ assert.notEqual(same.category,'console-ports');
+ assert.deepEqual(same.additionalCategories,[]);
+ const pc=make('PC Recompilation','Developed as a static recompilation of the N64 racing game.','💻 Available natively for:\n🔹 Windows\n🔹 Linux\n🚧 PS2 port planned for the future.');
+ assert.equal(pc.category,'decompilations-recompilations');
+ assert.deepEqual(pc.additionalCategories,[]);
+ const future=make('Static Recompilation','Developed as a static recompilation of the N64 racing game with plans to bring it to PS2.','🎮 Target platform: PS2 (planned).');
+ assert.notEqual(future.category,'console-ports');
+ const reference=make('Recompilation','Developed as a static recompilation of the N64 racing game with PS2 controller support.');
+ assert.notEqual(reference.category,'console-ports');
+ const both=make('Recompilation','Developed as a static recompilation of the N64 racing game.','💻 Available natively for:\n🔹 Windows\n🔹 PlayStation 2\n🔹 PSP (planned)');
+ assert.equal(both.category,'decompilations-recompilations');
+ assert.deepEqual(both.additionalCategories,['console-ports']);
+ assert.equal(both.categoryTitles['console-ports'],'Example PlayStation 2 Port');
+ const mod=make('Mod','Developed as a mod of the N64 racing game.','🎮 Target platform: PS2.');
+ assert.equal(mod.category,'mods');
+});
