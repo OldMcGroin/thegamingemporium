@@ -111978,5 +111978,43 @@
     "date_added": "2026-12-29",
     "id": 5653,
     "page_slug": "resistance-fall-of-man-recompilation"
+  },
+  {
+    "title": "Star Wars Episode I: Jedi Power Battles Reimplementation",
+    "category": "decompilations-recompilations",
+    "platform": "Windows",
+    "genre1": "beat-em-up",
+    "genre2": "",
+    "link": "https://github.com/GTTeancum/OpenJPB",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "xbox",
+        "label": "Xbox",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "⚔️ STAR WARS EPISODE I: JEDI POWER BATTLES — OpenJPB v0.9.5 is out now, bringing the remastered game natively to the original Xbox alongside a reconstructed Windows engine and character mod support!\n\nDeveloped by GTTeancum, OpenJPB is an unofficial engine reconstruction based on Aspyr's 2025 Windows remaster of LucasArts' classic 2000 hack-and-slash beat 'em up, featuring a native PC-to-console port using nxdk.\n\n🔥 FEATURES:\n\n✅ RECONSTRUCTED ENGINE — Rebuilt game code using the remaster's executable and debugging symbols as references.\n\n✅ NATIVE XBOX PORT — Runs on the original Xbox with 720p, 480p and 480i display support.\n\n✅ COMPLETE GAME CONTENT — Includes all 10 story levels, bonus levels, training and Versus mode.\n\n✅ LOCAL CO-OP — Supports single-player and two-player shared-screen gameplay.\n\n✅ CHARACTER MOD SUPPORT — Available on both Windows and Xbox, with an optional character pack introducing 14 additional playable characters.\n\n✅ PROGRESSION SUPPORT — Working save functionality, Continue and New Game+.\n\n💿 Requires your own Steam or GOG copy of the 2025 PC remaster. No original game files are included. The GOG edition has been tested; Steam compatibility remains untested.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Original Xbox\n\n⚠️ Currently in beta. Performance drops during demanding scenes on Xbox, particularly during two-player gameplay in Theed Palace.\n\n🤖 AI DISCLOSURE — The developer confirms AI engineering was used to create this project.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/GTTeancum/OpenJPB\n\n📦 FREE DOWNLOAD v0.9.5:\n\n🔗 https://github.com/GTTeancum/OpenJPB/releases/tag/v0.9.5\n\n🧩 OPTIONAL CHARACTER PACK:\n\n🔗 https://www.moddb.com/games/star-wars-episode-i-jedi-power-battles/addons/jedi-power-battles-character-pack",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5654-f30b466778753e7f.webp",
+    "date_added": "2026-12-29",
+    "id": 5654,
+    "page_slug": "star-wars-episode-i-jedi-power-battles-reimplementation"
   }
 ]
