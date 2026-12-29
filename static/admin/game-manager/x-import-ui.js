@@ -59,6 +59,10 @@ export function mountXImporter(bridge){
  #tgeXDialog .x-form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
  #tgeXDialog .x-form-actions button,#tgeXClose{min-height:44px}
  #tgeXDialog .x-category-chooser{border-bottom:1px solid #415574;margin:8px 0 16px}
+ #tgeXDialog .x-selection{border:1px solid #415574;border-radius:8px;margin:12px 0;padding:12px;min-width:0}
+ #tgeXDialog .x-selection legend{font-weight:600;padding:0 6px}
+ #tgeXDialog .x-selection label{display:flex;align-items:flex-start;gap:10px;padding:8px 0;line-height:1.4;overflow-wrap:anywhere;cursor:pointer}
+ #tgeXDialog .x-selection p{margin:8px 0 0}
  #tgeXDialog .x-card-status{overflow-wrap:anywhere}
  #tgeXDialog .x-collection-suggestion{margin:12px 0;padding:12px;border:1px solid #d5a44c;border-radius:8px;background:#3b2c16;color:#ffe5ae;overflow-wrap:anywhere;line-height:1.45}
  #tgeXDialog .x-collection-suggestion p{margin:6px 0}
@@ -90,9 +94,14 @@ export function mountXImporter(bridge){
   <strong id="tgeXNavStatus" aria-live="polite"></strong>
   <button id="tgeXNext" type="button" aria-label="Next category">Next ›</button>
  </div>
+ <fieldset class="x-selection">
+ <legend id="tgeXSelectionCount">Entries to import</legend>
+ <label><input id="tgeXIncludePrimary" type="checkbox" checked><span id="tgeXPrimaryLabel"></span></label>
+ <div id="tgeXPreparedCategories"></div>
+ <p id="tgeXSelectionHint" class="muted" aria-live="polite">Only checked categories will be saved or published.</p>
+ </fieldset>
  <details class="x-category-chooser" id="tgeXCategoryChooser">
- <summary id="tgeXCategorySummary">Choose categories</summary>
- <label style="display:flex;align-items:center;gap:8px"><input id="tgeXIncludePrimary" type="checkbox" checked> Include primary category</label>
+ <summary id="tgeXCategorySummary">Add more categories / review plan</summary>
  <div id="tgeXAdditionalCategories"></div>
  <div id="tgeXCategoryPlan" aria-live="polite"></div>
  </details>
@@ -111,7 +120,7 @@ export function mountXImporter(bridge){
  const allCards=()=>[...(primary?[primary]:[]),...extras.values()];
  function selectedCards(){
   if(!primary)return [];
-  return [...($('tgeXIncludePrimary').checked?[primary]:[]),...[...additionalSelected].filter(c=>c!==categoryOf(primary)).map(c=>extras.get(c)).filter(Boolean)];
+  return [...($('tgeXIncludePrimary').checked?[primary]:[]),...[...extras].filter(([category])=>category!==categoryOf(primary)&&additionalSelected.has(category)).map(([,card])=>card)];
  }
  function updateButtons(){
   const cards=selectedCards(),index=cards.indexOf(active);
@@ -137,7 +146,7 @@ export function mountXImporter(bridge){
   for(const card of allCards())releasePreview(card);
   parsed=null;loadedText='';loadedUrl='';publishState={enabled:false,reason:''};verifiedGames=[];verifiedCollections=[];verifiedDrafts=[];verifiedRecords=[];additionalSelected=new Set();primary=null;active=null;extras=new Map();sequence=0;
   $('tgeXActionStatus').textContent='';$('tgeXActionStatus').hidden=true;
-  $('tgeXIncludePrimary').checked=true;$('tgeXAdditionalCategories').replaceChildren();$('tgeXCategoryPlan').replaceChildren();$('tgeXCards').replaceChildren();$('tgeXFields').hidden=true;$('tgeXCategoryChooser').open=false;$('tgeXSource').open=true;updateButtons();
+  $('tgeXIncludePrimary').checked=true;$('tgeXPrimaryLabel').textContent='';$('tgeXPreparedCategories').replaceChildren();$('tgeXAdditionalCategories').replaceChildren();$('tgeXCategoryPlan').replaceChildren();$('tgeXCards').replaceChildren();$('tgeXFields').hidden=true;$('tgeXCategoryChooser').open=false;$('tgeXSource').open=true;updateButtons();
  }
  function baseTitle(card){return parsed?.categoryTitles?.[categoryOf(card)]||parsed?.title||'';}
  function collectionOptions(card){
@@ -260,9 +269,9 @@ export function mountXImporter(bridge){
    // A selected additional card already owns its own fields/artwork. Do not
    // overwrite it when changing the primary dropdown.
    const next=categoryOf(card);
-   if(isPrimary&&additionalSelected.has(next)){
+   if(isPrimary&&extras.has(next)){
     field(card,'Category').value=card.lastCategory;
-    status('This category already has its own review card. Use Next or remove it from the category chooser first.');
+    status('This category already has its own entry. Tick it in Entries to import and review that card instead.');
     return;
    }
    card.lastCategory=next;collectionOptions(card);platformVisibility(card);suggestTitle(card);renderCategoryChoices();renderNavigation();refreshPlan();
@@ -282,22 +291,40 @@ export function mountXImporter(bridge){
  }
  function renderCategoryChoices(){
   if(!primary)return;
-  const base=categoryOf(primary),box=$('tgeXAdditionalCategories');additionalSelected.delete(base);box.replaceChildren();
-  for(const item of $('f_category').options){
-   if(!item.value||item.value===base)continue;
-   const label=make('label'),check=make('input');check.type='checkbox';check.value=item.value;check.checked=additionalSelected.has(item.value);
+  const base=categoryOf(primary),box=$('tgeXAdditionalCategories'),prepared=$('tgeXPreparedCategories');
+  additionalSelected.delete(base);box.replaceChildren();prepared.replaceChildren();
+  $('tgeXPrimaryLabel').textContent=base?categoryLabel(base):'Unclassified entry (choose a category below)';
+  // Keep the included/excluded controls visible even when the category
+  // chooser is collapsed. Unchecking a category only changes selection;
+  // its filled-in card and original file input remain untouched.
+  for(const [category] of extras){
+   if(category===base)continue;
+   const label=make('label'),check=make('input');check.type='checkbox';check.value=category;check.checked=additionalSelected.has(category);
    check.onchange=()=>{
-    if(check.checked)additionalSelected.add(check.value);else additionalSelected.delete(check.value);
-    ensureExtras();renderNavigation();refreshPlan();
+    if(check.checked)additionalSelected.add(category);else additionalSelected.delete(category);
+    renderNavigation();refreshPlan();
+   };
+   label.append(check,document.createTextNode(' '+categoryLabel(category)));prepared.append(label);
+  }
+  for(const item of $('f_category').options){
+   if(!item.value||item.value===base||extras.has(item.value))continue;
+   const label=make('label'),check=make('input');check.type='checkbox';check.value=item.value;
+   check.onchange=()=>{
+    if(!check.checked)return;
+    additionalSelected.add(check.value);
+    ensureExtras();renderCategoryChoices();renderNavigation();refreshPlan();
+    [...prepared.querySelectorAll('input')].find(input=>input.value===check.value)?.focus({preventScroll:true});
    };
    label.append(check,document.createTextNode(' '+categoryLabel(item.value)));box.append(label);
   }
+  if(!box.children.length)box.append(make('p','All available categories are already listed above.'));
  }
  function renderNavigation(scroll=false){
   const cards=selectedCards();
   if(!cards.includes(active))active=cards[0]||null;
   for(const card of allCards())card.el.hidden=card!==active;
-  $('tgeXCategorySummary').textContent='Choose categories ('+cards.length+' selected)';
+  $('tgeXSelectionCount').textContent='Entries to import ('+cards.length+' selected)';
+  $('tgeXSelectionHint').textContent=cards.length?'Only checked categories will be saved or published. Untick any you do not need.':'No categories selected. Tick at least one to continue.';
   $('tgeXNav').hidden=cards.length<2;
   $('tgeXNavStatus').textContent=active?(cards.indexOf(active)+1)+' of '+cards.length+' · '+categoryLabel(categoryOf(active)):'';
   updateButtons();
