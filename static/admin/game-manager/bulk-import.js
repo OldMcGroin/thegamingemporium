@@ -32,6 +32,7 @@ import('/admin/game-manager/x-import-ui.js?v='+encodeURIComponent(xImportVersion
  latestPublished,latestCollections,
  localRecords:()=>[...baseline,...games,...(JSON.parse(localStorage.getItem(key)||'{}').games||[])],
  localDraftRecords:()=>JSON.parse(localStorage.getItem(key)||'{}').games||[],
+ seriesChoices:()=>tgeSeriesChoices(),
  async stageMany(records,artwork){
   const prior=localStorage.getItem(key);let inserted=false,written=null;
   try{
@@ -62,7 +63,7 @@ import('/admin/game-manager/x-import-ui.js?v='+encodeURIComponent(xImportVersion
    const payload=JSON.stringify({...stored,games:[...(stored.games||[]),...records],collections:stored.collections||[]});
    localStorage.setItem(key,payload);written=payload;
    const saved=JSON.parse(localStorage.getItem(key)||'{}');
-   if(!records.every(record=>(saved.games||[]).some(g=>g.id===record.id&&g.link===record.link&&g.category===record.category&&g.source_x_post===record.source_x_post&&g.source_import===record.source_import&&g.image===record.image&&g.collection===record.collection)))
+   if(!records.every(record=>(saved.games||[]).some(g=>g.id===record.id&&g.link===record.link&&g.category===record.category&&g.source_x_post===record.source_x_post&&g.source_import===record.source_import&&g.image===record.image&&g.collection===record.collection&&String(g.series||'')===String(record.series||''))))
     throw Error('Could not verify all local drafts.');
   }catch(e){
    if(inserted){
