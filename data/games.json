@@ -111861,5 +111861,36 @@
     "date_added": "2026-12-29",
     "id": 5649,
     "page_slug": "starcraft-64-playstation-2-port"
+  },
+  {
+    "title": "Killzone 3 Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "PlayStation 3",
+    "genre1": "first-person-shooter",
+    "genre2": "",
+    "link": "https://github.com/dodoflump/K3XPC",
+    "video_link": "https://www.youtube.com/watch?v=_-nyrqvrreQ",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🔥 KILLZONE 3 — K3XPC Recompilation v1.0.0 is out now, bringing the complete PS3 campaign to PC with 4K graphics, uncapped frame rates, split-screen co-op and native mouse and keyboard support!\n\nDeveloped by dodoflump, the creator of K2XPC, this unofficial static recompilation of Guerrilla Games' 2011 PlayStation 3 first-person shooter translates the original PS3 code into native x86-64 code using a custom Vulkan renderer.\n\n🔥 FEATURES:\n\n✅ COMPLETE CAMPAIGN — Successfully played through from the first mission to the final mission.\n\n✅ EXCEPTIONAL PERFORMANCE — Developer testing achieved over 200 FPS at 4K on an RTX 3080 and i7-13700KF.\n\n✅ ENHANCED GRAPHICS — HDR, improved shadows, adjustable draw distance, 4K post-processing and ultrawide support up to 32:9.\n\n✅ SPLIT-SCREEN CO-OP — Play with two controllers or combine mouse and keyboard with a controller.\n\n✅ MODERN CONTROLS — Fully remappable keyboard, mouse, Xbox, DualShock 4 and DualSense controls, with adjustable field of view.\n\n✅ EXPANDED BOTZONE — Offline multiplayer against bots, including support for personally owned DLC maps and two previously unavailable Botzone maps.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Shader precompilation and improved frame pacing.\n🔹 Local trophy system and 20 supported languages.\n🔹 Uncapped cutscene frame rates and optional cutscene skipping.\n\n💻 Available natively for:\n\n🔹 Windows\n\n💿 Requires your own USA or European Killzone 3 PS3 game files and decrypted title update v1.14. Optional DLC requires your own map packs.\n\n⚠️ Online multiplayer is not supported. Linux and Steam Deck native versions are not currently available.\n\n🤖 AI DISCLOSURE — Claude Opus 5.6 is credited as a co-author in the project's GitHub commits.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/dodoflump/K3XPC\n\n📦 FREE DOWNLOAD v1.0.0:\n\n🔗 https://github.com/dodoflump/K3XPC/releases/tag/v1.0.0\n\n🎥 VIDEO:\n\n🔗 https://www.youtube.com/watch?v=_-nyrqvrreQ",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "killzone-3",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5650-bf066bb9551a075d.webp",
+    "date_added": "2026-12-29",
+    "id": 5650,
+    "page_slug": "killzone-3-recompilation"
   }
 ]
