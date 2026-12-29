@@ -1730,5 +1730,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/star-wars-episode-i-jedi-power-battles-collection.webp"
+  },
+  {
+    "name": "Sonic Rush",
+    "slug": "sonic-rush",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/sonic-rush-collection.webp"
   }
 ]
