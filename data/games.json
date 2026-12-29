@@ -112319,5 +112319,36 @@
     "date_added": "2026-12-29",
     "id": 5666,
     "page_slug": "ignition-console-port"
+  },
+  {
+    "title": "Speedball 2: Brutal Deluxe Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "Windows",
+    "genre1": "sports",
+    "genre2": "",
+    "link": "https://github.com/LetsPlaymaker/speedball2-brutally-enhanced",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🏐 SPEEDBALL 2: BRUTAL DELUXE — Brutally Enhanced Recompilation v1.0 is out now, featuring widescreen support, rewind, save states and modern enhancements!\n\nDeveloped by LetsPlaymaker, this unofficial static recompilation brings The Bitmap Brothers' legendary 1990 Amiga futuristic action-sports game natively to Windows, translating its original Motorola 68000 code into C++.\n\n🔥 FEATURES:\n\n✅ CLASSIC & ENHANCED MODES — Experience the original gameplay or customise difficulty with separate saves and leagues.\n\n✅ WIDESCREEN SUPPORT — Expanded camera views with up to 2× wider pitch visibility and 16:9 presentation.\n\n✅ SAVE STATES & REWIND — Four save slots and the ability to rewind gameplay by up to 20 seconds.\n\n✅ ENHANCED GRAPHICS — Customisable scaling, CRT scanlines, graphical smoothing and 24 custom team colours with individual armour customisation.\n\n✅ GOAL REPLAYS & STATISTICS — Slow-motion replays, detailed match reports and animated GIF highlight exports.\n\n✅ MODERN CONTROLS & AUDIO — Gamepad support, adjustable gameplay speed, stereo width and authentic Amiga audio filters.\n\n💿 Requires your own original Amiga game disk image (.ADF). The bundled launcher automatically recompiles the game locally. Original game files are not included.\n\n💻 Available natively for:\n\n🔹 Windows 10/11 (64-bit)\n\n🤖 AI DISCLOSURE — Claude Opus 5.5 is credited on a repository commit. The extent of AI involvement in game code is unconfirmed.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/LetsPlaymaker/speedball2-brutally-enhanced\n\n📦 FREE DOWNLOAD v1.0:\n\n🔗 https://github.com/LetsPlaymaker/speedball2-brutally-enhanced/releases/tag/v1.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5667-00702f0634be3e82.webp",
+    "date_added": "2026-12-29",
+    "id": 5667,
+    "page_slug": "speedball-2-brutal-deluxe-recompilation"
   }
 ]
