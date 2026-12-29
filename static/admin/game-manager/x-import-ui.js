@@ -276,6 +276,7 @@ export function mountXImporter(bridge){
   <div class="formgrid">
   <div class="field"><label for="${id('Title')}">Game title *</label><input ${node('Title')} maxlength="250"></div>
   <div class="field"><label for="${id('Category')}">Category *</label><select ${node('Category')} ${isPrimary?'':'data-x-fixed disabled'}></select></div>
+  <p ${node('HostHint')} class="muted" style="grid-column:1/-1" hidden></p>
   <div ${node('CollectionField')} style="grid-column:1/-1;display:none">
    <div class="field"><label for="${id('Collection')}">Collection (optional)</label><select ${node('Collection')}><option value="">No collection</option></select></div>
    <p ${node('CollectionHint')} class="muted"></p>
@@ -309,6 +310,9 @@ export function mountXImporter(bridge){
    :parsed.ambiguousLinks?'Multiple equally suitable links found. Select the intended project URL.':
     parsed.link?'Selected '+parsed.linkKind+(parsed.truncatedLinks?'; shortened links were ignored.':'.'):
     'No complete project URL found. Paste the full source repository, release or official website link.';
+  const hostHint=field(card,'HostHint');
+  hostHint.hidden=!parsed.emulatorBased;
+  hostHint.textContent=parsed.hostPlatforms.length?'Detected emulator host platform: '+parsed.hostPlatforms.join(', ')+'. This is not a native game release.':'Emulator-based project; no native game releases were detected.';
   const selected=new Set(parsed.release_platforms.map(p=>p.id));
   const names=[...new Set([...bridge.releaseRegistry(),...parsed.release_platforms.map(p=>p.label),...parsed.uncertain])];
   for(const name of names){
