@@ -276,10 +276,26 @@ const CATEGORY = [
  ['abandonware', /\babandonware\b/i],
  ['decompilations-recompilations', /\b(?:decompil(?:ed|ation)|recompil(?:ed|ation)|static recompilation|reverse engineer(?:ed|ing))\b/i],
  ['console-ports', /\b(?:console port|port (?:to|for) (?:Nintendo Switch(?: 2)?|PS Vita|PlayStation [1-5]|PS[1-5]|PSP|Nintendo 64|N64|Wii(?: U)?|GameCube|Nintendo 3DS|Xbox(?: 360)?)|(?:Nintendo Switch(?: 2)?|PS Vita|PlayStation [1-5]|PS[1-5]|PSP|Nintendo 64|N64|Wii(?: U)?|GameCube|Nintendo 3DS|Xbox(?: 360)?) port)\b/i],
- ['console-to-pc-port', /\b(?:PC port|native port|emulation port|emulation wrapper|compatibility wrapper|Windows port|Linux port)\b/i],
+ ['console-to-pc-port', /\b(?:PC port|native port|(?:emulation|emulator)[ -]based(?: PC)? (?:port|wrapper)|emulation port|emulation wrapper|emulator wrapper|compatibility wrapper|Windows port|Linux port)\b/i],
  ['open-source', /\b(?:open.source|reimplementation|engine recreation|open engine)\b/i],
 ];
 const decompType=/\b(?:decompil(?:ed|ation)|recompil(?:ed|ation)|static recompilation|reverse engineer(?:ed|ing))\b/i;
+// A rejected project type (e.g. "rather than native recompilation") is
+// not affirmative evidence of that technology.
+function affirmativeMatch(text,re){
+  const pattern=new RegExp(re.source,re.flags.replace(/g/g,'')+'g');
+  return [...text.matchAll(pattern)].find(m=>!(/\b(?:not|no|without|rather than|instead of|as opposed to)\s+(?:(?:an?|the|any|actual|unofficial|manual|native|static|dynamic|true|full|source.level|use|using)\s+)*$/i.test(text.slice(Math.max(0,m.index-90),m.index))))||null;
+}
+const NATIVE_PORT=/\b(?:native\s+(?:PC\s+|Windows\s+|Linux\s+|macOS\s+)?(?:port|rebuild|implementation|execution|gameplay)|natively\s+(?:to|on|for)|runs?\s+natively)\b/i;
+const EMULATION_WRAPPER=/\b(?:(?:emulator|emulation)[ -]based(?:\s+(?:PC|console))?\s+(?:port|wrapper)|(?:emulator|emulation)\s+(?:port|wrapper)|compatibility wrapper)\b/i;
+function usesEmulator(text){
+  if(affirmativeMatch(text,EMULATION_WRAPPER))return true;
+  // Only runtime descriptions, not emulator testing or comparison.
+  const runtime=/\b(?:uses?|utili[sz](?:es?|ed|ing)|powered by|built around|based on|runs? (?:in|through|via|on)|running (?:in|through|via|on)|wraps?)\b[^.!?\n]{0,100}?\b(?:emulator|emulation)\b/i;
+  const match=affirmativeMatch(text,runtime);
+  return Boolean(match&&!/\b(?:without|rather than|instead of|not|no)\b/i.test(match[0])&&
+    !/^\s*(?:for (?:testing|verification|comparison|reference)|as (?:a )?reference|to (?:test|verify|compare))\b/i.test(text.slice(match.index+match[0].length)));
+}
 // Source reconstruction is another route to a native game implementation.
 // Require original code evidence, not merely a rebuilt asset, clean-room
 // engine recreation, visual remaster, emulation wrapper or mod support.
@@ -291,19 +307,19 @@ function reconstructionEvidence(text){
 }
 
 
-function inferCategory(original,detail,intro,raw,release){
+function inferCategory(original,detail,intro,raw,release,hostPlatforms=[]){
   // Headlines put the project type before the version and the feature summary.
   const typeHeadline=detail.split(/\b(?:v?\d+\.\d+(?:\.\d+)*|version\s+\d|brings|adds|introduces|delivers|improves|released|features|now supports)\b/i)[0];
   const head=original+' '+typeHeadline;
-  const fromHead=CATEGORY.find(([,r])=>r.test(head))?.[0]||'';
-  const fromIntro=CATEGORY.find(([,r])=>r.test(intro))?.[0]||'';
+  const fromHead=CATEGORY.find(([,r])=>affirmativeMatch(head,r))?.[0]||'';
+  const fromIntro=CATEGORY.find(([,r])=>affirmativeMatch(intro,r))?.[0]||'';
   const developmentNotPlayable=/\b(?:not (?:yet )?playable|no playable (?:builds?|releases?)|no (?:public )?(?:builds?|releases?|downloads?) (?:yet|available)|source.only|not (?:yet )?released|unreleased decompilation|unreleased recompilation)\b/i.test(intro+' '+raw.split(/\r?\n/).filter(x=>/^🚧/u.test(x.trim())).join(' '));
   if(developmentNotPlayable&&!release.length)return 'in-the-works';
   // A standalone type explicitly named in the headline outranks incidental
   // features in an introduction (e.g. mod support in a recompilation).
-  if(decompType.test(typeHeadline)&&!(/\b(?:android port|browser port|VR port)\b/i.test(typeHeadline)))return 'decompilations-recompilations';
+  if(affirmativeMatch(typeHeadline,decompType)&&!(/\b(?:android port|browser port|VR port)\b/i.test(typeHeadline)))return 'decompilations-recompilations';
   if(fromHead && !['console-to-pc-port','console-ports','open-source','decompilations-recompilations'].includes(fromHead))return fromHead;
-  if(decompType.test(head+' '+intro))return 'decompilations-recompilations';
+  if(affirmativeMatch(head+' '+intro,decompType))return 'decompilations-recompilations';
   const reconstructionHead=reconstructionEvidence(typeHeadline),reconstructionIntro=reconstructionEvidence(intro);
   if(reconstructionHead||reconstructionIntro){
     // If the introduction describes a mod/translation/etc. FOR a
@@ -315,7 +331,7 @@ function inferCategory(original,detail,intro,raw,release){
     return 'decompilations-recompilations';
   }
   if(fromHead==='console-ports'||fromIntro==='console-ports')return 'console-ports';
-  if(fromHead==='console-to-pc-port'||fromIntro==='console-to-pc-port'){
+  if(fromHead==='console-to-pc-port'||fromIntro==='console-to-pc-port'||hostPlatforms.some(p=>['Windows','Linux','macOS'].includes(p))){
     if(release.length===1&&release[0].label==='Android')return 'android-ports';
     if(release.length===1&&release[0].label==='Browser')return 'browser-based';
     if(release.length===1&&release[0].label==='Meta Quest')return 'vr-ports';
@@ -711,9 +727,9 @@ function formatTitle(original,detail,intro,category,platform,release,projectType
       const names=consoles.length>1?consoles.slice(0,-1).join(', ')+' and '+consoles[consoles.length-1]:consoles[0];
       suffix=names?names+' Port':'Console Port';
     }
-    else if(/\brecompil(?:ation|ed)\b/i.test(primary)||(!/\bport\b/i.test(primary)&&/\bstatic recompilation\b/i.test(intro)))suffix='Recompilation';
-    else if(/\bdecompilation\b/i.test(primary)&&!(/\bport\b/i.test(primary)))suffix='Decompilation';
-    else if(category==='in-the-works'&&/\bdecompil(?:ation|ed)\b/i.test(intro)&&!release.length)suffix='Decompilation';
+    else if(affirmativeMatch(primary,/\brecompil(?:ation|ed)\b/i)||(!/\bport\b/i.test(primary)&&affirmativeMatch(intro,/\bstatic recompilation\b/i)))suffix='Recompilation';
+    else if(affirmativeMatch(primary,/\bdecompilation\b/i)&&!(/\bport\b/i.test(primary)))suffix='Decompilation';
+    else if(category==='in-the-works'&&affirmativeMatch(intro,/\bdecompil(?:ation|ed)\b/i)&&!release.length)suffix='Decompilation';
     else if(systems.has('Windows')||/\bPC port\b/i.test(primary))suffix='PC Port';
     else if(systems.has('Linux'))suffix='Linux Port';
     else if(category==='decompilations-recompilations'||category==='console-to-pc-port'||category==='console-ports')suffix='Port';
@@ -751,26 +767,37 @@ export function parsePost(text, url, catalogueOptions={}) {
   const genres=GENRES.filter(([g,r])=>r.test(genreContext)&&
     (!['top-down-shooter','run-and-gun'].includes(g)||resolveDetail(g,'genre',catalogueOptions.genre))&&
     (g!=='run-and-gun'||!TOP_DOWN_SHOOTER.test(genreContext))).map(([g])=>g);
-  const releaseIndex=lines.findIndex(x=>/available natively for\s*:/i.test(x));
+  const nativeHeading=/^[^\p{L}\p{N}]*(?:currently\s+)?available\s+natively\s+(?:for|on)\s*:\s*$/iu;
+  const availabilityHeading=/^[^\p{L}\p{N}]*(?:currently\s+)?available\s+(?:for|on)\s*:\s*$/iu;
+  const nativeIndex=lines.findIndex(x=>nativeHeading.test(x));
+  const releaseIndex=nativeIndex>=0?nativeIndex:lines.findIndex(x=>availabilityHeading.test(x));
+  const projectDescription=[fields['project type'],detail,intro].filter(Boolean).join(' ');
+  const emulatorBased=usesEmulator(projectDescription);
+  const nativeEvidence=!emulatorBased&&(nativeIndex>=0||Boolean(affirmativeMatch(projectDescription,decompType)||reconstructionEvidence(projectDescription)||affirmativeMatch(projectDescription,NATIVE_PORT)));
   const releaseLines=[];
   if(releaseIndex>=0)for(let i=releaseIndex+1;i<lines.length;i++){
     if(!/^🔹|^[-•]\s/u.test(lines[i]))break;
     releaseLines.push(lines[i]);
   }
-  const uncertain=[];
+  const uncertain=[],hostPlatforms=[];
   const release_platforms=[];
   const releaseConsoles=new Map(releaseLines.map(row=>[row,new Set(consoleMentions(row).map(m=>m.label))]));
   for(const [label,re] of RELEASE){
     const row=releaseLines.find(s=>consoleLabels.has(label)?releaseConsoles.get(s).has(label):re.test(s));
     if(!row||/\b(?:planned|coming soon|unsupported|not available|proton|wine|source.only|build from source)\b/i.test(row))continue;
-    if(/\b(?:experimental|untested|unverified)\b/i.test(row)) {uncertain.push(label);continue;}
+    const experimental=/\b(?:experimental|untested|unverified)\b/i.test(row);
+    if(emulatorBased){
+      if(!experimental)hostPlatforms.push(label);
+      continue;
+    }
+    if(/\b(?:emulator|emulation|compatibility.only)\b/i.test(row))continue;
+    if(experimental||!nativeEvidence) {uncertain.push(label);continue;}
     release_platforms.push({id:releaseId(label),label,classification:label==='Browser'?'hosted':'downloadable',verification:'manual',evidence_url:source});
   }
-  let category=explicit('category','category',inferCategory(original,fields['project type']||detail,intro,raw,release_platforms));
+  let category=explicit('category','category',inferCategory(original,fields['project type']||detail,intro,raw,release_platforms,hostPlatforms));
   const categoryChoices=catalogueOptions.category??detailDefaults.category;
   const additionalCategories=[];
   const targets=new Set(release_platforms.map(r=>r.label));
-  const projectDescription=[fields['project type'],detail,intro].join(' ');
   const portProject=/\b(?:port(?:s|ed|ing)?|recompil(?:ation|ed)|decompil(?:ation|ed))\b/i.test(projectDescription)
     ||(['decompilations-recompilations','console-to-pc-port','console-ports','in-the-works'].includes(category)&&Boolean(reconstructionEvidence(projectDescription)));
   const originalKey=collectionKey(platform);
@@ -784,7 +811,7 @@ export function parsePost(text, url, catalogueOptions={}) {
   // even when static recompilation is how it was built. A multi-platform
   // project retains separate Decompilation and confirmed console entries.
   const consoleCategory=resolveDetail('console-ports','category',categoryChoices);
-  const nonConsoleRelease=release_platforms.some(r=>!consoleLabels.has(r.label));
+  const nonConsoleRelease=release_platforms.some(r=>!consoleLabels.has(r.label))||hostPlatforms.some(label=>!consoleLabels.has(label));
   const desktopHeadline=/\b(?:PC|Windows|Linux|macOS)\s+(?:(?:native|static)\s+)*(?:port|recompilation|source[\s\u2010-\u2015-]+(?:level|code)\s+reconstruction)\b/i.test(detail)
     ||/\b(?:to|for|onto|targeting)\s+(?:modern\s+)?(?:PCs?\b(?! Engine)|Windows\b|Linux\b|macOS\b)/i.test(detail+' '+intro);
   const otherDeclaredTarget=lines.some(line=>/^[^\p{L}\p{N}]*(?:target (?:platforms?|consoles?)|destination (?:platforms?|consoles?))\s*:/iu.test(line)&&/\b(?:Windows|PC(?! Engine)|Linux|macOS|Android|iOS|Browser|Meta Quest)\b/i.test(line));
@@ -834,7 +861,7 @@ export function parsePost(text, url, catalogueOptions={}) {
   const title=parts.length>1?formatTitle(original,detail,intro,category,platform,release_platforms,fields['project type'],titleConsoleTargets,requirement):'';
   const categoryTitles=Object.fromEntries(categoryChoices.map(o=>typeof o==='string'?o:o.value).filter(Boolean).map(c=>[c,parts.length>1?formatTitle(original,detail,intro,c,platform,release_platforms,fields['project type'],titleConsoleTargets,requirement):'']));
   const links=extractPostLinks(lines);
-  return {title,originalTitle:parts.length>1?original:'',category,additionalCategories,categoryTitles,platform,genre1,genre2,detailWarnings,...links,release_platforms,uncertain,
+  return {title,originalTitle:parts.length>1?original:'',category,additionalCategories,categoryTitles,platform,genre1,genre2,detailWarnings,...links,release_platforms,uncertain,hostPlatforms,emulatorBased,
     notes:raw.split(/\n(?:🌐|#)/u)[0].trim().slice(0,12000),source_x_post:source,source_import:'x-text'};
 }
 
