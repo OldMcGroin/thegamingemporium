@@ -112242,5 +112242,28 @@
     "date_added": "2026-12-29",
     "id": 5663,
     "page_slug": "theocracy-in-browser"
+  },
+  {
+    "title": "Final Fantasy XIII-2 Nintendo Switch 2 Port",
+    "category": "console-ports",
+    "platform": "",
+    "genre1": "rpg",
+    "genre2": "",
+    "link": "https://github.com/wesleyxdz/ffxiii-2-switch2",
+    "video_link": "",
+    "release_platforms": [],
+    "notes": "⚔️ FINAL FANTASY XIII-2 — Nintendo Switch 2 Recompilation v1.0 is out now, with early testing achieving 60 FPS at 1080p in docked mode!\n\nDeveloped by wesleyxdz, this unofficial console-to-console port of Square Enix's 2011 Xbox 360 JRPG combines recomp-nx's FNXF XIII-2 static recompilation with RAMIEL's Gungnir Switch 2 compatibility layer.\n\n🔥 FEATURES:\n\n✅ NATIVE SWITCH 2 EXECUTION — Xbox 360 game code statically recompiled to native ARM64 code.\n\n✅ 60 FPS SUPPORT — Developer testing achieved 60 FPS during the opening gameplay sequence in docked mode.\n\n✅ ENHANCED RESOLUTION — Configurable internal resolution up to 1080p with dynamic resolution scaling.\n\n✅ GRAPHICS CUSTOMISATION — AMD FSR upscaling, configurable anti-aliasing and separate handheld and docked settings.\n\n✅ SAVE GAME SUPPORT — Saving and loading successfully tested on Switch 2.\n\n✅ AUTOMATED BUILD KIT — Docker-based tools compile the game locally from your original Xbox 360 files.\n\n💿 Requires your own Xbox 360 game copy (Title ID 53510806, Media ID 02E81F15), Title Update 6 and a homebrew-enabled Nintendo Switch 2.\n\n💻 Available natively for:\n\n🔹 Nintendo Switch 2 (build from source)\n\n🚧 Experimental first release. Only the opening sections have been tested. Full-game compatibility, DLC and handheld gameplay remain unverified. Crashes, stuttering and graphical issues are possible.\n\n🤖 AI DISCLOSURE — Development assistance from Claude Code is confirmed in the commit history.\n\n🛠️ Major credit to recomp-nx and RAMIEL for their underlying projects.\n\n📜 Licensed under GPL-3.0.\n\n⭐ Support the developers with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/wesleyxdz/ffxiii-2-switch2\n\n📦 FREE SOURCE & BUILD KIT v1.0:\n\n🔗 https://github.com/wesleyxdz/ffxiii-2-switch2/releases/tag/v1.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Final Fantasy",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5664-f72562b4c2e1bc54.webp",
+    "date_added": "2026-12-29",
+    "id": 5664,
+    "page_slug": "final-fantasy-xiii-2-nintendo-switch-2-port"
   }
 ]
