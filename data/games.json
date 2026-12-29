@@ -111838,5 +111838,28 @@
     "date_added": "2026-12-29",
     "id": 5648,
     "page_slug": "final-fantasy-10-recompilation"
+  },
+  {
+    "title": "StarCraft 64 PlayStation 2 Port",
+    "category": "console-ports",
+    "platform": "",
+    "genre1": "real-time-strategy",
+    "genre2": "",
+    "link": "https://github.com/Santolege/StarCraft64PS2",
+    "video_link": "",
+    "release_platforms": [],
+    "notes": "🚀 STARCRAFT 64 — PlayStation 2 Recompilation v0.4.0 brings Blizzard's legendary strategy game to Sony's console with native rendering, DualShock 2 controls and custom graphics settings!\n\nDeveloped by Santolege, this unofficial static recompilation of Blizzard Entertainment and Mass Media's 2000 Nintendo 64 real-time strategy game builds upon n0madic's StarCraft64-recomp and N64Recomp.\n\n🔥 FEATURES:\n\n✅ NATIVE PS2 EXECUTION — Recompiled game code targeting the PlayStation 2 Emotion Engine processor.\n\n✅ NATIVE GRAPHICS — Rendering through the PS2 Graphics Synthesizer.\n\n✅ GRAPHICS PRESETS — Original, Enhanced and Performance modes with adjustable texture filtering and fog effects.\n\n✅ CUSTOM DISPLAY SETTINGS — Adjustable aspect ratio, brightness, video modes and screen calibration.\n\n✅ DUALSHOCK 2 SUPPORT — Configurable controls, cursor sensitivity, deadzones and vibration.\n\n✅ MEMORY CARD SUPPORT — Persistent saves with integrity checks, automatic backups and separate configuration storage.\n\n🎮 Target platform: PlayStation 2.\n\n💿 Requires your own original North American StarCraft 64 ROM in big-endian Z64 format. An offline BPS patch installer generates the PS2 disc image.\n\n⚠️ Currently a Stage 4 preview tested in PCSX2. Physical PS2 compatibility, complete campaigns and multiplayer remain unverified. Large battles can experience significant slowdown.\n\n🤖 AI DISCLOSURE — Google Gemini through Antigravity contributed substantially to implementation and debugging. ChatGPT assisted with testing, packaging and documentation.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/Santolege/StarCraft64PS2\n\n📦 FREE DOWNLOAD v0.4.0:\n\n🔗 https://github.com/Santolege/StarCraft64PS2/releases/tag/v0.4.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5649-a0e420d88328ed67.webp",
+    "date_added": "2026-12-29",
+    "id": 5649,
+    "page_slug": "starcraft-64-playstation-2-port"
   }
 ]
