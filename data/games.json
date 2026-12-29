@@ -81486,7 +81486,7 @@
     "genre1": "first-person-shooter",
     "genre2": "",
     "series": "Resistance",
-    "collection": "",
+    "collection": "resistance-fall-of-man",
     "ai_usage": "",
     "weight": "",
     "hidden": false,
@@ -81507,7 +81507,9 @@
         "verification": "verified",
         "evidence_url": "https://github.com/miroslavdanutalexandru-alt/Resistance-Fall-of-Man-Recomp/releases/download/v0.2.3-beta/ResistancePort-0.2.3-beta-Windows-x64.zip"
       }
-    ]
+    ],
+    "show_in_recent": true,
+    "page_slug": "resistance-fall-of-man-pc-port"
   },
   {
     "id": 4608,
