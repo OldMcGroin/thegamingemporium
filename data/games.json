@@ -112188,5 +112188,36 @@
     "date_added": "2026-12-29",
     "id": 5661,
     "page_slug": "afrika-recompilation"
+  },
+  {
+    "title": "Twisted Metal Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "PlayStation 3",
+    "genre1": "vehicular-combat",
+    "genre2": "",
+    "link": "https://github.com/AdeebMark/ScrapyardEngine",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🚗 TWISTED METAL — Scrapyard Engine v0.2.2 brings the 2012 PlayStation 3 classic natively to PC with restored online multiplayer, enhanced graphics, custom arenas and extensive customisation options!\n\nDeveloped by AdeebMark (AdeebTheBot), this unofficial static recompilation of Eat Sleep Play's 2012 PlayStation 3 vehicular combat game builds upon sp00nznet's original Twisted Metal recompilation and ps3recomp.\n\n🔥 FEATURES:\n\n✅ RESTORED ONLINE MULTIPLAYER — Dedicated community infrastructure with matchmaking, custom rooms, friends lists, seasonal rankings and invitations.\n\n✅ ENHANCED GRAPHICS — 1440p and 4K rendering, widescreen support, HDR, HD textures, NVIDIA DLSS, AMD FSR and Intel XeSS.\n\n✅ ARENA DESIGNER — Customise existing maps with adjustable weather, time of day, gameplay rules, buildings, pickups and spawn locations.\n\n✅ EXTENSIVE CUSTOMISATION — Adjustable HUD placement, custom crosshairs, remappable controls and shareable settings profiles.\n\n✅ REPLAY & PHOTO MODE — Watch and share recorded matches, explore arenas with a free camera and capture screenshots.\n\n✅ EXPANDED GAMEPLAY OPTIONS — Daily and weekly challenges, LAN multiplayer, split-screen support, mods and offline cheats.\n\n🔥 NEW IN v0.2.2:\n\n🔹 Online voice and text chat.\n🔹 Original trophy system restored, including Platinum.\n🔹 Automated benchmarking with recommended graphics settings.\n\n💿 Requires your own UK PlayStation 3 game copy (BCES01400). No original game files are included.\n\n💻 Available natively for:\n\n🔹 Windows\n\n🚧 Linux support is being investigated, with Android planned for the future.\n\n🤖 AI DISCLOSURE — Development assistance from Claude Opus 5.6 is confirmed in the repository's commit history.\n\n📜 Mixed licensing — underlying MIT-licensed code alongside proprietary Scrapyard Engine additions.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/AdeebMark/ScrapyardEngine\n\n📦 FREE DOWNLOAD v0.2.2:\n\n🔗 https://github.com/AdeebMark/ScrapyardEngine/releases/tag/v0.2.2\n\n🚀 RECOMPLAUNCHER:\n\n🔗 https://recomplauncher.com/game/scrapyardengine",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5662-e8f93cd2e5f80815.webp",
+    "date_added": "2026-12-29",
+    "id": 5662,
+    "page_slug": "twisted-metal-recompilation"
   }
 ]
