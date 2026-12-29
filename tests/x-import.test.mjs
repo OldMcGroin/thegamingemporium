@@ -1343,3 +1343,75 @@ test('common RPG subtypes map to RPG in natural descriptions and explicit genre 
  const legacy=parsePost('🎮 EXAMPLE — Native PC Port\nDeveloped as a port of the PC game.\n🎮 GAME DETAILS:\n🔹 Genre: JRPG','',{genre:[{value:'rpg',label:'RPG'},{value:'jrpg',label:'JRPG'}]});
  assert.equal(legacy.genre1,'rpg');
 });
+
+test('Metal Slug 2 MS2EX source-level reconstruction selects Decompilations & Recompilations and native PC title',()=>{
+ const post=`💥 METAL SLUG 2 — MS2EX v0.2.0 is out now, bringing the arcade classic natively to PC with widescreen support, up to 240Hz, online co-op and optional slowdown removal!
+
+Developed by Andreas711, this unofficial source-level reconstruction of SNK's 1998 Neo Geo arcade run & gun game translates the original 68000 game code and Z80 sound driver into portable C++20, without CPU emulation.
+
+🔥 FEATURES:
+✅ AUTHENTIC GAMEPLAY — All six missions and the ending are playable, with 103,938 frames verified against MAME without discrepancies.
+✅ MODDING SUPPORT — Customise gameplay values, graphics, colours, sounds and rules, with five example mods included.
+
+⚠️ Online multiplayer has not yet been tested between separate households. Linux and macOS builds remain untested.
+
+💿 Requires your own Metal Slug 2 arcade ROM set (NGM-2410, mslug2.zip). Original game files are not included.
+
+💻 Available natively for:
+🔹 Windows 10/11 (64-bit)
+
+💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:
+🔗 https://github.com/Andreas711/MS2EX
+📦 FREE DOWNLOAD v0.2.0:
+🔗 https://github.com/Andreas711/MS2EX/releases/tag/v0.2.0
+🌐 Discover more PC ports, recompilations and fan projects:
+🔗 https://thegamingemporium.com
+#MetalSlug2 #MetalSlug #SNK #NeoGeo #Decompilation #ReverseEngineering #GamePreservation #RetroGaming #RunAndGun #PCGaming`;
+ const choices={category:['decompilations-recompilations','console-to-pc-port','mods','android-ports','console-ports'],genre:[{value:'run-and-gun',label:'Run & Gun'},'action','shoot-em-up'],platform:['Neo Geo','Arcade','Windows']};
+ for(const options of [{},choices]){
+  const p=parsePost(post,'',options);
+  assert.equal(p.title,'Metal Slug 2 PC Port');
+  assert.equal(p.category,'decompilations-recompilations');
+  assert.equal(p.platform,'Neo Geo');
+  assert.equal(p.genre1,'run-and-gun');
+  assert.equal(p.genre2,'');
+  assert.equal(p.link,'https://github.com/Andreas711/MS2EX');
+  assert.deepEqual(p.release_platforms.map(r=>r.id),['windows']);
+  assert.deepEqual(p.additionalCategories,[]);
+ }
+});
+
+test('direct reconstruction of original source and machine code qualifies; incidental assets, wrappers and mods do not',()=>{
+ const make=(intro,head='Native rebuild',systems=['Windows'])=>parsePost('🎮 EXAMPLE — '+head+'\nDeveloped '+intro+'\n💻 Available natively for:\n'+systems.map(s=>'🔹 '+s).join('\n')+'\nhttps://github.com/example/project');
+ for(const intro of [
+  'as a source-level reconstruction of the SNES racing game.',
+  'as a source code reconstruction of the Sega Saturn game.',
+  'by reconstructing the original game code of the N64 racing game.',
+  'as a project that translates the original 68000 game code into portable C++20.',
+  'by manually translating the original assembly code into C.',
+  'by converting the original machine code into native Rust.',
+ ]){
+  const p=make(intro);
+  assert.equal(p.category,'decompilations-recompilations',intro);
+  assert.equal(p.title,'Example PC Port',intro);
+ }
+ const multi=make('as a source-level reconstruction of an N64 game.','Native rebuild',['Windows','Android']);
+ assert.equal(multi.category,'decompilations-recompilations');
+ assert.deepEqual(multi.additionalCategories,['android-ports']);
+ const cross=make('as a source-level reconstruction of the N64 game.','PlayStation 2 Port',['PlayStation 2']);
+ assert.equal(cross.category,'console-ports');
+ assert.equal(cross.title,'Example PlayStation 2 Port');
+ assert.deepEqual(cross.additionalCategories,[]);
+ const preview=make('as a source-level reconstruction of the N64 game.','PlayStation 2 source-level reconstruction',[]);
+ assert.equal(preview.category,'console-ports');assert.equal(preview.title,'Example PlayStation 2 Port');assert.deepEqual(preview.release_platforms,[]);
+ assert.equal(make('as a source-level reconstruction of the N64 game.','Native rebuild',[]).category,'decompilations-recompilations');
+ const unfinished=parsePost('🎮 EXAMPLE — Source-level reconstruction\nDeveloped as a source-level reconstruction of the N64 game.\n🚧 Not yet playable.');
+ assert.equal(unfinished.category,'in-the-works');
+ assert.equal(make('as an open-source engine recreation of the original game.').category,'open-source');
+ assert.equal(make('as an emulation wrapper for the original game, without source-level reconstruction.').category,'console-to-pc-port');
+ assert.equal(make('as a texture pack with reconstruction of the original graphics.').category,'texture-packs');
+ assert.equal(make('as a mod for a source-level reconstruction of the original game.','Mod v1.0').category,'mods');
+ assert.equal(make('as a mod for a source-level reconstruction of the original game.').category,'mods');
+ assert.equal(make('as a fan translation that translates original dialogue into English.').category,'english-translation-patches');
+ assert.notEqual(make('as a project that reconstructs menus and music.').category,'decompilations-recompilations');
+});
