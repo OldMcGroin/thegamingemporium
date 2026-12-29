@@ -112136,37 +112136,6 @@
     "page_slug": "streets-of-rage-saga"
   },
   {
-    "title": "Road Rash Recompilation 2",
-    "category": "decompilations-recompilations",
-    "platform": "Windows",
-    "genre1": "racing",
-    "genre2": "",
-    "link": "https://github.com/driftywinds/rashroad",
-    "video_link": "",
-    "release_platforms": [
-      {
-        "id": "android",
-        "label": "Android",
-        "classification": "downloadable",
-        "verification": "manual",
-        "evidence_url": ""
-      }
-    ],
-    "notes": "🏍️ ROAD RASH — Android Recompilation v1.2.2 is available now, bringing the classic motorcycle combat racing game natively to Android with widescreen support, customisable touchscreen controls and gamepad compatibility!\n\nDeveloped by driftywinds, this unofficial decompilation and static recompilation project is based on the 2026 Steam 30th Anniversary Edition of Electronic Arts' classic 1996 Windows combat racing game, using portable C code and SDL3.\n\n🔥 FEATURES:\n\n✅ NATIVE ANDROID EXECUTION — Recompiled game code runs directly on ARM64 Android devices.\n\n✅ CUSTOMISABLE TOUCH CONTROLS — Individually adjustable button sizes and positions.\n\n✅ GAMEPAD SUPPORT — Physical controller compatibility for traditional gameplay.\n\n✅ WIDESCREEN SUPPORT — Experimental expanded rendering during races.\n\n✅ SAVE GAME SUPPORT — Save, load and export game progress.\n\n✅ CUSTOMISABLE AUDIO — Independent volume controls for music and sound effects.\n\n💿 Requires your own Steam copy of Road Rash: 30th Anniversary Edition. The original 1996 CD edition is currently unsupported. No original game assets are included.\n\n💻 Available natively for:\n\n🔹 Android (8.0+, ARM64)\n🔹 Windows (build from source)\n\n🚧 Currently in development. Full-game compatibility and several Android-specific features require further testing.\n\n🤖 AI DISCLOSURE — The developer confirms that all development work was carried out using Claude as an orchestrating agent with DeepSeek v4.1 Flash 1217 subagents.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/driftywinds/rashroad\n\n📦 FREE DOWNLOAD v1.2.2:\n\n🔗 https://github.com/driftywinds/rashroad/releases/tag/v1.2.2",
-    "source_x_post": "",
-    "source_import": "x-text",
-    "series": "",
-    "collection": "",
-    "ai_usage": "",
-    "weight": "",
-    "hidden": false,
-    "show_in_recent": true,
-    "image": "",
-    "date_added": "2026-12-29",
-    "id": 5659,
-    "page_slug": "road-rash-recompilation-2"
-  },
-  {
     "title": "Road Rash for Android",
     "category": "android-ports",
     "platform": "",
