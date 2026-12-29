@@ -111777,5 +111777,28 @@
     "date_added": "2026-12-29",
     "id": 5646,
     "page_slug": "metroid-prime-4-beyond-pc-port"
+  },
+  {
+    "title": "Chrono Trigger Sega Megadrive Port",
+    "category": "console-ports",
+    "platform": "",
+    "genre1": "rpg",
+    "genre2": "",
+    "link": "https://github.com/martinsomorg-cpu/ChronoTriggerGenesis",
+    "video_link": "https://www.youtube.com/watch?v=_79x4oW19zw",
+    "release_platforms": [],
+    "notes": "⏳ CHRONO TRIGGER — Sega Genesis / Mega Drive Port v1.0.1 expands the original prologue release into a conversion of the entire game, featuring all 512 scenes, battles, world maps and an adapted soundtrack!\n\nDeveloped by martinsomorg-cpu, this unofficial native console port of Square's legendary 1995 SNES Japanese role-playing game uses a C-based SGDK engine and automated conversion tools.\n\n🔥 FEATURES:\n\n✅ FULL GAME CONVERSION — All 512 original scenes converted into a single 15 MB Genesis ROM.\n\n✅ ORIGINAL COMBAT SYSTEM — 192 battle scenes, 237 enemies and 415 techniques and items.\n\n✅ WORLD MAPS — All eight original world maps, including the Epoch and time travel.\n\n✅ ADAPTED GRAPHICS — Automated colour palette conversion, reconstructed visual effects and software-rendered Mode 7 sequences.\n\n✅ GENESIS SOUND — Original music and sound effects adapted for the console's YM2612 and PSG sound hardware.\n\n✅ ORIGINAL GAME SYSTEMS — Shops, menus, saving, bike racing and New Game Plus.\n\n🔥 NEW IN v1.0.1:\n\n🔹 Fixed installer errors on PCs without the required development tools.\n\n🎮 Target platform: Sega Genesis / Mega Drive.\n\n💿 Requires your own North American Chrono Trigger SNES ROM. Windows-based tools generate the Genesis ROM locally. No prebuilt game ROM is distributed.\n\n⚠️ Tested through emulation, but real console compatibility and a complete start-to-finish playthrough remain unverified.\n\n🤖 AI DISCLOSURE — Claude Code performed the programming and original game analysis under the developer's supervision.\n\n📜 MIT License.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/martinsomorg-cpu/ChronoTriggerGenesis\n\n📦 FREE DOWNLOAD v1.0.1:\n\n🔗 https://github.com/martinsomorg-cpu/ChronoTriggerGenesis/releases/tag/v1.0.1\n\n🎥 VIDEO:\n\n🔗 https://www.youtube.com/watch?v=_79x4oW19zw",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5647-f06365486c18d025.webp",
+    "date_added": "2026-12-29",
+    "id": 5647,
+    "page_slug": "chrono-trigger-sega-megadrive-port"
   }
 ]
