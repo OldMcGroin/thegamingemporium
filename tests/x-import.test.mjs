@@ -1287,3 +1287,59 @@ test('each X import card has an independent optional series picker and saves onl
  const mismatched=await publishPreparedEntries(records,{send:async req=>({id:req.record.id,record:{...req.record,series:''}})});
  assert.equal(mismatched.confirmed.length,0);assert.match(mismatched.failed.message,/Publication could not be verified/);
 });
+
+test('Final Fantasy XIII-2 console port detects the existing RPG genre from JRPG prose without a new genre',()=>{
+ const post=`⚔️ FINAL FANTASY XIII-2 — Nintendo Switch 2 Recompilation v1.0 is out now, with early testing achieving 60 FPS at 1080p in docked mode!
+
+Developed by wesleyxdz, this unofficial console-to-console port of Square Enix's 2011 Xbox 360 JRPG combines recomp-nx's FNXF XIII-2 static recompilation with RAMIEL's Gungnir Switch 2 compatibility layer.
+
+🔥 FEATURES:
+✅ NATIVE SWITCH 2 EXECUTION — Xbox 360 game code statically recompiled to native ARM64 code.
+✅ 60 FPS SUPPORT — Developer testing achieved 60 FPS during the opening gameplay sequence in docked mode.
+💿 Requires your own Xbox 360 game copy, Title Update 6 and a homebrew-enabled Nintendo Switch 2.
+
+💻 Available natively for:
+🔹 Nintendo Switch 2 (build from source)
+
+🚧 Experimental first release. Only the opening sections have been tested. Full-game compatibility, DLC and handheld gameplay remain unverified.
+
+💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:
+🔗 https://github.com/wesleyxdz/ffxiii-2-switch2
+📦 FREE SOURCE & BUILD KIT v1.0:
+🔗 https://github.com/wesleyxdz/ffxiii-2-switch2/releases/tag/v1.0
+🌐 Discover more PC ports, recompilations and fan projects:
+🔗 https://thegamingemporium.com
+#FinalFantasy #FFXIII2 #SquareEnix #Xbox360 #NintendoSwitch2 #Switch2 #JRPG`;
+ const choices={genre:[{value:'rpg',label:'RPG'},'first-person-shooter','action','strategy','MMORPG']};
+ for(const options of [{},choices]){
+  const p=parsePost(post,'',options);
+  assert.equal(p.title,'Final Fantasy XIII-2 Nintendo Switch 2 Port');
+  assert.equal(p.category,'console-ports');
+  assert.equal(p.platform,'Xbox 360');
+  assert.equal(p.genre1,'rpg');
+  assert.equal(p.genre2,'');
+  assert.equal(p.link,'https://github.com/wesleyxdz/ffxiii-2-switch2');
+  assert.deepEqual(p.additionalCategories,[]);
+  assert.deepEqual(p.release_platforms,[]);
+ }
+});
+
+test('common RPG subtypes map to RPG in natural descriptions and explicit genre fields, without duplicate secondary genres',()=>{
+ const options={genre:[{value:'rpg',label:'RPG'},'action','strategy','MMORPG']};
+ const make=(intro,details='')=>parsePost('🎮 EXAMPLE — Native PC Port\nDeveloped as a port of '+intro+'.\n'+details+'\nhttps://github.com/example/project','',options);
+ for(const genre of ['JRPG','JRPGs','J-RPG','Japanese RPG','Japanese-style role-playing game','CRPG','WRPG','ARPG','role-playing game','RPG']){
+  const natural=make('the 2004 PC '+genre);
+  assert.equal(natural.genre1,'rpg',genre);
+  assert.equal(natural.genre2,'',genre);
+  const explicit=make('the 2004 PC game','🎮 GAME DETAILS:\n🔹 Genre: '+genre+'\n🔹 Secondary genre: RPG');
+  assert.equal(explicit.genre1,'rpg',genre);
+  assert.equal(explicit.genre2,'',genre);
+  assert.deepEqual(explicit.detailWarnings,[],genre);
+ }
+ const secondary=make('a JRPG with action elements');
+ assert.equal(secondary.genre1,'rpg');assert.equal(secondary.genre2,'action');
+ const separate=make('an MMORPG game');
+ assert.equal(separate.genre1,'MMORPG');assert.notEqual(separate.genre1,'rpg');
+ const legacy=parsePost('🎮 EXAMPLE — Native PC Port\nDeveloped as a port of the PC game.\n🎮 GAME DETAILS:\n🔹 Genre: JRPG','',{genre:[{value:'rpg',label:'RPG'},{value:'jrpg',label:'JRPG'}]});
+ assert.equal(legacy.genre1,'rpg');
+});
