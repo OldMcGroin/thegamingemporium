@@ -168,7 +168,9 @@ Developed as a native PC and Android port of a Sega Saturn action game.
         page.locator('#tgeXText').fill(multi)
         page.locator('#tgeXParse').click()
         page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Fields extracted')")
-        assert page.locator('#tgeXAdditionalCategories input[value="android-ports"]').is_checked()
+        assert page.locator('#tgeXPreparedCategories input[value="android-ports"]').is_checked()
+        assert page.locator('#tgeXPreparedCategories input[value="android-ports"]').is_visible()
+        assert page.locator('#tgeXIncludePrimary').is_visible()
         assert not page.locator('#tgeXCategoryChooser').evaluate('(el)=>el.open')
         assert page.locator('#tgeXTitle').is_visible()
         assert page.locator('#tgeXTitle').input_value() == 'Multi Category Test PC Port'
@@ -334,6 +336,53 @@ Developed by Santolege, this unofficial static recompilation of Blizzard Enterta
         assert console_entries[0]['category'] == 'console-ports'
         assert console_entries[0]['platform'] == '' and console_entries[0]['release_platforms'] == [] and console_entries[0]['collection'] == ''
         assert len(writes) == 3*int(live)
+        # Excluding the inferred primary category must not require publishing
+        # and deleting it. All selected checkboxes are outside the collapsed
+        # extra-category menu, and excluded cards retain their input/file data.
+        page.locator('#tgeXClose').click()
+        page.get_by_role('button',name='Import from X').click()
+        android_only=multi.replace('multi-category-fixture','android-only-fixture').replace('MULTI CATEGORY TEST','ANDROID ONLY TEST')
+        page.locator('#tgeXText').fill(android_only)
+        page.locator('#tgeXParse').click()
+        page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Fields extracted')")
+        primary=page.locator('#tgeXIncludePrimary')
+        android=page.locator('#tgeXPreparedCategories input[value="android-ports"]')
+        assert primary.is_visible() and primary.is_checked()
+        assert android.is_visible() and android.is_checked()
+        assert not page.locator('#tgeXCategoryChooser').evaluate('(el)=>el.open')
+        assert page.locator('#tgeXPrimaryLabel').inner_text() == 'Decompilations & Recompilations'
+        page.locator('#tgeXNotes').fill('Do not publish this PC entry')
+        page.locator('#tgeXArtwork').set_input_files({'name':'excluded.png','mimeType':'image/png','buffer':solid_png((255,0,0),200,200)})
+        primary.uncheck()
+        assert page.locator('#tgeXTitle_1').is_visible() and not page.locator('#tgeXTitle').is_visible()
+        assert '1 selected' in page.locator('#tgeXSelectionCount').inner_text()
+        page.locator('#tgeXTitle_1').fill('Android Only Test for Android (edited)')
+        page.locator('#tgeXNotes_1').fill('Keep these Android notes')
+        page.locator('#tgeXArtwork_1').set_input_files({'name':'android-only.png','mimeType':'image/png','buffer':solid_png((0,0,255),300,200)})
+        android.uncheck()
+        assert page.locator('#tgeXDraft').is_disabled() and page.locator('#tgeXPublish').is_disabled()
+        assert 'No categories selected' in page.locator('#tgeXSelectionHint').inner_text()
+        primary.check()
+        assert page.locator('#tgeXTitle').is_visible()
+        assert page.locator('#tgeXNotes').input_value() == 'Do not publish this PC entry'
+        assert page.locator('#tgeXArtwork').evaluate('(el)=>el.files[0].name') == 'excluded.png'
+        # Invalid data on the excluded primary must not block Android.
+        page.locator('#tgeXProject').fill('')
+        android.check()
+        primary.uncheck()
+        assert page.locator('#tgeXTitle_1').input_value() == 'Android Only Test for Android (edited)'
+        assert page.locator('#tgeXNotes_1').input_value() == 'Keep these Android notes'
+        assert page.locator('#tgeXArtwork_1').evaluate('(el)=>el.files[0].name') == 'android-only.png'
+        page.locator('#tgeXPublish' if live else '#tgeXDraft').click()
+        expected='Published to GitHub: Android Only Test for Android (edited)' if live else 'Saved one local draft'
+        page.wait_for_function("document.getElementById('tgeXActionStatus').textContent.includes("+repr(expected)+")")
+        result=page.evaluate("JSON.parse(localStorage.getItem('tge_manager_stage1_drafts')).games.filter(g=>g.link==='https://github.com/test/android-only-fixture')")
+        assert len(result)==1 and result[0]['category']=='android-ports'
+        assert result[0]['notes']=='Keep these Android notes' and result[0]['image']
+        assert len(writes)==4*int(live)
+        if live:
+            assert writes[-1]['record']['category']=='android-ports'
+            assert writes[-1]['record']['title']=='Android Only Test for Android (edited)'
         assert not errors, errors
         print(('Production publishing (mocked)' if live else 'Preview draft')+': passed extraction, duplicate blocking, and save')
         page.close()
