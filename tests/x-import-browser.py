@@ -49,6 +49,7 @@ with sync_playwright() as pw:
         latest[5].update(title='Marvel vs. Capcom: Clash of Super Heroes Recompilation',link='https://example.test/mvc1',category='decompilations-recompilations')
         latest[6].update(title='Marvel Vs. Capcom 2 for Android',link='https://example.test/mvc2-android',category='android-ports')
         latest[8].update(series='Fresh Catalogue Series Fixture')
+        latest[9].update(genre1='rail-shooter')
 
 
         def intercept(route):
@@ -489,6 +490,30 @@ Developed as a static recompilation of the N64 platforming game.
         assert page.locator('#tgeXPlatforms input[value="Windows"]').is_checked()
         assert page.locator('#tgeXPlatforms input:checked').count() == 1
         assert 'macOS' in page.locator('#tgeXCaveat').inner_text()
+        assert len(writes)==4*int(live)
+        # Panzer Dragoon Orta: bare genre noun and both independent cards.
+        page.locator('#tgeXClose').click()
+        page.get_by_role('button',name='Import from X').click()
+        page.locator('#tgeXText').fill("""🐉 PANZER DRAGOON ORTA — ReplicantDragoon Recompilation v1.1.4 brings the original Xbox classic to modern hardware with 60 FPS gameplay!
+Developed by DanimanX, this unofficial static recompilation of Smilebit and SEGA's 2002 Xbox rail shooter is powered by xboxrecomp and the ProjectTenshin runtime.
+💻 Available natively for:
+🔹 Windows
+🔹 macOS (Apple Silicon)
+🔹 Linux (x86-64 & ARM64)
+🔹 Android (ARM64, local compilation required)
+🧪 Nintendo Switch homebrew builds are also available, but full gameplay has not been verified.
+💻 SOURCE CODE:
+🔗 https://github.com/DanimanX/ReplicantDragoon""")
+        page.locator('#tgeXParse').click()
+        page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Fields extracted')")
+        assert page.locator('#tgeXTitle').input_value() == 'Panzer Dragoon Orta Recompilation'
+        assert page.locator('#tgeXGenre').input_value() == 'rail-shooter'
+        assert page.locator('#tgeXGenre option:checked').text_content() == 'Rail Shooter'
+        assert page.locator('#tgeXGenre2').input_value() == ''
+        assert page.locator('#tgeXSelectionCount').inner_text() == 'Entries to import (2 selected)'
+        assert page.locator('#tgeXCategory_1').input_value() == 'android-ports'
+        assert page.locator('#tgeXGenre_1').input_value() == 'rail-shooter'
+        assert page.locator('#tgeXGenre2_1').input_value() == ''
         assert len(writes)==4*int(live)
         assert not errors, errors
         print(('Production publishing (mocked)' if live else 'Preview draft')+': passed extraction, duplicate blocking, and save')
