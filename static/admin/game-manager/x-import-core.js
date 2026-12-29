@@ -508,12 +508,25 @@ const TOP_DOWN_SHOOTER=/\btop[\s\u2010-\u2015-]*down[\s\u2010-\u2015-]+(?:(?:run
 // gameplay or controls is not sufficient. A clearly top-down description
 // remains Top Down Shooter rather than injecting a second genre.
 const RUN_AND_GUN=/\brun[\s\u2010-\u2015-]+(?:and|&|['’]?n['’]?)[\s\u2010-\u2015-]+gun[\s\u2010-\u2015-]+(?:action[\s-]+(?:shooting[\s-]+games?|shooters?|games?)|shooters?|games?|series|franchise|classics?|titles?|platformers?)\b(?![\s-]+(?:controls?|elements?|mechanics|style|inspired|features?|modes?)\b)/i;
+// JRPG and other established RPG abbreviations are subtypes of the
+// existing RPG genre, not additional genres. A word boundary before RPG
+// alone would miss the compact forms (e.g. "2011 Xbox 360 JRPG").
+const RPG_GENRE=/\b(?:[JCWA][\s\u2010-\u2015-]?RPGs?|RPGs?|role[\s\u2010-\u2015-]+playing)\b/i;
+const RPG_ALIASES=Object.fromEntries([
+ 'rpgs','role playing','role playing game','role playing games',
+ 'jrpg','jrpgs','j rpg','j rpgs','japanese rpg','japanese rpgs','japanese style rpg','japanese style rpgs',
+ 'japanese role playing','japanese role playing game','japanese role playing games',
+ 'japanese style role playing','japanese style role playing game','japanese style role playing games',
+ 'crpg','crpgs','c rpg','c rpgs','computer rpg','computer role playing game',
+ 'wrpg','wrpgs','w rpg','w rpgs','western rpg','western role playing game',
+ 'arpg','arpgs','a rpg','a rpgs'
+].map(name=>[name,'rpg']));
 const GENRES=[
  ['top-down-shooter',TOP_DOWN_SHOOTER],['run-and-gun',RUN_AND_GUN],
  ['first-person-shooter',/\b(?:first.person shooter|FPS)\b/i],['third-person-shooter',/\bthird.person shooter\b/i],
  ['racing',/\b(?:racing|racer)\b/i],['survival-horror',/\bsurvival horror\b/i],['metroidvania',/\bmetroidvania\b/i],
  ['beat-em-up',/\bbeat[\s'’‘ʼ-]*em[\s-]+ups?\b/i],['shoot-em-up',/\bshoot[\s'’‘ʼ-]*em[\s-]+ups?\b/i],['platformer',/\bplatform(?:er|ing)\b/i],
- ['rpg',/\b(?:RPG|role.playing)\b/i],['fighting',/\bfighting games?\b/i],['sports',/\bsports\b/i],
+ ['rpg',RPG_GENRE],['fighting',/\bfighting games?\b/i],['sports',/\bsports\b/i],
  ['real-time-strategy',/\b(?:real.time strategy|RTS)\b/i],['strategy',/\bstrategy\b/i],['puzzle',/\bpuzzle\b/i],
  ['sandbox',/\bsandbox\b/i],['rhythm-based',/\brhythm\b/i],['adventure',/\badventure\b/i],['action',/\baction\b/i]
 ];
@@ -527,7 +540,7 @@ const detailAliases={
     'psx':'playstation','ps2':'playstation 2','ps3':'playstation 3',
     'ps4':'playstation 4','ps5':'playstation 5','n64':'nintendo 64',
     'game boy colour':'game boy color','nintendo wii':'wii','dreamcast':'sega dreamcast','playstation portable':'psp','sega genesis':'sega megadrive','mega drive':'sega megadrive'},
-  genre:{'role playing game':'rpg','role playing':'rpg','beatemup':'beat em up',
+  genre:{...RPG_ALIASES,'beatemup':'beat em up',
     'beat em ups':'beat em up','shoot em ups':'shoot em up','fps':'first person shooter',
     'sport':'sports','tower defense':'tower defence',
     'topdown shooter':'top down shooter','top down shooters':'top down shooter',
@@ -568,6 +581,10 @@ function resolveDetail(raw,kind,available){
     const alias=detailAliases[kind][key];
     return alias?choices.find(o=>collectionKey(o.value)===alias||collectionKey(o.label)===alias)?.value||'':'';
   };
+  if(kind==='genre'&&Object.hasOwn(RPG_ALIASES,key)){
+    const rpg=match('rpg');
+    if(rpg)return rpg;
+  }
   const exact=match(key);
   if(exact)return exact;
   // A dated source edition is still the explicitly named original platform.

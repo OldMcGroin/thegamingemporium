@@ -411,6 +411,25 @@ Developed by Santolege, this unofficial static recompilation of Blizzard Enterta
         if live:
             assert writes[-1]['record']['category']=='android-ports'
             assert writes[-1]['record']['title']=='Android Only Test for Android (edited)'
+        # JRPG is an alias of the existing RPG genre, not a second genre.
+        page.locator('#tgeXClose').click()
+        page.get_by_role('button',name='Import from X').click()
+        page.locator('#tgeXText').fill('''⚔️ FINAL FANTASY XIII-2 — Nintendo Switch 2 Recompilation v1.0 is out now, with early testing achieving 60 FPS!
+Developed by wesleyxdz, this unofficial console-to-console port of Square Enix's 2011 Xbox 360 JRPG combines recomp-nx's FNXF XIII-2 static recompilation with RAMIEL's Gungnir Switch 2 compatibility layer.
+💻 Available natively for:
+🔹 Nintendo Switch 2 (build from source)
+🚧 Experimental first release.
+💻 SOURCE CODE:
+🔗 https://github.com/wesleyxdz/ffxiii-2-switch2''')
+        page.locator('#tgeXParse').click()
+        page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Fields extracted')")
+        assert page.locator('#tgeXTitle').input_value() == 'Final Fantasy XIII-2 Nintendo Switch 2 Port'
+        assert page.locator('#tgeXCategory').input_value() == 'console-ports'
+        assert page.locator('#tgeXGenre').input_value() == 'rpg'
+        assert page.locator('#tgeXGenre option:checked').text_content() == 'RPG'
+        assert page.locator('#tgeXGenre2').input_value() == ''
+        assert page.locator('#tgeXSelectionCount').inner_text() == 'Entries to import (1 selected)'
+        assert len(writes)==4*int(live)
         assert not errors, errors
         print(('Production publishing (mocked)' if live else 'Preview draft')+': passed extraction, duplicate blocking, and save')
         page.close()
