@@ -451,6 +451,45 @@ Developed by Andreas711, this unofficial source-level reconstruction of SNK's 19
         assert page.locator('#tgeXPlatforms input[value="Windows"]').is_checked()
         assert page.locator('#tgeXSelectionCount').inner_text() == 'Entries to import (1 selected)'
         assert len(writes)==4*int(live)
+        # Emulator host is detected from the generic availability heading,
+        # but the native-only fields are not shown for Console To PC Ports.
+        page.locator('#tgeXClose').click()
+        page.get_by_role('button',name='Import from X').click()
+        page.locator('#tgeXText').fill("""⚔️ GHOST OF YŌTEI — Unofficial PC Port v0.5.1 is now available!
+Developed by alielmorsy, this experimental PC port of Sucker Punch Productions' 2025 PlayStation 5 open-world action-adventure game utilises a customised version of the KytyPS5 emulator rather than native recompilation.
+💻 Available for:
+🔹 Windows (64-bit)
+💻 SOURCE CODE:
+🔗 https://github.com/alielmorsy/yotei-port""")
+        page.locator('#tgeXParse').click()
+        page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Fields extracted')")
+        assert page.locator('#tgeXTitle').input_value() == 'Ghost of Yōtei PC Port'
+        assert page.locator('#tgeXCategory').input_value() == 'console-to-pc-port'
+        assert page.locator('#tgeXHostHint').is_visible()
+        assert 'Windows' in page.locator('#tgeXHostHint').inner_text()
+        assert page.locator('#tgeXPlatformField').is_hidden()
+        assert page.locator('#tgeXReleaseField').is_hidden()
+        assert page.locator('#tgeXPlatforms input:checked').count() == 0
+        # A real recompilation with the same generic heading selects Windows.
+        page.locator('#tgeXClose').click()
+        page.get_by_role('button',name='Import from X').click()
+        page.locator('#tgeXText').fill("""🎮 TEST NATIVE GAME — Static Recompilation v1.0.
+Developed as a static recompilation of the N64 platforming game.
+💻 Available for:
+🔹 Windows (64-bit)
+🔹 Linux (planned)
+🔹 macOS (experimental)
+💻 SOURCE CODE:
+🔗 https://github.com/example/native-game""")
+        page.locator('#tgeXParse').click()
+        page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Fields extracted')")
+        assert page.locator('#tgeXCategory').input_value() == 'decompilations-recompilations'
+        assert page.locator('#tgeXReleaseField').is_visible()
+        assert page.locator('#tgeXHostHint').is_hidden()
+        assert page.locator('#tgeXPlatforms input[value="Windows"]').is_checked()
+        assert page.locator('#tgeXPlatforms input:checked').count() == 1
+        assert 'macOS' in page.locator('#tgeXCaveat').inner_text()
+        assert len(writes)==4*int(live)
         assert not errors, errors
         print(('Production publishing (mocked)' if live else 'Preview draft')+': passed extraction, duplicate blocking, and save')
         page.close()
