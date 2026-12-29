@@ -112350,5 +112350,36 @@
     "date_added": "2026-12-29",
     "id": 5667,
     "page_slug": "speedball-2-brutal-deluxe-recompilation"
+  },
+  {
+    "title": "Metal Slug 2 PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "Neo Geo",
+    "genre1": "run-and-gun",
+    "genre2": "",
+    "link": "https://github.com/Andreas711/MS2EX",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "💥 METAL SLUG 2 — MS2EX v0.2.0 is out now, bringing the arcade classic natively to PC with widescreen support, up to 240Hz, online co-op and optional slowdown removal!\n\nDeveloped by Andreas711, this unofficial source-level reconstruction of SNK's 1998 Neo Geo arcade run & gun game translates the original 68000 game code and Z80 sound driver into portable C++20, without CPU emulation.\n\n🔥 FEATURES:\n\n✅ AUTHENTIC GAMEPLAY — All six missions and the ending are playable, with 103,938 frames verified against MAME without discrepancies.\n\n✅ WIDESCREEN SUPPORT — Expanded rendering reveals more of the environment without black borders.\n\n✅ HIGH REFRESH RATES — Smooth movement at refresh rates from 60Hz to 240Hz.\n\n✅ OPTIONAL SLOWDOWN REMOVAL — Toggle the original arcade slowdown on or off.\n\n✅ ONLINE CO-OP — Two-player peer-to-peer multiplayer with rollback networking.\n\n✅ MODDING SUPPORT — Customise gameplay values, graphics, colours, sounds and rules, with five example mods included.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Mission selection.\n🔹 High scores and memory card support.\n🔹 Keyboard and gamepad support.\n\n⚠️ Online multiplayer has not yet been tested between separate households. Linux and macOS builds remain untested.\n\n💿 Requires your own Metal Slug 2 arcade ROM set (NGM-2410, mslug2.zip). Original game files are not included.\n\n💻 Available natively for:\n\n🔹 Windows 10/11 (64-bit)\n\n🤖 AI DISCLOSURE — The developer confirms that most of the code was written using Claude, under human direction and playtesting. Claude Opus 5.6 is credited in the repository.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/Andreas711/MS2EX\n\n📦 FREE DOWNLOAD v0.2.0:\n\n🔗 https://github.com/Andreas711/MS2EX/releases/tag/v0.2.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Metal Slug",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5668-7b8c04d4b2209217.webp",
+    "date_added": "2026-12-29",
+    "id": 5668,
+    "page_slug": "metal-slug-2-pc-port"
   }
 ]
