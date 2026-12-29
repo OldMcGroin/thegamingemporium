@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-import {parsePost,postId,canonicalProject,importProjectURL,projectKey,isSourceRepositoryURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,uniqueGameTitle,matchCollection,findRelatedProjects,nextCollectionGameTitle,planCategoryEntries,planReviewedEntries,categoryUsesPlatforms,publishPreparedEntries} from '../static/admin/game-manager/x-import-core.js';
+import {parsePost,postId,canonicalProject,importProjectURL,projectKey,isSourceRepositoryURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,uniqueGameTitle,matchCollection,findRelatedProjects,nextCollectionGameTitle,planCategoryEntries,planReviewedEntries,categoryUsesPlatforms,publishPreparedEntries,releaseId,seriesNameKey,importSeriesChoices,searchImportSeries} from '../static/admin/game-manager/x-import-core.js';
 const url='https://x.com/TheEmporium83/status/2137235403518136813?s=19';
 const sample=`🏁 FLATOUT — FlatOut SDL v0.2.2 brings the classic destruction racer to modern platforms with uncapped frame rates, enhanced graphics, ultrawide support and restored four-player split-screen multiplayer!
 
@@ -570,7 +570,7 @@ async function draftBridge({failImageOn=0,concurrent=false}={}){
  const ctx={
   URL,location:{href:'https://preview.example.test'},document:{currentScript:{src:'https://preview.example.test/bulk-import.js?v=1'}},
   console,baseline:[],games,collections:[],localStorage:{getItem:()=>storage,setItem:(_,v)=>{storage=v;},removeItem:()=>{storage=null;}},
-  capture:value=>{bridge=value;},refreshOptions(){},render(){},tgeReleaseRegistry:()=>[],
+  capture:value=>{bridge=value;},refreshOptions(){},render(){},tgeReleaseRegistry:()=>[],tgeSeriesChoices:()=>['Halo','Sonic the Hedgehog'],
   window:{async tgeSaveBulkImageDraft(file,id,options){assert.equal(options,undefined);uploads.push({name:file.name,id});stageCalls++;if(stageCalls===failImageOn)throw Error('Image failed');if(concurrent)storage=JSON.stringify({games:records,collections:[],extra:'other tab'});return '/images/'+id+'.webp';},
    async tgeClearPendingImage(path){cleared.push(path);}}
  };
@@ -1220,4 +1220,70 @@ test('visible category checklist can deselect the primary or any extra without l
  assert.ok(check);check.checked=true;check.onchange();
  assert.equal(context.selectedCards().length,2);
  selectCategory(mods,false);assert.equal(context.selectedCards().length,1);
+});
+
+test('series choices reuse canonical Manager names and include fresh catalogue and local draft series',async()=>{
+ const b=await draftBridge();
+ assert.deepEqual(Array.from(b.bridge.seriesChoices()),['Halo','Sonic the Hedgehog']);
+ const choices=importSeriesChoices(['Halo','Sonic the Hedgehog','Metal Slug'],[
+  {series:'HALO'},{series:'New Series'},{series:'Sonic  the Hedgehog'},{series:'Halo Wars'},{series:'The Halo Universe'},
+  {series:''},{series:null},{series:42}],[{series:'Draft Series'},{series:'NEW SERIES'}]);
+ assert.equal(choices.length,7);
+ assert.deepEqual(searchImportSeries(choices,'  hAlO  '),['Halo','Halo Wars','The Halo Universe']);
+ assert.deepEqual(searchImportSeries(choices,'sonic   the'),['Sonic the Hedgehog']);
+ assert.deepEqual(searchImportSeries(choices,'fresh missing series'),[]);
+ assert.ok(choices.includes('New Series')&&choices.includes('Draft Series'));
+ assert.equal(seriesNameKey('  Metal   Slug '),'metal slug');
+});
+
+test('each X import card has an independent optional series picker and saves only explicitly selected names',async()=>{
+ const source=readFileSync(new URL('../static/admin/game-manager/x-import-ui.js',import.meta.url),'utf8');
+ const extract=(start,end)=>source.slice(source.indexOf(start),source.indexOf(end,source.indexOf(start)));
+ function element(value=''){
+  return {value,hidden:true,textContent:'',children:[],listeners:{},
+   addEventListener(type,fn){this.listeners[type]=fn;},replaceChildren(...args){this.children=args;},append(...args){this.children.push(...args);},
+   querySelectorAll(){return [];}};
+ }
+ const make=(tag,label='')=>({...element(),tag,textContent:label});
+ const card=(category)=>{
+  const fields={Title:element('Test '+category),Project:element('https://example.test/series-port'),Category:element(category),
+   Platform:element('Windows'),Genre:element('action'),Genre2:element(),Video:element(),Collection:element(),
+   Notes:element('Test notes'),Recent:{checked:true},Platforms:element(),Series:element(),SeriesSearch:element(),SeriesHint:element(),SeriesMatches:element()};
+  return {fields};
+ };
+ const pc=card('decompilations-recompilations'),android=card('android-ports');
+ const text={value:'Test post'},url={value:''};
+ const ctx={field:(c,n)=>c.fields[n],bridge:{seriesChoices:()=>['Halo','Metal Slug','Halo Wars']},
+  verifiedGames:[{series:'Fresh Series'}],verifiedDrafts:[{series:'Draft Series'}],
+  seriesNameKey,importSeriesChoices,searchImportSeries,make,refreshPlan(){},categoryLabel:v=>v,categoryUsesPlatforms,projectKey,importProjectURL,releaseId,
+  $:id=>id==='tgeXText'?text:url,parsed:{source_x_post:''},loadedText:'Test post',loadedUrl:''};
+ vm.createContext(ctx);
+ vm.runInContext(extract(' function availableSeries(){',' function relatedTo(card){')+
+  extract(' function readCard(card){',' function reviewedCards(')+
+  '\nthis.initSeriesPicker=initSeriesPicker;this.readCard=readCard;',ctx);
+ ctx.initSeriesPicker(pc);ctx.initSeriesPicker(android);
+ const search=(c,text)=>{c.fields.SeriesSearch.value=text;c.fields.SeriesSearch.listeners.input();};
+ const choose=(c,name)=>{const button=c.fields.SeriesMatches.children.find(x=>x.textContent===name);assert.ok(button);button.listeners.click();};
+ assert.equal(ctx.readCard(pc).series,'');
+ search(pc,'halo');choose(pc,'Halo');
+ search(android,'fresh');choose(android,'Fresh Series');
+ assert.equal(ctx.readCard(pc).series,'Halo');
+ assert.equal(ctx.readCard(android).series,'Fresh Series');
+ search(android,'not found');
+ assert.equal(android.fields.Series.value,'');
+ assert.throws(()=>ctx.readCard(android),/Select a matching series/);
+ choose(android,'— No series —');
+ assert.equal(ctx.readCard(android).series,'');
+ search(android,'metal');choose(android,'Metal Slug');
+ assert.equal(ctx.readCard(pc).series,'Halo');
+ assert.equal(ctx.readCard(android).series,'Metal Slug');
+ const records=planReviewedEntries([pc,android].map(c=>({record:ctx.readCard(c),automaticTitle:false})),[]).entries.map((r,i)=>({...r,id:i+2}));
+ const b=await draftBridge();
+ await b.bridge.stageMany(records,[null,null]);
+ assert.deepEqual(b.getStorage().games.filter(g=>g.id>1).map(g=>g.series),['Halo','Metal Slug']);
+ const writes=[];
+ const published=await publishPreparedEntries(records,{send:async req=>{writes.push(req.record);return {id:req.record.id,record:{...req.record}};}});
+ assert.equal(published.failed,null);assert.deepEqual(writes.map(r=>r.series),['Halo','Metal Slug']);
+ const mismatched=await publishPreparedEntries(records,{send:async req=>({id:req.record.id,record:{...req.record,series:''}})});
+ assert.equal(mismatched.confirmed.length,0);assert.match(mismatched.failed.message,/Publication could not be verified/);
 });

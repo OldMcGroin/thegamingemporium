@@ -48,6 +48,7 @@ with sync_playwright() as pw:
         latest[4].update(title='Marvel Vs. Capcom 2 PC Port',link='https://github.com/gibletto/mvc2-naomi-dc',category='decompilations-recompilations')
         latest[5].update(title='Marvel vs. Capcom: Clash of Super Heroes Recompilation',link='https://example.test/mvc1',category='decompilations-recompilations')
         latest[6].update(title='Marvel Vs. Capcom 2 for Android',link='https://example.test/mvc2-android',category='android-ports')
+        latest[8].update(series='Fresh Catalogue Series Fixture')
 
 
         def intercept(route):
@@ -186,6 +187,10 @@ Developed as a native PC and Android port of a Sega Saturn action game.
         page.locator('#tgeXArtwork').set_input_files({'name':'pc.png','mimeType':'image/png','buffer':solid_png((255,0,0),1536,1073)})
         assert page.locator('#tgeXArtName').inner_text() == 'pc.png'
         page.locator('#tgeXNotes').fill('PC notes')
+        page.locator('#tgeXSeriesSearch').fill('halo')
+        page.locator('#tgeXSeriesMatches').get_by_role('button',name='Halo',exact=True).click()
+        assert page.locator('#tgeXSeries').input_value() == 'Halo'
+
         page.locator('#tgeXNext').click()
         assert not page.locator('#tgeXTitle').is_visible()
         assert page.locator('#tgeXTitle_1').is_visible()
@@ -196,9 +201,16 @@ Developed as a native PC and Android port of a Sega Saturn action game.
         assert not page.locator('#tgeXReleaseField_1').is_visible()
         page.locator('#tgeXTitle_1').fill('Multi Category Test Android Edition')
         page.locator('#tgeXNotes_1').fill('Android notes')
+        assert page.locator('#tgeXSeriesSearch_1').is_visible()
+        assert page.locator('#tgeXSeries_1').input_value() == ''
+        page.locator('#tgeXSeriesSearch_1').fill('fresh catalogue series')
+        page.locator('#tgeXSeriesMatches_1').get_by_role('button',name='Fresh Catalogue Series Fixture',exact=True).click()
+        assert page.locator('#tgeXSeries_1').input_value() == 'Fresh Catalogue Series Fixture'
+
         page.locator('#tgeXArtwork_1').set_input_files({'name':'android.png','mimeType':'image/png','buffer':solid_png((0,0,255),400,700)})
         page.locator('#tgeXPrev').click()
         assert page.locator('#tgeXNotes').input_value() == 'PC notes'
+        assert page.locator('#tgeXSeries').input_value() == 'Halo'
         assert page.locator('#tgeXArtwork').evaluate('(el)=>el.files[0].name') == 'pc.png'
         # Simulate the requested rightward swipe on a non-input part of the header.
         page.locator('#tgeXNavStatus').evaluate('''(el)=>{
@@ -210,6 +222,7 @@ Developed as a native PC and Android port of a Sega Saturn action game.
         assert page.locator('#tgeXTitle_1').is_visible()
         assert page.locator('#tgeXTitle_1').input_value() == 'Multi Category Test Android Edition'
         assert page.locator('#tgeXArtwork_1').evaluate('(el)=>el.files[0].name') == 'android.png'
+        assert page.locator('#tgeXSeries_1').input_value() == 'Fresh Catalogue Series Fixture'
         page.locator('#tgeXPublish' if live else '#tgeXDraft').click()
         page.wait_for_function("document.getElementById('tgeXActionStatus').textContent.includes("+repr('Published to GitHub: 2 entries' if live else 'Saved 2 local drafts')+")")
         result = page.evaluate("JSON.parse(localStorage.getItem('tge_manager_stage1_drafts')).games.filter(g=>g.link==='https://github.com/test/multi-category-fixture')")
@@ -218,6 +231,8 @@ Developed as a native PC and Android port of a Sega Saturn action game.
         by_cat = {g['category']:g for g in result}
         assert by_cat['decompilations-recompilations']['notes'] == 'PC notes'
         assert by_cat['android-ports']['notes'] == 'Android notes'
+        assert by_cat['decompilations-recompilations']['series'] == 'Halo'
+        assert by_cat['android-ports']['series'] == 'Fresh Catalogue Series Fixture'
         assert by_cat['android-ports']['title'] == 'Multi Category Test Android Edition'
         assert by_cat['decompilations-recompilations']['image'] != by_cat['android-ports']['image']
         assert by_cat['android-ports']['platform'] == ''
@@ -235,6 +250,8 @@ Developed as a native PC and Android port of a Sega Saturn action game.
         }))''', image_bytes)
         assert sorted(dimensions) == sorted([[1400,978],[400,700]]), dimensions
         assert len(writes) == 3*int(live)
+        if live:
+            assert {r['record']['series'] for r in writes[-2:]} == {'Halo','Fresh Catalogue Series Fixture'}
         page.locator('#tgeXClose').click()
         page.get_by_role('button',name='Import from X').click()
         page.locator('#tgeXText').fill(multi)
@@ -358,6 +375,15 @@ Developed by Santolege, this unofficial static recompilation of Blizzard Enterta
         assert '1 selected' in page.locator('#tgeXSelectionCount').inner_text()
         page.locator('#tgeXTitle_1').fill('Android Only Test for Android (edited)')
         page.locator('#tgeXNotes_1').fill('Keep these Android notes')
+        page.locator('#tgeXSeriesSearch_1').fill('Metal Slug')
+        page.locator('#tgeXSeriesMatches_1').get_by_role('button',name='Metal Slug',exact=True).click()
+        page.locator('#tgeXSeriesSearch_1').fill('no matching series test')
+        assert page.locator('#tgeXSeries_1').input_value() == ''
+        page.locator('#tgeXSeriesMatches_1').get_by_role('button',name='— No series —',exact=True).click()
+        assert page.locator('#tgeXSeriesSearch_1').input_value() == ''
+        page.locator('#tgeXSeriesSearch_1').fill('Metal Slug')
+        page.locator('#tgeXSeriesMatches_1').get_by_role('button',name='Metal Slug',exact=True).click()
+
         page.locator('#tgeXArtwork_1').set_input_files({'name':'android-only.png','mimeType':'image/png','buffer':solid_png((0,0,255),300,200)})
         android.uncheck()
         assert page.locator('#tgeXDraft').is_disabled() and page.locator('#tgeXPublish').is_disabled()
@@ -372,6 +398,7 @@ Developed by Santolege, this unofficial static recompilation of Blizzard Enterta
         primary.uncheck()
         assert page.locator('#tgeXTitle_1').input_value() == 'Android Only Test for Android (edited)'
         assert page.locator('#tgeXNotes_1').input_value() == 'Keep these Android notes'
+        assert page.locator('#tgeXSeries_1').input_value() == 'Metal Slug'
         assert page.locator('#tgeXArtwork_1').evaluate('(el)=>el.files[0].name') == 'android-only.png'
         page.locator('#tgeXPublish' if live else '#tgeXDraft').click()
         expected='Published to GitHub: Android Only Test for Android (edited)' if live else 'Saved one local draft'
@@ -379,6 +406,7 @@ Developed by Santolege, this unofficial static recompilation of Blizzard Enterta
         result=page.evaluate("JSON.parse(localStorage.getItem('tge_manager_stage1_drafts')).games.filter(g=>g.link==='https://github.com/test/android-only-fixture')")
         assert len(result)==1 and result[0]['category']=='android-ports'
         assert result[0]['notes']=='Keep these Android notes' and result[0]['image']
+        assert result[0]['series']=='Metal Slug'
         assert len(writes)==4*int(live)
         if live:
             assert writes[-1]['record']['category']=='android-ports'

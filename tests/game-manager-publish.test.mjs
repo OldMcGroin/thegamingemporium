@@ -167,9 +167,12 @@ test('authenticated POST commits nine distinct games, and retrying the same ID n
   assert.equal(patches,oldPatches);
   // No X link is needed for free pasted-text imports; the new marker still
   // enforces project/release-alias duplicates server-side.
-  const textOnly=game(1004,{link:'https://github.com/example/free-text',source_import:'x-text',source_x_post:''});
+  const textOnly=game(1004,{link:'https://github.com/example/free-text',source_import:'x-text',source_x_post:'',series:'Halo'});
   const textResponse=await submit(textOnly);assert.equal(textResponse.status,200);
-  assert.equal((await textResponse.json()).record.source_import,'x-text');
+  const textPublished=(await textResponse.json()).record;
+  assert.equal(textPublished.source_import,'x-text');
+  assert.equal(textPublished.series,'Halo');
+  assert.equal(records.at(-1).series,'Halo');
   const textDuplicate=await submit(game(1005,{link:'https://github.com/example/free-text/releases/latest',source_import:'x-text',source_x_post:''}));
   assert.equal(textDuplicate.status,409);
   assert.equal((await textDuplicate.json()).code,'X_IMPORT_DUPLICATE');
@@ -212,9 +215,11 @@ test('authenticated POST commits nine distinct games, and retrying the same ID n
   assert.equal(patches,oldPatches+6);
   // Cross-category imports may reuse both the exact project URL and the
   // source post. Same-category aliases and unrelated projects still fail.
-  const second=game(1015,{category:'android-ports',link:imported.link,source_import:'x-text',source_x_post:source});
-  assert.equal((await submit(second)).status,200);
+  const second=game(1015,{category:'android-ports',link:imported.link,source_import:'x-text',source_x_post:source,series:'Metal Slug'});
+  const secondResponse=await submit(second);assert.equal(secondResponse.status,200);
+  assert.equal((await secondResponse.json()).record.series,'Metal Slug');
   assert.equal(records.at(-1).category,'android-ports');
+  assert.equal(records.at(-1).series,'Metal Slug');
   const sameCategory=await submit(game(1016,{category:'android-ports',link:imported.link+'/releases/latest',source_import:'x-text'}));
   assert.equal(sameCategory.status,409);assert.equal((await sameCategory.json()).code,'X_IMPORT_DUPLICATE');
   const unrelatedPost=await submit(game(1017,{category:'mods',link:'https://github.com/example/unrelated',source_import:'x-text',source_x_post:source}));

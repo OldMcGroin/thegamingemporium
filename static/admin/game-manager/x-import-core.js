@@ -800,6 +800,24 @@ export function parsePost(text, url, catalogueOptions={}) {
 }
 
 // Platform metadata belongs exclusively to Decompilations & Recompilations.
+// Series are names, not collections or slugs. Reuse the Manager's canonical
+// choices, filling any gaps with the fresh catalogue and outstanding drafts.
+export const seriesNameKey=name=>String(name||'').trim().replace(/\s+/g,' ').toLocaleLowerCase('en');
+export function importSeriesChoices(managerNames=[],published=[],drafts=[]){
+  const names=new Map();
+  for(const name of [...managerNames,...published.map(g=>g.series),...drafts.map(g=>g.series)]){
+    if(typeof name!=='string')continue;
+    const value=name.trim(),key=seriesNameKey(value);
+    if(key&&!names.has(key))names.set(key,value);
+  }
+  return [...names.values()].sort((a,b)=>a.localeCompare(b,'en',{numeric:true,sensitivity:'base'}));
+}
+export function searchImportSeries(choices,query){
+  const wanted=seriesNameKey(query);
+  const rank=name=>{const key=seriesNameKey(name);return key===wanted?0:key.startsWith(wanted)?1:2;};
+  return choices.filter(name=>seriesNameKey(name).includes(wanted)).sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b,'en',{numeric:true,sensitivity:'base'}));
+}
+
 export const categoryUsesPlatforms=category=>category==='decompilations-recompilations';
 function categoryMetadata(record){
   return categoryUsesPlatforms(record.category)?record:{...record,collection:'',platform:'',release_platforms:[]};
@@ -865,6 +883,7 @@ export async function publishPreparedEntries(records,{send,readImage,clearImage=
          published.link!==record.link||published.source_import!=='x-text'||
          published.source_x_post!==record.source_x_post||published.category!==record.category||
          String(published.collection||'')!==String(record.collection||'')||
+         String(published.series||'')!==String(record.series||'')||
          String(published.image||'')!==String(record.image||''))throw Error('Publication could not be verified.');
       confirmed.push(record);
       if(record.image)try{await clearImage(record.image)}catch{}
