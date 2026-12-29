@@ -111739,5 +111739,43 @@
     "date_added": "2026-12-28",
     "id": 5645,
     "page_slug": "evil-twin-cyprien-s-chronicles-pc-port"
+  },
+  {
+    "title": "Metroid Prime 4: Beyond PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "Nintendo Switch 2",
+    "genre1": "metroidvania",
+    "genre2": "first-person-shooter",
+    "link": "https://github.com/Furion-93/lamorn-archive",
+    "video_link": "https://youtu.be/29Fu_SfIhqQ?is=safK0nsLPSb7cl2s",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🌌 METROID PRIME 4: BEYOND — Lamorn Archive v0.4.0 delivers a native PC port featuring 4K resolution, unlimited frame rates, ultrawide support, randomisers and dynamic weather!\n\nDeveloped by Furion-93, this unofficial C++ decompilation and native PC port of Retro Studios' 2025 Nintendo Switch first-person action-adventure game has achieved approximately 36% byte-matching decompilation progress.\n\n🔥 FEATURES:\n\n✅ ENHANCED GRAPHICS — 4K resolution, AMD FSR upscaling, improved shadows, reflections and ambient occlusion.\n\n✅ HIGH FRAME RATES — Supports 60, 90, 120, 144 FPS and uncapped frame rates.\n\n✅ ULTRAWIDE SUPPORT — Aspect ratios up to 32:9 and adjustable field of view.\n\n✅ MODERN CONTROLS — Keyboard and mouse, controller remapping, motion aiming and DualSense adaptive triggers.\n\n✅ EXPANDED GAMEPLAY — Free roam, item randomiser, ten-boss rush and desert hordes.\n\n✅ VI-O-LA CUSTOMISATION — Custom colours, handling options, vehicle designs and timed challenges.\n\n🔥 NEW IN v0.4.0:\n\n🔹 Dynamic sandstorms, thunderstorms and enhanced lighting.\n🔹 Automatic launcher updates and improved save backups.\n🔹 Improved boss encounters and 1,025 additional matching functions.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux\n\n💿 Requires your own extracted Nintendo Switch 1 game files with the matching update. Nintendo Switch 2 game files are unsupported.\n\n⚠️ Currently a test release. A complete playthrough has not yet been verified, and Linux testing remains limited.\n\n🤖 AI DISCLOSURE — A substantial portion of the code was written using Claude Code.\n\n📜 MIT License for the port and tools. Decompiled game code is not covered.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/Furion-93/lamorn-archive\n\n📦 FREE DOWNLOAD v0.4.0:\n\n🔗 https://github.com/Furion-93/lamorn-archive/releases/tag/v0.4.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "metroid-prime-4-beyond",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5646-d1cbeb4e55c601c3.webp",
+    "date_added": "2026-12-29",
+    "id": 5646,
+    "page_slug": "metroid-prime-4-beyond-pc-port"
   }
 ]
