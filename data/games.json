@@ -112080,5 +112080,36 @@
     "date_added": "2026-12-29",
     "id": 5656,
     "page_slug": "thrill-kill-recompilation"
+  },
+  {
+    "title": "Kessen 3 Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "PlayStation 2",
+    "genre1": "action",
+    "genre2": "",
+    "link": "https://github.com/nacholuver1/kessen3-pc",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "⚔️ KESSEN III — PC Recompilation v0.1.0 is out now in early beta, featuring enhanced graphics, widescreen support, AI-upscaled textures and modern controller support!\n\nDeveloped by nacholuver1, this unofficial static recompilation of Koei's 2004 PlayStation 2 real-time strategy and action game brings it natively to Windows using PS2Recomp and PCSX2-derived rendering and audio technology.\n\n🔥 FEATURES:\n\n✅ NATIVE PC EXECUTION — Statically recompiled PS2 game code running directly on Windows.\n\n✅ ENHANCED GRAPHICS — Up to 8x internal resolution, anti-aliasing, anisotropic filtering and sharpening.\n\n✅ WIDESCREEN SUPPORT — Experimental wider 3D rendering for modern displays.\n\n✅ AI UPSCALING — Optional Real-ESRGAN enhancements for cinematics, characters and environmental textures, generated locally.\n\n✅ ENHANCED BATTLEFIELD VISUALS — Experimental increased soldier detail at longer distances and softer shadows.\n\n✅ MODERN CONTROLS — Keyboard and mouse support, controller vibration and Xbox or PlayStation button prompts.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Integrated graphics, audio and input configuration launcher.\n🔹 Automatic update notifications.\n🔹 RecompLauncher integration.\n\n💿 Requires your own US PlayStation 2 dual-layer DVD image (SLUS-21119). No original game data is included.\n\n💻 Available natively for:\n\n🔹 Windows\n\n🚧 Currently in early beta. Only the first few battles have been completed during testing. Later chapters, Linux and Steam Deck compatibility remain untested.\n\n🤖 AI DISCLOSURE — Developed with Claude, reviewed using Codex and additional Claude models, with human testing.\n\n📜 Licensed under GPL-3.0.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/nacholuver1/kessen3-pc\n\n📦 FREE DOWNLOAD v0.1.0:\n\n🔗 https://github.com/nacholuver1/kessen3-pc/releases/tag/v0.1.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5657-8850032c499b0ea8.webp",
+    "date_added": "2026-12-29",
+    "id": 5657,
+    "page_slug": "kessen-3-recompilation"
   }
 ]
