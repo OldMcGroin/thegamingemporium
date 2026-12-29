@@ -112535,5 +112535,57 @@
     "date_added": "2026-12-29",
     "id": 5673,
     "page_slug": "sonic-rush-recompilation"
+  },
+  {
+    "title": "Panzer Dragoon Orta Recompilation 3",
+    "category": "decompilations-recompilations",
+    "platform": "Xbox",
+    "genre1": "rail-shooter",
+    "genre2": "",
+    "link": "https://github.com/DanimanX/ReplicantDragoon",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🐉 PANZER DRAGOON ORTA — ReplicantDragoon Recompilation v1.1.4 brings the original Xbox classic to modern hardware with 60 FPS gameplay, ultrawide support and custom 4K textures!\n\nDeveloped by DanimanX, this unofficial static recompilation of Smilebit and SEGA's 2002 Xbox rail shooter is powered by xboxrecomp and the ProjectTenshin runtime.\n\n🔥 FEATURES:\n\n✅ NATIVE RECOMPILATION — Over 17,500 original game functions translated into portable C code.\n\n✅ 60 FPS GAMEPLAY — Developer demonstrations showcase playable Episode 1 combat running at a locked 60 FPS.\n\n✅ ENHANCED RESOLUTION — Up to 8× internal resolution scaling, widescreen and ultrawide support.\n\n✅ HD TEXTURE SUPPORT — Custom 1080p, 2K and 4K texture packs with up to 16× anisotropic filtering.\n\n✅ MODERN RENDERING — Vulkan, Metal and Direct3D 11 support with persistent shader caching.\n\n✅ NATIVE AUDIO — 3D positional audio, HRTF, stereo reverb and native sound decoding.\n\n⚠️ Still in development. Complete game playability has not yet been confirmed.\n\n💿 Requires your own original Xbox USA game files. Original game content is not included.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 macOS (Apple Silicon)\n🔹 Linux (x86-64 & ARM64)\n🔹 Android (ARM64, local compilation required)\n\n🧪 Nintendo Switch homebrew builds are also available, but full gameplay has not been verified.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/DanimanX/ReplicantDragoon\n\n📦 FREE DOWNLOAD v1.1.4:\n\n🔗 https://github.com/DanimanX/ReplicantDragoon/releases/tag/v1.1.4",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Panzer Dragoon",
+    "collection": "panzer-dragoon-orta",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5674-b47474cacffdcfb3.webp",
+    "date_added": "2026-12-29",
+    "id": 5674,
+    "page_slug": "panzer-dragoon-orta-recompilation-3"
   }
 ]
