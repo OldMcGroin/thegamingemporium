@@ -112047,5 +112047,36 @@
     "date_added": "2026-12-29",
     "id": 5655,
     "page_slug": "kirby-s-epic-yarn-recompilation"
+  },
+  {
+    "title": "Thrill Kill Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "PlayStation",
+    "genre1": "fighting",
+    "genre2": "",
+    "link": "https://github.com/meathax/thrill",
+    "video_link": "https://youtu.be/4b4lyICQsHI?is=wgnl6LT8RMJYJP1b",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🔥 THRILL KILL — Remastered PC Recompilation v1.0 is out now, featuring path-traced lighting, enhanced gore effects, ultrawide support, unlocked frame rates and online multiplayer!\n\nDeveloped by Meathax, this unofficial enhanced static recompilation of Paradox Development's cancelled 1998 PlayStation 3D fighting game brings the notorious title natively to Windows using PSXRecomp.\n\n🔥 FEATURES:\n\n✅ REMASTERED GRAPHICS — Path-traced lighting, dynamic shadows, enhanced textures, HD cinematics and redesigned menus, with instant switching between original and remastered visuals.\n\n✅ ULTRA GORE — Enhanced blood effects, persistent environmental damage effects and redesigned finishing moves.\n\n✅ ENHANCED DISPLAY OPTIONS — Up to 8x internal resolution, 32:9 ultrawide support, HDR, CRT filters and frame rates up to 240 FPS or uncapped.\n\n✅ MODERN UPSCALING — NVIDIA DLSS, DLAA and AMD FSR support.\n\n✅ ONLINE MULTIPLAYER — Two-to-four-player multiplayer with rollback netcode, room codes and local network support.\n\n✅ LOCAL MULTIPLAYER — Up to four players on one PC, remappable controls and controller-specific button prompts.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 All 11 fighters and 10 arenas.\n🔹 Enhanced audio quality.\n🔹 Modern save system with autosaving and backups.\n\n💿 Requires your own US uncensored PlayStation disc image (SLUS-00752) in BIN/CUE or CHD format.\n\n💻 Available natively for:\n\n🔹 Windows\n\n🤖 AI DISCLOSURE — The developer confirms the use of AI-assisted coding and automated testing.\n\n🛠️ Credits to Matthew Stanley and the PSXRecomp, recomp-ui and recomp-net contributors.\n\n📜 Project intended for non-commercial use only.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/meathax/thrill\n\n📦 FREE DOWNLOAD v1.0:\n\n🔗 https://github.com/meathax/thrill/releases/tag/v1.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5656-91fdd34b0decfe36.webp",
+    "date_added": "2026-12-29",
+    "id": 5656,
+    "page_slug": "thrill-kill-recompilation"
   }
 ]
