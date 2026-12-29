@@ -1,5 +1,5 @@
 const version=new URL(import.meta.url).searchParams.get('v')||'1';
-const {parsePost,postId,projectKey,importProjectURL,isSourceRepositoryURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,releaseId,matchCollection,findRelatedProjects,nextCollectionGameTitle,planReviewedEntries,categoryUsesPlatforms,publishPreparedEntries}=await import('./x-import-core.js?v='+encodeURIComponent(version));
+const {parsePost,postId,projectKey,importProjectURL,isSourceRepositoryURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,releaseId,matchCollection,findRelatedProjects,nextCollectionGameTitle,planReviewedEntries,categoryUsesPlatforms,publishPreparedEntries,seriesNameKey,importSeriesChoices,searchImportSeries}=await import('./x-import-core.js?v='+encodeURIComponent(version));
 const $=id=>document.getElementById(id);
 const make=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el};
 const publisher='/admin/game-manager/publish';
@@ -64,6 +64,9 @@ export function mountXImporter(bridge){
  #tgeXDialog .x-selection label{display:flex;align-items:flex-start;gap:10px;padding:8px 0;line-height:1.4;overflow-wrap:anywhere;cursor:pointer}
  #tgeXDialog .x-selection p{margin:8px 0 0}
  #tgeXDialog .x-card-status{overflow-wrap:anywhere}
+ #tgeXDialog .x-series-matches{display:grid;gap:4px;max-height:220px;overflow:auto;overscroll-behavior:contain;border:1px solid #415574;border-radius:8px;padding:5px;margin:6px 0}
+ #tgeXDialog .x-series-matches button{min-height:42px;width:100%;text-align:left;overflow-wrap:anywhere;white-space:normal}
+ #tgeXDialog .x-series-matches p{margin:6px}
  #tgeXDialog .x-collection-suggestion{margin:12px 0;padding:12px;border:1px solid #d5a44c;border-radius:8px;background:#3b2c16;color:#ffe5ae;overflow-wrap:anywhere;line-height:1.45}
  #tgeXDialog .x-collection-suggestion p{margin:6px 0}
  #tgeXDialog .x-collection-suggestion ul{margin:8px 0;padding-left:22px}
@@ -166,6 +169,52 @@ export function mountXImporter(bridge){
    hint.textContent='More than one collection matches: '+result.matches.map(slug=>choices.find(c=>c.slug===slug).name).join(', ')+'. Select the correct one.';
   }else hint.textContent='No matching collection found. Select an existing collection if appropriate, or leave this game standalone.';
  }
+ function availableSeries(){
+  return importSeriesChoices(bridge.seriesChoices?.()||[],verifiedGames,verifiedDrafts);
+ }
+ function assignSeries(card,name){
+  field(card,'Series').value=name;
+  field(card,'SeriesSearch').value=name;
+  field(card,'SeriesHint').textContent=name?'Selected: '+name:'No series selected.';
+  field(card,'SeriesMatches').hidden=true;
+  refreshPlan();
+ }
+ function showSeriesMatches(card){
+  const input=field(card,'SeriesSearch'),box=field(card,'SeriesMatches');
+  const matches=searchImportSeries(availableSeries(),input.value);
+  box.replaceChildren();
+  const add=(name,label=name)=>{
+   const button=make('button',label);button.type='button';
+   button.addEventListener('pointerdown',e=>e.preventDefault());
+   button.addEventListener('click',()=>assignSeries(card,name));
+   box.append(button);
+  };
+  add('','— No series —');
+  for(const name of matches.slice(0,30))add(name);
+  if(!matches.length)box.append(make('p','No matching series. Clear the search or create the series in the Manager’s Series tab.'));
+  else if(matches.length>30)box.append(make('p','Showing the first 30 of '+matches.length+' matches. Type to narrow the list.'));
+  box.hidden=false;
+ }
+ function initSeriesPicker(card){
+  const input=field(card,'SeriesSearch'),box=field(card,'SeriesMatches');
+  input.addEventListener('focus',()=>showSeriesMatches(card));
+  input.addEventListener('input',()=>{
+   // Searching never assigns a series or retains a previous hidden value.
+   field(card,'Series').value='';
+   field(card,'SeriesHint').textContent=input.value.trim()?'Select a matching series or clear the search.':'No series selected.';
+   showSeriesMatches(card);refreshPlan();
+  });
+  input.addEventListener('keydown',e=>{
+   if(e.key==='Escape'){box.hidden=true;return;}
+   if(e.key!=='Enter')return;
+   e.preventDefault();
+   const matches=searchImportSeries(availableSeries(),input.value);
+   const exact=matches.find(name=>seriesNameKey(name)===seriesNameKey(input.value));
+   if(!input.value.trim())assignSeries(card,'');
+   else if(exact||matches.length===1)assignSeries(card,exact||matches[0]);
+   else showSeriesMatches(card);
+  });
+ }
  function relatedTo(card){
   if(!parsed||categoryOf(card)!=='decompilations-recompilations')return [];
   const entry={category:categoryOf(card),link:importProjectURL(field(card,'Project').value),source_x_post:parsed.source_x_post,collection:field(card,'Collection').value};
@@ -236,6 +285,9 @@ export function mountXImporter(bridge){
   <div class="field" ${node('PlatformField')}><label for="${id('Platform')}">Original platform *</label><select ${node('Platform')}></select></div>
   <div class="field"><label for="${id('Genre')}">Genre *</label><select ${node('Genre')}></select></div>
   <div class="field"><label for="${id('Genre2')}">Second genre</label><select ${node('Genre2')}></select></div>
+  <div class="field" style="grid-column:1/-1"><label for="${id('SeriesSearch')}">Series (optional)</label><input ${node('SeriesSearch')} type="search" autocomplete="off" placeholder="Search series (e.g. Halo)">
+   <input ${node('Series')} type="hidden"><div ${node('SeriesMatches')} class="x-series-matches" hidden></div><p ${node('SeriesHint')} class="muted" aria-live="polite">No series selected.</p>
+  </div>
   <div class="field"><label for="${id('Video')}">Video link</label><input ${node('Video')} type="url"></div>
   </div>
   <fieldset ${node('ReleaseField')}><legend>Playable native release platforms</legend><p class="muted">Confirm actual playable releases. Planned, experimental, source-only and compatibility-only builds are not automatically selected.</p><div ${node('Platforms')} class="x-release-grid"></div></fieldset>
@@ -263,7 +315,7 @@ export function mountXImporter(bridge){
    const label=make('label'),check=make('input');check.type='checkbox';check.value=name;check.checked=selected.has(releaseId(name));label.append(check,document.createTextNode(' '+name));field(card,'Platforms').append(label);
   }
   field(card,'Caveat').textContent=parsed.uncertain.length?'Requires manual verification: '+parsed.uncertain.join(', ')+'. Check only if you have confirmed a playable release.':'Check that the listed release platforms are correct.';
-  collectionOptions(card);platformVisibility(card);suggestTitle(card);
+  collectionOptions(card);platformVisibility(card);suggestTitle(card);initSeriesPicker(card);
   field(card,'Title').addEventListener('input',()=>{card.titleEdited=true;refreshPlan();});
   field(card,'Category').addEventListener('change',()=>{
    // A selected additional card already owns its own fields/artwork. Do not
@@ -344,8 +396,10 @@ export function mountXImporter(bridge){
   const title=val('Title'),link=importProjectURL(val('Project')),category=val('Category'),platform=categoryUsesPlatforms(category)?val('Platform'):'',genre1=val('Genre'),video_link=val('Video');
   if(!title||title.length>250||!category||(categoryUsesPlatforms(category)&&!platform)||!genre1||!projectKey(link))throw Error('Review all required fields and enter a valid project URL for '+categoryLabel(category)+'.');
   if(video_link&&!projectKey(video_link))throw Error('Invalid video link for '+categoryLabel(category)+'.');
+  const series=val('Series');
+  if(val('SeriesSearch')&&!series)throw Error('Select a matching series or clear the series search for '+categoryLabel(category)+'.');
   const release_platforms=categoryUsesPlatforms(category)?[...field(card,'Platforms').querySelectorAll('input:checked')].map(c=>({id:releaseId(c.value),label:c.value,classification:c.value==='Browser'?'hosted':'downloadable',verification:'manual',evidence_url:parsed.source_x_post||''})):[];
-  return {title,category,platform,genre1,genre2:val('Genre2'),link,video_link,release_platforms,notes:val('Notes'),source_x_post:parsed.source_x_post,source_import:'x-text',series:'',collection:category==='decompilations-recompilations'?val('Collection'):'',ai_usage:'',weight:'',hidden:false,show_in_recent:field(card,'Recent').checked,image:'',date_added:''};
+  return {title,category,platform,genre1,genre2:val('Genre2'),link,video_link,release_platforms,notes:val('Notes'),source_x_post:parsed.source_x_post,source_import:'x-text',series,collection:category==='decompilations-recompilations'?val('Collection'):'',ai_usage:'',weight:'',hidden:false,show_in_recent:field(card,'Recent').checked,image:'',date_added:''};
  }
  function reviewedCards(focusInvalid=false){
   return selectedCards().map(card=>{
@@ -354,7 +408,7 @@ export function mountXImporter(bridge){
   });
  }
  function planSignature(plan){
-  return JSON.stringify({entries:plan.entries.map(r=>[r.category,r.title,r.collection]),skipped:plan.skipped.map(s=>[s.category,s.record.id])});
+  return JSON.stringify({entries:plan.entries.map(r=>[r.category,r.title,r.collection,r.series]),skipped:plan.skipped.map(s=>[s.category,s.record.id])});
  }
  function refreshPlan(){
   const box=$('tgeXCategoryPlan');box.replaceChildren();if(!parsed)return;
@@ -370,7 +424,7 @@ export function mountXImporter(bridge){
      const collection=verifiedCollections.find(c=>c.slug===record.collection);
      if(!card.titleEdited)field(card,'Title').value=record.title;
      else if(field(card,'Title').value!==record.title){field(card,'CardStatus').hidden=false;field(card,'CardStatus').textContent='Title already in use. This draft will be named '+record.title+'.';}
-     list.append(make('li',categoryLabel(record.category)+': '+record.title+(collection?' — Collection: '+collection.name:'')));
+     list.append(make('li',categoryLabel(record.category)+': '+record.title+(collection?' — Collection: '+collection.name:'')+(record.series?' — Series: '+record.series:'')));
     }
     box.append(list);
    }
@@ -453,7 +507,7 @@ export function mountXImporter(bridge){
    }
    if(records.some(r=>!r.title||r.title.length>250))throw Error('Review all generated game titles.');
    const reminder=collectionReminder(reviewed,records);
-   if(publish&&!confirm('Publish '+records.length+' new '+(records.length===1?'entry':'entries')+' to the LIVE Gaming Emporium?\n\n'+records.map(r=>'• '+r.title+' — '+categoryLabel(r.category)).join('\n')+'\n\nThis triggers deployment. Entries are saved as drafts first; if a publication fails, the remaining drafts are preserved.')){saveStatus('Publication cancelled.');return;}
+   if(publish&&!confirm('Publish '+records.length+' new '+(records.length===1?'entry':'entries')+' to the LIVE Gaming Emporium?\n\n'+records.map(r=>'• '+r.title+' — '+categoryLabel(r.category)+(r.series?' — Series: '+r.series:'')).join('\n')+'\n\nThis triggers deployment. Entries are saved as drafts first; if a publication fails, the remaining drafts are preserved.')){saveStatus('Publication cancelled.');return;}
    let nextId=Math.max(0,...all.map(g=>Number(g.id)).filter(Number.isSafeInteger));
    for(const record of records)record.id=++nextId;
    const files=records.map(record=>field(reviewed.find(r=>r.record.category===record.category).card,'Artwork').files[0]||null);
@@ -485,6 +539,12 @@ export function mountXImporter(bridge){
  }
  open.onclick=()=>{reset();status('');$('tgeXUrl').value='';$('tgeXText').value='';dlg.showModal();};
  $('tgeXClose').onclick=()=>dlg.close();
+ dlg.addEventListener('pointerdown',e=>{
+  for(const card of allCards()){
+   const input=field(card,'SeriesSearch'),box=field(card,'SeriesMatches');
+   if(!input.contains(e.target)&&!box.contains(e.target))box.hidden=true;
+  }
+ });
  dlg.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
  dlg.addEventListener('close',()=>{if(!dlg.open)reset();});
  for(const id of ['tgeXUrl','tgeXText'])$(id).addEventListener('input',()=>{reset();status('');});
