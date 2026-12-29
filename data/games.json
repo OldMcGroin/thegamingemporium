@@ -112381,5 +112381,36 @@
     "date_added": "2026-12-29",
     "id": 5668,
     "page_slug": "metal-slug-2-pc-port"
+  },
+  {
+    "title": "Heavy Weapon: Atomic Tank Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "Xbox 360",
+    "genre1": "shoot-em-up",
+    "genre2": "",
+    "link": "https://github.com/BlashtedPC/Heavy-Weapon-Xbox-360-Recompilation",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "💥 HEAVY WEAPON: ATOMIC TANK — Recompilation v1.0.0 is out now with restored online multiplayer, up to 8K resolution, HDR and VR support!\n\nDeveloped by BlashtedPC, this unofficial static recompilation brings PopCap Games' 2007 Xbox 360 side-scrolling shoot 'em up natively to Windows using the ReXGlue SDK.\n\n🔥 FEATURES:\n\n✅ ONLINE MULTIPLAYER — Up to four-player online co-op through RexLiveless, with friends lists, messaging and game invitations.\n\n✅ ENHANCED GRAPHICS — Up to 8K resolution, 60 FPS gameplay, HDR, DirectX 12 and Vulkan rendering.\n\n✅ PROGRESSION SYSTEM — 100 experience levels, 10 Prestige ranks, rotating challenges and unlockable cosmetics.\n\n✅ LEADERBOARDS & ACHIEVEMENTS — Worldwide rankings, original achievements and RecompLauncher integration.\n\n✅ MODERN CONTROLS — Remappable keyboard and mouse controls, gamepad support, DualSense adaptive triggers and accessibility options.\n\n✅ VR SUPPORT — Play on a virtual screen using compatible OpenXR headsets.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Custom soundtracks, tank skins and mod support.\n🔹 Discord Rich Presence and streamer mode.\n🔹 RecompLauncher cloud saves and automated installation.\n\n💿 Requires your own Xbox 360 game files. Original game content is not included.\n\n💻 Available natively for:\n\n🔹 Windows\n\n🚧 Linux and Android releases are planned.\n\n🤖 AI DISCLOSURE — The developer confirms that AI tools assisted development.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/BlashtedPC/Heavy-Weapon-Xbox-360-Recompilation\n\n📦 FREE DOWNLOAD v1.0.0:\n\n🔗 https://github.com/BlashtedPC/Heavy-Weapon-Xbox-360-Recompilation/releases/tag/v1.0.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5669-cc933501ce7c8f78.webp",
+    "date_added": "2026-12-29",
+    "id": 5669,
+    "page_slug": "heavy-weapon-atomic-tank-recompilation"
   }
 ]
