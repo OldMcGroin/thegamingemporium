@@ -112219,5 +112219,28 @@
     "date_added": "2026-12-29",
     "id": 5662,
     "page_slug": "twisted-metal-recompilation"
+  },
+  {
+    "title": "Theocracy in Browser",
+    "category": "browser-based",
+    "platform": "",
+    "genre1": "real-time-strategy",
+    "genre2": "",
+    "link": "https://github.com/tihonove/theocracy",
+    "video_link": "",
+    "release_platforms": [],
+    "notes": "🏛️ THEOCRACY — Browser Port is available now, bringing the classic Aztec strategy game to modern web browsers with widescreen support, smoother scrolling and cloud saves!\n\nDeveloped by Eugene Tihonov (tihonove), this unofficial reverse-engineered browser port of Philos Laboratories' 2000 Windows and Linux real-time strategy game recreates its gameplay using TypeScript, combining strategic empire management and city building.\n\n🔥 FEATURES:\n\n✅ BROWSER-BASED EXECUTION — Play directly through a compatible desktop web browser without installing additional software.\n\n✅ PROPHECY MODE — Includes all twelve missions and the climactic Spanish invasion.\n\n✅ WIDESCREEN SUPPORT — Expanded display area, smoother scrolling and fullscreen gameplay.\n\n✅ CLASSIC MODE — Preserves the original 800x600 presentation and gameplay behaviour.\n\n✅ SAVE GAME COMPATIBILITY — Import and export saves using the original .tsg file format.\n\n✅ CLOUD SAVES — Optional Google sign-in allows save synchronisation between devices.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Original introductory sequences and video tutorials.\n🔹 Graphical fixes and diplomacy improvements.\n🔹 Game files stored locally within your browser.\n\n💿 Requires your own original game installation or disc image. Steam compatibility has been tested. No original game files are included.\n\n💻 Available for:\n\n🔹 Desktop web browsers (Chromium recommended)\n\n⚠️ Chronicles, standalone scenarios and multiplayer are not supported. Keyboard and mouse are required. A standalone version is planned.\n\n🤖 AI DISCLOSURE — Developed with extensive AI assistance, including Claude Fable 5.2, as confirmed by the developer and commit history.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/tihonove/theocracy",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5663-4f6b9c3e5e381e5b.webp",
+    "date_added": "2026-12-29",
+    "id": 5663,
+    "page_slug": "theocracy-in-browser"
   }
 ]
