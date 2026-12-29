@@ -280,7 +280,7 @@ const CATEGORY = [
  ['open-source', /\b(?:open.source|reimplementation|engine recreation|open engine)\b/i],
 ];
 const decompType=/\b(?:decompil(?:ed|ation)|recompil(?:ed|ation)|static recompilation|reverse engineer(?:ed|ing))\b/i;
-const consoleLabels=new Set(['Nintendo Switch 2','Nintendo Switch','PS Vita','PSP','PlayStation 4','PlayStation 5','PlayStation 3','PlayStation 1','Xbox 360','Xbox Series X|S','Xbox','Nintendo 64','Nintendo 3DS','Wii U','Wii','GameCube','Nintendo DS']);
+
 function inferCategory(original,detail,intro,raw,release){
   // Headlines put the project type before the version and the feature summary.
   const typeHeadline=detail.split(/\b(?:v?\d+\.\d+(?:\.\d+)*|version\s+\d|brings|adds|introduces|delivers|improves|released|features|now supports)\b/i)[0];
@@ -408,7 +408,7 @@ export function nextCollectionGameTitle(proposed,records,collection){
   return max?allocateNumber(base,records,max+1):uniqueGameTitle(base,records);
 }
 const ORIGINAL = [
- ['Nintendo Switch 2',/\bNintendo Switch 2\b/i],['Nintendo Switch',/\b(?:Nintendo Switch|Switch)\b/i],
+ ['Nintendo Switch 2',/\b(?:Nintendo )?Switch 2\b/i],['Nintendo Switch',/\b(?:Nintendo Switch|Switch)\b/i],
  ['PlayStation 5',/\b(?:PlayStation 5|PS5)\b/i],['PlayStation 4',/\b(?:PlayStation 4|PS4)\b/i],
  ['PlayStation 3',/\b(?:PlayStation 3|PS3)\b/i],['PlayStation 2',/\b(?:PlayStation 2|PS2)\b/i],
  ['PlayStation',/\b(?:PlayStation(?: 1)?|PS1|PSX)\b/i],
@@ -418,11 +418,88 @@ const ORIGINAL = [
  ['Wii U',/\bWii U\b/i],['Wii',/\b(?:Nintendo )?Wii\b/i],
  ['Game Boy Advance',/\b(?:Game Boy Advance|GBA)\b/i],['Game Boy Color',/\bGame Boy Colou?r\b/i],
  ['Game Boy',/\bGame Boy\b/i],['SNES',/\b(?:SNES|Super Nintendo)\b/i],['NES',/\b(?:NES|Nintendo Entertainment System)\b/i],
- ['PS Vita',/\b(?:PS Vita|PlayStation Vita)\b/i],['PSP',/\bPSP\b/i],
+ ['PS Vita',/\b(?:PS Vita|PlayStation Vita)\b/i],['PSP',/\b(?:PSP|PlayStation Portable)\b/i],
  ['Sega Dreamcast',/\bDreamcast\b/i],['Sega Saturn',/\bSaturn\b/i],
  ['Sega Megadrive',/\b(?:Mega Drive|Megadrive|Sega Genesis)\b/i],
  ['Arcade',/\barcade\b/i],['DOS',/\b(?:MS-DOS|DOS)\b/i],['Windows',/\b(?:Windows|PC)\b/i]
 ];
+// Canonical console identity is separate from the selected Manager platform
+// value. Prefer full names over overlapping prefixes (PlayStation 2 is not
+// PlayStation 1; Wii U is not Wii; Xbox 360 is not Xbox).
+const consoles=[
+ ...ORIGINAL.filter(([name])=>!['Arcade','DOS','Windows'].includes(name))
+   .map(([name,re])=>[name==='PlayStation'?'PlayStation 1':name,re]),
+ ['Xbox Series X|S',/\bXbox Series(?: X(?:\s*[|/]\s*S)?| S)?\b/i],
+ ['Sega 32X',/\b(?:Sega )?32X\b/i],['Sega Mega CD',/\b(?:Sega CD|Mega[ -]?CD)\b/i],
+ ['Sega Master System',/\b(?:Sega )?Master System\b/i],['Game Gear',/\b(?:Sega )?Game Gear\b/i],
+ ['Neo Geo Pocket Colour',/\bNeo[ -]?Geo Pocket Colou?r\b/i],['Neo Geo',/\bNeo[ -]?Geo\b/i],
+ ['Nintendo DSi',/\b(?:Nintendo )?DSi\b/i],['Virtual Boy',/\bVirtual Boy\b/i],
+ ['PC Engine',/\b(?:PC Engine|TurboGrafx[ -]?16)\b/i],['WonderSwan Color',/\bWonderSwan Colou?r\b/i],
+ ['Amiga CD32',/\bAmiga CD32\b/i],['Panasonic 3DO M2',/\b(?:Panasonic )?3DO M2\b/i],
+ ['Philips CD-i',/\b(?:Philips )?CD[ -]?i\b/i],['Atari 2600',/\bAtari 2600\b/i],
+ ['Atari 5200',/\bAtari 5200\b/i],['Atari 7800',/\bAtari 7800\b/i],
+ ['Atari Jaguar',/\b(?:Atari )?Jaguar\b/i],['Atari Lynx',/\bAtari Lynx\b/i],
+ ['N-Gage',/\b(?:Nokia )?N[ -]?Gage\b/i]
+];
+const consoleLabels=new Set(consoles.map(([name])=>name));
+function consoleMentions(text){
+  const found=consoles.flatMap(([label,re])=>[...String(text||'').matchAll(new RegExp(re.source,'gi'))]
+    .map(m=>({label,index:m.index,length:m[0].length})))
+    .sort((a,b)=>a.index-b.index||b.length-a.length);
+  const picked=[];
+  for(const match of found)if(!picked.some(x=>match.index<x.index+x.length&&x.index<match.index+match.length))picked.push(match);
+  return picked;
+}
+function consoleIdentity(value){
+  const key=collectionKey(value);
+  if(['playstation','playstation 1','ps1','psx'].includes(key))return 'PlayStation 1';
+  if(key==='nintendo wii')return 'Wii';
+  if(key==='playstation portable')return 'PSP';
+  return consoleMentions(value)[0]?.label||'';
+}
+function consoleSource(intro,available){
+  // Source-side clauses, never the later ROM installer or destination:
+  // "from N64 to PS2", "recompilation of ... 2000 Nintendo 64 strategy
+  // game", "port to Switch of the PS2 game".
+  const clauses=[...intro.matchAll(/\b(?:from|of|based on)\s+([^,;.!?\n]{1,140}?)(?=\s+(?:to|onto|for|with|using|via|targeting|builds? upon|brings?|bringing|running|runs?|but|which)\b|[,;.!?\n]|$)/gi)];
+  const labels=[...new Set(clauses.flatMap(m=>consoleMentions(m[1]).map(x=>x.label)))];
+  if(labels.length!==1)return null;
+  const label=labels[0]==='PlayStation 1'?'PlayStation':labels[0];
+  return resolveDetail(label,'platform',available)||resolveDetail(labels[0],'platform',available)||null;
+}
+const futureTarget=/\b(?:plan(?:s|ned|ning)?|aim(?:s|ing)?|hope(?:s|d)?|coming soon|future|eventual(?:ly)?|not (?:yet )?(?:available|supported)|unsupported|proton|wine|source.only|build from source)\b/i;
+function namedConsoleTargets(detail,intro,lines,source){
+  // Explicit destination declarations are evidence of project TYPE, not
+  // proof of working hardware. Do not scan feature lists or future plans.
+  const values=[];
+  function add(text){
+    if(futureTarget.test(text))return;
+    for(const {label} of consoleMentions(text))if(label!==source&&!values.includes(label))values.push(label);
+  }
+  for(const line of lines){
+    const m=line.match(/^[^\p{L}\p{N}]*(?:target (?:platforms?|consoles?)|destination (?:platforms?|consoles?))\s*:\s*(.+)$/iu);
+    if(m)add(m[1]);
+  }
+  const head=detail.split(/\b(?:v?\d+\.\d+(?:\.\d+)*|version\s+\d|brings|adds|introduces|delivers|improves|released|features|now supports)\b/i)[0];
+  // A console immediately preceding the project type is a target, not a
+  // console merely named inside "recompilation of [original console]".
+  if(!futureTarget.test(head)){
+    const mentions=consoleMentions(head);
+    for(let i=0;i<mentions.length;i++){
+      const m=mentions[i];
+      if(!/^\s+(?:(?:native|static|dynamic|unofficial)\s+)*(?:port|recompil(?:ation|ed)|decompil(?:ation|ed))\b/i.test(head.slice(m.index+m.length)))continue;
+      let first=i;
+      while(first>0&&/^\s*(?:,\s*(?:and\s+)?|and\s+|&\s*|\/\s*)$/i.test(head.slice(mentions[first-1].index+mentions[first-1].length,mentions[first].index)))first--;
+      add(head.slice(mentions[first].index,m.index+m.length));
+    }
+  }
+  for(const text of [head,intro]){
+    // A named destination immediately following a directional porting
+    // expression. Stop before source clauses and unrelated descriptions.
+    for(const m of text.matchAll(/\b(?:port(?:s|ed|ing)?|recompil(?:ation|ed|es|ing)|rebuild(?:s|ing)?|bring(?:s|ing)?|target(?:s|ing)?|from)\b[^,;.!?\n]{0,100}?\b(?:to|onto|for|targeting)\s+([^,;.!?\n]{1,85}?)(?=\s+(?:of|from|with|using|via|through|based on|builds? upon|brings?)\b|[,;.!?\n]|$)/gi))if(!futureTarget.test(m[0]))add(m[1]);
+  }
+  return values;
+}
 // Top-down is a camera/genre classification, not a control scheme. Require
 // an explicit shooter descriptor; run-and-gun and twin-stick alone can refer
 // to other genres or merely a project's new controls.
@@ -445,11 +522,11 @@ const GENRES=[
 const detailAliases={
   category:{'decompilations and recompilations':'decompilations recompilations',
     'fan games and homebrew':'fan games','vr':'vr ports','utilities':'utility',
-    'console to pc ports':'console to pc port'},
+    'console to pc ports':'console to pc port','console to console':'console ports','console to console port':'console ports','console to console ports':'console ports','console port':'console ports'},
   platform:{'pc':'windows','playstation 1':'playstation','ps1':'playstation',
     'psx':'playstation','ps2':'playstation 2','ps3':'playstation 3',
     'ps4':'playstation 4','ps5':'playstation 5','n64':'nintendo 64',
-    'game boy colour':'game boy color'},
+    'game boy colour':'game boy color','nintendo wii':'wii','dreamcast':'sega dreamcast','playstation portable':'psp','sega genesis':'sega megadrive','mega drive':'sega megadrive'},
   genre:{'role playing game':'rpg','role playing':'rpg','beatemup':'beat em up',
     'beat em ups':'beat em up','shoot em ups':'shoot em up','fps':'first person shooter',
     'sport':'sports','tower defense':'tower defence',
@@ -464,7 +541,7 @@ const detailAliases={
 };
 const detailDefaults={
   category:[...CATEGORY.map(([value])=>value),'in-the-works'],
-  platform:[...ORIGINAL.map(([value])=>value),'Android','iOS'],
+  platform:[...new Set([...ORIGINAL.map(([value])=>value),...consoles.filter(([value])=>value!=='PlayStation 1').map(([value])=>value),'Android','iOS'])],
   genre:GENRES.map(([value])=>value)
 };
 function readGameDetails(lines){
@@ -557,12 +634,13 @@ function naturalGameGenres(intro,available){
 export const RELEASE = [
  ['Windows',/\bWindows\b/i],['Linux',/\bLinux\b/i],['macOS',/\b(?:macOS|Mac OS)\b/i],['Android',/\bAndroid\b/i],
  ['iOS',/\biOS\b/i],['Nintendo Switch 2',/\b(?:Nintendo )?Switch 2\b/i],['Nintendo Switch',/\b(?:Nintendo )?Switch(?! 2)\b/i],
- ['PS Vita',/\b(?:PS Vita|PlayStation Vita)\b/i],['PSP',/\bPSP\b/i],['PlayStation 4',/\b(?:PlayStation 4|PS4)\b/i],
+ ['PS Vita',/\b(?:PS Vita|PlayStation Vita)\b/i],['PSP',/\b(?:PSP|PlayStation Portable)\b/i],['PlayStation 4',/\b(?:PlayStation 4|PS4)\b/i],
  ['PlayStation 5',/\b(?:PlayStation 5|PS5)\b/i],['PlayStation 3',/\b(?:PlayStation 3|PS3)\b/i],['PlayStation 1',/\b(?:PlayStation 1|PS1|PSX)\b/i],
  ['Xbox 360',/\bXbox 360\b/i],['Xbox Series X|S',/\bXbox Series\b/i],['Xbox',/\bXbox(?! 360| Series| One)\b/i],
  ['Nintendo 64',/\b(?:Nintendo 64|N64)\b/i],['Nintendo 3DS',/\b(?:Nintendo 3DS|3DS)\b/i],['Wii U',/\bWii U\b/i],
  ['Browser',/\b(?:Browser|Web browser)\b/i],['Meta Quest',/\b(?:Meta Quest|Quest [23])\b/i],
- ['Wii',/\bWii(?! U)\b/i],['GameCube',/\bGameCube\b/i],['Nintendo DS',/\bNintendo DS\b/i]
+ ['Wii',/\bWii(?! U)\b/i],['GameCube',/\bGameCube\b/i],['Nintendo DS',/\bNintendo DS\b/i],
+ ...consoles.filter(([label])=>!['Nintendo Switch 2','Nintendo Switch','PS Vita','PSP','PlayStation 4','PlayStation 5','PlayStation 3','PlayStation 1','Xbox 360','Xbox Series X|S','Xbox','Nintendo 64','Nintendo 3DS','Wii U','Wii','GameCube','Nintendo DS'].includes(label))
 ];
 export const releaseId = label => label.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const titleCase = text => text.replace(/\p{L}[\p{L}\p{M}'’]*/gu, (w,index) => {
@@ -576,12 +654,12 @@ function recoverTitle(original,context){
   const matches=context.match(new RegExp('(?<![\\p{L}\\p{N}])'+escaped+'(?![\\p{L}\\p{N}])','giu'))||[];
   return matches.find(t=>t!==t.toUpperCase()&&t!==t.toLowerCase()&&/^[\p{Lu}\d]/u.test(t))||titleCase(original);
 }
-function formatTitle(original,detail,intro,category,platform,release,projectType){
+function formatTitle(original,detail,intro,category,platform,release,projectType,consoleDestinations=[],titleContext=''){
   if(!original)return '';
-  const title=recoverTitle(original,detail+' '+intro);
+  const title=recoverTitle(original,detail+' '+intro+(category==='console-ports'?' '+titleContext:''));
   const primary=projectType||detail.split(/\b(?:v?\d+\.\d+|brings|adds|introduces|delivers|released)\b/i)[0];
   const systems=new Set(release.map(p=>p.label));
-  const consoles=[...new Set(release.filter(p=>consoleLabels.has(p.label)).map(p=>p.label))];
+  const consoles=[...new Set([...release.filter(p=>consoleLabels.has(p.label)).map(p=>p.label),...consoleDestinations])].filter(label=>label!==consoleIdentity(platform));
   let suffix='';
   if(category==='android-ports')suffix='for Android';
   else if(category==='browser-based')suffix='in Browser';
@@ -591,8 +669,8 @@ function formatTitle(original,detail,intro,category,platform,release,projectType
   else if(category==='english-translation-patches')suffix=platform?' - '+platform:'English Translation Patch';
   else if(category==='decompilations-recompilations'||category==='in-the-works'||category==='console-to-pc-port'||category==='console-ports'){
     if(category==='console-ports'){
-      // Name every confirmed console release in the single console-category
-      // listing. Do not infer platform names from planned or incidental prose.
+      // Name confirmed console releases or the explicitly targeted console.
+      // Planned secondary ports and incidental platform mentions are excluded.
       const names=consoles.length>1?consoles.slice(0,-1).join(', ')+' and '+consoles[consoles.length-1]:consoles[0];
       suffix=names?names+' Port':'Console Port';
     }
@@ -619,7 +697,6 @@ export function parsePost(text, url, catalogueOptions={}) {
   const intro=lines.slice(1).find(x=>/^(?:Developed|Created|Built|Originally|A native)/i.test(x))||lines[1]||'';
   // Only derive original system from the introduction or explicit original copy requirement.
   const requirement=lines.find(x=>/^(?:💿|Requires)/u.test(x))||'';
-  const systemContext=intro+' '+requirement;
   const fields=readGameDetails(lines),detailWarnings=[];
   const explicit=(field,kind,fallback)=>{
     if(!Object.hasOwn(fields,field))return fallback;
@@ -629,7 +706,9 @@ export function parsePost(text, url, catalogueOptions={}) {
   };
   const naturalPlatform=naturalSourcePlatform(intro,catalogueOptions.platform);
   if(!Object.hasOwn(fields,'original platform')&&naturalPlatform==='')detailWarnings.push('conflicting original platform descriptions');
-  const platform=explicit('original platform','platform',naturalPlatform??(ORIGINAL.find(([,r])=>r.test(systemContext))?.[0]||''));
+  const sourceConsole=consoleSource(intro,catalogueOptions.platform);
+  const platform=explicit('original platform','platform',naturalPlatform??sourceConsole??(ORIGINAL.find(([,r])=>r.test(intro))?.[0]||ORIGINAL.find(([,r])=>r.test(requirement))?.[0]||''));
+  const originalConsole=consoleIdentity(platform);
   // Frame-rate claims such as 120 FPS are not first-person shooter genres.
   const genreContext=(intro+' '+detail).replace(/\b\d+(?:[.,]\d+)?\s*FPS\b/gi,'');
   const genres=GENRES.filter(([g,r])=>r.test(genreContext)&&
@@ -643,21 +722,36 @@ export function parsePost(text, url, catalogueOptions={}) {
   }
   const uncertain=[];
   const release_platforms=[];
+  const releaseConsoles=new Map(releaseLines.map(row=>[row,new Set(consoleMentions(row).map(m=>m.label))]));
   for(const [label,re] of RELEASE){
-    const row=releaseLines.find(s=>re.test(s));
+    const row=releaseLines.find(s=>consoleLabels.has(label)?releaseConsoles.get(s).has(label):re.test(s));
     if(!row||/\b(?:planned|coming soon|unsupported|not available|proton|wine|source.only|build from source)\b/i.test(row))continue;
     if(/\b(?:experimental|untested|unverified)\b/i.test(row)) {uncertain.push(label);continue;}
     release_platforms.push({id:releaseId(label),label,classification:label==='Browser'?'hosted':'downloadable',verification:'manual',evidence_url:source});
   }
-  const category=explicit('category','category',inferCategory(original,fields['project type']||detail,intro,raw,release_platforms));
+  let category=explicit('category','category',inferCategory(original,fields['project type']||detail,intro,raw,release_platforms));
   const categoryChoices=catalogueOptions.category??detailDefaults.category;
   const additionalCategories=[];
   const targets=new Set(release_platforms.map(r=>r.label));
   const portProject=/\b(?:port(?:s|ed|ing)?|recompil(?:ation|ed)|decompil(?:ation|ed))\b/i.test([fields['project type'],detail,intro].join(' '));
   const originalKey=collectionKey(platform);
-  const sameOriginal=label=>collectionKey(label)===originalKey||
-    (label==='PlayStation 1'&&originalKey==='playstation')||(label==='Wii'&&originalKey==='nintendo wii');
-  const consoleTarget=Boolean(platform&&release_platforms.some(r=>consoleLabels.has(r.label)&&!sameOriginal(r.label)));
+  const sameOriginal=label=>collectionKey(label)===originalKey||Boolean(originalConsole&&originalConsole===label);
+  const playableConsoleTargets=release_platforms.filter(r=>consoleLabels.has(r.label)&&!sameOriginal(r.label)).map(r=>r.label);
+  const consoleTarget=Boolean(platform&&playableConsoleTargets.length);
+  const namedTargets=namedConsoleTargets(detail,intro,lines,originalConsole);
+  const destinationConsoles=[...new Set([...playableConsoleTargets,...namedTargets])];
+  // A console destination is a platform classification, not a technology.
+  // A console-only cross-console port belongs in Console To Console Ports
+  // even when static recompilation is how it was built. A multi-platform
+  // project retains separate Decompilation and confirmed console entries.
+  const consoleCategory=resolveDetail('console-ports','category',categoryChoices);
+  const nonConsoleRelease=release_platforms.some(r=>!consoleLabels.has(r.label));
+  const desktopHeadline=/\b(?:PC|Windows|Linux|macOS)\s+(?:(?:native|static)\s+)*(?:port|recompilation)\b/i.test(detail)
+    ||/\b(?:to|for|onto|targeting)\s+(?:modern\s+)?(?:PCs?\b(?! Engine)|Windows\b|Linux\b|macOS\b)/i.test(detail+' '+intro);
+  const otherDeclaredTarget=lines.some(line=>/^[^\p{L}\p{N}]*(?:target (?:platforms?|consoles?)|destination (?:platforms?|consoles?))\s*:/iu.test(line)&&/\b(?:Windows|PC(?! Engine)|Linux|macOS|Android|iOS|Browser|Meta Quest)\b/i.test(line));
+  const consoleOnly=portProject&&originalConsole&&destinationConsoles.length&&!nonConsoleRelease&&!desktopHeadline&&!otherDeclaredTarget;
+  if(consoleCategory&&consoleOnly&&(['decompilations-recompilations','console-to-pc-port','console-ports','in-the-works'].includes(category)||(!category&&!Object.hasOwn(fields,'category'))))category=consoleCategory;
+  const titleConsoleTargets=category===consoleCategory?destinationConsoles:playableConsoleTargets;
   const addCategory=value=>{
     if(value&&value!==category&&!additionalCategories.includes(value))additionalCategories.push(value);
   };
@@ -670,6 +764,7 @@ export function parsePost(text, url, catalogueOptions={}) {
       if(!matched){detailWarnings.push('additional categories: '+label);continue;}
       // Do not automatically tick a contradictory platform classification.
       // Users can still select any category after checking the project.
+      if(consoleOnly&&category===consoleCategory&&matched==='decompilations-recompilations')continue;
       if((matched==='android-ports'&&(!targets.has('Android')||originalKey==='android'))||
          (matched==='browser-based'&&!targets.has('Browser'))||
          (matched==='console-ports'&&!consoleTarget)){
@@ -697,8 +792,8 @@ export function parsePost(text, url, catalogueOptions={}) {
   const genre1=explicit('genre','genre',naturalGenres?naturalGenres.genre1:genres[0]||'');
   const second=explicit('secondary genre','genre',Object.hasOwn(fields,'genre')?'':naturalGenres?naturalGenres.genre2: ['run-and-gun','top-down-shooter'].includes(genre1)?'':genres[1]||'');
   const genre2=second===genre1?'':second;
-  const title=parts.length>1?formatTitle(original,detail,intro,category,platform,release_platforms,fields['project type']):'';
-  const categoryTitles=Object.fromEntries(categoryChoices.map(o=>typeof o==='string'?o:o.value).filter(Boolean).map(c=>[c,parts.length>1?formatTitle(original,detail,intro,c,platform,release_platforms,fields['project type']):'']));
+  const title=parts.length>1?formatTitle(original,detail,intro,category,platform,release_platforms,fields['project type'],titleConsoleTargets,requirement):'';
+  const categoryTitles=Object.fromEntries(categoryChoices.map(o=>typeof o==='string'?o:o.value).filter(Boolean).map(c=>[c,parts.length>1?formatTitle(original,detail,intro,c,platform,release_platforms,fields['project type'],titleConsoleTargets,requirement):'']));
   const links=extractPostLinks(lines);
   return {title,originalTitle:parts.length>1?original:'',category,additionalCategories,categoryTitles,platform,genre1,genre2,detailWarnings,...links,release_platforms,uncertain,
     notes:raw.split(/\n(?:🌐|#)/u)[0].trim().slice(0,12000),source_x_post:source,source_import:'x-text'};

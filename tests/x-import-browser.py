@@ -308,6 +308,32 @@ Steam Deck and Linux are supported through Proton.
         assert entry['genre1'] == 'top-down-shooter' and entry['genre2'] == ''
         assert entry['release_platforms'][0]['id'] == 'windows' and len(entry['release_platforms']) == 1
         assert len(writes) == 3*int(live)
+        # Console-exclusive recompilation: a distinct named target is not the
+        # source platform or proof of a physical-hardware release.
+        page.locator('#tgeXClose').click()
+        page.get_by_role('button',name='Import from X').click()
+        page.locator('#tgeXText').fill('''🚀 STARCRAFT 64 — PlayStation 2 Recompilation v0.4.0
+Developed by Santolege, this unofficial static recompilation of Blizzard Entertainment and Mass Media's 2000 Nintendo 64 real-time strategy game builds upon N64Recomp.
+🎮 Target platform: PlayStation 2.
+💿 Requires your own original North American StarCraft 64 ROM.
+⚠️ Preview tested in PCSX2. Physical PS2 compatibility remains unverified.
+💻 SOURCE CODE:
+🔗 https://github.com/Santolege/StarCraft64PS2''')
+        page.locator('#tgeXParse').click()
+        page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Fields extracted')")
+        assert page.locator('#tgeXTitle').input_value() == 'StarCraft 64 PlayStation 2 Port'
+        assert page.locator('#tgeXCategory').input_value() == 'console-ports'
+        assert page.locator('#tgeXGenre').input_value() == 'real-time-strategy'
+        assert not page.locator('#tgeXCollectionField').is_visible()
+        assert not page.locator('#tgeXPlatform').is_visible()
+        assert not page.locator('#tgeXPlatforms').is_visible()
+        page.locator('#tgeXDraft').click()
+        page.wait_for_function("document.getElementById('tgeXActionStatus').textContent.includes('Saved one local draft')")
+        console_entries=page.evaluate("JSON.parse(localStorage.getItem('tge_manager_stage1_drafts')).games.filter(g=>g.link==='https://github.com/Santolege/StarCraft64PS2')")
+        assert len(console_entries) == 1
+        assert console_entries[0]['category'] == 'console-ports'
+        assert console_entries[0]['platform'] == '' and console_entries[0]['release_platforms'] == [] and console_entries[0]['collection'] == ''
+        assert len(writes) == 3*int(live)
         assert not errors, errors
         print(('Production publishing (mocked)' if live else 'Preview draft')+': passed extraction, duplicate blocking, and save')
         page.close()
