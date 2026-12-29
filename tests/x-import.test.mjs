@@ -1491,3 +1491,84 @@ test('generic availability headings distinguish native releases from uncertain, 
  const explicit=make('as a static recompilation of the N64 game.','Recompilation',['Windows'],'Available on:');
  assert.deepEqual(explicit.release_platforms.map(r=>r.label),['Windows']);
 });
+
+const panzerDragoon=`🐉 PANZER DRAGOON ORTA — ReplicantDragoon Recompilation v1.1.4 brings the original Xbox classic to modern hardware with 60 FPS gameplay, ultrawide support and custom 4K textures!
+
+Developed by DanimanX, this unofficial static recompilation of Smilebit and SEGA's 2002 Xbox rail shooter is powered by xboxrecomp and the ProjectTenshin runtime.
+
+🔥 FEATURES:
+
+✅ NATIVE RECOMPILATION — Over 17,500 original game functions translated into portable C code.
+✅ 60 FPS GAMEPLAY — Developer demonstrations showcase playable Episode 1 combat running at a locked 60 FPS.
+✅ ENHANCED RESOLUTION — Up to 8× internal resolution scaling, widescreen and ultrawide support.
+✅ HD TEXTURE SUPPORT — Custom 1080p, 2K and 4K texture packs with up to 16× anisotropic filtering.
+✅ MODERN RENDERING — Vulkan, Metal and Direct3D 11 support with persistent shader caching.
+✅ NATIVE AUDIO — 3D positional audio, HRTF, stereo reverb and native sound decoding.
+
+⚠️ Still in development. Complete game playability has not yet been confirmed.
+
+💿 Requires your own original Xbox USA game files. Original game content is not included.
+
+💻 Available natively for:
+🔹 Windows
+🔹 macOS (Apple Silicon)
+🔹 Linux (x86-64 & ARM64)
+🔹 Android (ARM64, local compilation required)
+
+🧪 Nintendo Switch homebrew builds are also available, but full gameplay has not been verified.
+
+⭐ Support the developer with a GitHub star!
+
+💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:
+🔗 https://github.com/DanimanX/ReplicantDragoon
+
+📦 FREE DOWNLOAD v1.1.4:
+🔗 https://github.com/DanimanX/ReplicantDragoon/releases/tag/v1.1.4
+
+🌐 Discover more PC ports, recompilations and fan projects:
+🔗 https://thegamingemporium.com
+
+#PanzerDragoonOrta #SEGA #Xbox #StaticRecompilation #ReverseEngineering #GamePreservation #SteamDeck #Android #RailShooter #RetroGaming`;
+
+test('Panzer Dragoon Orta extracts the existing Rail Shooter genre for both import categories',()=>{
+ const choices={genre:[{value:'rail-shooter',label:'Rail Shooter'},'shoot-em-up','first-person-shooter','third-person-shooter','rpg','action']};
+ for(const options of [{},choices]){
+  const p=parsePost(panzerDragoon,'',options);
+  assert.equal(p.title,'Panzer Dragoon Orta Recompilation');
+  assert.equal(p.category,'decompilations-recompilations');
+  assert.equal(p.platform,'Xbox');
+  assert.equal(p.genre1,'rail-shooter');
+  assert.equal(p.genre2,'');
+  assert.equal(p.link,'https://github.com/DanimanX/ReplicantDragoon');
+  assert.deepEqual(p.release_platforms.map(r=>r.id),['windows','linux','macos','android']);
+  assert.deepEqual(p.additionalCategories,['android-ports']);
+  const plan=planCategoryEntries({...p,collection:''},p,[p.category,...p.additionalCategories],[],[]);
+  assert.deepEqual(plan.entries.map(e=>[e.category,e.title,e.genre1,e.genre2]),[
+   ['decompilations-recompilations','Panzer Dragoon Orta Recompilation','rail-shooter',''],
+   ['android-ports','Panzer Dragoon Orta for Android','rail-shooter','']
+  ]);
+ }
+});
+
+test('Rail Shooter recognises spelling variants, explicit genre fields, and genuine secondary genres without guessing from features',()=>{
+ const options={genre:[{value:'rail-shooter',label:'Rail Shooter'},'shoot-em-up','first-person-shooter','rpg','action']};
+ for(const choices of [{},options]){
+  for(const name of ['rail shooter','rail-shooter','rail–shooter','rail shooters','on-rails shooter','on rails shooter','on-rail shooter','railshooter','rail shooting game','on-rails shooting game']){
+   const p=parsePost(panzerDragoon.replace('rail shooter',name),'',choices);
+   assert.equal(p.genre1,'rail-shooter',name);
+   assert.equal(p.genre2,'',name);
+  }
+  for(const name of ['Rail Shooter','On-Rails Shooter','Rail Shooting Game']){
+   const p=parsePost(panzerDragoon.replace('🔥 FEATURES:','🎮 GAME DETAILS:\n🔹 Genre: '+name+'\n🔥 FEATURES:'),'',choices);
+   assert.equal(p.genre1,'rail-shooter',name);
+  }
+  const secondary=parsePost(panzerDragoon.replace('rail shooter','rail shooter with RPG elements'),'',choices);
+  assert.equal(secondary.genre1,'rail-shooter');assert.equal(secondary.genre2,'rpg');
+  const explicit=parsePost(panzerDragoon.replace('🔥 FEATURES:','🎮 GAME DETAILS:\n🔹 Genre: Action\n🔥 FEATURES:'),'',choices);
+  assert.equal(explicit.genre1,'action');
+  for(const name of ['game with rail shooter controls','game with on-rails shooter mechanics','game with an on-rails camera','game with rail-shooter-inspired features','game with rail shooter gameplay','game, not a rail shooter','game, not a rail shooter game','unspecified game']){
+   assert.notEqual(parsePost(panzerDragoon.replace('rail shooter',name),'',choices).genre1,'rail-shooter',name);
+  }
+ }
+ assert.equal(parsePost(panzerDragoon,'',{genre:['racing','shoot-em-up']}).genre1,'');
+});
