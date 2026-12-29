@@ -112504,5 +112504,36 @@
     "date_added": "2026-12-29",
     "id": 5672,
     "page_slug": "final-fantasy-crystal-chronicles-recompilation"
+  },
+  {
+    "title": "Sonic Rush Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "Nintendo DS",
+    "genre1": "platformer",
+    "genre2": "",
+    "link": "https://github.com/QuessadaHouse/Sonic-Rush-Encore",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "💨 SONIC RUSH — Sonic Rush Encore v1.0.0 introduces seven languages, enhanced single-screen gameplay and improved Special Stage controls!\n\nDeveloped by Wesley Quessada (Quessada House), this independent enhancement fork of laChateauQuay's Sonic Rush Rescreened static recompilation brings SEGA's 2005 Nintendo DS platformer to Windows.\n\n🔥 FEATURES:\n\n✅ SEVEN LANGUAGES — English, Japanese, French, German, Italian, Spanish and Brazilian Portuguese.\n\n✅ BRAZILIAN PORTUGUESE TRANSLATION — Localised dialogue, menus, HUD and results screens.\n\n✅ ADAPTIVE CAMERA — Improved single-screen framing for gameplay originally designed around two displays.\n\n✅ ENHANCED SPECIAL STAGES — Controller and mouse support, adapted button prompts and retry functionality.\n\n✅ OPTIONAL CD-QUALITY AUDIO — Import supported tracks from your own soundtrack album or retain the original Nintendo DS audio.\n\n✅ PERFORMANCE IMPROVEMENTS — Refined frame pacing, cutscene audio and visual fixes.\n\n⚠️ An earlier beta installer was withdrawn following an antivirus detection. The developer reports that v1.0.0 was rebuilt and scanned without detection. The previous alert has not been officially confirmed as a false positive. Keep antivirus protection enabled.\n\n💿 Requires your own Sonic Rush USA Revision 0 Nintendo DS ROM. Original ROM files and commercial soundtrack files are not included.\n\n💻 Available natively for:\n\n🔹 Windows (64-bit)\n\n🤖 AI DISCLOSURE — The upstream Rescreened project was developed extensively using AI. AI involvement in Encore-specific additions remains unconfirmed.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/QuessadaHouse/Sonic-Rush-Encore\n\n📦 FREE DOWNLOAD v1.0.0:\n\n🔗 https://github.com/QuessadaHouse/Sonic-Rush-Encore/releases/tag/v1.0.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Sonic the Hedgehog",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5673-8aed9a10b28acbf9.webp",
+    "date_added": "2026-12-29",
+    "id": 5673,
+    "page_slug": "sonic-rush-recompilation"
   }
 ]
