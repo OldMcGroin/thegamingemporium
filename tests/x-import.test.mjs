@@ -1144,3 +1144,80 @@ test('same-console recompilations, future targets, unrelated reference consoles 
  const mod=make('Mod','Developed as a mod of the N64 racing game.','🎮 Target platform: PS2.');
  assert.equal(mod.category,'mods');
 });
+
+test('visible category checklist can deselect the primary or any extra without losing card data; only checked cards are reviewed and staged',async()=>{
+ const source=readFileSync(new URL('../static/admin/game-manager/x-import-ui.js',import.meta.url),'utf8');
+ // Exercise the real UI selection, review and navigation functions without
+ // requiring Chromium. The mocked browser test additionally clicks the
+ // actual controls and checks the published/draft records and artwork.
+ const extract=(start,end)=>source.slice(source.indexOf(start),source.indexOf(end,source.indexOf(start)));
+ function element(){
+  return {children:[],textContent:'',checked:false,hidden:false,
+   append(...children){this.children.push(...children);},
+   replaceChildren(...children){this.children=children;},
+   querySelectorAll(){return this.children.flatMap(c=>c.children||[]).filter(c=>c.type==='checkbox');},
+   focus(){}};
+ }
+ const ids=new Map(),$=id=>{if(!ids.has(id))ids.set(id,element());return ids.get(id);};
+ const make=(tag,text='')=>({...element(),textContent:text});
+ const decomp='decompilations-recompilations',android='android-ports',mods='mods';
+ $('f_category').options=[{value:decomp},{value:android},{value:mods}];
+ const card=(category,notes,file)=>({category,notes,file,el:element(),titleEdited:false,invalid:false});
+ const primary=card(decomp,'PC notes','pc.png'),extra=card(android,'Android notes','android.png');
+ const extras=new Map([[android,extra]]),additionalSelected=new Set([android]);
+ $('tgeXIncludePrimary').checked=true;
+ const context={$,make,document:{createTextNode:text=>({textContent:text})},categoryLabel:v=>v,categoryOf:c=>c.category,
+  primary,active:primary,extras,additionalSelected,allCards:()=>[primary,...extras.values()],
+  createCard:c=>card(c,'',''),updateButtons(){const any=$('tgeXIncludePrimary').checked||additionalSelected.size>0;$('tgeXDraft').disabled=!any;},
+  refreshPlan(){},baseTitle:c=>c.category,readCard:c=>{if(c.invalid)throw Error('Unfilled excluded card');return {category:c.category,title:c.category,link:'https://example.test/port',notes:c.notes,source_import:'x-text',source_x_post:''};}};
+ vm.createContext(context);
+ vm.runInContext(
+  extract(' function selectedCards(){',' function updateButtons(){')+
+  extract(' function ensureExtras(){',' function navigate(delta)')+
+  extract(' function reviewedCards(',' function planSignature(')+
+  '\nthis.selectedCards=selectedCards;this.renderCategoryChoices=renderCategoryChoices;this.renderNavigation=renderNavigation;this.reviewedCards=reviewedCards;',context);
+ const selectCategory=(category,value)=>{
+  const check=$('tgeXPreparedCategories').querySelectorAll('input').find(c=>c.value===category);
+  assert.ok(check);check.checked=value;check.onchange();
+ };
+ const selectPrimary=value=>{$('tgeXIncludePrimary').checked=value;context.renderNavigation();};
+ context.renderCategoryChoices();context.renderNavigation();
+ assert.equal($('tgeXPrimaryLabel').textContent,decomp);
+ assert.equal($('tgeXSelectionCount').textContent,'Entries to import (2 selected)');
+ selectPrimary(false);primary.invalid=true;
+ assert.equal(primary.el.hidden,true);
+ assert.equal(extra.el.hidden,false);
+ assert.equal(context.reviewedCards().length,1);
+ assert.equal(context.reviewedCards()[0].record.category,android);
+ assert.equal($('tgeXSelectionCount').textContent,'Entries to import (1 selected)');
+ selectCategory(android,false);
+ assert.equal($('tgeXDraft').disabled,true);
+ assert.equal(context.selectedCards().length,0);
+ assert.match($('tgeXSelectionHint').textContent,/No categories selected/);
+ selectPrimary(true);
+ assert.equal(primary.notes,'PC notes');assert.equal(primary.file,'pc.png');
+ selectCategory(android,true);
+ selectPrimary(false);
+ assert.equal(extra.notes,'Android notes');assert.equal(extra.file,'android.png');
+ const reviewed=context.reviewedCards(),plan=planReviewedEntries(reviewed,[]);
+ assert.equal(plan.entries.length,1);assert.equal(plan.entries[0].category,android);
+ const b=await draftBridge();
+ const records=plan.entries.map((r,i)=>({...r,id:i+2}));
+ await b.bridge.stageMany(records,reviewed.map(r=>({name:r.card.file})));
+ assert.deepEqual(b.uploads,[{name:'android.png',id:2}]);
+ assert.equal(b.getStorage().games.filter(g=>g.category===decomp).length,0);
+ assert.equal(b.getStorage().games.find(g=>g.id===2).category,android);
+ const writes=[];
+ const published=await publishPreparedEntries(records,{
+  readImage:async path=>({base64:path}),
+  send:async req=>{writes.push(req);return {id:req.record.id,record:{...req.record,date_added:'2026-12-29'}};}
+ });
+ assert.equal(published.failed,null);
+ assert.equal(writes.length,1);assert.equal(writes[0].record.category,android);
+ assert.equal(writes[0].imageUpload.base64,'/images/2.webp');
+ // Add a new category and uncheck/recheck it without touching other cards.
+ const check=$('tgeXAdditionalCategories').querySelectorAll('input').find(c=>c.value===mods);
+ assert.ok(check);check.checked=true;check.onchange();
+ assert.equal(context.selectedCards().length,2);
+ selectCategory(mods,false);assert.equal(context.selectedCards().length,1);
+});
