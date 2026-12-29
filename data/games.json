@@ -112450,5 +112450,28 @@
     "date_added": "2026-12-29",
     "id": 5670,
     "page_slug": "diamonds-more-diamonds-recompilation"
+  },
+  {
+    "title": "Diamonds & More Diamonds for Android",
+    "category": "android-ports",
+    "platform": "",
+    "genre1": "puzzle",
+    "genre2": "",
+    "link": "https://github.com/tmcleroy/diamonds-recomp",
+    "video_link": "",
+    "release_platforms": [],
+    "notes": "💎 DIAMONDS & MORE DIAMONDS — Recompilation v0.1.0 brings the classic Macintosh brick-breaking games natively to modern macOS and Android!\n\nDeveloped by tmcleroy, this unofficial static recompilation of Varcon Systems' classic 1990s Macintosh arcade puzzle games translates the original Motorola 68000 code into C++, without emulation.\n\n🔥 FEATURES:\n\n✅ NATIVE EXECUTION — Runs directly on modern hardware without requiring a Macintosh emulator or system ROM.\n\n✅ TWO CLASSIC GAMES — Supports both Diamonds and More Diamonds.\n\n✅ COLOUR & MONOCHROME — Play in colour at 640×480 or black and white at 512×342.\n\n✅ ORIGINAL AUDIO — Music and sound effect support.\n\n✅ MODERN CONTROLS — Keyboard, mouse and touchscreen support.\n\n✅ ORIGINAL GAMEPLAY FEATURES — High scores and practice mode are functional.\n\n⚠️ This is an early proof of concept with limited testing. Gamepad support remains untested, and regular updates are not planned.\n\n💿 Requires your own copy of the games (v2.0.4) on an HFS disk image. Original game files are not included.\n\n💻 Available natively for:\n\n🔹 macOS (Intel & Apple Silicon)\n🔹 Android\n\n🤖 AI DISCLOSURE — Developed with AI assistance, with Claude Opus 5.6 credited in the repository.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/tmcleroy/diamonds-recomp\n\n📦 FREE DOWNLOAD v0.1.0:\n\n🔗 https://github.com/tmcleroy/diamonds-recomp/releases/tag/v0.1.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5671-ef6988c197569513.webp",
+    "date_added": "2026-12-29",
+    "id": 5671,
+    "page_slug": "diamonds-more-diamonds-for-android"
   }
 ]
