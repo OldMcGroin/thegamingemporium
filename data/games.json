@@ -112188,5 +112188,36 @@
     "date_added": "2026-12-29",
     "id": 5660,
     "page_slug": "road-rash-for-android"
+  },
+  {
+    "title": "Afrika Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "PlayStation 3",
+    "genre1": "adventure",
+    "genre2": "",
+    "link": "https://github.com/ChunchunQ/afrika-pc",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "📸 AFRIKA — PC Recompilation v2026.12.29.0330 is out now, bringing the PlayStation 3 wildlife photography adventure to Windows with enhanced graphics, up to 240 FPS and restored online features!\n\nDeveloped by ChunchunQ, this unofficial static recompilation of Rhino Studios' 2008 PlayStation 3 photography simulation and adventure game uses ps3recomp and Direct3D 12 to run natively on PC.\n\n🔥 FEATURES:\n\n✅ ENHANCED GRAPHICS — Up to 4x original internal resolution, sharper shadows, MSAA, anisotropic filtering and HDR support.\n\n✅ HIGH FRAME RATES — Adjustable frame rates from 30 to 240 FPS without altering game speed.\n\n✅ MODERN UPSCALING — NVIDIA DLSS, AMD FSR 1 and FSR 3 with frame generation.\n\n✅ ULTRAWIDE SUPPORT — Expanded scenery visibility and adjustable field of view.\n\n✅ RESTORED WORLD GALLERY — Share wildlife photographs through NOBK Online, alongside friends lists and achievements.\n\n✅ PHOTO EXPORT — Automatically saves photographs to your PC's Pictures folder at the game's rendering resolution.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Adjustable lighting, shadows, bloom and depth of field.\n🔹 DualSense, DualShock 4, Xbox controller and keyboard support.\n🔹 Turkish text translation and automatic updates.\n\n💿 Requires your own US PlayStation 3 disc image (BLUS-30399) and corresponding .dkey file. No original game files are included.\n\n💻 Available natively for:\n\n🔹 Windows\n\n⚠️ Online features require the official project release. Self-compiled builds operate offline.\n\n📜 Port source code licensed under MIT.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/ChunchunQ/afrika-pc\n\n📦 FREE DOWNLOAD v2026.12.29.0330:\n\n🔗 https://github.com/ChunchunQ/afrika-pc/releases/tag/v2026.12.29.0330",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5661-89374f1582bd5052.webp",
+    "date_added": "2026-12-29",
+    "id": 5661,
+    "page_slug": "afrika-recompilation"
   }
 ]
