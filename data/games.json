@@ -111915,5 +111915,28 @@
     "date_added": "2026-12-29",
     "id": 5651,
     "page_slug": "neon-genesis-evangelion-2-in-browser"
+  },
+  {
+    "title": "Paper Mario: The Thousand-Year Door PS Vita Port",
+    "category": "console-ports",
+    "platform": "",
+    "genre1": "rpg",
+    "genre2": "",
+    "link": "https://github.com/Rinnegatamante/paper-mario-ttyd",
+    "video_link": "",
+    "release_platforms": [],
+    "notes": "🍄 PAPER MARIO: THE THOUSAND-YEAR DOOR — PlayStation Vita Port v1.0.1 brings the classic GameCube RPG to Sony's handheld with native execution, widescreen support and improved performance!\n\nDeveloped by Rinnegatamante, this unofficial console-to-console port of Intelligent Systems' 2004 turn-based role-playing game brings the Nintendo GameCube original natively to PlayStation Vita, using LLCOOLT's TTYD decompilation project.\n\n🔥 FEATURES:\n\n✅ NATIVE VITA EXECUTION — Runs directly on PlayStation Vita without GameCube emulation.\n\n✅ NATIVE RESOLUTION — 544p internal rendering.\n\n✅ INDEPENDENT GAME SPEED — Gameplay speed remains consistent even when the frame rate drops below 60 FPS.\n\n✅ TRUE WIDESCREEN — Native widescreen support enabled by default.\n\n✅ IMPROVED VISUALS — Configurable 2x and 4x MSAA anti-aliasing.\n\n✅ PERFORMANCE OPTIMISATIONS — Rendering improvements deliver up to 35% higher frame rates compared with the initial release.\n\n🔥 ADDITIONAL IMPROVEMENTS:\n\n🔹 English, French, German, Italian and Spanish language support.\n🔹 Reduced audio stuttering and expanded shader cache coverage.\n🔹 Touchscreen access to the options menu.\n\n🔥 NEW IN v1.0.1:\n\n🔹 Fixed multiple crashes associated with render target resource exhaustion.\n\n💿 Requires an original European GameCube disc dump (G8MP01, Revision 0), a homebrew-enabled PlayStation Vita, CapUnlocker and libshacccg.suprx.\n\n💻 Available natively for:\n\n🔹 PlayStation Vita\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/Rinnegatamante/paper-mario-ttyd\n\n📦 FREE DOWNLOAD v1.0.1:\n\n🔗 https://github.com/Rinnegatamante/paper-mario-ttyd/releases/tag/v.1.0.1",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5652-bb2d49a7884e64e9.webp",
+    "date_added": "2026-12-29",
+    "id": 5652,
+    "page_slug": "paper-mario-the-thousand-year-door-ps-vita-port"
   }
 ]
