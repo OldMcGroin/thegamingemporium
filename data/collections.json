@@ -1723,5 +1723,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/resistance-fall-of-man-collection.webp"
+  },
+  {
+    "name": "Star Wars Episode I: Jedi Power Battles",
+    "slug": "star-wars-episode-i-jedi-power-battles",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/star-wars-episode-i-jedi-power-battles-collection.webp"
   }
 ]
