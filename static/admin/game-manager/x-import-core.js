@@ -544,6 +544,9 @@ const TOP_DOWN_SHOOTER=/\btop[\s\u2010-\u2015-]*down[\s\u2010-\u2015-]+(?:(?:run
 // gameplay or controls is not sufficient. A clearly top-down description
 // remains Top Down Shooter rather than injecting a second genre.
 const RUN_AND_GUN=/\brun[\s\u2010-\u2015-]+(?:and|&|['’]?n['’]?)[\s\u2010-\u2015-]+gun[\s\u2010-\u2015-]+(?:action[\s-]+(?:shooting[\s-]+games?|shooters?|games?)|shooters?|games?|series|franchise|classics?|titles?|platformers?)\b(?![\s-]+(?:controls?|elements?|mechanics|style|inspired|features?|modes?)\b)/i;
+// Rail Shooter already exists in the catalogue. Recognise its standalone
+// name and on-rails variants, but not a feature or control scheme.
+const RAIL_SHOOTER=/\b(?:(?:on[\s\u2010-\u2015-]+)?rails?[\s\u2010-\u2015-]+|rail|onrails[\s\u2010-\u2015-]*)shoot(?:ers?|ing[\s\u2010-\u2015-]+games?)\b(?![\s\u2010-\u2015-]+(?:controls?|elements?|mechanics|style|inspired|features?|modes?|camera|perspective|gameplay)\b)/i;
 // JRPG and other established RPG abbreviations are subtypes of the
 // existing RPG genre, not additional genres. A word boundary before RPG
 // alone would miss the compact forms (e.g. "2011 Xbox 360 JRPG").
@@ -558,7 +561,7 @@ const RPG_ALIASES=Object.fromEntries([
  'arpg','arpgs','a rpg','a rpgs'
 ].map(name=>[name,'rpg']));
 const GENRES=[
- ['top-down-shooter',TOP_DOWN_SHOOTER],['run-and-gun',RUN_AND_GUN],
+ ['top-down-shooter',TOP_DOWN_SHOOTER],['run-and-gun',RUN_AND_GUN],['rail-shooter',RAIL_SHOOTER],
  ['first-person-shooter',/\b(?:first.person shooter|FPS)\b/i],['third-person-shooter',/\bthird.person shooter\b/i],
  ['racing',/\b(?:racing|racer)\b/i],['survival-horror',/\bsurvival horror\b/i],['metroidvania',/\bmetroidvania\b/i],
  ['beat-em-up',/\bbeat[\s'’‘ʼ-]*em[\s-]+ups?\b/i],['shoot-em-up',/\bshoot[\s'’‘ʼ-]*em[\s-]+ups?\b/i],['platformer',/\bplatform(?:er|ing)\b/i],
@@ -579,6 +582,10 @@ const detailAliases={
   genre:{...RPG_ALIASES,'beatemup':'beat em up',
     'beat em ups':'beat em up','shoot em ups':'shoot em up','fps':'first person shooter',
     'sport':'sports','tower defense':'tower defence',
+    'rail shooters':'rail shooter','railshooter':'rail shooter','railshooters':'rail shooter',
+    'on rails shooter':'rail shooter','on rails shooters':'rail shooter','on rail shooter':'rail shooter','on rail shooters':'rail shooter',
+    'onrails shooter':'rail shooter','onrails shooters':'rail shooter',
+    'rail shooting game':'rail shooter','rail shooting games':'rail shooter','on rails shooting game':'rail shooter','on rails shooting games':'rail shooter',
     'topdown shooter':'top down shooter','top down shooters':'top down shooter',
     'topdown shooters':'top down shooter','top down run and gun shooter':'top down shooter',
     'topdown run and gun shooter':'top down shooter','top down run n gun shooter':'top down shooter',
@@ -671,11 +678,11 @@ function naturalGameGenres(intro,available){
   const pattern=known.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
   const context=collectionKey(intro.replace(/\b\d+(?:[.,]\d+)?\s*FPS\b/gi,''));
   const re=new RegExp('(?:^| )('+pattern+')(?: (?:game|title|classic)(?: with ('+pattern+') elements)?| with ('+pattern+') elements)(?= |$)','gu');
-  const pairs=[...context.matchAll(re)].map(m=>[resolveDetail(m[1],'genre',available),(m[2]||m[3])?resolveDetail(m[2]||m[3],'genre',available):'']);
+  const pairs=[...context.matchAll(re)].filter(m=>resolveDetail(m[1],'genre',available)!=='rail-shooter'||affirmativeMatch(intro,RAIL_SHOOTER)).map(m=>[resolveDetail(m[1],'genre',available),(m[2]||m[3])?resolveDetail(m[2]||m[3],'genre',available):'']);
   // The genre noun can stand on its own (e.g. "1999 top-down run-and-gun
   // shooter, combining ...") without a redundant "game" or "classic".
   if(!pairs.length){
-    const distinctive=TOP_DOWN_SHOOTER.test(intro)?'top-down-shooter':RUN_AND_GUN.test(intro)?'run-and-gun':'';
+    const distinctive=TOP_DOWN_SHOOTER.test(intro)?'top-down-shooter':RUN_AND_GUN.test(intro)?'run-and-gun':affirmativeMatch(intro,RAIL_SHOOTER)?'rail-shooter':'';
     const value=resolveDetail(distinctive,'genre',available);
     if(value)pairs.push([value,'']);
   }
@@ -765,7 +772,8 @@ export function parsePost(text, url, catalogueOptions={}) {
   // Frame-rate claims such as 120 FPS are not first-person shooter genres.
   const genreContext=(intro+' '+detail).replace(/\b\d+(?:[.,]\d+)?\s*FPS\b/gi,'');
   const genres=GENRES.filter(([g,r])=>r.test(genreContext)&&
-    (!['top-down-shooter','run-and-gun'].includes(g)||resolveDetail(g,'genre',catalogueOptions.genre))&&
+    (!['top-down-shooter','run-and-gun','rail-shooter'].includes(g)||resolveDetail(g,'genre',catalogueOptions.genre))&&
+    (g!=='rail-shooter'||affirmativeMatch(genreContext,RAIL_SHOOTER))&&
     (g!=='run-and-gun'||!TOP_DOWN_SHOOTER.test(genreContext))).map(([g])=>g);
   const nativeHeading=/^[^\p{L}\p{N}]*(?:currently\s+)?available\s+natively\s+(?:for|on)\s*:\s*$/iu;
   const availabilityHeading=/^[^\p{L}\p{N}]*(?:currently\s+)?available\s+(?:for|on)\s*:\s*$/iu;
@@ -856,7 +864,7 @@ export function parsePost(text, url, catalogueOptions={}) {
   const naturalGenres=naturalGameGenres(intro,catalogueOptions.genre);
   if(!Object.hasOwn(fields,'genre')&&naturalGenres?.conflicting)detailWarnings.push('conflicting genre descriptions');
   const genre1=explicit('genre','genre',naturalGenres?naturalGenres.genre1:genres[0]||'');
-  const second=explicit('secondary genre','genre',Object.hasOwn(fields,'genre')?'':naturalGenres?naturalGenres.genre2: ['run-and-gun','top-down-shooter'].includes(genre1)?'':genres[1]||'');
+  const second=explicit('secondary genre','genre',Object.hasOwn(fields,'genre')?'':naturalGenres?naturalGenres.genre2: ['run-and-gun','top-down-shooter','rail-shooter'].includes(genre1)?'':genres[1]||'');
   const genre2=second===genre1?'':second;
   const title=parts.length>1?formatTitle(original,detail,intro,category,platform,release_platforms,fields['project type'],titleConsoleTargets,requirement):'';
   const categoryTitles=Object.fromEntries(categoryChoices.map(o=>typeof o==='string'?o:o.value).filter(Boolean).map(c=>[c,parts.length>1?formatTitle(original,detail,intro,c,platform,release_platforms,fields['project type'],titleConsoleTargets,requirement):'']));
