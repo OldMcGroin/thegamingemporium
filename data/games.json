@@ -111938,5 +111938,43 @@
     "date_added": "2026-12-29",
     "id": 5652,
     "page_slug": "paper-mario-the-thousand-year-door-ps-vita-port"
+  },
+  {
+    "title": "Resistance: Fall of Man Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "PlayStation 3",
+    "genre1": "first-person-shooter",
+    "genre2": "",
+    "link": "https://github.com/Simon3Sarkis/resistance-fall-of-man-pc-recomp",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "👽 RESISTANCE: FALL OF MAN — PC Recompilation v1.0.1 is out now, featuring native Steam Deck support, the full campaign, split-screen co-op, 4K rendering and up to 240 FPS!\n\nDeveloped by Simon3Sarkis, this unofficial static recompilation brings Insomniac Games' 2006 PlayStation 3 first-person shooter natively to Windows, Linux and Steam Deck through C++ recompilation and Vulkan rendering.\n\n🔥 FEATURES:\n\n✅ FULL CAMPAIGN — Play through the entire single-player campaign, two-player split-screen co-op and local multiplayer matches.\n\n✅ ENHANCED GRAPHICS — Up to 4K resolution, 240 FPS, 32:9 ultrawide support and HDR on Windows.\n\n✅ MODERN UPSCALING — Built-in FSR 3, with optional DLSS, FSR 4 Beta and XeSS support on Windows.\n\n✅ CUSTOMISABLE CONTROLS — Keyboard and mouse support, controller support, appropriate button prompts and adjustable field of view up to 120 degrees.\n\n✅ ENHANCED AUDIO & HAPTICS — Stereo, 5.1 and 7.1 surround sound alongside newly implemented controller vibration.\n\n✅ NATIVE STEAM DECK SUPPORT — Developer testing achieved an average of 76 FPS at 10W in a demanding gameplay area, without Proton.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Photo mode with a freely movable camera.\n🔹 44 skill points implemented as achievements.\n🔹 Support for both original multiplayer map packs.\n\n🔥 NEW IN v1.0.1:\n\n🔹 Fixed a crash when entering the campaign immediately after installation or updating.\n\n💿 Requires your own European PS3 game copy (BCES00001). RPCS3 and PS3 firmware are used during initial setup. No original game files are included.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux\n🔹 Steam Deck / SteamOS\n\n⚠️ Online multiplayer is unavailable. Occasional graphics driver crashes remain possible.\n\n🤖 AI DISCLOSURE — Developed with substantial assistance from Claude Opus 5.6.\n\n🛠️ Special credit to contheone for extensive testing.\n\n📜 Licensed under GPL-3.0, with additional permissions for supported upscaling technologies.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/Simon3Sarkis/resistance-fall-of-man-pc-recomp\n\n📦 FREE DOWNLOAD v1.0.1:\n\n🔗 https://github.com/Simon3Sarkis/resistance-fall-of-man-pc-recomp/releases/tag/v1.0.1",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5653-8e139208fa2b7709.webp",
+    "date_added": "2026-12-29",
+    "id": 5653,
+    "page_slug": "resistance-fall-of-man-recompilation"
   }
 ]
