@@ -112296,5 +112296,28 @@
     "date_added": "2026-12-29",
     "id": 5665,
     "page_slug": "the-mark-of-kri-recompilation"
+  },
+  {
+    "title": "Ignition Console Port",
+    "category": "console-ports",
+    "platform": "",
+    "genre1": "racing",
+    "genre2": "",
+    "link": "https://github.com/F1r3f0x/RacingDynamite-3DS",
+    "video_link": "",
+    "release_platforms": [],
+    "notes": "🏁 IGNITION — Racing Dynamite 3DS v0.2 Alpha brings the classic PC racer to Nintendo 3DS with native 60 FPS gameplay, stereoscopic 3D and dual-screen support!\n\nDeveloped by F1r3f0x, this unofficial Nintendo 3DS port of Unique Development Studios' 1997 MS-DOS and Windows racing game, also known as Fun Tracks, is powered by the reconstructed Racing Dynamite C/C++ engine.\n\n🔥 FEATURES:\n\n✅ 60 FPS GAMEPLAY — The developer reports a locked 60 FPS on original Nintendo 3DS hardware in both 2D and stereoscopic 3D modes.\n\n✅ HARDWARE-ACCELERATED GRAPHICS — Native PICA200 GPU rendering with 400×240 widescreen support.\n\n✅ STEREOSCOPIC 3D — Hardware-supported 3D across races, menus, pause screens and results.\n\n✅ DUAL-SCREEN SUPPORT — Display live vehicle telemetry or move the racing HUD to the touchscreen.\n\n✅ CUSTOMISABLE CONTROLS — Analogue steering, remappable buttons and adjustable display settings.\n\n✅ ORIGINAL AUDIO & SAVES — Dedicated sound and music channels, persistent profiles and time trial ghost support.\n\n⚠️ Currently in alpha. Multiplayer testing, battery testing and split-screen support remain outstanding.\n\n💿 Requires original Ignition game files from a retail disc or GOG installation. Game assets are not included.\n\n💻 Available natively for:\n\n🔹 Nintendo 3DS\n🔹 Nintendo 2DS\n🔹 New Nintendo 3DS\n🔹 New Nintendo 2DS XL\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/F1r3f0x/RacingDynamite-3DS\n\n📦 FREE DOWNLOAD v0.2 Alpha:\n\n🔗 https://github.com/F1r3f0x/RacingDynamite-3DS/releases/tag/version-0.2-alpha",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5666-298ead6ecf47b1fd.webp",
+    "date_added": "2026-12-29",
+    "id": 5666,
+    "page_slug": "ignition-console-port"
   }
 ]
