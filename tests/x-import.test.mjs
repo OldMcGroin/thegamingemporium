@@ -1415,3 +1415,79 @@ test('direct reconstruction of original source and machine code qualifies; incid
  assert.equal(make('as a fan translation that translates original dialogue into English.').category,'english-translation-patches');
  assert.notEqual(make('as a project that reconstructs menus and music.').category,'decompilations-recompilations');
 });
+
+test('Ghost of Yōtei emulator-based PC port recognises Windows as host, not native recompilation',()=>{
+ const post=`⚔️ GHOST OF YŌTEI — Unofficial PC Port v0.5.1 is now available, featuring NVIDIA DLSS, hardware ray tracing and frame generation!
+
+Developed by alielmorsy, this experimental PC port of Sucker Punch Productions' 2025 PlayStation 5 open-world action-adventure game utilises a customised version of the KytyPS5 emulator rather than native recompilation.
+
+🔥 FEATURES:
+✅ NVIDIA DLSS — Replaces the game's original FSR 3 upscaling with DLSS on compatible RTX graphics cards.
+✅ DEDICATED LAUNCHER — Integrated configuration, game management and automatic update detection.
+
+⚠️ Very early in development. Performance limitations, graphical issues and crashes remain.
+
+💿 Requires your own PS5 game files (PPSA26344, version 01.512.000 or 02.002.000). Game files are not included.
+
+💻 Available for:
+🔹 Windows (64-bit)
+
+💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:
+🔗 https://github.com/alielmorsy/yotei-port
+
+📦 FREE DOWNLOAD v0.5.1:
+🔗 https://github.com/alielmorsy/yotei-port/releases/tag/v0.5.1
+
+🌐 Discover more PC ports, recompilations and fan projects:
+🔗 https://thegamingemporium.com
+#GhostOfYotei #PS5 #Emulation #PCPort #GamePreservation`;
+ for(const heading of ['Available for:','Available natively for:','Available on:']){
+  const p=parsePost(post.replace('Available for:',heading),'');
+  assert.equal(p.title,'Ghost of Yōtei PC Port');
+  assert.equal(p.category,'console-to-pc-port');
+  assert.equal(p.platform,'PlayStation 5');
+  assert.equal(p.link,'https://github.com/alielmorsy/yotei-port');
+  assert.equal(p.emulatorBased,true);
+  assert.deepEqual(p.hostPlatforms,['Windows']);
+  assert.deepEqual(p.release_platforms,[]);
+  assert.deepEqual(p.additionalCategories,[]);
+  assert.equal(categoryUsesPlatforms(p.category),false);
+ }
+});
+
+test('generic availability headings distinguish native releases from uncertain, planned and compatibility-only builds',()=>{
+ const make=(intro,head='PC Port',rows=['Windows','Linux (AppImage)','macOS (experimental)','Android (planned)','PS Vita (build from source)','Nintendo Switch (unsupported)'],heading='Available for:')=>parsePost('🎮 EXAMPLE — '+head+'\nDeveloped '+intro+'\n💻 '+heading+'\n'+rows.map(s=>'🔹 '+s).join('\n')+'\nhttps://github.com/example/game','');
+ for(const intro of [
+  'as a static recompilation of the N64 platforming game.',
+  'as a native port of the N64 game.',
+  'as a source-level reconstruction of the N64 game.',
+  'as a native PC port of the N64 game that uses the original emulator for testing.',
+  'as a static recompilation of the N64 game that runs natively without an emulator.',
+ ]){
+  const p=make(intro);
+  assert.deepEqual(p.release_platforms.map(r=>r.label),['Windows','Linux'],intro);
+  assert.deepEqual(p.uncertain,['macOS'],intro);
+  assert.deepEqual(p.hostPlatforms,[],intro);
+  assert.equal(p.emulatorBased,false,intro);
+  assert.deepEqual(p.additionalCategories,[],intro);
+ }
+ const uncertain=make('as a PC port of the N64 game.','PC Port',['Windows','Linux (Proton)','Android (planned)','macOS (source-only)']);
+ assert.deepEqual(uncertain.release_platforms,[]);
+ assert.deepEqual(uncertain.uncertain,['Windows']);
+ assert.deepEqual(uncertain.hostPlatforms,[]);
+ const fallback=make('as an emulation wrapper rather than static recompilation of the PS3 game.','Emulation wrapper',['Windows','Linux (experimental)','macOS (planned)']);
+ assert.equal(fallback.category,'console-to-pc-port');
+ assert.equal(fallback.title,'Example Port');
+ assert.deepEqual(fallback.hostPlatforms,['Windows']);
+ assert.deepEqual(fallback.release_platforms,[]);
+ const negated=make('as a PC port of the PS3 game, not a native recompilation.','PC Port',['Windows']);
+ assert.equal(negated.category,'console-to-pc-port');
+ assert.deepEqual(negated.release_platforms,[]);
+ assert.deepEqual(negated.uncertain,['Windows']);
+ const native=make('as a static recompilation of the N64 game tested through an emulator during development.','Recompilation',['Windows','Linux (Proton)','Android (emulator)']);
+ assert.deepEqual(native.release_platforms.map(r=>r.label),['Windows']);
+ assert.equal(native.title,'Example Recompilation');
+ assert.equal(native.category,'decompilations-recompilations');
+ const explicit=make('as a static recompilation of the N64 game.','Recompilation',['Windows'],'Available on:');
+ assert.deepEqual(explicit.release_platforms.map(r=>r.label),['Windows']);
+});
