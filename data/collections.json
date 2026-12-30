@@ -1751,5 +1751,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/bakugan-battle-brawlers-collection.webp"
+  },
+  {
+    "name": "Hogs of War",
+    "slug": "hogs-of-war",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/hogs-of-war-collection.webp"
   }
 ]
