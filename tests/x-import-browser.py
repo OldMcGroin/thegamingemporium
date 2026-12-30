@@ -544,6 +544,32 @@ Developed by Buser and based on Lesca's native PC port of Guerrilla Games' 2013 
             if not compatible_only:
                 page.locator('#tgeXClose').click()
                 page.get_by_role('button',name='Import from X').click()
+        # Original platform can be inferred from a directional headline or
+        # an inline original-game file requirement, independently.
+        page.locator('#tgeXClose').click()
+        page.get_by_role('button',name='Import from X').click()
+        koppile = """🌱 PIKMIN 3 DELUXE — Koppile Recompilation v0.1.2 brings the Nintendo Switch adventure natively to PC with enhanced graphics!
+Developed by Dvrkie13, this unofficial static recompilation of Nintendo's 2020 real-time strategy game translates the original ARM code into C.
+✅ NATIVE RECOMPILATION — Play directly on Windows without requiring a traditional Nintendo Switch emulator.
+💻 Available natively for:
+🔹 Windows
+⚠️ An early playable release with some remaining bugs. Your own legally obtained Nintendo Switch game files, update 1.1.3 and console keys are required.
+💻 SOURCE CODE:
+🔗 https://github.com/Dvrkie13/Koppile"""
+        for i, post in enumerate((koppile, koppile.replace('the Nintendo Switch adventure', 'the adventure'), koppile.replace('Your own legally obtained Nintendo Switch game files, update 1.1.3 and console keys are required.', ''))):
+            if i:
+                page.locator('#tgeXClose').click()
+                page.get_by_role('button',name='Import from X').click()
+            page.locator('#tgeXText').fill(post)
+            page.locator('#tgeXParse').click()
+            page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Fields extracted')")
+            assert page.locator('#tgeXTitle').input_value() == 'Pikmin 3 Deluxe Recompilation'
+            assert page.locator('#tgeXCategory').input_value() == 'decompilations-recompilations'
+            assert page.locator('#tgeXPlatform').input_value() == 'Nintendo Switch'
+            assert page.locator('#tgeXGenre').input_value() == 'real-time-strategy'
+            assert page.locator('#tgeXPlatforms input[value="Windows"]').is_checked()
+            assert page.locator('#tgeXPlatforms input:checked').count() == 1
+            assert len(writes)==4*int(live)
         assert not errors, errors
         print(('Production publishing (mocked)' if live else 'Preview draft')+': passed extraction, duplicate blocking, and save')
         page.close()
