@@ -113149,5 +113149,43 @@
     "date_added": "2026-12-30",
     "id": 5693,
     "page_slug": "nhl-2004-mod"
+  },
+  {
+    "title": "Adventure Island Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "NES",
+    "genre1": "platformer",
+    "genre2": "adventure",
+    "link": "https://github.com/galopiepoli/adventure-island-DELUXE",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🏝️ ADVENTURE ISLAND — Adventure Island Deluxe v2.1.0 is out now, featuring simultaneous co-op, a level editor, Boss Rush and widescreen support!\n\nDeveloped by Galo Nicolas Piepoli Thierry, this unofficial enhanced static recompilation of Hudson Soft's classic 1986 NES platformer translates the original 6502 game code into C++, using SDL2 and targeting Windows, Linux and Android.\n\n🔥 FEATURES:\n\n✅ LOCAL CO-OP — Play with a friend on Windows and Linux, featuring independent controls, custom character palettes, shared lives and optional friendly fire.\n\n✅ NATIVE WIDESCREEN — Expanded 16:9 gameplay without stretching the original graphics.\n\n✅ LEVEL EDITOR — Design custom levels spanning up to 60 screens, create campaigns of up to 32 stages and share your creations.\n\n✅ BOSS RUSH — Challenge all eight original bosses consecutively with adjustable difficulty settings.\n\n✅ SAVE SYSTEM — Three campaign save slots, automatic progress saving and an unlockable level selector covering all 32 original stages.\n\n✅ CUSTOMISABLE DIFFICULTY — Adjustable lives, energy consumption, starting weapons and remappable controls.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Android touchscreen controls.\n🔹 Spanish-language Deluxe menus.\n🔹 Keyboard and gamepad support.\n\n💿 Requires your own original Adventure Island Classic (Europe) NES ROM. No ROM is included.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux\n\n📱 An Android APK is available with single-player support, although physical-device testing remains pending.\n\n🚧 An experimental PlayStation 2 port is also available as v2.1.1-ps2-r2, with real-hardware compatibility still unverified.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/galopiepoli/adventure-island-DELUXE\n\n📦 FREE DOWNLOAD v2.1.0:\n\n🔗 https://github.com/galopiepoli/adventure-island-DELUXE/releases/tag/v2.1.0\n\n🎮 EXPERIMENTAL PS2 DOWNLOAD:\n\n🔗 https://github.com/galopiepoli/adventure-island-DELUXE/releases/tag/v2.1.1-ps2-r2",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5694-3a38060c24677555.webp",
+    "date_added": "2026-12-30",
+    "id": 5694,
+    "page_slug": "adventure-island-recompilation"
   }
 ]
