@@ -113008,5 +113008,43 @@
     "date_added": "2026-12-30",
     "id": 5688,
     "page_slug": "infamous-recompilation-2"
+  },
+  {
+    "title": "Final Fantasy Crystal Chronicles PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "GameCube",
+    "genre1": "rpg",
+    "genre2": "adventure",
+    "link": "https://github.com/crabsmack/ffcc-pc",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "💎 FINAL FANTASY CRYSTAL CHRONICLES — FFCC-PC v1.2 brings the classic GameCube adventure to PC with local co-op, online multiplayer, 4K graphics and 120 FPS gameplay!\n\nDeveloped by crabsmack, this unofficial native port of Square Enix and The Game Designers Studio's 2003 Nintendo GameCube action RPG runs on Windows and Linux, building upon zcanann's FFCC-Decomp project.\n\n🔥 FEATURES:\n\n✅ LOCAL CO-OP — Up to four players on one PC, with integrated Game Boy Advance menus, maps and radar. No handhelds or link cables required!\n\n✅ ONLINE MULTIPLAYER — Two-to-four-player cooperative gameplay with rollback netcode, public lobbies and private join codes.\n\n✅ ENHANCED GRAPHICS — High-resolution rendering, widescreen, ultrawide, improved shadows, extended draw distances and texture pack support.\n\n✅ HIGH FRAME RATES — Optional 60, 90 and 120 FPS gameplay while preserving the original game logic.\n\n✅ EXPANDED MULTIPLAYER — Experimental support for up to eight players, expanded camera functionality and Mog assistance in multiplayer.\n\n✅ MOD SUPPORT — Experimental custom models, maps, textures, dialogue and gameplay modifications.\n\n🔥 ADDITIONAL IMPROVEMENTS:\n\n🔹 RetroAchievements integration, photo mode and Dolphin save importing.\n\n🔹 Customisable controls and dynamic controller button prompts.\n\n🔹 Local multiplayer launcher functionality fixed in v1.2.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux\n\n⚠️ Experimental features are disabled by default. Eight-player online multiplayer remains untested. Your own legally obtained US Nintendo GameCube game files are required.\n\n🤖 AI Usage: Claude Opus is credited in the documentation commit history. The extent of AI involvement in programming remains unconfirmed.\n\n⭐ Support the developers by starring the GitHub repository!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/crabsmack/ffcc-pc\n\n📦 FREE DOWNLOAD v1.2:\n\n🔗 https://github.com/crabsmack/ffcc-pc/releases/tag/v1.2",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Final Fantasy",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5689-e5510ad182735593.webp",
+    "date_added": "2026-12-30",
+    "id": 5689,
+    "page_slug": "final-fantasy-crystal-chronicles-pc-port"
   }
 ]
