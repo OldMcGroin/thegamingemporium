@@ -272,6 +272,9 @@ export function mountXImporter(bridge){
  function platformVisibility(card){
   const show=categoryUsesPlatforms(categoryOf(card));
   for(const name of ['PlatformField','ReleaseField','Caveat'])field(card,name).hidden=!show;
+  const hint=field(card,'BuildHint');
+  hint.hidden=categoryOf(card)!=='android-ports'||!parsed.availableUntested.includes('Android');
+  hint.textContent='Android is listed as an available native build, but the developer has not tested or verified it. Check the release before publishing.';
  }
  function createCard(category,isPrimary){
   const suffix=isPrimary?'':'_'+(++sequence),id=name=>'tgeX'+name+suffix;
@@ -283,6 +286,7 @@ export function mountXImporter(bridge){
   <div class="field"><label for="${id('Title')}">Game title *</label><input ${node('Title')} maxlength="250"></div>
   <div class="field"><label for="${id('Category')}">Category *</label><select ${node('Category')} ${isPrimary?'':'data-x-fixed disabled'}></select></div>
   <p ${node('HostHint')} class="muted" style="grid-column:1/-1" hidden></p>
+  <p ${node('BuildHint')} class="muted" style="grid-column:1/-1" role="status" hidden></p>
   <div ${node('CollectionField')} style="grid-column:1/-1;display:none">
    <div class="field"><label for="${id('Collection')}">Collection (optional)</label><select ${node('Collection')}><option value="">No collection</option></select></div>
    <p ${node('CollectionHint')} class="muted"></p>
