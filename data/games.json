@@ -113331,5 +113331,43 @@
     "date_added": "2026-12-30",
     "id": 5698,
     "page_slug": "tekken-openrecomp-four-classic-tekken-games-together-under-one-pc-launcher-with-online-multiplayer-and-rollback-netcode"
+  },
+  {
+    "title": "Donald Duck: Quack Attack PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "Windows",
+    "genre1": "platformer",
+    "genre2": "",
+    "link": "https://github.com/MissingTheDao/reDuckburg",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🦆 DONALD DUCK: QUACK ATTACK — reDuckburg v0.1.2 is out now, bringing the classic platformer to modern PCs with widescreen graphics, enhanced performance and improved controller support!\n\nDeveloped by MissingTheDao, this unofficial native port of Ubisoft's 2000 PC platformer, also known as Goin' Quackers, recreates the original game engine in Rust using reverse engineering, SDL3 and Vulkan, running natively on Windows and Linux.\n\n🔥 FEATURES:\n\n✅ COMPLETE GAME — Play through all four worlds, 27 levels, boss battles and cinematics without requiring the original executable.\n\n✅ ORIGINAL & MODERN MODES — Choose the authentic 640×480 experience or independently configurable modern enhancements.\n\n✅ ENHANCED GRAPHICS — Widescreen and ultrawide support, higher rendering resolutions, anti-aliasing and improved character shadows.\n\n✅ SMOOTHER GAMEPLAY — High-refresh-rate rendering, dynamic resolution scaling and improved jump responsiveness.\n\n✅ MODERN CONTROLLER SUPPORT — Hot-pluggable controllers, dynamic button prompts and right-stick camera controls.\n\n✅ AUTOMATIC SAVING — Automatically preserve progress when returning to the world map, without overwriting manual saves.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Improved dialogue clarity and automatic audio balancing.\n🔹 Optional contextual interaction button prompts.\n🔹 English, French, German, Italian and Spanish text and speech.\n\n💿 Requires your own original European 2003 or supported North American PC game files. No original game assets are included.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux\n\n🤖 AI DISCLOSURE — The developer confirms that most of the code was generated using Anthropic's Claude under human direction, testing and supervision.\n\n📜 Project code is dual-licensed under MIT and Apache 2.0.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/MissingTheDao/reDuckburg\n\n📦 FREE DOWNLOAD v0.1.2:\n\n🔗 https://github.com/MissingTheDao/reDuckburg/releases/tag/v0.1.2",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5699-d42782ce2a6c6e22.webp",
+    "date_added": "2026-12-30",
+    "id": 5699,
+    "page_slug": "donald-duck-quack-attack-pc-port"
   }
 ]
