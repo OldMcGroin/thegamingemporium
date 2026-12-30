@@ -113495,5 +113495,43 @@
     "date_added": "2026-12-30",
     "id": 5703,
     "page_slug": "pikmin-nintendo-3ds-port"
+  },
+  {
+    "title": "Final Fantasy 6 Pixel Remaster",
+    "category": "decompilations-recompilations",
+    "platform": "Steam",
+    "genre1": "rpg",
+    "genre2": "",
+    "link": "https://github.com/typing-cat/FFPR-ReIMPed",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "⚔️ FINAL FANTASY VI PIXEL REMASTER — FFPR-ReIMPed v0.9.1 rebuilds the classic RPG for PC, Android and low-powered Linux handhelds!\n\nDeveloped by typing-cat, this unofficial engine reimplementation of Square Enix's 2022 Pixel Remaster is written in Rust, targeting 60 FPS on modest ARM-powered devices. The developer reports that the entire Final Fantasy VI campaign is playable from beginning to end.\n\n🔥 FEATURES:\n\n✅ REBUILT ENGINE — Custom Rust engine designed for low-powered hardware, including H700-based handhelds with just 1GB of RAM.\n\n✅ ENHANCED DISPLAY OPTIONS — Supports 4:3, 3:2 and 16:9 aspect ratios alongside fullscreen and windowed modes.\n\n✅ SECONDARY DISPLAY — Optional additional screen for maps, party statistics, menus and enemy information.\n\n✅ TOUCHSCREEN CONTROLS — Customisable Android controls with portrait and landscape layouts.\n\n✅ CONTROLLER SUPPORT — Keyboard and gamepad compatibility alongside adjustable walking speeds and optional enemy encounters.\n\n✅ SAVE SYSTEM — Autosaves, quick saves and ten individual save slots.\n\n🔥 NEW IN v0.9.1:\n\n🔹 Improved visual accuracy across all 91 weapons and several magic effects.\n\n🔹 Expanded enemy information on the secondary display.\n\n🔹 Corrected several musical and cinematic presentation issues.\n\n💻 Native builds available for:\n\n🔹 Windows\n🔹 Linux (x86-64)\n🔹 Linux (ARM64)\n🔹 Android\n\n⚠️ Windows, Android and ARM64 builds have not yet been tested by the developer.\n\n🚧 Final Fantasy I–V are also in development within the shared engine, but the public release currently contains support for Final Fantasy VI only.\n\n💿 Requires your own Steam copy of Final Fantasy VI Pixel Remaster.\n\n🤖 AI DISCLOSURE — Generated using Claude Code, as confirmed by the developer.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/typing-cat/FFPR-ReIMPed/\n\n📦 FREE DOWNLOAD v0.9.1:\n\n🔗 https://github.com/typing-cat/FFPR-ReIMPed/releases/tag/v0.9.1",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Final Fantasy",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5704-c63ddb7c47694ab2.webp",
+    "date_added": "2026-12-30",
+    "id": 5704,
+    "page_slug": "final-fantasy-6-pixel-remaster"
   }
 ]
