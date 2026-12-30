@@ -1737,5 +1737,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/sonic-rush-collection.webp"
+  },
+  {
+    "name": "Final Fantasy Crystal Chronicles",
+    "slug": "final-fantasy-crystal-chronicles",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/final-fantasy-crystal-chronicles-collection.webp"
   }
 ]
