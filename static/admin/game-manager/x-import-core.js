@@ -973,6 +973,74 @@ export function searchImportSeries(choices,query){
   return choices.filter(name=>seriesNameKey(name).includes(wanted)).sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b,'en',{numeric:true,sensitivity:'base'}));
 }
 
+// Auto-series inference uses existing catalogue facts only. Normalize
+// punctuation and known import suffixes, retaining game numbers/subtitles.
+const seriesLabelKey=name=>collectionKey(String(name||'').replace(/[\u200B-\u200D\uFEFF]/g,'')).replace(/^the /,'');
+function seriesGameKey(title){
+  const value=String(title||'').trim().replace(/[\u200B-\u200D\uFEFF]/g,'');
+  const suffix=/\s+(?:(?:PC|Windows|Linux|macOS|Android|iOS|Console|Nintendo Switch(?: 2)?|PS Vita|PSP|PlayStation [1-5]|Xbox(?: 360| One| Series X\|S)?|Nintendo 64|GameCube|Wii(?: U)?|Sega Saturn|Sega Dreamcast)\s+)?(?:Port|Recompilation|Decompilation|Recompiled|for Android|in Browser|VR|Mod|Texture Pack)(?:\s+\d+)?$/i;
+  let base=value;
+  while(suffix.test(base))base=base.replace(suffix,'');
+  return seriesLabelKey(base);
+}
+const beginsSeries=(title,prefix)=>title===prefix||title.startsWith(prefix+' ');
+const meaningfulSeriesWords=key=>key.split(' ').filter(word=>!['the','of','and','for','a','an','in','on','to','vs','versus'].includes(word)&&!/^\d+$/.test(word)&&!/^(?:i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii|xiii|xiv|xv)$/.test(word));
+export function suggestImportSeries(originalTitle,choices,published=[],drafts=[]){
+  const title=seriesGameKey(originalTitle);
+  const none={selected:'',matches:[],reason:''};
+  if(!title)return none;
+  const canonical=new Map(choices.filter(name=>typeof name==='string'&&name.trim()).map(name=>[seriesNameKey(name),name]));
+  const labels=[...canonical.values()].map(name=>({name,key:seriesLabelKey(name)})).filter(item=>item.key);
+  const records=new Map(),unkeyed=[];
+  for(const record of [...published,...drafts]){
+    if(!record)continue;
+    const id=Number(record.id);
+    if(Number.isSafeInteger(id)&&id>0)records.set(id,{...records.get(id),...record});
+    else unkeyed.push(record);
+  }
+  const members=[...records.values(),...unkeyed].filter(g=>!g.hidden&&typeof g.title==='string'&&typeof g.series==='string')
+    .map(g=>({title:seriesGameKey(g.title),series:canonical.get(seriesNameKey(g.series))})).filter(g=>g.title&&g.series);
+  const result=(names,reason)=>{const matches=[...new Set(names)].sort((a,b)=>a.localeCompare(b,'en',{sensitivity:'base'}));return {selected:matches.length===1?matches[0]:'',matches,reason:matches.length===1?reason:'ambiguous'};};
+  // A known game with a deliberate catalogue assignment is more reliable
+  // than the spelling of a franchise name (e.g. Mario Kart -> Super Mario).
+  const exact=members.filter(g=>g.title===title).map(g=>g.series);
+  if(exact.length)return result(exact,'existing game');
+  const exactName=labels.filter(item=>item.key===title).map(item=>item.name);
+  if(exactName.length)return result(exactName,'series name');
+  const words=title.split(' ');
+  // Longest whole-word family first. A specific subseries wins over a
+  // broader franchise, but conflicting catalogue assignments are not voted
+  // away. Do not select solely on a substring or an incidental post mention.
+  for(let n=words.length-1;n>=1;n--){
+    const prefix=words.slice(0,n).join(' ');
+    const named=labels.filter(item=>item.key===prefix).map(item=>item.name);
+    const support=members.filter(g=>beginsSeries(g.title,prefix));
+    if(!support.length)continue;
+    const names=[...new Set(support.map(g=>g.series))];
+    const distinctGames=new Set(support.map(g=>g.title)).size;
+    const meaningful=meaningfulSeriesWords(prefix);
+    const numbered=/^(?:\d+[a-z]?|i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii|xiii|xiv|xv|xvi|xvii|xviii|xix|xx)(?: |$)/i.test(words.slice(n).join(' '));
+    // A named family needs corroboration. A single record is sufficient
+    // for a multiword series or clearly numbered sequel; single generic
+    // words otherwise need at least two distinct catalogue members.
+    if(named.length&&(meaningful.length>=2||numbered||distinctGames>=2)){
+      const candidates=[...new Set([...named,...names])];
+      // A deliberately named subseries, with at least one assigned game,
+      // beats its broader parent series (e.g. Marvel vs. Capcom vs Marvel).
+      // Do not resolve disagreement between unrelated series this way.
+      if(named.length===1&&names.includes(named[0])&&candidates.every(name=>name===named[0]||
+         (seriesLabelKey(name)!==prefix&&beginsSeries(prefix,seriesLabelKey(name)))))return result(named,'existing series family');
+      return result(candidates,'existing series family');
+    }
+    // Learn aliases only from repeated, consistent catalogue assignments.
+    // Two meaningful words (Mario Kart) or a distinctive leading word
+    // contained in its existing series name (Sonic) can qualify.
+    const distinctive=meaningful.length>=2||(meaningful.length===1&&prefix===meaningful[0]&&prefix.length>=4&&names.length===1&&seriesLabelKey(names[0]).split(' ').includes(prefix));
+    if(distinctGames>=2&&distinctive)return result(names,'catalogue family');
+  }
+  return none;
+}
+
 export const categoryUsesPlatforms=category=>category==='decompilations-recompilations';
 function categoryMetadata(record){
   return categoryUsesPlatforms(record.category)?record:{...record,collection:'',platform:'',release_platforms:[]};
