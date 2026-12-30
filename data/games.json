@@ -112831,5 +112831,36 @@
     "date_added": "2026-12-30",
     "id": 5682,
     "page_slug": "geometry-wars-galaxies-for-android"
+  },
+  {
+    "title": "Evil Dead: A Fistful of Boomstick Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "Xbox",
+    "genre1": "action",
+    "genre2": "",
+    "link": "https://github.com/AceOveKings/Evil-Dead-A-Fistful-of-Boomstick-Groovy-Edition",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🧟 EVIL DEAD: A FISTFUL OF BOOMSTICK — Groovy Edition Recompilation v1.0.0-rc10 brings the cult classic to PC with new game modes, enhanced graphics, unlockable costumes and achievements!\n\nDeveloped by AceOveKings, this unofficial static recompilation of VIS Entertainment's 2003 horror-themed hack-and-slash action game is based on the original Xbox release and runs natively on Windows.\n\n🔥 FEATURES:\n\n✅ DEADITE SURVIVAL — Battle endless waves of enemies across 11 arenas while collecting Necronomicon upgrades.\n\n✅ BOSS RUSH — Challenge all three bosses with increased difficulty and only one life.\n\n✅ NEW GAME+ — Replay the original campaign with previously acquired weapons and spells.\n\n✅ UNLOCKABLE CONTENT — 86 achievements, 11 playable outfits and additional character appearances.\n\n✅ ENHANCED GRAPHICS — Up to 4K resolution, widescreen support, frame rate options up to 240 FPS and optional graphical enhancements.\n\n✅ MODERNISED CONTROLS — Improved targeting, customisable button mappings and enhanced controller support.\n\n🔥 ADDITIONAL IMPROVEMENTS:\n\n🔹 Interactive retro-style cheat magazine.\n\n🔹 Dedicated launcher with automatic updates and RecompLauncher integration.\n\n🔹 Chapter collectible tracking, Boss Rush and Museum fixes.\n\n💻 Available natively for:\n\n🔹 Windows\n\n⚠️ Development remains ongoing. Your own legally obtained original Xbox game files are required.\n\n🤖 AI Usage: AI-assisted development using OpenAI Codex, confirmed by the developer's documentation and GitHub commit history.\n\n⭐ Support the developer by starring the GitHub repository!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/AceOveKings/Evil-Dead-A-Fistful-of-Boomstick-Groovy-Edition\n\n📦 FREE DOWNLOAD v1.0.0-rc10:\n\n🔗 https://github.com/AceOveKings/Evil-Dead-A-Fistful-of-Boomstick-Groovy-Edition/releases/tag/v1.0.0-rc10",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Evil Dead",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5683-3508ec7c02151497.webp",
+    "date_added": "2026-12-30",
+    "id": 5683,
+    "page_slug": "evil-dead-a-fistful-of-boomstick-recompilation"
   }
 ]
