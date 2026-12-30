@@ -1572,3 +1572,113 @@ test('Rail Shooter recognises spelling variants, explicit genre fields, and genu
  }
  assert.equal(parsePost(panzerDragoon,'',{genre:['racing','shoot-em-up']}).genre1,'');
 });
+
+const killzoneOWL=`🦉 KILLZONE SHADOW FALL — OWL PC Port v1.4.0 brings native Linux support, a dedicated Steam Deck profile, reduced stuttering and major performance improvements!
+
+Developed by Buser and based on Lesca's native PC port of Guerrilla Games' 2013 PlayStation 4 first-person shooter, OWL enhances the original game with modern graphics technologies and extensive PC-specific improvements, utilising the shadPS4 graphics core with Vulkan rendering.
+
+🔥 FEATURES:
+
+✅ TRUE 4K & HDR — Full-resolution rendering, HDR10, ultrawide support and configurable graphics presets.
+✅ AI-UPSCALED TEXTURES — Generate enhanced texture packs locally using Real-ESRGAN and your original game files.
+✅ MODERN UPSCALING — NVIDIA DLSS, AMD FSR, Intel XeSS and frame generation on compatible hardware.
+✅ ENHANCED PERFORMANCE — Improved CPU optimisations, frame pacing, NVIDIA Reflex and AMD Anti-Lag 2.
+✅ MODERNISED CONTROLS — Keyboard and mouse support, configurable controls, gyro aiming and DualSense adaptive triggers.
+✅ ADDITIONAL FEATURES — Photo mode, adjustable FOV, trophies, 7.1 surround sound and experimental multiplayer.
+
+🔥 NEW IN v1.4.0:
+
+🔹 Experimental native Linux support and a dedicated Steam Deck profile targeting 30 FPS.
+🔹 Expanded shader precompilation with over 12,000 shader variants, significantly reducing stuttering.
+🔹 Reduced memory consumption, faster shader loading and improved stability across 346 commits.
+
+💻 Available natively for:
+
+🔹 Windows
+🔹 Linux (Experimental)
+
+🎮 Steam Deck LCD has been tested at 720p targeting 30 FPS. Steam Deck OLED remains untested.
+
+⚠️ Your own legally obtained PS4 game files are required.
+
+🤖 AI Usage: Extensive AI-assisted development using Anthropic's Claude Code for programming, fixes and documentation. AI texture upscaling is also available.
+
+⭐ Support the developers by starring the GitHub repository!
+
+💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:
+🔗 https://github.com/buser2/killzone-shadowfall-owl
+
+📦 FREE DOWNLOAD v1.4.0:
+🔗 https://github.com/buser2/killzone-shadowfall-owl/releases/tag/v1.4.0
+
+🌐 Discover more PC ports, recompilations and fan projects:
+🔗 https://thegamingemporium.com
+
+#Killzone #KillzoneShadowFall #PCPort #PS4 #PCGaming #SteamDeck #LinuxGaming #GamePreservation`;
+const deckTest='🎮 Steam Deck LCD has been tested at 720p targeting 30 FPS. Steam Deck OLED remains untested.';
+
+test('Killzone Shadow Fall OWL selects experimental native Linux with reported Steam Deck LCD testing',()=>{
+ const p=parsePost(killzoneOWL,'');
+ assert.equal(p.title,'Killzone Shadow Fall PC Port');
+ assert.equal(p.platform,'PlayStation 4');
+ assert.equal(p.genre1,'first-person-shooter');
+ assert.equal(p.link,'https://github.com/buser2/killzone-shadowfall-owl');
+ assert.deepEqual(p.release_platforms.map(r=>r.id),['windows','linux']);
+ assert.deepEqual(p.testedExperimental,['Linux']);
+ assert.deepEqual(p.uncertain,[]);
+ assert.deepEqual(p.additionalCategories,[]);
+ assert.ok(p.notes.includes('Linux (Experimental)'));
+ assert.ok(p.notes.includes('Steam Deck OLED remains untested'));
+});
+
+test('experimental native targets require positive platform-specific gameplay evidence; planned, untested and compatibility-only builds stay unchecked',()=>{
+ const make=(evidence,platformRow='Linux (Experimental)',heading='Available natively for:')=>parsePost(killzoneOWL.replace(deckTest,evidence).replace('Linux (Experimental)',platformRow).replace('Available natively for:',heading),'');
+ for(const evidence of [
+  'Linux has been successfully tested.',
+  'Linux is confirmed playable.',
+  'Gameplay tested on Linux at 1080p.',
+  'Steam Deck LCD has been tested at 720p targeting 30 FPS. Steam Deck OLED remains untested.',
+  'Steam Deck gameplay tested at 720p.',
+  'The SteamOS build is playable.',
+ ]){
+  const p=make(evidence);
+  assert.deepEqual(p.release_platforms.map(r=>r.label),['Windows','Linux'],evidence);
+  assert.deepEqual(p.testedExperimental,['Linux'],evidence);
+  assert.deepEqual(p.uncertain,[],evidence);
+ }
+ for(const evidence of [
+  '',
+  'Steam Deck profile targeting 30 FPS.',
+  'Steam Deck LCD remains untested.',
+  'Steam Deck LCD has not been tested at 720p.',
+  "Steam Deck LCD hasn't been tested at 720p.",
+  'Steam Deck gameplay testing is planned.',
+  'Linux is not playable.',
+  'Linux testing is pending. Windows is confirmed playable.',
+  'Windows tested at 1080p. Linux experimental.',
+  'Linux and Windows are supported, but only Windows has been tested at 1080p.',
+  'Steam Deck LCD has been tested at 720p through Proton.',
+  'Steam Deck LCD has been tested at 720p. Proton is required.',
+  'Steam Deck LCD has been tested at 720p. Linux is untested.',
+  'Linux gameplay tested in an emulator at 720p.',
+  'Linux was tested at 720p but fails to launch the game.',
+ ]){
+  const p=make(evidence);
+  assert.deepEqual(p.release_platforms.map(r=>r.label),['Windows'],evidence);
+  assert.deepEqual(p.testedExperimental,[],evidence);
+  assert.deepEqual(p.uncertain,['Linux'],evidence);
+ }
+ for(const row of ['Linux (planned)','Linux (not yet tested)','Linux (untested)','Linux (unverified)','Linux (Proton)','Linux (source-only)','Linux (build from source)']){
+  assert.deepEqual(make(deckTest,row).release_platforms.map(r=>r.label),['Windows'],row);
+ }
+ // No unlisted platforms, no extrapolated Deck compatibility, no false
+ // positives from an unrelated build or the original platform.
+ const unlisted=parsePost(killzoneOWL.replace('🔹 Linux (Experimental)',''),'');
+ assert.deepEqual(unlisted.release_platforms.map(r=>r.label),['Windows']);
+ assert.deepEqual(unlisted.testedExperimental,[]);
+ assert.deepEqual(make(deckTest,'Linux (Experimental)','Available for:').release_platforms.map(r=>r.label),['Windows']);
+ assert.deepEqual(make('macOS has been successfully tested.','macOS (Experimental)').testedExperimental,['macOS']);
+ const emulator=killzoneOWL.replace("utilising the shadPS4 graphics core with Vulkan rendering","utilising a customised PS4 emulator rather than native recompilation");
+ assert.deepEqual(parsePost(emulator,'').release_platforms,[]);
+ assert.deepEqual(parsePost(infinityPlus1,'').release_platforms.map(r=>r.label),['Windows']);
+});
