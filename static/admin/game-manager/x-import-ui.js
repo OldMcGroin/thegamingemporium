@@ -1,5 +1,5 @@
 const version=new URL(import.meta.url).searchParams.get('v')||'1';
-const {parsePost,postId,projectKey,importProjectURL,isSourceRepositoryURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,releaseId,matchCollection,findRelatedProjects,nextCollectionGameTitle,planReviewedEntries,categoryUsesPlatforms,publishPreparedEntries,seriesNameKey,importSeriesChoices,searchImportSeries}=await import('./x-import-core.js?v='+encodeURIComponent(version));
+const {parsePost,postId,projectKey,importProjectURL,isSourceRepositoryURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,releaseId,matchCollection,findRelatedProjects,nextCollectionGameTitle,planReviewedEntries,categoryUsesPlatforms,publishPreparedEntries,seriesNameKey,importSeriesChoices,searchImportSeries,suggestImportSeries}=await import('./x-import-core.js?v='+encodeURIComponent(version));
 const $=id=>document.getElementById(id);
 const make=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el};
 const publisher='/admin/game-manager/publish';
@@ -172,12 +172,17 @@ export function mountXImporter(bridge){
  function availableSeries(){
   return importSeriesChoices(bridge.seriesChoices?.()||[],verifiedGames,verifiedDrafts);
  }
- function assignSeries(card,name){
+ function assignSeries(card,name,automatic=false,refresh=true){
+  card.seriesAuto=Boolean(name&&automatic);
   field(card,'Series').value=name;
   field(card,'SeriesSearch').value=name;
-  field(card,'SeriesHint').textContent=name?'Selected: '+name:'No series selected.';
+  field(card,'SeriesHint').textContent=name?(automatic?'Existing series automatically selected: '+name+'. You can change or remove it.':'Selected: '+name):'No series selected.';
   field(card,'SeriesMatches').hidden=true;
-  refreshPlan();
+  if(refresh)refreshPlan();
+ }
+ function applySeriesSuggestion(card,suggestion){
+  assignSeries(card,suggestion?.selected||'',true,false);
+  if(!suggestion?.selected&&suggestion?.matches?.length)field(card,'SeriesHint').textContent='Multiple possible series: '+suggestion.matches.slice(0,6).join(', ')+'. Select the correct series, or leave unassigned.';
  }
  function showSeriesMatches(card){
   const input=field(card,'SeriesSearch'),box=field(card,'SeriesMatches');
@@ -197,10 +202,11 @@ export function mountXImporter(bridge){
  }
  function initSeriesPicker(card){
   const input=field(card,'SeriesSearch'),box=field(card,'SeriesMatches');
+  applySeriesSuggestion(card,parsed?.seriesSuggestion);
   input.addEventListener('focus',()=>showSeriesMatches(card));
   input.addEventListener('input',()=>{
    // Searching never assigns a series or retains a previous hidden value.
-   field(card,'Series').value='';
+   card.seriesAuto=false;field(card,'Series').value='';
    field(card,'SeriesHint').textContent=input.value.trim()?'Select a matching series or clear the search.':'No series selected.';
    showSeriesMatches(card);refreshPlan();
   });
@@ -445,7 +451,7 @@ export function mountXImporter(bridge){
   }catch(e){box.append(make('p',e.message||'Complete the required fields to preview entries.'));}
  }
  function show(entry){
-  parsed=entry;loadedText=$('tgeXText').value;loadedUrl=$('tgeXUrl').value;
+  parsed={...entry,seriesSuggestion:suggestImportSeries(entry.originalTitle||entry.title,availableSeries(),verifiedGames,verifiedDrafts)};loadedText=$('tgeXText').value;loadedUrl=$('tgeXUrl').value;
   additionalSelected=new Set(entry.additionalCategories||[]);$('tgeXIncludePrimary').checked=true;
   primary=createCard(entry.category,true);ensureExtras();active=primary;
   renderCategoryChoices();$('tgeXFields').hidden=false;$('tgeXSource').open=false;renderNavigation();refreshPlan();
@@ -487,6 +493,18 @@ export function mountXImporter(bridge){
    saveStatus('Checking current catalogue and local drafts…');
    const [latest,freshCollections]=await Promise.all([bridge.latestPublished(),bridge.latestCollections()]);
    const all=[...latest,...bridge.localRecords()],freshDrafts=bridge.localDraftRecords();
+   const freshSeries=suggestImportSeries(parsed.originalTitle||parsed.title,importSeriesChoices(bridge.seriesChoices?.()||[],latest,freshDrafts),latest,freshDrafts);
+   // Never silently change reviewed metadata after extraction. Recheck
+   // automatic assignments against the fresh catalogue; manual selections
+   // and deliberate clears remain untouched.
+   const changedSeries=reviewed.filter(({card,record})=>card.seriesAuto&&record.series!==freshSeries.selected);
+   if(changedSeries.length){
+    verifiedGames=latest;verifiedRecords=all;verifiedCollections=freshCollections;verifiedDrafts=freshDrafts;
+    parsed.seriesSuggestion=freshSeries;
+    for(const {card} of changedSeries)applySeriesSuggestion(card,freshSeries);
+    active=changedSeries[0].card;renderNavigation(true);refreshPlan();
+    saveStatus('Existing series assignments have changed. Review the updated series and press Import again.');return;
+   }
    const freshPlan=planReviewedEntries(reviewed,all);
    // Apply the original truncated/alternate website guard to every new card.
    const possible=findTruncatedProjectMatches(all,parsed);
