@@ -113064,5 +113064,36 @@
     "date_added": "2026-12-30",
     "id": 5690,
     "page_slug": "bakugan-battle-brawlers-recompilation"
+  },
+  {
+    "title": "Rockstar Games Presents Table Tennis Recompilation 3",
+    "category": "decompilations-recompilations",
+    "platform": "Xbox 360",
+    "genre1": "sports",
+    "genre2": "",
+    "link": "https://github.com/davidptrssvea/Table-Tennis-Rockstar-PC",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🏓 ROCKSTAR GAMES PRESENTS TABLE TENNIS — Recompilation v2.0.0 is out now, featuring up to 120 FPS gameplay, dynamic match timing, rendering improvements and a redesigned launcher!\n\nDeveloped by davidptrssvea, this unofficial static recompilation of Rockstar San Diego's 2006 Xbox 360 sports game runs natively on Windows using the ReXGlue SDK and DirectX 12.\n\n🔥 FEATURES:\n\n✅ NATIVE RECOMPILATION — Builds a native PC executable directly from your original Xbox 360 disc image without requiring an emulator.\n\n✅ HIGH REFRESH RATES — Selectable gameplay targets of 30, 45, 50, 60, 90 and 120 FPS, with dynamic timing to maintain gameplay speed.\n\n✅ REFINED GAMEPLAY — Retuned shot power, spin and serve timing, alongside faster pause and resume transitions.\n\n✅ ENHANCED RENDERING — Internal resolution scaling, rendering optimisations, improved fullscreen and high-DPI display support.\n\n✅ PHOTO MODE — Freeze offline matches, explore different camera angles and capture screenshots with improved controller support.\n\n✅ CUSTOMISABLE LAUNCHER — Standalone configuration utility with custom artwork, portable installation options and optional Sveakungen Arcade integration.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 English, French, German, Spanish and Italian in-game text.\n🔹 Optional desktop and Start menu shortcuts.\n🔹 Separate illustrated and no-AI-artwork editions of Sveakungen Arcade.\n\n💿 Requires your own supported USA or European Xbox 360 ISO (Title ID: 545407DF). No original game files are included.\n\n💻 Available natively for:\n\n🔹 Windows\n\n⚠️ Version 2.0.0 is a separate offline edition. Players interested in experimental online multiplayer should retain v1.6.0. Existing saves are not automatically migrated.\n\n🎨 Desktop icon artwork credited to Gary (POOTERMAN).\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/davidptrssvea/Table-Tennis-Rockstar-PC\n\n📦 FREE DOWNLOAD v2.0.0:\n\n🔗 https://github.com/davidptrssvea/Table-Tennis-Rockstar-PC/releases/tag/v2.0.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "rockstar-games-presents-table-tennis",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5691-52e016e0d891766d.webp",
+    "date_added": "2026-12-30",
+    "id": 5691,
+    "page_slug": "rockstar-games-presents-table-tennis-recompilation-3"
   }
 ]
