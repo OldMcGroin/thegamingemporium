@@ -1572,3 +1572,216 @@ test('Rail Shooter recognises spelling variants, explicit genre fields, and genu
  }
  assert.equal(parsePost(panzerDragoon,'',{genre:['racing','shoot-em-up']}).genre1,'');
 });
+
+const killzoneOWL=`🦉 KILLZONE SHADOW FALL — OWL PC Port v1.4.0 brings native Linux support, a dedicated Steam Deck profile, reduced stuttering and major performance improvements!
+
+Developed by Buser and based on Lesca's native PC port of Guerrilla Games' 2013 PlayStation 4 first-person shooter, OWL enhances the original game with modern graphics technologies and extensive PC-specific improvements, utilising the shadPS4 graphics core with Vulkan rendering.
+
+🔥 FEATURES:
+
+✅ TRUE 4K & HDR — Full-resolution rendering, HDR10, ultrawide support and configurable graphics presets.
+✅ AI-UPSCALED TEXTURES — Generate enhanced texture packs locally using Real-ESRGAN and your original game files.
+✅ MODERN UPSCALING — NVIDIA DLSS, AMD FSR, Intel XeSS and frame generation on compatible hardware.
+✅ ENHANCED PERFORMANCE — Improved CPU optimisations, frame pacing, NVIDIA Reflex and AMD Anti-Lag 2.
+✅ MODERNISED CONTROLS — Keyboard and mouse support, configurable controls, gyro aiming and DualSense adaptive triggers.
+✅ ADDITIONAL FEATURES — Photo mode, adjustable FOV, trophies, 7.1 surround sound and experimental multiplayer.
+
+🔥 NEW IN v1.4.0:
+
+🔹 Experimental native Linux support and a dedicated Steam Deck profile targeting 30 FPS.
+🔹 Expanded shader precompilation with over 12,000 shader variants, significantly reducing stuttering.
+🔹 Reduced memory consumption, faster shader loading and improved stability across 346 commits.
+
+💻 Available natively for:
+
+🔹 Windows
+🔹 Linux (Experimental)
+
+🎮 Steam Deck LCD has been tested at 720p targeting 30 FPS. Steam Deck OLED remains untested.
+
+⚠️ Your own legally obtained PS4 game files are required.
+
+🤖 AI Usage: Extensive AI-assisted development using Anthropic's Claude Code for programming, fixes and documentation. AI texture upscaling is also available.
+
+⭐ Support the developers by starring the GitHub repository!
+
+💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:
+🔗 https://github.com/buser2/killzone-shadowfall-owl
+
+📦 FREE DOWNLOAD v1.4.0:
+🔗 https://github.com/buser2/killzone-shadowfall-owl/releases/tag/v1.4.0
+
+🌐 Discover more PC ports, recompilations and fan projects:
+🔗 https://thegamingemporium.com
+
+#Killzone #KillzoneShadowFall #PCPort #PS4 #PCGaming #SteamDeck #LinuxGaming #GamePreservation`;
+const deckTest='🎮 Steam Deck LCD has been tested at 720p targeting 30 FPS. Steam Deck OLED remains untested.';
+
+test('Killzone Shadow Fall OWL selects experimental native Linux with reported Steam Deck LCD testing',()=>{
+ const p=parsePost(killzoneOWL,'');
+ assert.equal(p.title,'Killzone Shadow Fall PC Port');
+ assert.equal(p.platform,'PlayStation 4');
+ assert.equal(p.genre1,'first-person-shooter');
+ assert.equal(p.link,'https://github.com/buser2/killzone-shadowfall-owl');
+ assert.deepEqual(p.release_platforms.map(r=>r.id),['windows','linux']);
+ assert.deepEqual(p.testedExperimental,['Linux']);
+ assert.deepEqual(p.uncertain,[]);
+ assert.deepEqual(p.additionalCategories,[]);
+ assert.ok(p.notes.includes('Linux (Experimental)'));
+ assert.ok(p.notes.includes('Steam Deck OLED remains untested'));
+});
+
+test('experimental native targets require positive platform-specific gameplay evidence; planned, untested and compatibility-only builds stay unchecked',()=>{
+ const make=(evidence,platformRow='Linux (Experimental)',heading='Available natively for:')=>parsePost(killzoneOWL.replace(deckTest,evidence).replace('Linux (Experimental)',platformRow).replace('Available natively for:',heading),'');
+ for(const evidence of [
+  'Linux has been successfully tested.',
+  'Linux is confirmed playable.',
+  'Gameplay tested on Linux at 1080p.',
+  'Steam Deck LCD has been tested at 720p targeting 30 FPS. Steam Deck OLED remains untested.',
+  'Steam Deck gameplay tested at 720p.',
+  'The SteamOS build is playable.',
+ ]){
+  const p=make(evidence);
+  assert.deepEqual(p.release_platforms.map(r=>r.label),['Windows','Linux'],evidence);
+  assert.deepEqual(p.testedExperimental,['Linux'],evidence);
+  assert.deepEqual(p.uncertain,[],evidence);
+ }
+ for(const evidence of [
+  '',
+  'Steam Deck profile targeting 30 FPS.',
+  'Steam Deck LCD remains untested.',
+  'Steam Deck LCD has not been tested at 720p.',
+  "Steam Deck LCD hasn't been tested at 720p.",
+  'Steam Deck gameplay testing is planned.',
+  'Linux is not playable.',
+  'Linux testing is pending. Windows is confirmed playable.',
+  'Windows tested at 1080p. Linux experimental.',
+  'Linux and Windows are supported, but only Windows has been tested at 1080p.',
+  'Steam Deck LCD has been tested at 720p through Proton.',
+  'Steam Deck LCD has been tested at 720p. Proton is required.',
+  'Steam Deck LCD has been tested at 720p. Linux is untested.',
+  'Linux gameplay tested in an emulator at 720p.',
+  'Linux was tested at 720p but fails to launch the game.',
+ ]){
+  const p=make(evidence);
+  assert.deepEqual(p.release_platforms.map(r=>r.label),['Windows'],evidence);
+  assert.deepEqual(p.testedExperimental,[],evidence);
+  assert.deepEqual(p.uncertain,['Linux'],evidence);
+ }
+ for(const row of ['Linux (planned)','Linux (not yet tested)','Linux (untested)','Linux (unverified)','Linux (Proton)','Linux (source-only)','Linux (build from source)']){
+  assert.deepEqual(make(deckTest,row).release_platforms.map(r=>r.label),['Windows'],row);
+ }
+ // No unlisted platforms, no extrapolated Deck compatibility, no false
+ // positives from an unrelated build or the original platform.
+ const unlisted=parsePost(killzoneOWL.replace('🔹 Linux (Experimental)',''),'');
+ assert.deepEqual(unlisted.release_platforms.map(r=>r.label),['Windows']);
+ assert.deepEqual(unlisted.testedExperimental,[]);
+ assert.deepEqual(make(deckTest,'Linux (Experimental)','Available for:').release_platforms.map(r=>r.label),['Windows']);
+ assert.deepEqual(make('macOS has been successfully tested.','macOS (Experimental)').testedExperimental,['macOS']);
+ const emulator=killzoneOWL.replace("utilising the shadPS4 graphics core with Vulkan rendering","utilising a customised PS4 emulator rather than native recompilation");
+ assert.deepEqual(parsePost(emulator,'').release_platforms,[]);
+ assert.deepEqual(parsePost(infinityPlus1,'').release_platforms.map(r=>r.label),['Windows']);
+});
+
+const pikminKoppile=`🌱 PIKMIN 3 DELUXE — Koppile Recompilation v0.1.2 brings the Nintendo Switch adventure natively to PC with enhanced graphics, high refresh rates, local multiplayer and mod support!
+
+Developed by Dvrkie13, this unofficial static recompilation of Nintendo's 2020 real-time strategy game translates the original ARM code into C, utilising a custom engine and Vulkan renderer inspired by Peiikai's LAS Recomp and ReTri projects.
+
+🔥 FEATURES:
+
+✅ NATIVE RECOMPILATION — Play directly on Windows without requiring a traditional Nintendo Switch emulator.
+✅ HIGH REFRESH RATES — Optional motion interpolation supporting 60, 120 and 144 FPS while preserving the original gameplay timing.
+✅ ENHANCED GRAPHICS — Native display resolutions, adjustable render scaling, FXAA, 16× anisotropic filtering and AMD FSR 1 upscaling.
+✅ LOCAL MULTIPLAYER — Two-player split-screen support across Story, Mission and Bingo Battle modes.
+✅ MODERNISED CONTROLS — Keyboard and mouse aiming, SDL3 controller support and configurable inputs.
+✅ MOD SUPPORT — Custom texture packs, modifications, console save compatibility and an integrated setup launcher.
+
+🔥 ADDITIONAL IMPROVEMENTS:
+🔹 Recomp Achievements integration through RecompLauncher.
+🔹 Built-in performance overlay and video recording.
+🔹 Windowed, borderless and fullscreen display modes.
+
+💻 Available natively for:
+🔹 Windows
+
+⚠️ An early playable release with some remaining bugs. Your own legally obtained Nintendo Switch game files, update 1.1.3 and console keys are required.
+
+🤖 AI Usage: AI-assisted development using Anthropic's Claude Opus, confirmed through GitHub commit history.
+
+⭐ Support the developer by starring the GitHub repository!
+
+💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:
+🔗 https://github.com/Dvrkie13/Koppile
+
+📦 FREE DOWNLOAD v0.1.2:
+🔗 https://github.com/Dvrkie13/Koppile/releases/tag/v0.1.2
+
+🌐 Discover more PC ports, recompilations and fan projects:
+🔗 https://thegamingemporium.com
+
+#Pikmin #Pikmin3Deluxe #Recompilation #StaticRecompilation #PCGaming #NintendoSwitch #GamePreservation`;
+test('Pikmin 3 Deluxe Koppile detects Nintendo Switch from both the directional headline and inline game file requirement',()=>{
+ const choices={platform:['Windows','Wii U','Nintendo Switch','Nintendo Switch 2']};
+ for(const options of [{},choices]){
+  for(const post of [
+   pikminKoppile,
+   pikminKoppile.replace('the Nintendo Switch adventure natively to PC','the adventure natively to PC'),
+   pikminKoppile.replace('Your own legally obtained Nintendo Switch game files, update 1.1.3 and console keys are required.',''),
+  ]){
+   const p=parsePost(post,'',options);
+   assert.equal(p.title,'Pikmin 3 Deluxe Recompilation');
+   assert.equal(p.platform,'Nintendo Switch');
+   assert.equal(p.category,'decompilations-recompilations');
+   assert.equal(p.genre1,'real-time-strategy');
+   assert.equal(p.link,'https://github.com/Dvrkie13/Koppile');
+   assert.deepEqual(p.release_platforms.map(r=>r.id),['windows']);
+   assert.deepEqual(p.additionalCategories,[]);
+   assert.deepEqual(p.detailWarnings,[]);
+  }
+ }
+});
+
+test('directional headlines and source file requirements identify the source, not a destination, controller or compatibility feature',()=>{
+ const make=(head,extra='',opts={})=>parsePost('🎮 EXAMPLE — '+head+'\nDeveloped as a static recompilation of the original racing game.\n'+extra+'\nhttps://github.com/test/example','',opts);
+ for(const [phrase,platform] of [
+  ['Your own legally obtained Nintendo Switch 2 game files are required.','Nintendo Switch 2'],
+  ['Requires your own original PS2 ROM.','PlayStation 2'],
+  ['Requires your own Xbox USA game files.','Xbox'],
+  ['Your own Android copy of the game is required.','Android'],
+  ['Requires your own copy of this game for PC.','Windows'],
+  ['Requires your own original PC Engine disc image.','PC Engine'],
+  ['Requires your own Nintendo Switch game files and Windows 11.','Nintendo Switch'],
+ ]){
+  assert.equal(make('Static recompilation',phrase).platform,platform,phrase);
+ }
+ for(const [head,platform] of [
+  ['Static recompilation brings the Nintendo Switch 2 classic to PC','Nintendo Switch 2'],
+  ['Recompilation brings the Xbox 360 game to modern computers','Xbox 360'],
+  ['Native port from N64 to PlayStation 2','Nintendo 64'],
+  ['Recompilation brings the PS4 shooter to Windows with enhanced graphics','PlayStation 4'],
+  ['Static recompilation brings the Android RPG to Linux','Android'],
+ ]){
+  assert.equal(make(head).platform,platform,head);
+ }
+ for(const [head,extra] of [
+  ['Nintendo Switch Port','🎮 Target platform: Nintendo Switch.'],
+  ['Recompilation brings Nintendo Switch controller support to PC',''],
+  ['Native recompilation','Requires a Nintendo Switch Pro controller and your own game files.'],
+  ['Native recompilation','Play directly on Windows without requiring a Nintendo Switch emulator.'],
+  ['Native recompilation','Does not require Nintendo Switch game files.'],
+  ['Native recompilation','💻 Available natively for:\n🔹 Nintendo Switch'],
+  ['Native recompilation','🔗 https://github.com/example/nintendo-switch'],
+  ['Native recompilation','#NintendoSwitch'],
+ ]){
+  assert.equal(make(head,extra).platform,'',head+' '+extra);
+ }
+ const conflict=make('Brings the Nintendo Switch game to PC','Your own legally obtained Wii U game files are required.');
+ assert.equal(conflict.platform,'');assert.ok(conflict.detailWarnings.includes('conflicting original platform descriptions'));
+ const ambiguous=make('Static recompilation','Requires your own original PS2 or GameCube game files.');
+ assert.equal(ambiguous.platform,'');assert.ok(ambiguous.detailWarnings.includes('conflicting original platform descriptions'));
+ const explicit=make('Brings the Nintendo Switch game to PC','🎮 GAME DETAILS:\n🔹 Original platform: Wii U');
+ assert.equal(explicit.platform,'Wii U');
+ const introPriority=parsePost('🎮 EXAMPLE — Recompilation brings the Nintendo Switch game to PC.\nDeveloped as a recompilation based on the Wii U release.\nRequires your own Nintendo Switch game files.','');
+ assert.equal(introPriority.platform,'Wii U');
+ assert.equal(make('Brings the PS4 shooter to PC','',{platform:['Windows']}).platform,'');
+});

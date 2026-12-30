@@ -515,6 +515,61 @@ Developed by DanimanX, this unofficial static recompilation of Smilebit and SEGA
         assert page.locator('#tgeXGenre_1').input_value() == 'rail-shooter'
         assert page.locator('#tgeXGenre2_1').input_value() == ''
         assert len(writes)==4*int(live)
+        # Reported gameplay on a Steam Deck LCD supports an explicitly
+        # listed experimental native Linux release. Unverified models do
+        # not invalidate a positive test of another model.
+        page.locator('#tgeXClose').click()
+        page.get_by_role('button',name='Import from X').click()
+        owl = """🦉 KILLZONE SHADOW FALL — OWL PC Port v1.4.0 brings native Linux support!
+Developed by Buser and based on Lesca's native PC port of Guerrilla Games' 2013 PlayStation 4 first-person shooter, OWL utilises the shadPS4 graphics core with Vulkan rendering.
+💻 Available natively for:
+🔹 Windows
+🔹 Linux (Experimental)
+🎮 Steam Deck LCD has been tested at 720p targeting 30 FPS. Steam Deck OLED remains untested.
+💻 SOURCE CODE:
+🔗 https://github.com/buser2/killzone-shadowfall-owl"""
+        for compatible_only in (False, True):
+            page.locator('#tgeXText').fill(owl.replace('targeting 30 FPS.', 'targeting 30 FPS using Proton.') if compatible_only else owl)
+            page.locator('#tgeXParse').click()
+            page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Fields extracted')")
+            # Preserve the existing category rules. Check the native-release
+            # form when the user explicitly selects Decompilations & Recompilations.
+            page.locator('#tgeXCategory').select_option('decompilations-recompilations')
+            assert page.locator('#tgeXReleaseField').is_visible()
+            assert page.locator('#tgeXPlatforms input[value="Windows"]').is_checked()
+            assert page.locator('#tgeXPlatforms input[value="Linux"]').is_checked() == (not compatible_only)
+            caveat=page.locator('#tgeXCaveat').inner_text()
+            assert ('Requires manual verification: Linux' if compatible_only else 'Experimental release with reported gameplay testing: Linux') in caveat
+            assert len(writes)==4*int(live)
+            if not compatible_only:
+                page.locator('#tgeXClose').click()
+                page.get_by_role('button',name='Import from X').click()
+        # Original platform can be inferred from a directional headline or
+        # an inline original-game file requirement, independently.
+        page.locator('#tgeXClose').click()
+        page.get_by_role('button',name='Import from X').click()
+        koppile = """🌱 PIKMIN 3 DELUXE — Koppile Recompilation v0.1.2 brings the Nintendo Switch adventure natively to PC with enhanced graphics!
+Developed by Dvrkie13, this unofficial static recompilation of Nintendo's 2020 real-time strategy game translates the original ARM code into C.
+✅ NATIVE RECOMPILATION — Play directly on Windows without requiring a traditional Nintendo Switch emulator.
+💻 Available natively for:
+🔹 Windows
+⚠️ An early playable release with some remaining bugs. Your own legally obtained Nintendo Switch game files, update 1.1.3 and console keys are required.
+💻 SOURCE CODE:
+🔗 https://github.com/Dvrkie13/Koppile"""
+        for i, post in enumerate((koppile, koppile.replace('the Nintendo Switch adventure', 'the adventure'), koppile.replace('Your own legally obtained Nintendo Switch game files, update 1.1.3 and console keys are required.', ''))):
+            if i:
+                page.locator('#tgeXClose').click()
+                page.get_by_role('button',name='Import from X').click()
+            page.locator('#tgeXText').fill(post)
+            page.locator('#tgeXParse').click()
+            page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Fields extracted')")
+            assert page.locator('#tgeXTitle').input_value() == 'Pikmin 3 Deluxe Recompilation'
+            assert page.locator('#tgeXCategory').input_value() == 'decompilations-recompilations'
+            assert page.locator('#tgeXPlatform').input_value() == 'Nintendo Switch'
+            assert page.locator('#tgeXGenre').input_value() == 'real-time-strategy'
+            assert page.locator('#tgeXPlatforms input[value="Windows"]').is_checked()
+            assert page.locator('#tgeXPlatforms input:checked').count() == 1
+            assert len(writes)==4*int(live)
         assert not errors, errors
         print(('Production publishing (mocked)' if live else 'Preview draft')+': passed extraction, duplicate blocking, and save')
         page.close()
