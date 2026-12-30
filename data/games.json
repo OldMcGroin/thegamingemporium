@@ -112610,5 +112610,36 @@
     "date_added": "2026-12-29",
     "id": 5675,
     "page_slug": "panzer-dragoon-orta-for-android"
+  },
+  {
+    "title": "Metal Slug Advance Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "Game Boy Advance",
+    "genre1": "run-and-gun",
+    "genre2": "",
+    "link": "https://github.com/nahuelx32/Slug-extra-advance",
+    "video_link": "https://youtu.be/IwTw4jP3EqA?is=uGl9-YM44t9_5aD7",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "💥 METAL SLUG ADVANCE — Slug Extra Advance Recompilation v0.9.0 Beta brings the handheld classic to PC with local co-op, restored content and arcade-inspired enhancements!\n\nDeveloped by nahuelx32, this unofficial static recompilation of Noise Factory and SNK's 2004 Game Boy Advance run & gun game is powered by GBARecomp.\n\n🔥 FEATURES:\n\n✅ TWO-PLAYER CO-OP — Local multiplayer with drop-in support.\n\n✅ ENHANCED DISPLAY — Expanded 320×224 arcade-style resolution, improved camera and high refresh rate support.\n\n✅ EXPANDED GAMEPLAY — Original, Arcade, MS6-MS7 and Custom modes with configurable gameplay mechanics.\n\n✅ RESTORED CONTENT — Previously unused underwater levels, additional items and characters.\n\n✅ NEW VEHICLES & WEAPONS — Slug Mariner, Slug Copter, expanded weapon mechanics and character abilities.\n\n✅ QUALITY-OF-LIFE IMPROVEMENTS — Rewind, automatic saving, 43 achievements, high scores and remappable controls.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Enemy placement editor.\n🔹 Optional arcade-style audiovisual enhancements.\n🔹 Collectible card and prisoner tracking.\n\n💿 Requires your own European Metal Slug Advance ROM and Game Boy Advance BIOS. Neither is included.\n\n💻 Available natively for:\n\n🔹 Windows 10/11 (64-bit)\n\n🤖 AI DISCLOSURE — Developed with AI assistance from Claude Opus 5.6.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/nahuelx32/Slug-extra-advance\n\n📦 FREE DOWNLOAD v0.9.0 Beta:\n\n🔗 https://github.com/nahuelx32/Slug-extra-advance/releases/tag/v0.9.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Metal Slug",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5676-04a33f046af56628.webp",
+    "date_added": "2026-12-30",
+    "id": 5676,
+    "page_slug": "metal-slug-advance-recompilation"
   }
 ]
