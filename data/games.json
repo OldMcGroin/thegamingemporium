@@ -112970,5 +112970,43 @@
     "date_added": "2026-12-30",
     "id": 5687,
     "page_slug": "shadow-of-the-colossus-pc-port-4"
+  },
+  {
+    "title": "Infamous Recompilation 2",
+    "category": "decompilations-recompilations",
+    "platform": "PlayStation 3",
+    "genre1": "adventure",
+    "genre2": "",
+    "link": "https://github.com/SamiEnazi/infamous-port",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "⚡ INFAMOUS — Another native recompilation, v0.1.4, brings the PlayStation 3 classic to PC with 4K resolution, uncapped frame rates, enhanced graphics and increased NPC density!\n\nDeveloped by SamiEnazi, this unofficial static recompilation of Sucker Punch Productions' 2009 PlayStation 3 open-world action-adventure game runs natively on Windows and Linux, utilising ps3recomp technology, rewritten engine components and Vulkan rendering.\n\n🔥 FEATURES:\n\n✅ UNCAPPED FRAME RATES — Support for high-refresh-rate gameplay without altering the original gameplay speed.\n\n✅ ENHANCED GRAPHICS — Up to 4K resolution, improved shadows, higher-resolution particle effects and dynamic resolution scaling.\n\n✅ MODERN UPSCALING — NVIDIA DLSS, DLAA and AMD FSR, with platform-specific availability.\n\n✅ ULTRAWIDE SUPPORT — Native 21:9, 32:9 and 16:10 aspect ratios with adjustable FOV and HUD positioning.\n\n✅ ENHANCED WORLD — Increase pedestrian and vehicle density up to three times the original PS3 limits.\n\n✅ MODERNISED CONTROLS — Direct mouse aiming, fully remappable inputs and extensive controller support.\n\n🔥 ADDITIONAL IMPROVEMENTS:\n\n🔹 Unlimited save slots, mission checkpoints and all 50 original trophies.\n\n🔹 Built-in cheats, adjustable superpowers and enhanced audio settings.\n\n🔹 Integrated installer, shader precompilation and RecompLauncher support.\n\n🔥 NEW IN v0.1.4:\n\n🔹 Improved performance, particularly on lower-end processors.\n\n🔹 Fixed Steam Deck installation issues.\n\n🔹 Increased draw distances and numerous gameplay fixes.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux\n\n⚠️ Development remains ongoing, with a complete campaign playthrough and physical Steam Deck testing still pending. Your own legally obtained PS3 game files are required.\n\n🤖 AI Usage: AI-assisted development using Anthropic's Claude Opus, confirmed through GitHub commit history.\n\n⭐ Support the developer by starring the GitHub repository!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/SamiEnazi/infamous-port\n\n📦 FREE DOWNLOAD v0.1.4:\n\n🔗 https://github.com/SamiEnazi/infamous-port/releases/tag/v0.1.4",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "inFAMOUS",
+    "collection": "infamous",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5688-894d8532415eec28.webp",
+    "date_added": "2026-12-30",
+    "id": 5688,
+    "page_slug": "infamous-recompilation-2"
   }
 ]
