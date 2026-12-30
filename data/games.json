@@ -112885,5 +112885,28 @@
     "date_added": "2026-12-30",
     "id": 5684,
     "page_slug": "reverseme-port"
+  },
+  {
+    "title": "Kiss: Psycho Circus Mod",
+    "category": "mods",
+    "platform": "",
+    "genre1": "first-person-shooter",
+    "genre2": "",
+    "link": "https://github.com/PaulloDEC/ringmaster",
+    "video_link": "",
+    "release_platforms": [],
+    "notes": "🎸 KISS: PSYCHO CIRCUS – THE NIGHTMARE CHILD — Ringmaster v0.9.1 revitalises the classic horror shooter with a rebuilt renderer, widescreen support, higher frame rates and modern controls!\n\nDeveloped by PaulloDEC, this unofficial compatibility and enhancement mod for Third Law Interactive's 2000 PC first-person shooter replaces outdated rendering and input components while preserving the original LithTech engine, gameplay and levels.\n\n🔥 FEATURES:\n\n✅ REBUILT RENDERER — A new OpenGL renderer designed for modern graphics hardware.\n\n✅ ENHANCED RESOLUTIONS — Widescreen and ultrawide support with correctly proportioned menus and adjustable HUD scaling.\n\n✅ HIGH FRAME RATES — Smooth animation interpolation tested at up to 120 FPS.\n\n✅ MODERNISED CONTROLS — Improved mouse input, full controller support and customisable crosshairs.\n\n✅ ENHANCED GRAPHICS — Anti-aliasing, anisotropic filtering and independent field-of-view adjustments for weapons and gameplay.\n\n✅ DEDICATED LAUNCHER — Automatic installation of the official v1.13 patch, extensive customisation, file backups and restoration options.\n\n🔥 ADDITIONAL IMPROVEMENTS:\n\n🔹 Rebuilt music playback system using the original game files.\n\n🔹 Steam Deck compatibility through Proton.\n\n🔹 Numerous longstanding engine, lighting and rendering fixes.\n\n💻 Supports Windows 10 and 11. Steam Deck compatibility remains under testing.\n\n⚠️ Your own copy of the original US PC release is required. Multiplayer remains untested.\n\n🤖 AI Usage: Heavy — the developer explicitly confirms that virtually the entire project was created using Anthropic's Claude.\n\n⭐ Support the developer by starring the GitHub repository!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/PaulloDEC/ringmaster\n\n📦 FREE DOWNLOAD v0.9.1:\n\n🔗 https://github.com/PaulloDEC/ringmaster/releases/tag/v0.9.1",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Kiss",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5685-786c361020496eea.webp",
+    "date_added": "2026-12-30",
+    "id": 5685,
+    "page_slug": "kiss-psycho-circus-mod"
   }
 ]
