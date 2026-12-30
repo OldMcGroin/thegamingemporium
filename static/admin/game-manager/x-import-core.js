@@ -286,6 +286,7 @@ function affirmativeMatch(text,re){
   const pattern=new RegExp(re.source,re.flags.replace(/g/g,'')+'g');
   return [...text.matchAll(pattern)].find(m=>!(/\b(?:not|no|without|rather than|instead of|as opposed to)\s+(?:(?:an?|the|any|actual|unofficial|manual|native|static|dynamic|true|full|source.level|use|using)\s+)*$/i.test(text.slice(Math.max(0,m.index-90),m.index))))||null;
 }
+const ENGINE_REIMPLEMENTATION=/\b(?:engine reimplementation|reimplementation of|engine recreation|open[ -]source engine|clean[ -]room reimplementation)\b/i;
 const NATIVE_PORT=/\b(?:native\s+(?:PC\s+|Windows\s+|Linux\s+|macOS\s+)?(?:port|rebuild|implementation|execution|gameplay)|natively\s+(?:to|on|for)|runs?\s+natively)\b/i;
 const EMULATION_WRAPPER=/\b(?:(?:emulator|emulation)[ -]based(?:\s+(?:PC|console))?\s+(?:port|wrapper)|(?:emulator|emulation)\s+(?:port|wrapper)|compatibility wrapper)\b/i;
 function usesEmulator(text){
@@ -760,6 +761,17 @@ export const RELEASE = [
 const RELEASE_NOT_CONFIRMED=/\b(?:untested|unverified|unplayable|never\s+(?:been\s+)?(?:tested|verified|confirmed|played)|(?:hasn['’]t|haven['’]t|wasn['’]t|weren['’]t)\s+(?:yet\s+|been\s+)*(?:tested|verified|confirmed|playable)|not\s+(?:yet\s+|been\s+|successfully\s+)*(?:tested|verified|confirmed|playable|working|run|released)|not\s+yet\s+been\s+tested|no\s+(?:playable|working|gameplay)|(?:cannot|can['’]t|never)\s+(?:reach|start|enter)\s+(?:the\s+)?gameplay|testing\s+(?:is\s+)?(?:planned|pending|required)|planned|coming soon|unsupported|source[ -]only|build from source|fails?\s+to\s+(?:run|boot|launch|load|play)|failed\s+(?:to\s+(?:run|boot|launch|load|play)|testing|tests?)|crashes?\s+(?:before|at|on)\s+(?:the\s+)?(?:boot|launch|startup|title screen)|(?:only|just)\s+(?:boots?|launches?|reaches?\s+(?:the\s+)?(?:menus?|title screen)))\b/i;
 const RELEASE_COMPATIBILITY=/\b(?:Proton|Wine|emulat(?:or|ion)|compatibility[ -](?:only|layer))\b/i;
 const PLAYABLE_RELEASE_EVIDENCE=/\b(?:playable|successfully\s+tested|(?:fully|thoroughly|extensively)\s+tested|(?:confirmed|verified|demonstrated)\s+to\s+(?:run|work|play)|(?:runs?|works?)\s+(?:well|smoothly|natively|at\s+\d)|(?:gameplay|in[ -]game)\b[^.!?;]{0,80}?\btested|tested\b[^.!?;]{0,100}?\b(?:gameplay|in[ -]game|\d{3,4}p|\d+(?:\.\d+)?\s*FPS))\b/i;
+function releaseBuildCaveats(lines){
+  const developerUntested=/^(?:(?:not|never)\s+(?:yet\s+|been\s+)*(?:tested|verified)|untested|unverified)\s+by\s+(?:the\s+)?developers?\s*$/i;
+  return lines.filter(line=>!/^#|https?:\/\//i.test(line))
+    .flatMap(line=>line.split(/[.!?;](?:\s+|$)/))
+    .map(clause=>clause.replace(/^[^\p{L}\p{N}]+/u,'').trim())
+    .flatMap(clause=>{
+      const match=clause.match(/^(.{1,110}?)\s+(?:native\s+)?(?:builds?|releases?|versions?|ports?)\s+(?:(?:have|has|had|is|are|was|were|remain|remains|will be)\s+)?(.+)$/i);
+      if(!match||!RELEASE_NOT_CONFIRMED.test(match[2])&&!RELEASE_COMPATIBILITY.test(match[2]))return [];
+      return [{subject:match[1],developerUntested:developerUntested.test(match[2].trim())}];
+    });
+}
 function testedExperimentalRelease(label,re,row,lines,nativeList){
   if(RELEASE_NOT_CONFIRMED.test(row)||RELEASE_COMPATIBILITY.test(row))return false;
   const clauses=lines.filter(line=>!/^#|https?:\/\//i.test(line))
@@ -854,19 +866,21 @@ export function parsePost(text, url, catalogueOptions={}) {
     (!['top-down-shooter','run-and-gun','rail-shooter'].includes(g)||resolveDetail(g,'genre',catalogueOptions.genre))&&
     (g!=='rail-shooter'||affirmativeMatch(genreContext,RAIL_SHOOTER))&&
     (g!=='run-and-gun'||!TOP_DOWN_SHOOTER.test(genreContext))).map(([g])=>g);
-  const nativeHeading=/^[^\p{L}\p{N}]*(?:currently\s+)?available\s+natively\s+(?:for|on)\s*:\s*$/iu;
+  const nativeHeading=/^[^\p{L}\p{N}]*(?:currently\s+)?(?:available\s+natively|native\s+(?:builds?|releases?)\s+(?:currently\s+)?available|available\s+native\s+(?:builds?|releases?))\s+(?:for|on)\s*:\s*$/iu;
   const availabilityHeading=/^[^\p{L}\p{N}]*(?:currently\s+)?available\s+(?:for|on)\s*:\s*$/iu;
   const nativeIndex=lines.findIndex(x=>nativeHeading.test(x));
   const releaseIndex=nativeIndex>=0?nativeIndex:lines.findIndex(x=>availabilityHeading.test(x));
   const projectDescription=[fields['project type'],detail,intro].filter(Boolean).join(' ');
   const emulatorBased=usesEmulator(projectDescription);
-  const nativeEvidence=!emulatorBased&&(nativeIndex>=0||Boolean(affirmativeMatch(projectDescription,decompType)||reconstructionEvidence(projectDescription)||affirmativeMatch(projectDescription,NATIVE_PORT)));
+  const engineImplementation=Boolean(affirmativeMatch(projectDescription,ENGINE_REIMPLEMENTATION));
+  const nativeEvidence=!emulatorBased&&(nativeIndex>=0||engineImplementation||Boolean(affirmativeMatch(projectDescription,decompType)||reconstructionEvidence(projectDescription)||affirmativeMatch(projectDescription,NATIVE_PORT)));
   const releaseLines=[];
   if(releaseIndex>=0)for(let i=releaseIndex+1;i<lines.length;i++){
     if(!/^🔹|^[-•]\s/u.test(lines[i]))break;
     releaseLines.push(lines[i]);
   }
-  const uncertain=[],hostPlatforms=[],testedExperimental=[];
+  const uncertain=[],hostPlatforms=[],testedExperimental=[],availableUntested=[];
+  const caveats=releaseBuildCaveats(lines.filter(line=>!releaseLines.includes(line)));
   const release_platforms=[];
   const releaseConsoles=new Map(releaseLines.map(row=>[row,new Set(consoleMentions(row).map(m=>m.label))]));
   for(const [label,re] of RELEASE){
@@ -879,6 +893,16 @@ export function parsePost(text, url, catalogueOptions={}) {
       continue;
     }
     if(/\b(?:emulator|emulation|compatibility.only)\b/i.test(row))continue;
+    const warnings=caveats.filter(({subject})=>consoleLabels.has(label)?consoleMentions(subject).some(m=>m.label===label):re.test(subject));
+    if(warnings.length){
+      uncertain.push(label);
+      // A clearly listed native build may be downloadable even when its
+      // developer has not tested it. That is a category candidate, not
+      // a confirmed playable native release. Contradictions take priority.
+      if(nativeIndex>=0&&!needsReview&&!RELEASE_COMPATIBILITY.test(row)&&warnings.every(w=>w.developerUntested))
+        availableUntested.push(label);
+      continue;
+    }
     if(!nativeEvidence||RELEASE_NOT_CONFIRMED.test(row)||(experimental&&!testedExperimentalRelease(label,re,row,lines,nativeIndex>=0))) {uncertain.push(label);continue;}
     if(experimental)testedExperimental.push(label);
     release_platforms.push({id:releaseId(label),label,classification:label==='Browser'?'hosted':'downloadable',verification:'manual',evidence_url:source});
@@ -887,6 +911,10 @@ export function parsePost(text, url, catalogueOptions={}) {
   const categoryChoices=catalogueOptions.category??detailDefaults.category;
   const additionalCategories=[];
   const targets=new Set(release_platforms.map(r=>r.label));
+  const implementationProject=category==='open-source'&&engineImplementation;
+  // Platform-specific category listings can describe an available build
+  // with a testing caveat; native release checkboxes must remain clear.
+  const androidAvailable=targets.has('Android')||availableUntested.includes('Android');
   const portProject=/\b(?:port(?:s|ed|ing)?|recompil(?:ation|ed)|decompil(?:ation|ed))\b/i.test(projectDescription)
     ||(['decompilations-recompilations','console-to-pc-port','console-ports','in-the-works'].includes(category)&&Boolean(reconstructionEvidence(projectDescription)));
   const originalKey=collectionKey(platform);
@@ -920,7 +948,7 @@ export function parsePost(text, url, catalogueOptions={}) {
       // Do not automatically tick a contradictory platform classification.
       // Users can still select any category after checking the project.
       if(consoleOnly&&category===consoleCategory&&matched==='decompilations-recompilations')continue;
-      if((matched==='android-ports'&&(!targets.has('Android')||originalKey==='android'))||
+      if((matched==='android-ports'&&(!androidAvailable||originalKey==='android'))||
          (matched==='browser-based'&&!targets.has('Browser'))||
          (matched==='console-ports'&&!consoleTarget)){
         if(matched!==category)detailWarnings.push('verify playable release for '+label);
@@ -934,13 +962,13 @@ export function parsePost(text, url, catalogueOptions={}) {
   // Non-platform categories must be explicitly classified or hand-selected;
   // an open-source licence/mod support alone does not make a new category.
   if(!noExtras){
-    if(portProject&&platform&&originalKey!=='android'&&targets.has('Android'))
+    if((portProject&&platform||implementationProject)&&originalKey!=='android'&&androidAvailable)
       addCategory(resolveDetail('android-ports','category',categoryChoices));
-    if(platform&&originalKey!=='browser'&&targets.has('Browser'))
+    if((platform||implementationProject)&&originalKey!=='browser'&&targets.has('Browser'))
       addCategory(resolveDetail('browser-based','category',categoryChoices));
-    if(platform&&originalKey!=='meta quest'&&targets.has('Meta Quest'))
+    if((platform||implementationProject)&&originalKey!=='meta quest'&&targets.has('Meta Quest'))
       addCategory(resolveDetail('vr-ports','category',categoryChoices));
-    if(portProject&&consoleTarget)addCategory(resolveDetail('console-ports','category',categoryChoices));
+    if((portProject||implementationProject)&&consoleTarget)addCategory(resolveDetail('console-ports','category',categoryChoices));
   }
   const naturalGenres=naturalGameGenres(intro,catalogueOptions.genre);
   if(!Object.hasOwn(fields,'genre')&&naturalGenres?.conflicting)detailWarnings.push('conflicting genre descriptions');
@@ -950,7 +978,7 @@ export function parsePost(text, url, catalogueOptions={}) {
   const title=parts.length>1?formatTitle(original,detail,intro,category,platform,release_platforms,fields['project type'],titleConsoleTargets,requirement):'';
   const categoryTitles=Object.fromEntries(categoryChoices.map(o=>typeof o==='string'?o:o.value).filter(Boolean).map(c=>[c,parts.length>1?formatTitle(original,detail,intro,c,platform,release_platforms,fields['project type'],titleConsoleTargets,requirement):'']));
   const links=extractPostLinks(lines);
-  return {title,originalTitle:parts.length>1?original:'',category,additionalCategories,categoryTitles,platform,genre1,genre2,detailWarnings,...links,release_platforms,uncertain,testedExperimental,hostPlatforms,emulatorBased,
+  return {title,originalTitle:parts.length>1?original:'',category,additionalCategories,categoryTitles,platform,genre1,genre2,detailWarnings,...links,release_platforms,uncertain,testedExperimental,availableUntested,hostPlatforms,emulatorBased,
     notes:raw.split(/\n(?:🌐|#)/u)[0].trim().slice(0,12000),source_x_post:source,source_import:'x-text'};
 }
 
