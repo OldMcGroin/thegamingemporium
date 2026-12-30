@@ -113369,5 +113369,43 @@
     "date_added": "2026-12-30",
     "id": 5699,
     "page_slug": "donald-duck-quack-attack-pc-port"
+  },
+  {
+    "title": "Hogs of War PC Port 2",
+    "category": "decompilations-recompilations",
+    "platform": "Windows",
+    "genre1": "strategy",
+    "genre2": "",
+    "link": "https://github.com/MissingTheDao/reSaustralasia",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🐷 HOGS OF WAR — reSaustralasia v0.2.0 is out now, bringing the classic turn-based strategy game to modern PCs with widescreen graphics, improved enemy AI and enhanced controller support!\n\nDeveloped by MissingTheDao, this unofficial native port of Infogrames' 2000 PC classic recreates the original game engine in Rust through reverse engineering, with SDL3, Vulkan, Direct3D 12 and OpenGL support.\n\n🔥 FEATURES:\n\n✅ COMPLETE CAMPAIGN — Experience the original training camp and all 25 missions, including squad management, promotions, medals and cinematics.\n\n✅ ORIGINAL & MODERN MODES — Choose between the authentic PC experience and individually configurable modern enhancements.\n\n✅ ENHANCED GRAPHICS — Native widescreen and ultrawide rendering, high-refresh-rate visuals, sharper menus and restored PlayStation-style lighting.\n\n✅ IMPROVED ENEMY AI — Corrected pathfinding allows computer-controlled hogs to navigate around obstacles.\n\n✅ LOCAL MULTIPLAYER — Battle with up to four players on a single PC, with computer-controlled opponents filling empty slots.\n\n✅ MODERN CONTROLS — Remappable keyboard and controller inputs, dynamic button prompts and mouse-driven menus.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Automatic battle recordings and replay functionality.\n🔹 Experimental 5.1 and 7.1 surround sound.\n🔹 English, German, French and Spanish language support.\n\n💿 Requires your own original GOG copy of Hogs of War. Retail CD versions are currently unsupported.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux\n\n🚧 Most campaign missions have undergone automated testing only. Online multiplayer is not currently supported.\n\n🤖 AI DISCLOSURE — The developer confirms that most of the code was generated using Anthropic's Claude under human direction, testing and supervision.\n\n📜 Project code is dual-licensed under MIT and Apache 2.0.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/MissingTheDao/reSaustralasia\n\n📦 FREE DOWNLOAD v0.2.0:\n\n🔗 https://github.com/MissingTheDao/reSaustralasia/releases/tag/v0.2.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5700-a096d4521aaca260.webp",
+    "date_added": "2026-12-30",
+    "id": 5700,
+    "page_slug": "hogs-of-war-pc-port-2"
   }
 ]
