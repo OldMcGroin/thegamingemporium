@@ -702,6 +702,31 @@ export const RELEASE = [
  ['Wii',/\bWii(?! U)\b/i],['GameCube',/\bGameCube\b/i],['Nintendo DS',/\bNintendo DS\b/i],
  ...consoles.filter(([label])=>!['Nintendo Switch 2','Nintendo Switch','PS Vita','PSP','PlayStation 4','PlayStation 5','PlayStation 3','PlayStation 1','Xbox 360','Xbox Series X|S','Xbox','Nintendo 64','Nintendo 3DS','Wii U','Wii','GameCube','Nintendo DS'].includes(label))
 ];
+// Experimental is a maturity warning, not necessarily a lack of a playable
+// release. Only lift that warning when the same write-up supplies positive
+// gameplay/test evidence tied to an already listed native target.
+const RELEASE_NOT_CONFIRMED=/\b(?:untested|unverified|unplayable|never\s+(?:been\s+)?(?:tested|verified|confirmed|played)|(?:hasn['’]t|haven['’]t|wasn['’]t|weren['’]t)\s+(?:yet\s+|been\s+)*(?:tested|verified|confirmed|playable)|not\s+(?:yet\s+|been\s+|successfully\s+)*(?:tested|verified|confirmed|playable|working|run|released)|not\s+yet\s+been\s+tested|no\s+(?:playable|working|gameplay)|(?:cannot|can['’]t|never)\s+(?:reach|start|enter)\s+(?:the\s+)?gameplay|testing\s+(?:is\s+)?(?:planned|pending|required)|planned|coming soon|unsupported|source[ -]only|build from source|fails?\s+to\s+(?:run|boot|launch|load|play)|failed\s+(?:to\s+(?:run|boot|launch|load|play)|testing|tests?)|crashes?\s+(?:before|at|on)\s+(?:the\s+)?(?:boot|launch|startup|title screen)|(?:only|just)\s+(?:boots?|launches?|reaches?\s+(?:the\s+)?(?:menus?|title screen)))\b/i;
+const RELEASE_COMPATIBILITY=/\b(?:Proton|Wine|emulat(?:or|ion)|compatibility[ -](?:only|layer))\b/i;
+const PLAYABLE_RELEASE_EVIDENCE=/\b(?:playable|successfully\s+tested|(?:fully|thoroughly|extensively)\s+tested|(?:confirmed|verified|demonstrated)\s+to\s+(?:run|work|play)|(?:runs?|works?)\s+(?:well|smoothly|natively|at\s+\d)|(?:gameplay|in[ -]game)\b[^.!?;]{0,80}?\btested|tested\b[^.!?;]{0,100}?\b(?:gameplay|in[ -]game|\d{3,4}p|\d+(?:\.\d+)?\s*FPS))\b/i;
+function testedExperimentalRelease(label,re,row,lines,nativeList){
+  if(RELEASE_NOT_CONFIRMED.test(row)||RELEASE_COMPATIBILITY.test(row))return false;
+  const clauses=lines.filter(line=>!/^#|https?:\/\//i.test(line))
+    .flatMap(line=>line.split(/[.!?;](?:\s+|$)/)).map(line=>line.trim()).filter(Boolean);
+  const mentions=(name,pattern,clause)=>consoleLabels.has(name)?consoleMentions(clause).some(m=>m.label===name):pattern.test(clause);
+  const direct=clause=>mentions(label,re,clause);
+  // A contradictory direct platform claim takes precedence over a related
+  // hardware test. A different Steam Deck model remaining untested is fine.
+  if(clauses.some(clause=>direct(clause)&&RELEASE_NOT_CONFIRMED.test(clause)))return false;
+  const deck=/\b(?:Steam Deck|SteamOS)\b/i;
+  // A Deck test can support Linux only if Linux is explicitly listed as
+  // native. Never use a Proton/Wine or emulator compatibility test.
+  const deckEvidence=label==='Linux'&&nativeList&&!clauses.some(clause=>RELEASE_COMPATIBILITY.test(clause)&&(deck.test(clause)||direct(clause)||/\b(?:Proton|Wine)\b/i.test(clause)));
+  return clauses.some(clause=>{
+    if(!(direct(clause)||(deckEvidence&&deck.test(clause)))||RELEASE_NOT_CONFIRMED.test(clause)||RELEASE_COMPATIBILITY.test(clause)||!PLAYABLE_RELEASE_EVIDENCE.test(clause))return false;
+    // Do not attribute a test of another platform to an experimental one.
+    return !RELEASE.some(([other,pattern])=>other!==label&&mentions(other,pattern,clause));
+  });
+}
 export const releaseId = label => label.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const titleCase = text => text.replace(/\p{L}[\p{L}\p{M}'’]*/gu, (w,index) => {
   if(/^(PC|HD|VR|DX|RPG|SD|SDL|NES|SNES|DS|GTA|FIFA|UEFA|WWF|WWE|PSP|PS|II|III|IV|VI|VII|VIII|IX|XI|XII|XIII|XIV|XV|XX)$/i.test(w))return w.toUpperCase();
@@ -787,19 +812,21 @@ export function parsePost(text, url, catalogueOptions={}) {
     if(!/^🔹|^[-•]\s/u.test(lines[i]))break;
     releaseLines.push(lines[i]);
   }
-  const uncertain=[],hostPlatforms=[];
+  const uncertain=[],hostPlatforms=[],testedExperimental=[];
   const release_platforms=[];
   const releaseConsoles=new Map(releaseLines.map(row=>[row,new Set(consoleMentions(row).map(m=>m.label))]));
   for(const [label,re] of RELEASE){
     const row=releaseLines.find(s=>consoleLabels.has(label)?releaseConsoles.get(s).has(label):re.test(s));
     if(!row||/\b(?:planned|coming soon|unsupported|not available|proton|wine|source.only|build from source)\b/i.test(row))continue;
-    const experimental=/\b(?:experimental|untested|unverified)\b/i.test(row);
+    const experimental=/\bexperimental\b/i.test(row);
+    const needsReview=RELEASE_NOT_CONFIRMED.test(row)||experimental;
     if(emulatorBased){
-      if(!experimental)hostPlatforms.push(label);
+      if(!needsReview)hostPlatforms.push(label);
       continue;
     }
     if(/\b(?:emulator|emulation|compatibility.only)\b/i.test(row))continue;
-    if(experimental||!nativeEvidence) {uncertain.push(label);continue;}
+    if(!nativeEvidence||RELEASE_NOT_CONFIRMED.test(row)||(experimental&&!testedExperimentalRelease(label,re,row,lines,nativeIndex>=0))) {uncertain.push(label);continue;}
+    if(experimental)testedExperimental.push(label);
     release_platforms.push({id:releaseId(label),label,classification:label==='Browser'?'hosted':'downloadable',verification:'manual',evidence_url:source});
   }
   let category=explicit('category','category',inferCategory(original,fields['project type']||detail,intro,raw,release_platforms,hostPlatforms));
@@ -869,7 +896,7 @@ export function parsePost(text, url, catalogueOptions={}) {
   const title=parts.length>1?formatTitle(original,detail,intro,category,platform,release_platforms,fields['project type'],titleConsoleTargets,requirement):'';
   const categoryTitles=Object.fromEntries(categoryChoices.map(o=>typeof o==='string'?o:o.value).filter(Boolean).map(c=>[c,parts.length>1?formatTitle(original,detail,intro,c,platform,release_platforms,fields['project type'],titleConsoleTargets,requirement):'']));
   const links=extractPostLinks(lines);
-  return {title,originalTitle:parts.length>1?original:'',category,additionalCategories,categoryTitles,platform,genre1,genre2,detailWarnings,...links,release_platforms,uncertain,hostPlatforms,emulatorBased,
+  return {title,originalTitle:parts.length>1?original:'',category,additionalCategories,categoryTitles,platform,genre1,genre2,detailWarnings,...links,release_platforms,uncertain,testedExperimental,hostPlatforms,emulatorBased,
     notes:raw.split(/\n(?:🌐|#)/u)[0].trim().slice(0,12000),source_x_post:source,source_import:'x-text'};
 }
 
