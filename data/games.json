@@ -112862,5 +112862,28 @@
     "date_added": "2026-12-30",
     "id": 5683,
     "page_slug": "evil-dead-a-fistful-of-boomstick-recompilation"
+  },
+  {
+    "title": "ReverseMe Port",
+    "category": "decompilations-recompilations",
+    "platform": "Windows",
+    "genre1": "utility",
+    "genre2": "",
+    "link": "https://github.com/Sopitive/ReverseMe",
+    "video_link": "",
+    "release_platforms": [],
+    "notes": "🛠️ REVERSEME — v0.2.21 introduces an open-source reverse-engineering toolkit with integrated decompilation, recompilation, debugging and optional AI assistance!\n\nDeveloped by Sopitive, ReverseMe is a free development utility for Windows and Linux designed to analyse compiled software and assist developers with reverse-engineering and game preservation projects.\n\n🔥 FEATURES:\n\n✅ BUILT-IN DECOMPILER — Convert compiled machine code into readable C code without requiring IDA or Ghidra.\n\n✅ RECOMPILATION TOOLS — Generate compilable source code, rebuild binaries and compare their behaviour against the original.\n\n✅ MULTIPLE BINARY FORMATS — Support for Windows PE, ELF, Mach-O, Xbox 360 XEX, WebAssembly and more.\n\n✅ LIVE DEBUGGING — Analyse running processes, inspect memory, set breakpoints and investigate crash dumps.\n\n✅ DESKTOP INTERFACE — Customisable dockable panels, disassembly views, call graphs and an integrated hex editor.\n\n✅ OPTIONAL AI INTEGRATION — Support for Anthropic and OpenAI-compatible AI services, including locally hosted models.\n\n🔥 NEW IN v0.2.21:\n\n🔹 Improved behavioural comparison and automated code correction.\n\n🔹 Library source matching for identifying existing compiled functions.\n\n🔹 Customisable interface themes and colours.\n\n⭐ Support the developer by starring the GitHub repository!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/Sopitive/ReverseMe\n\n📦 FREE DOWNLOAD v0.2.21:\n\n🔗 https://github.com/Sopitive/ReverseMe/releases/tag/v0.2.21",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "launchers",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5684-c3d67d6068dbad23.webp",
+    "date_added": "2026-12-30",
+    "id": 5684,
+    "page_slug": "reverseme-port"
   }
 ]
