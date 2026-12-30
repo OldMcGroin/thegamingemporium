@@ -112939,5 +112939,36 @@
     "date_added": "2026-12-30",
     "id": 5686,
     "page_slug": "shadowrun-port"
+  },
+  {
+    "title": "Shadow of the Colossus PC Port 4",
+    "category": "decompilations-recompilations",
+    "platform": "PlayStation 4",
+    "genre1": "adventure",
+    "genre2": "",
+    "link": "https://github.com/SulphurS16/SOTC-Port",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🗿 SHADOW OF THE COLOSSUS — SOTC PC Port v0.1.0 brings the acclaimed PS4 remake to PC with uncapped frame rates, ray tracing, ultrawide support and modern upscaling technologies!\n\nDeveloped by SulphurS16, this unofficial native Windows port of Bluepoint Games' 2018 PlayStation 4 action-adventure game runs the original x86-64 game code directly using a custom compatibility runtime and Vulkan renderer.\n\n🔥 FEATURES:\n\n✅ UNCAPPED FRAME RATES — Adjustable frame rate limits and interpolated frames without altering the original gameplay speed.\n\n✅ RAY-TRACED LIGHTING — Ray-traced sun shadows and ambient occlusion, improved shadows, textures, vegetation and draw distances.\n\n✅ MODERN UPSCALING — NVIDIA DLSS, AMD FSR and Intel XeSS support.\n\n✅ ENHANCED DISPLAY — HDR, ultrawide resolutions, adjustable HUD positioning and configurable field of view.\n\n✅ MODERNISED CONTROLS — Keyboard and mouse support with raw mouse input, remappable controls and controller compatibility.\n\n✅ LOW-LATENCY GAMING — NVIDIA Reflex, AMD Anti-Lag 2 and integrated latency optimisations.\n\n🔥 ADDITIONAL IMPROVEMENTS:\n\n🔹 Photo mode, free camera and trophy notifications.\n\n🔹 Automatic save backups and save importing.\n\n🔹 Dedicated launcher with shader precompilation and integrated graphics settings.\n\n🚀 The developer reports an average of approximately 275 FPS at 1440p with maximum settings and interpolated frames enabled on an RTX 4090 and Ryzen 9 5900X.\n\n💻 Currently available for Windows, with native Linux, Steam Deck and macOS support planned.\n\n⚠️ This is an early release that has not yet been tested through a complete playthrough. AMD and Intel graphics hardware remain untested. Your own legally obtained PS4 game files with update 1.01 are required.\n\n🤖 AI Usage: Extensive AI-assisted development using Anthropic's Claude Opus, confirmed through GitHub commit history.\n\n⭐ Support the developer by starring the GitHub repository!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/SulphurS16/SOTC-Port\n\n📦 FREE DOWNLOAD v0.1.0:\n\n🔗 https://github.com/SulphurS16/SOTC-Port/releases/tag/v0.1.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Shadow of the Colossus",
+    "collection": "shadow-of-the-colossus",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5687-5b2533076783dd23.webp",
+    "date_added": "2026-12-30",
+    "id": 5687,
+    "page_slug": "shadow-of-the-colossus-pc-port-4"
   }
 ]
