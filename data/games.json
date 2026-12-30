@@ -113300,5 +113300,36 @@
     "date_added": "2026-12-30",
     "id": 5697,
     "page_slug": "earthbound-beginnings-recompilation"
+  },
+  {
+    "title": "Tekken OpenRecomp: Four classic Tekken games together under one PC launcher with online multiplayer and rollback netcode",
+    "category": "decompilations-recompilations",
+    "platform": "Windows",
+    "genre1": "fighting",
+    "genre2": "",
+    "link": "https://github.com/TheWishin/OpenRecomp-FGC",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🥊 TEKKEN — OpenRecomp-FGC v0.1.12 is out now, bringing four classic Tekken games together under one PC launcher with online multiplayer and rollback netcode!\n\nDeveloped by @TheWishin (@OpenRecompFGC), this open-source Windows launcher provides a unified interface for installing, building, launching and managing fighting game recompilations.\n\n🎮 SUPPORTED GAMES:\n\n🔹 Tekken Tag Tournament\n🔹 Tekken 4\n🔹 Tekken 5\n🔹 Tekken 5: Dark Resurrection Online\n\n🔥 FEATURES:\n\n✅ UNIFIED GAME LAUNCHER — Manage all four Tekken recompilations from a single interface.\n\n✅ ROLLBACK NETCODE — Experimental rollback multiplayer support for the newly added Tekken Tag Tournament and Tekken 5 recompilations.\n\n✅ ONLINE LOBBIES — Community matchmaking, player challenges, private rooms and ranked matches where supported.\n\n✅ AUTOMATED INSTALLATION — Install and compile supported games directly from your own original game files.\n\n✅ CONTROLLER-FRIENDLY INTERFACE — Fullscreen navigation designed for controllers, with customisable keyboard and gamepad bindings.\n\n✅ AUTOMATIC UPDATES — Manage launcher and individual game updates, with separate settings and playtime tracking.\n\n💿 Requires your own original game files. No copyrighted game data is included.\n\n🚧 Tekken Tag Tournament and Tekken 5 are currently public betas.\n\n🤖 AI DISCLOSURE — Development assistance from Claude is confirmed in the launcher's GitHub commit history.\n\n⭐ Support @OpenRecompFGC and @TheWishin with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/TheWishin/OpenRecomp-FGC\n\n📦 FREE DOWNLOAD v0.1.12:\n\n🔗 https://github.com/TheWishin/OpenRecomp-FGC/releases/tag/v0.1.12",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Tekken",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5698-3b0e96ca49e2b274.webp",
+    "date_added": "2026-12-30",
+    "id": 5698,
+    "page_slug": "tekken-openrecomp-four-classic-tekken-games-together-under-one-pc-launcher-with-online-multiplayer-and-rollback-netcode"
   }
 ]
