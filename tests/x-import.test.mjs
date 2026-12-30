@@ -1877,3 +1877,99 @@ test('automatic series leaves conflicting exact or family matches and weak prefi
  const hidden=[...games,{title:'Mystery Game PC Port',series:'Other',hidden:true}];
  assert.deepEqual(suggestImportSeries('Mystery Game',importSeriesChoices([],hidden),hidden).matches,['Family A','Family B']);
 });
+
+const ffprReimp=`⚔️ FINAL FANTASY VI PIXEL REMASTER — FFPR-ReIMPed v0.9.1 rebuilds the classic RPG for PC, Android and low-powered Linux handhelds!
+
+Developed by typing-cat, this unofficial engine reimplementation of Square Enix's 2022 Pixel Remaster is written in Rust, targeting 60 FPS on modest ARM-powered devices. The developer reports that the entire Final Fantasy VI campaign is playable from beginning to end.
+
+🔥 FEATURES:
+
+✅ REBUILT ENGINE — Custom Rust engine designed for low-powered hardware, including H700-based handhelds with just 1GB of RAM.
+✅ ENHANCED DISPLAY OPTIONS — Supports 4:3, 3:2 and 16:9 aspect ratios alongside fullscreen and windowed modes.
+✅ SECONDARY DISPLAY — Optional additional screen for maps, party statistics, menus and enemy information.
+✅ TOUCHSCREEN CONTROLS — Customisable Android controls with portrait and landscape layouts.
+✅ CONTROLLER SUPPORT — Keyboard and gamepad compatibility alongside adjustable walking speeds and optional enemy encounters.
+✅ SAVE SYSTEM — Autosaves, quick saves and ten individual save slots.
+
+🔥 NEW IN v0.9.1:
+🔹 Improved visual accuracy across all 91 weapons and several magic effects.
+🔹 Expanded enemy information on the secondary display.
+🔹 Corrected several musical and cinematic presentation issues.
+
+💻 Native builds available for:
+🔹 Windows
+🔹 Linux (x86-64)
+🔹 Linux (ARM64)
+🔹 Android
+
+⚠️ Windows, Android and ARM64 builds have not yet been tested by the developer.
+
+🚧 Final Fantasy I–V are also in development within the shared engine, but the public release currently contains support for Final Fantasy VI only.
+💿 Requires your own Steam copy of Final Fantasy VI Pixel Remaster.
+🤖 AI DISCLOSURE — Generated using Claude Code, as confirmed by the developer.
+⭐ Support the developer with a GitHub star!
+
+💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:
+🔗 https://github.com/typing-cat/FFPR-ReIMPed/
+📦 FREE DOWNLOAD v0.9.1:
+🔗 https://github.com/typing-cat/FFPR-ReIMPed/releases/tag/v0.9.1
+🌐 Discover more ports, recompilations and fan projects:
+🔗 https://thegamingemporium.com
+#FinalFantasyVI #FinalFantasy #PixelRemaster #AndroidGaming #LinuxGaming #RetroGaming #GamePreservation #TheGamingEmporium`;
+
+test('FFPR-ReIMPed prepares Open Source and Android Ports without treating untested builds as confirmed playable releases',()=>{
+ const p=parsePost(ffprReimp);
+ assert.equal(p.category,'open-source');
+ assert.deepEqual(p.additionalCategories,['android-ports']);
+ assert.equal(p.title,'Final Fantasy VI Pixel Remaster');
+ assert.equal(p.categoryTitles['android-ports'],'Final Fantasy VI Pixel Remaster for Android');
+ assert.equal(p.genre1,'rpg');
+ assert.equal(p.link,'https://github.com/typing-cat/FFPR-ReIMPed');
+ assert.equal(p.platform,''); // A Steam copy alone does not identify an original OS.
+ assert.deepEqual(p.release_platforms.map(r=>r.label),['Linux']);
+ assert.deepEqual(p.uncertain,['Windows','Android']);
+ assert.deepEqual(p.availableUntested,['Windows','Android']);
+ assert.ok(p.notes.includes('Windows, Android and ARM64 builds have not yet been tested by the developer.'));
+ const plan=planCategoryEntries(p,p,[p.category,...p.additionalCategories],[],[]);
+ assert.deepEqual(plan.entries.map(r=>[r.category,r.title,r.platform,r.release_platforms,r.link]),[
+  ['open-source','Final Fantasy VI Pixel Remaster','',[],p.link],
+  ['android-ports','Final Fantasy VI Pixel Remaster for Android','',[],p.link],
+ ]);
+ assert.deepEqual(plan.skipped,[]);
+});
+
+test('native build headings and engine reimplementations support Android with or without a known original platform',()=>{
+ for(const heading of ['Native builds available for:','Native releases available on:','Available native builds for:','Available natively for:']){
+  const p=parsePost(ffprReimp.replace('Native builds available for:',heading));
+  assert.deepEqual(p.additionalCategories,['android-ports'],heading);
+  assert.ok(p.availableUntested.includes('Android'));
+ }
+ const tested=ffprReimp.replace('⚠️ Windows, Android and ARM64 builds have not yet been tested by the developer.','🎮 Android gameplay has been successfully tested.');
+ for(const heading of ['Native builds available for:','Available for:']){
+  const p=parsePost(tested.replace('Native builds available for:',heading));
+  assert.deepEqual(p.additionalCategories,['android-ports']);
+  assert.ok(p.release_platforms.some(r=>r.label==='Android'));
+  assert.ok(!p.availableUntested.includes('Android'));
+ }
+ const originalAndroid=tested.replace("your own Steam copy","your own Android copy");
+ assert.equal(parsePost(originalAndroid).platform,'Android');
+ assert.deepEqual(parsePost(originalAndroid).additionalCategories,[]);
+ const licenceOnly=tested.replace('unofficial engine reimplementation','open-source adaptation');
+ assert.deepEqual(parsePost(licenceOnly).additionalCategories,[]);
+});
+
+test('developer-untested availability does not override planned, source-only, incompatible or unavailable Android releases',()=>{
+ for(const row of ['Android (planned)','Android (source-only)','Android (unsupported)','Android (untested)','Android (experimental)','Android (emulator)','Android (Proton)','Android (not available)']){
+  const p=parsePost(ffprReimp.replace('🔹 Android','🔹 '+row));
+  assert.deepEqual(p.additionalCategories,[],row);
+  assert.ok(!p.release_platforms.some(r=>r.label==='Android'),row);
+ }
+ for(const caveat of ['Android builds are planned.','Android builds are source-only.','Android builds are incompatible and unplayable.','Android builds have not yet been released.','Android builds work through an emulator.','Android builds remain untested.']){
+  const p=parsePost(ffprReimp.replace('⚠️ Windows, Android and ARM64 builds have not yet been tested by the developer.','⚠️ '+caveat));
+  assert.deepEqual(p.additionalCategories,[],caveat);
+  assert.ok(!p.release_platforms.some(r=>r.label==='Android'),caveat);
+ }
+ const conflict=parsePost(ffprReimp.replace('🚧 Final Fantasy','⚠️ Android builds are not yet playable.\n🚧 Final Fantasy'));
+ assert.deepEqual(conflict.additionalCategories,[]);
+ assert.ok(!conflict.availableUntested.includes('Android'));
+});
