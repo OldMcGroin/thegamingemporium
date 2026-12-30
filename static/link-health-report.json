@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-29T12:20:51.977102+00:00",
-  "total": 5533,
+  "checked_at": "2026-12-30T11:53:05.056993+00:00",
+  "total": 5552,
   "results": [
     {
       "id": 1,
@@ -274,8 +274,9 @@
       "title": "Castlevania Haunted Castle 2",
       "url": "https://retrolorean.com/en/castlevania-haunted-castle-2-10730",
       "hidden": false,
-      "status": "other",
-      "detail": "URLError",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://retrolorean.com/en/castlevania-haunted-castle-2-10730",
       "consecutive_failures": 0
     },
     {
@@ -342,9 +343,8 @@
       "title": "Castlevania Symphony of the Night Ultimate",
       "url": "https://sotn2018br.blogspot.com/2025/11/original-name-japanese-dracula-x-gekka.html?m=1",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://sotn2018br.blogspot.com/2025/11/original-name-japanese-dracula-x-gekka.html?m=1",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -537,9 +537,8 @@
       "title": "Discworld Noir",
       "url": "https://collectionchamber.blogspot.com/2015/03/discworld-noir.html?m=1",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://collectionchamber.blogspot.com/2015/03/discworld-noir.html?m=1",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -969,7 +968,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 10
+      "consecutive_failures": 11
     },
     {
       "id": 104,
@@ -1398,9 +1397,8 @@
       "title": "Mega Man Legends - Rockman DASH: Great adventureon 5 Islands",
       "url": "https://www.rockman-corner.com/2025/03/rockman-dash-great-adventure-on-5.html?m=1",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://www.rockman-corner.com/2025/03/rockman-dash-great-adventure-on-5.html?m=1",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -3037,7 +3035,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 8
+      "consecutive_failures": 9
     },
     {
       "id": 321,
@@ -5555,8 +5553,9 @@
       "title": "Wasted! A Destruction-Derby Online Game",
       "url": "https://wastedgames.codeberg.page/",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 502",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://wastedgames.codeberg.page/",
       "consecutive_failures": 0
     },
     {
@@ -7968,7 +7967,7 @@
       "hidden": false,
       "status": "working",
       "detail": "HTTP 200",
-      "final_url": "https://forums.civfanatics.com/.stile/challenge?rung=js&band=suspect&return=%2Fforums%2Fciv4-caveman-2-cosmos.449%2F&sig=ab0f132146960207aa92b3c39e25edb332b223f719a4fe3e7fdaa3de4e488f3f&aud=forums.civfanatics.com&aid=12a91953c037ff26f704ea5f34a06d6b",
+      "final_url": "https://forums.civfanatics.com/.stile/challenge?rung=nojs&band=watch&return=%2Fforums%2Fciv4-caveman-2-cosmos.449%2F&sig=5accb058c6f34345ff8f3c297dcfd4a9b35eab68176887ea28d18ff588913d8f&aud=forums.civfanatics.com&aid=403e223995cb5d3e3b24c8b0611b8bdc",
       "consecutive_failures": 0
     },
     {
@@ -8925,7 +8924,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 73
+      "consecutive_failures": 74
     },
     {
       "id": 934,
@@ -11441,9 +11440,8 @@
       "title": "SSX 3",
       "url": "https://leonelvidals.blogspot.com/2020/03/ssx-3-hd-texture-pack.html?m=1",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://leonelvidals.blogspot.com/2020/03/ssx-3-hd-texture-pack.html?m=1",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -12075,9 +12073,8 @@
       "title": "Warcraft adventures: Lord of the Clans - PC ScummVM",
       "url": "https://collectionchamber.blogspot.com/2016/09/warcraft-adventures-lord-of-clans.html",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://collectionchamber.blogspot.com/2016/09/warcraft-adventures-lord-of-clans.html",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -13463,7 +13460,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 18
+      "consecutive_failures": 19
     },
     {
       "id": 1468,
@@ -19852,8 +19849,9 @@
       "title": "Seen in Liberty City - GTA 3 PSP Remake",
       "url": "https://barcode-studia.ru/mods/silc/",
       "hidden": false,
-      "status": "other",
-      "detail": "URLError",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://barcode-studia.ru/mods/silc/",
       "consecutive_failures": 0
     },
     {
@@ -20734,7 +20732,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 15
+      "consecutive_failures": 16
     },
     {
       "id": 3186,
@@ -20743,7 +20741,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 15
+      "consecutive_failures": 16
     },
     {
       "id": 2222,
@@ -25142,7 +25140,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 12
+      "consecutive_failures": 13
     },
     {
       "id": 2683,
@@ -27955,9 +27953,9 @@
       "title": "Road Rash 64 Recompilation",
       "url": "https://github.com/linkssy2/RoadRash64Recompiled",
       "hidden": false,
-      "status": "monitoring",
-      "detail": "HTTP 404 (awaiting next daily check)",
-      "consecutive_failures": 1
+      "status": "broken",
+      "detail": "HTTP 404",
+      "consecutive_failures": 2
     },
     {
       "id": 2992,
@@ -29140,7 +29138,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 15
+      "consecutive_failures": 16
     },
     {
       "id": 3119,
@@ -29536,7 +29534,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 3
+      "consecutive_failures": 4
     },
     {
       "id": 3159,
@@ -30424,7 +30422,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 67
+      "consecutive_failures": 68
     },
     {
       "id": 3258,
@@ -31563,7 +31561,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 19
+      "consecutive_failures": 20
     },
     {
       "id": 3377,
@@ -32430,9 +32428,9 @@
       "title": "DroidDeck - SteamOS experience on Android",
       "url": "https://github.com/Droid-Deck/DroidDeck",
       "hidden": false,
-      "status": "monitoring",
-      "detail": "HTTP 404 (awaiting next daily check)",
-      "consecutive_failures": 1
+      "status": "broken",
+      "detail": "HTTP 404",
+      "consecutive_failures": 2
     },
     {
       "id": 3481,
@@ -32491,7 +32489,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 18
+      "consecutive_failures": 19
     },
     {
       "id": 3488,
@@ -33337,9 +33335,9 @@
       "title": "Animal Crossing GameCube Recompilation for Android",
       "url": "https://github.com/zwaetschge/ACGC-Android-Port",
       "hidden": false,
-      "status": "broken",
-      "detail": "HTTP 404",
-      "consecutive_failures": 9
+      "status": "other",
+      "detail": "HTTP 429",
+      "consecutive_failures": 0
     },
     {
       "id": 3580,
@@ -33416,9 +33414,8 @@
       "title": "Ridge Racer 6 Recompilation",
       "url": "https://github.com/Sirhalo23/RidgeRacer6-Recompilation",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/Sirhalo23/RidgeRacer6-Recompilation",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -33527,7 +33524,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 5
+      "consecutive_failures": 6
     },
     {
       "id": 3596,
@@ -34084,7 +34081,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 5
+      "consecutive_failures": 6
     },
     {
       "id": 3652,
@@ -34161,9 +34158,9 @@
       "title": "Urban Chaos: Riot Response — Burner Edition Recompilation",
       "url": "https://github.com/linkssy2/UrbanChaosRiotResponseBurnerEdition",
       "hidden": false,
-      "status": "monitoring",
-      "detail": "HTTP 404 (awaiting next daily check)",
-      "consecutive_failures": 1
+      "status": "broken",
+      "detail": "HTTP 404",
+      "consecutive_failures": 2
     },
     {
       "id": 3661,
@@ -34967,8 +34964,9 @@
       "title": "Project RE: Visited - Resident Evil 3 PC Port",
       "url": "https://github.com/BrazilianHobbyist/Project-RE-Visited-RE3",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/BrazilianHobbyist/Project-RE-Visited-RE3",
       "consecutive_failures": 0
     },
     {
@@ -34976,8 +34974,9 @@
       "title": "Crash Bandicoot: The Huge Adventure Decompilation",
       "url": "https://github.com/Almamu/CrashBandicootXS-decomp",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/Almamu/CrashBandicootXS-decomp",
       "consecutive_failures": 0
     },
     {
@@ -34994,8 +34993,9 @@
       "title": "Ruinarch Mod Launcher",
       "url": "https://github.com/Xm0x/RuinarchModLoader",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/Xm0x/RuinarchModLoader",
       "consecutive_failures": 0
     },
     {
@@ -35003,8 +35003,9 @@
       "title": "Ruinarch Restoration",
       "url": "https://github.com/Xm0x/RuinarchRE",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/Xm0x/RuinarchRE",
       "consecutive_failures": 0
     },
     {
@@ -35012,8 +35013,9 @@
       "title": "Ruinarch Gameplay Mods",
       "url": "https://github.com/Xm0x/RuinarchMods",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/Xm0x/RuinarchMods",
       "consecutive_failures": 0
     },
     {
@@ -35459,9 +35461,8 @@
       "title": "Quest Ports",
       "url": "https://questports.vercel.app/?ref=reddit",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://questports.vercel.app/?ref=reddit",
+      "status": "other",
+      "detail": "HTTP 402",
       "consecutive_failures": 0
     },
     {
@@ -38661,6 +38662,26 @@
       "consecutive_failures": 0
     },
     {
+      "id": 5679,
+      "title": "Rayman 3 HD for Android",
+      "url": "https://github.com/MysteriousAeon/rayman3-hd-recompiled",
+      "hidden": false,
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/MysteriousAeon/rayman3-hd-recompiled",
+      "consecutive_failures": 0
+    },
+    {
+      "id": 5680,
+      "title": "Rayman 3 HD Nintendo Switch Port",
+      "url": "https://github.com/MysteriousAeon/rayman3-hd-recompiled",
+      "hidden": false,
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/MysteriousAeon/rayman3-hd-recompiled",
+      "consecutive_failures": 0
+    },
+    {
       "id": 4169,
       "title": "The Sims: Bustin' Out PC Port",
       "url": "https://github.com/abilliontokens/bustinout-recomp",
@@ -39056,7 +39077,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 13
+      "consecutive_failures": 14
     },
     {
       "id": 4212,
@@ -39633,9 +39654,8 @@
       "title": "Mario Kart DS Recompilation",
       "url": "https://github.com/AlonsoTlol/DS-Kart-Recompiled",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/AlonsoTlol/DS-Kart-Recompiled",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -39643,9 +39663,8 @@
       "title": "Stuntman PC Port",
       "url": "https://github.com/LAB0ULANGE/stuntman-pc",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/LAB0ULANGE/stuntman-pc",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -39653,9 +39672,8 @@
       "title": "Hydro Thunder Hurricane Recompilation ",
       "url": "https://github.com/visibou/htrecomp",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/visibou/htrecomp",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -39672,9 +39690,8 @@
       "title": "Shin Megami Tensei IV Recompilation ",
       "url": "https://github.com/Invictus-potens/smt4-recomp",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/Invictus-potens/smt4-recomp",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -39682,9 +39699,8 @@
       "title": "Metroid: Samus Returns Recompilation ",
       "url": "https://github.com/gminustwo/msr2ds",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/gminustwo/msr2ds",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -39692,9 +39708,8 @@
       "title": "Zone of the Enders PC Port",
       "url": "https://github.com/Yaz-Myst/ZOE-Recompiled",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/Yaz-Myst/ZOE-Recompiled",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -39712,9 +39727,8 @@
       "title": "Final Fantasy 7 Remake Integrade VR",
       "url": "https://github.com/Gilleece/ff7-remake-vr",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/Gilleece/ff7-remake-vr",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -39722,9 +39736,8 @@
       "title": "Space Hulk: Deathwing Enhanced Edition VR",
       "url": "https://github.com/helpimaghost/Space-Hulk-Deathwing-VR",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/helpimaghost/Space-Hulk-Deathwing-VR",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -39742,9 +39755,8 @@
       "title": "007 Nightfire Recompilation",
       "url": "https://github.com/hk21x/nightfire-recomp",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/hk21x/nightfire-recomp",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -39752,9 +39764,8 @@
       "title": "Fracture Recompilation",
       "url": "https://github.com/ASarafanov/fracturerecomp",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/ASarafanov/fracturerecomp",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -39762,9 +39773,8 @@
       "title": "Top Spin 4 PC Launcher",
       "url": "https://github.com/Mabec-games/Top-Spin-4-Launcher",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/Mabec-games/Top-Spin-4-Launcher",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -39772,9 +39782,8 @@
       "title": "Mario Kart: Double Dash!! Recompilation ",
       "url": "https://github.com/digdat0/mkdd-nx",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/digdat0/mkdd-nx",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -39782,9 +39791,8 @@
       "title": "EA Sports UFC 4 Port",
       "url": "https://github.com/schans-arg/UFC4-PC-Port",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/schans-arg/UFC4-PC-Port",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -39792,9 +39800,8 @@
       "title": "Snoopy Flying Ace Recompilation",
       "url": "https://github.com/BTr-RJ/RedBaron_Recomp",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/BTr-RJ/RedBaron_Recomp",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -39802,9 +39809,8 @@
       "title": "Grand Theft Auto: Vice City Stories Recompilation ",
       "url": "https://github.com/gothamor/gta-vcs-recomp",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/gothamor/gta-vcs-recomp",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -39812,9 +39818,8 @@
       "title": "X-Men 2: Clone Wars PC Port",
       "url": "https://github.com/crabsmack/xmen2-pc",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/crabsmack/xmen2-pc",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -39822,9 +39827,8 @@
       "title": "Angry Birds Classic, Seasons, Rio and Star Wars PC Ports Collection ",
       "url": "https://github.com/TekRantGaming/angry-birds-re-hatched-collection",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/TekRantGaming/angry-birds-re-hatched-collection",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -40222,9 +40226,9 @@
       "title": "Darkwatch: Darker Edition PC Port",
       "url": "https://github.com/linkssy2/DarkwatchDarkerEdition",
       "hidden": false,
-      "status": "monitoring",
-      "detail": "HTTP 404 (awaiting next daily check)",
-      "consecutive_failures": 1
+      "status": "broken",
+      "detail": "HTTP 404",
+      "consecutive_failures": 2
     },
     {
       "id": 4337,
@@ -40630,9 +40634,9 @@
       "title": "Astral Chain Recompilation",
       "url": "https://github.com/captainj-sparrow/astral-chain-pc-recomp",
       "hidden": false,
-      "status": "monitoring",
-      "detail": "HTTP 404 (awaiting next daily check)",
-      "consecutive_failures": 1
+      "status": "broken",
+      "detail": "HTTP 404",
+      "consecutive_failures": 2
     },
     {
       "id": 4382,
@@ -40899,8 +40903,9 @@
       "title": "Rolo to the Rescue Recompilation ",
       "url": "https://github.com/TiberianDark/rolo_revisited",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/TiberianDark/rolo_revisited",
       "consecutive_failures": 0
     },
     {
@@ -40908,8 +40913,9 @@
       "title": "The Last of Us Remastered PC Port",
       "url": "https://github.com/ravencaio/tlou-remastered-pc",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/ravencaio/tlou-remastered-pc",
       "consecutive_failures": 0
     },
     {
@@ -40917,8 +40923,9 @@
       "title": "Monster Hunter 3 Ultimate Recompilation 2",
       "url": "https://github.com/SilversRayGA/Cha-Cha-Plus",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/SilversRayGA/Cha-Cha-Plus",
       "consecutive_failures": 0
     },
     {
@@ -40926,8 +40933,9 @@
       "title": "The Warriors Recompilation ",
       "url": "https://github.com/Matt-code-d/TheWarriorsRecomp",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/Matt-code-d/TheWarriorsRecomp",
       "consecutive_failures": 0
     },
     {
@@ -40935,8 +40943,9 @@
       "title": "Tiger Woods PGA Tour 2004 Recompilation ",
       "url": "https://github.com/projectedan/TigerWoods2004-XBE-Recomp",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/projectedan/TigerWoods2004-XBE-Recomp",
       "consecutive_failures": 0
     },
     {
@@ -40944,8 +40953,9 @@
       "title": "Doritos Crash Course 2 Recompilation ",
       "url": "https://github.com/panedivitasei/CrashCourse2Recomp",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/panedivitasei/CrashCourse2Recomp",
       "consecutive_failures": 0
     },
     {
@@ -40953,8 +40963,9 @@
       "title": "PokePark Wii: Pikachu's Adventure Recompilation ",
       "url": "https://github.com/MildRain479/PokePark-Wiicompiled",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/MildRain479/PokePark-Wiicompiled",
       "consecutive_failures": 0
     },
     {
@@ -40962,8 +40973,9 @@
       "title": "PokePark Wii: Pikachu's Adventure for Android ",
       "url": "https://github.com/MildRain479/PokePark-Wiicompiled",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/MildRain479/PokePark-Wiicompiled",
       "consecutive_failures": 0
     },
     {
@@ -40971,8 +40983,9 @@
       "title": "Black with Multiplayer Recompilation ",
       "url": "https://github.com/Peterson047/BLACK-XBEMultiplayer",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/Peterson047/BLACK-XBEMultiplayer",
       "consecutive_failures": 0
     },
     {
@@ -40980,8 +40993,9 @@
       "title": "Xenoblade Chronicles 2 Recompilation ",
       "url": "https://github.com/AksharDP/xc2-recomp",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/AksharDP/xc2-recomp",
       "consecutive_failures": 0
     },
     {
@@ -40999,8 +41013,9 @@
       "title": "Demon's Souls PC Port ",
       "url": "https://github.com/timboat/demons-souls-recomp",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/timboat/demons-souls-recomp",
       "consecutive_failures": 0
     },
     {
@@ -41008,8 +41023,9 @@
       "title": "Mario Strikers Charged Port",
       "url": "https://github.com/previouslevelgames/recharged",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/previouslevelgames/recharged",
       "consecutive_failures": 0
     },
     {
@@ -41017,8 +41033,9 @@
       "title": "Sonic the Hedgehog 2006 Recompilation ",
       "url": "https://github.com/DrummingBird1/sonic06-recomp",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/solvaris-studio/sonic06-recomp",
       "consecutive_failures": 0
     },
     {
@@ -41026,8 +41043,9 @@
       "title": "Primal Rage Reimplementation ",
       "url": "https://github.com/felipe-dos-santos81/primal-rage-re",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/felipe-dos-santos81/primal-rage-re",
       "consecutive_failures": 0
     },
     {
@@ -41035,8 +41053,9 @@
       "title": "Xenoblade Chronicles Definitive Edition Recompilation 2",
       "url": "https://github.com/Ivanprestef2/Monado-FIX-Portable",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/Ivanprestef2/Monado-Reborn",
       "consecutive_failures": 0
     },
     {
@@ -41044,8 +41063,9 @@
       "title": "Castlevania: Grimoire of Souls PC Port",
       "url": "https://github.com/BLSNCVS/Castlevania-Grimoire-of-Souls-Recomp",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/BLSNCVS/Castlevania-Grimoire-of-Souls-Recomp",
       "consecutive_failures": 0
     },
     {
@@ -41053,8 +41073,9 @@
       "title": "Star Trek: Voyager - Elite Force 2 Port",
       "url": "https://github.com/imjustadudegamer/Provenance-Elite-Force-II-decomp-Android-linux",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/imjustadudegamer/Provenance-Elite-Force-II-decomp-Android-linux",
       "consecutive_failures": 0
     },
     {
@@ -41062,8 +41083,9 @@
       "title": "Star Trek: Voyager - Elite Force 2 for Android",
       "url": "https://github.com/imjustadudegamer/Provenance-Elite-Force-II-decomp-Android-linux",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/imjustadudegamer/Provenance-Elite-Force-II-decomp-Android-linux",
       "consecutive_failures": 0
     },
     {
@@ -41071,8 +41093,9 @@
       "title": "Dark Souls Remastered PlayStation 2 Port",
       "url": "https://github.com/nekomancer01/DarkSoulsPS2",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/nekomancer01/DarkSoulsPS2",
       "consecutive_failures": 0
     },
     {
@@ -41080,8 +41103,9 @@
       "title": "Valkyria Revolution PC Port",
       "url": "https://github.com/DiamondDogz/Valkyria-Revolution-PS4RT-Windows",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/DiamondDogz/Valkyria-Revolution-PS4RT-Windows",
       "consecutive_failures": 0
     },
     {
@@ -41089,8 +41113,9 @@
       "title": "Incredible Hulk Recompilation ",
       "url": "https://github.com/Pa3uk/Incredible_Hulk_Recomp",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/Pa3uk/Incredible_Hulk_Recomp",
       "consecutive_failures": 0
     },
     {
@@ -41098,8 +41123,9 @@
       "title": "Formula One Championship Edition Recompilation ",
       "url": "https://github.com/mauricristiano95-hub/F1_CE_PS3",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/mauricristiano95-hub/F1_CE_PS3",
       "consecutive_failures": 0
     },
     {
@@ -41107,8 +41133,9 @@
       "title": "Mario Kart Wii PC Port",
       "url": "https://github.com/MarcPique/mario-kart-wii-pc-builder",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/MarcPique/mario-kart-wii-pc-builder",
       "consecutive_failures": 0
     },
     {
@@ -41116,8 +41143,9 @@
       "title": "Army of Two The Devil's Cartel Recompilation ",
       "url": "https://github.com/BrewSparrow/ArmyOfTwoTDC-Recomp",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/BrewSparrow/ArmyOfTwoTDC-Recomp",
       "consecutive_failures": 0
     },
     {
@@ -41125,8 +41153,9 @@
       "title": "Mario Kart: Double Dash!! Linux Port ",
       "url": "https://github.com/slex2jf/Project-Tandem-Linux",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/slex2jf/Project-Tandem-Linux",
       "consecutive_failures": 0
     },
     {
@@ -41134,8 +41163,9 @@
       "title": "G-Police Recompilation ",
       "url": "https://github.com/Tzeentchnet/g-police-recomp",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/Tzeentchnet/g-police-recomp",
       "consecutive_failures": 0
     },
     {
@@ -41143,8 +41173,9 @@
       "title": "Torchlight Recompilation ",
       "url": "https://github.com/retrogameworld/TorchlightRecomp",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/retrogameworld/TorchlightRecomp",
       "consecutive_failures": 0
     },
     {
@@ -41152,8 +41183,9 @@
       "title": "Guitar Hero: Van Halen PC Port",
       "url": "https://github.com/ElGuslml/GHVanHRecomp",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/ElGuslml/GHVanHRecomp",
       "consecutive_failures": 0
     },
     {
@@ -41161,8 +41193,9 @@
       "title": "Red Dead Revolver Recompilation",
       "url": "https://github.com/dennisabalo18-bot/red-dead-revolver-pc",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/dennisabalo18-bot/red-dead-revolver-pc",
       "consecutive_failures": 0
     },
     {
@@ -41170,8 +41203,9 @@
       "title": "Super Mario All-Stars PC Port",
       "url": "https://github.com/Darhkfox/SuperMarioAllStars/releases/tag/v1.0",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/Darhkfox/SuperMarioAllStars/releases/tag/v1.0",
       "consecutive_failures": 0
     },
     {
@@ -41179,8 +41213,9 @@
       "title": "Super Mario All-Stars for Android ",
       "url": "https://github.com/Darhkfox/SuperMarioAllStars/releases/tag/v1.0",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/Darhkfox/SuperMarioAllStars/releases/tag/v1.0",
       "consecutive_failures": 0
     },
     {
@@ -41188,8 +41223,9 @@
       "title": "Ninja Gaiden 2 Recompilation 3",
       "url": "https://github.com/gamboozino/ng2recomp",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/gamboozino/ng2recomp",
       "consecutive_failures": 0
     },
     {
@@ -41197,8 +41233,9 @@
       "title": "Osu! Tatakae! Ouendan Recompilation ",
       "url": "https://github.com/Flezzonkeys/ossu-moero-recomp",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/Flezzonkeys/ossu-moero-recomp",
       "consecutive_failures": 0
     },
     {
@@ -41216,8 +41253,9 @@
       "title": "Sega Scud Race Port",
       "url": "https://github.com/wanszai/Scud-Race",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/wanszai/Scud-Race",
       "consecutive_failures": 0
     },
     {
@@ -41225,8 +41263,9 @@
       "title": "Spider-Man Recompilation ",
       "url": "https://github.com/xdivorex-gif/spiderman-2002-pc",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/xdivorex-gif/spiderman-2002-pc",
       "consecutive_failures": 0
     },
     {
@@ -41234,8 +41273,9 @@
       "title": "Hollywood Monsters Enhanced ",
       "url": "https://github.com/Korvonordico/hollywood-monsters-enhanced",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/Korvonordico/hollywood-monsters-enhanced",
       "consecutive_failures": 0
     },
     {
@@ -41393,10 +41433,9 @@
       "title": "Far Cry Instincts Recompilation 2",
       "url": "https://github.com/bassobr/Far-Cry-Instincts-Recomp",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/bassobr/Far-Cry-Instincts-Recomp",
-      "consecutive_failures": 0
+      "status": "monitoring",
+      "detail": "HTTP 404 (awaiting next daily check)",
+      "consecutive_failures": 1
     },
     {
       "id": 4467,
@@ -41693,9 +41732,9 @@
       "title": "Resogun Recompilation ",
       "url": "https://github.com/rcostanza/resogun-recomp",
       "hidden": false,
-      "status": "monitoring",
-      "detail": "HTTP 404 (awaiting next daily check)",
-      "consecutive_failures": 1
+      "status": "broken",
+      "detail": "HTTP 404",
+      "consecutive_failures": 2
     },
     {
       "id": 4502,
@@ -42092,9 +42131,9 @@
       "title": "Deception IV: The Nightmare Princess Recompilation ",
       "url": "https://github.com/rcostanza/Deception-IV-NightmarePrincess-recomp",
       "hidden": false,
-      "status": "monitoring",
-      "detail": "HTTP 404 (awaiting next daily check)",
-      "consecutive_failures": 1
+      "status": "broken",
+      "detail": "HTTP 404",
+      "consecutive_failures": 2
     },
     {
       "id": 4545,
@@ -42779,9 +42818,8 @@
       "title": "Transformers Universe",
       "url": "https://tfu-reborn.org/download",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://tfu-reborn.org/download",
+      "status": "other",
+      "detail": "HTTP 523",
       "consecutive_failures": 0
     },
     {
@@ -43121,7 +43159,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 6
+      "consecutive_failures": 7
     },
     {
       "id": 4649,
@@ -43318,10 +43356,9 @@
       "title": "Far Cry Instincts Predator Recompilation 2",
       "url": "https://github.com/bassobr/Far-Cry-Instincts-Predator-Recomp",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/bassobr/Far-Cry-Instincts-Predator-Recomp",
-      "consecutive_failures": 0
+      "status": "monitoring",
+      "detail": "HTTP 404 (awaiting next daily check)",
+      "consecutive_failures": 1
     },
     {
       "id": 4671,
@@ -44358,7 +44395,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 7
+      "consecutive_failures": 8
     },
     {
       "id": 4778,
@@ -45584,9 +45621,8 @@
       "title": "Extreme Assault PC Port ",
       "url": "https://github.com/retro-gaming-tools/xa-rust",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/retro-gaming-tools/xa-rust",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45604,9 +45640,8 @@
       "title": "Grand Theft Auto: Liberty City Stories PC Port 2",
       "url": "https://github.com/illustricious/gta-lcs-pc",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/illustricious/gta-lcs-pc",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45614,9 +45649,8 @@
       "title": "Harry Potter and the Philosopher's Stone Recompilation ",
       "url": "https://github.com/MiddleDucky/HP-PS-Xbox-Recomp",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/MiddleDucky/HP-PS-Xbox-Recomp",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45624,9 +45658,8 @@
       "title": "Harry Potter and the Chamber of Secrets Recompilation ",
       "url": "https://github.com/MiddleDucky/HP-COS-Xbox-Recomp",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/MiddleDucky/HP-COS-Xbox-Recomp",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45634,9 +45667,8 @@
       "title": "Harry Potter and the Prisoner of Azkaban Recompilation ",
       "url": "https://github.com/MiddleDucky/HP-POA-Xbox-Recomp/",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/MiddleDucky/HP-POA-Xbox-Recomp/",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45644,9 +45676,8 @@
       "title": "Baroque PC Port",
       "url": "https://github.com/Arch61s/Baroque-Decomp",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/Arch61s/Baroque-Decomp",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45654,9 +45685,8 @@
       "title": "Transformers: War for Cybertron VR",
       "url": "https://github.com/liper76/TWFC-VR",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/liper76/TWFC-VR",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45664,9 +45694,8 @@
       "title": "Wacky Races Starring: Dastardly & Muttley PC Port",
       "url": "https://github.com/HammMannCH/HyperToken",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/HammMannCH/HyperToken",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45674,9 +45703,8 @@
       "title": "Crimson Skies PC Port",
       "url": "https://github.com/Laeresh/CSVM",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/Laeresh/CSVM",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45684,9 +45712,8 @@
       "title": "NieR Gestalt PC Port ",
       "url": "https://github.com/KijenP/nier-gestalt-port",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/KijenP/nier-gestalt-port",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45694,9 +45721,8 @@
       "title": "NieR Gestalt for Android ",
       "url": "https://github.com/KijenP/nier-gestalt-port",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/KijenP/nier-gestalt-port",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45714,9 +45740,8 @@
       "title": "Silent Hill: Origins MacOS Port",
       "url": "https://github.com/SirBraga/silent-hill-origins-recomp",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/SirBraga/silent-hill-origins-recomp",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45724,9 +45749,8 @@
       "title": "Persona 2: Innocent Sin PC Port",
       "url": "https://github.com/jermspeaks/Persona2Recomp",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/jermspeaks/Persona2Recomp",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45734,9 +45758,8 @@
       "title": "Armored Core 5 PC Port ",
       "url": "https://github.com/GrayRats/ArmoredcoreV-Port",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/GrayRats/ArmoredcoreV-Port",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45744,9 +45767,8 @@
       "title": "Interstate 76 PC Port",
       "url": "https://github.com/vahokif/I26",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/vahokif/I26",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45754,9 +45776,8 @@
       "title": "Déraciné VR",
       "url": "https://github.com/stefan0704/DeracinePCVR",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/stefan0704/DeracinePCVR",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45764,9 +45785,8 @@
       "title": "Yakuza 2 PC Port ",
       "url": "https://github.com/IvanBarbosaFilho/Yakuza-2---PC-Port",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/IvanBarbosaFilho/Yakuza-2---PC-Port",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45774,9 +45794,8 @@
       "title": "Jurassic Park: Trespasser PC Port",
       "url": "https://github.com/saulob/jurassic-park-trespasser-recomp",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/saulob/jurassic-park-trespasser-recomp",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45784,9 +45803,8 @@
       "title": "Aladdin SNES PC Port ",
       "url": "https://github.com/jeff-strutb/aladdinsvhc",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/jeff-strutb/aladdinsvhc",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45794,9 +45812,8 @@
       "title": "Spelunkomp - Native Ports of 26 of Cave's Arcade Shooting Games",
       "url": "https://github.com/tmcleroy/spelunkomp",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/tmcleroy/spelunkomp",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45804,9 +45821,8 @@
       "title": "Gran Turismo 6 PC Port ",
       "url": "https://github.com/PrimeTimerer/Project-Grand-Tourer-Advanced",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/PrimeTimerer/Project-Grand-Tourer-Advanced",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45814,9 +45830,8 @@
       "title": "House of The Dead Scarlet Dawn PC Port",
       "url": "https://github.com/davidptrssvea/HOTD-Scarlet-Dawn-recomp",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/davidptrssvea/HOTD-Scarlet-Dawn-recomp",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45824,9 +45839,8 @@
       "title": "Virtua Striker 2 PC Port ",
       "url": "https://github.com/matiasak47/vs2-recomp",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/matiasak47/vs2-recomp",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45834,9 +45848,8 @@
       "title": "Resident Evil 4 for Android",
       "url": "https://github.com/st4rwhx/Resident-Evil-4-Native-Port",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/st4rwhx/Resident-Evil-4-Native-Port",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45844,9 +45857,8 @@
       "title": "Rayman 2 Port",
       "url": "https://github.com/Torisutan/rayman2-pc-sdl",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/Torisutan/rayman2-pc-sdl",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45854,9 +45866,8 @@
       "title": "Bushido Blade PC Port ",
       "url": "https://github.com/tisquantum/dojo",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/tisquantum/dojo",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45864,9 +45875,8 @@
       "title": "WiiExtract - An Android Application for Extracting Files from Wii Disc Images",
       "url": "https://github.com/FranDK11/WiiExtract",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/FranDK11/WiiExtract",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45874,9 +45884,8 @@
       "title": "Final Fantasy 8 Recompilation ",
       "url": "https://github.com/rash-pro/lionheart",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/rash-pro/lionheart",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45884,9 +45893,8 @@
       "title": "50 Cent Bulletproof PC Port",
       "url": "https://github.com/hk21x/50cent-recomp",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/hk21x/50cent-recomp",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45904,9 +45912,8 @@
       "title": "Super Mario RPG PC Port ",
       "url": "https://github.com/ElKiro1311/smrpg-recompiled",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/ElKiro1311/smrpg-recompiled",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45914,9 +45921,8 @@
       "title": "Tony Hawk's Pro Skater 2 Source Port",
       "url": "https://github.com/afcurtis/THPSource2",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/afcurtis/THPSource2",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45924,9 +45930,8 @@
       "title": "Excitebike 64 PC Port",
       "url": "https://github.com/n64hub/excitebike-64-recomp",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/n64hub/excitebike-64-recomp",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45944,9 +45949,8 @@
       "title": "Super Mario Bros. Wonder Switch 2 Edition PC Port ",
       "url": "https://github.com/Kendoismebutmaybenot/wondershot",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/Kendoismebutmaybenot/wondershot",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45954,9 +45958,8 @@
       "title": "Star Wars: Racer Revenge PC Port",
       "url": "https://github.com/GTTeancum/RacerRevengePC",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/GTTeancum/RacerRevengePC",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45964,9 +45967,8 @@
       "title": "Fight Night Champion Nintendo Switch Port ",
       "url": "https://github.com/berio23/FightingNX",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/berio23/FightingNX",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -45994,9 +45996,8 @@
       "title": "Sega Rally 2 Arcade for Android",
       "url": "https://github.com/fractalstudio-sd/rally2-recomp-android",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/fractalstudio-sd/rally2-recomp-android",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -46004,9 +46005,8 @@
       "title": "Michael Jackson's Moonwalker Arcade PC Port ",
       "url": "https://github.com/sergiomanzur/MoonDancer",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/sergiomanzur/MoonDancer",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -46014,9 +46014,8 @@
       "title": "Michael Jackson's Moonwalker Arcade for Android ",
       "url": "https://github.com/sergiomanzur/MoonDancer",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/sergiomanzur/MoonDancer",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -47013,9 +47012,9 @@
       "title": "Condemned 2: Bloodshot PC Port ",
       "url": "https://github.com/linkssy2/Condemned-2-Bloodshot-Bloodier-Edition",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
-      "consecutive_failures": 0
+      "status": "monitoring",
+      "detail": "HTTP 404 (awaiting next daily check)",
+      "consecutive_failures": 1
     },
     {
       "id": 5051,
@@ -47122,8 +47121,9 @@
       "title": "Super Mario Maker 2 PC Port ",
       "url": "https://github.com/sometimes-steve/smm2-dx",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/sometimes-steve/smm2-dx",
       "consecutive_failures": 0
     },
     {
@@ -47141,8 +47141,9 @@
       "title": "Perfect Dark Zero PC Port",
       "url": "https://github.com/PDZRestored/PerfectDarkZeroRestored",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/PDZRestored/PerfectDarkZeroRestored",
       "consecutive_failures": 0
     },
     {
@@ -47150,8 +47151,9 @@
       "title": "Hitman: Blood Money PC Port ",
       "url": "https://github.com/RobiasTheTieper/open-blood-money",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/RobiasTheTieper/open-blood-money",
       "consecutive_failures": 0
     },
     {
@@ -47159,8 +47161,9 @@
       "title": "Hitman: Blood Money for Android ",
       "url": "https://github.com/RobiasTheTieper/open-blood-money",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/RobiasTheTieper/open-blood-money",
       "consecutive_failures": 0
     },
     {
@@ -47168,8 +47171,9 @@
       "title": "Yu-Gi-Oh! The Falsebound Kingdom PC Port ",
       "url": "https://github.com/ImSoHM02/Yu-Gi-Oh---The-Falsebound-Kingdom-PC",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/ImSoHM02/Yu-Gi-Oh---The-Falsebound-Kingdom-PC",
       "consecutive_failures": 0
     },
     {
@@ -47177,8 +47181,9 @@
       "title": "Final Fantasy 13 Reimplementation ",
       "url": "https://github.com/ps4star/WhiteRecomp",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/ps4star/WhiteRecomp",
       "consecutive_failures": 0
     },
     {
@@ -47186,8 +47191,9 @@
       "title": "Final Fantasy 13 for Android ",
       "url": "https://github.com/ps4star/WhiteRecomp",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/ps4star/WhiteRecomp",
       "consecutive_failures": 0
     },
     {
@@ -47195,8 +47201,9 @@
       "title": "Mario Kart World PlayStation 5 Port",
       "url": "https://github.com/elmonomalvad0/PortWorld-PS5",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/elmonomalvad0/PortWorld-PS5",
       "consecutive_failures": 0
     },
     {
@@ -47204,8 +47211,9 @@
       "title": "ModNation Racers PC Port",
       "url": "https://github.com/quackmeansquack/mnr-pc-public",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/quackmeansquack/mnr-pc-public",
       "consecutive_failures": 0
     },
     {
@@ -47213,8 +47221,9 @@
       "title": "Dragon Quest 9: Sentinels of the Starry Skies PC Port",
       "url": "https://github.com/recompsmith/Dragon-Quest-IX-Modern",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/recompsmith/Dragon-Quest-IX-Modern",
       "consecutive_failures": 0
     },
     {
@@ -47222,8 +47231,9 @@
       "title": "Dark Cloud PC Port ",
       "url": "https://github.com/SirFancyBacon/noktus-nimbus",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/SirFancyBacon/noktus-nimbus",
       "consecutive_failures": 0
     },
     {
@@ -47261,9 +47271,9 @@
       "title": "COGBox for Linux",
       "url": "https://github.com/deadlynch/COGBox-linux",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
-      "consecutive_failures": 0
+      "status": "monitoring",
+      "detail": "HTTP 404 (awaiting next daily check)",
+      "consecutive_failures": 1
     },
     {
       "id": 5077,
@@ -47280,8 +47290,9 @@
       "title": "Koudelka, Shadow Hearts, Shadow Hearts: Covenant and Shadow Hearts: From the New World Launcher",
       "url": "https://github.com/NfgOdin/Shadow-Hearts-Nocturne",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/NfgOdin/Shadow-Hearts-Nocturne",
       "consecutive_failures": 0
     },
     {
@@ -47289,8 +47300,9 @@
       "title": "Mario Super Sluggers Windows Port",
       "url": "https://github.com/Cobalt246/mss-recomp-windows",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/Cobalt246/mss-recomp-windows",
       "consecutive_failures": 0
     },
     {
@@ -47298,8 +47310,9 @@
       "title": "Mario Super Sluggers Linux Port",
       "url": "https://github.com/PotatoCannon11/mss-recomp",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/PotatoCannon11/mss-recomp",
       "consecutive_failures": 0
     },
     {
@@ -47307,8 +47320,9 @@
       "title": "Ridge Racer Type 4 PC Port ",
       "url": "https://github.com/i5han/R4-remix",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/i5han/R4-remix",
       "consecutive_failures": 0
     },
     {
@@ -47316,8 +47330,9 @@
       "title": "Deja Vu PC Port ",
       "url": "https://github.com/rages4calm/deja-vu-reimagined",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/rages4calm/deja-vu-reimagined",
       "consecutive_failures": 0
     },
     {
@@ -47325,8 +47340,9 @@
       "title": "Call of Duty: Black Ops 3 for Android ",
       "url": "https://github.com/yassinsolim/bo3-recomp",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/yassinsolim/bo3-recomp",
       "consecutive_failures": 0
     },
     {
@@ -47334,8 +47350,9 @@
       "title": "Call of Duty: World at War for Android ",
       "url": "https://github.com/yassinsolim/waw-recomp",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/yassinsolim/waw-recomp",
       "consecutive_failures": 0
     },
     {
@@ -47343,8 +47360,9 @@
       "title": "Fallout: New Vegas MacOS Port ",
       "url": "https://github.com/bmbowdish/fnv-mac",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/bmbowdish/fnv-mac",
       "consecutive_failures": 0
     },
     {
@@ -47352,8 +47370,9 @@
       "title": "Initial D Arcade Series Launcher ",
       "url": "https://github.com/akitaonrails/rea-teknoparrot-initial-d-series",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/akitaonrails/rea-teknoparrot-initial-d-series",
       "consecutive_failures": 0
     },
     {
@@ -47361,8 +47380,9 @@
       "title": "Tom Clancy's Ghost Recon 2 PC Port ",
       "url": "https://github.com/PepperBelly01/GR2-XBERecomp",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/PepperBelly01/GR2-XBERecomp",
       "consecutive_failures": 0
     },
     {
@@ -47370,8 +47390,9 @@
       "title": "GunValkyrie PC Port",
       "url": "https://github.com/wootbeer/gvrecomp",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/wootbeer/gvrecomp",
       "consecutive_failures": 0
     },
     {
@@ -47389,8 +47410,9 @@
       "title": "Silent Hill 3: Definitive Edition PC Reimplementation ",
       "url": "https://github.com/kuriimusoftcake/Silent-Hill-3-Definitive-Edition",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/kuriimusoftcake/Silent-Hill-3-Definitive-Edition",
       "consecutive_failures": 0
     },
     {
@@ -47398,8 +47420,9 @@
       "title": "Final Fantasy Tactics A2 PC Port ",
       "url": "https://github.com/peachpuppy/Project-Ivalice-Playtest",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/peachpuppy/Project-Ivalice-Playtest",
       "consecutive_failures": 0
     },
     {
@@ -47407,8 +47430,9 @@
       "title": "FINAL FANTASY 13-2 Reimplementation ",
       "url": "https://github.com/ps4star/AlbaRecomp",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/ps4star/AlbaRecomp",
       "consecutive_failures": 0
     },
     {
@@ -47426,8 +47450,9 @@
       "title": "Castlevania: Grimoire of Souls for Android",
       "url": "https://github.com/Tralalerotralala-png/Castlevania-GoS-Android",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/JukeNews/Castlevania-GoS-Android",
       "consecutive_failures": 0
     },
     {
@@ -47435,8 +47460,9 @@
       "title": "Persona 2: Innocent Sin and Persona 2: Eternal Punishment PC Ports",
       "url": "https://github.com/Saumayd/Persona2-PSP-Recomp",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/Saumayd/Persona2-PSP-Recomp",
       "consecutive_failures": 0
     },
     {
@@ -47444,8 +47470,9 @@
       "title": "REA Launcher SDK - Open source framework for building modern Windows and Linux Launchers ",
       "url": "https://github.com/akitaonrails/rea-launcher-sdk",
       "hidden": false,
-      "status": "other",
-      "detail": "HTTP 429",
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/akitaonrails/rea-launcher-sdk",
       "consecutive_failures": 0
     },
     {
@@ -48012,9 +48039,9 @@
       "title": "Namco 2x - Arcade Games Recompilations",
       "url": "https://github.com/PantaRei1983/namco2x-decompile-custom",
       "hidden": false,
-      "status": "monitoring",
-      "detail": "HTTP 404 (awaiting next daily check)",
-      "consecutive_failures": 1
+      "status": "broken",
+      "detail": "HTTP 404",
+      "consecutive_failures": 2
     },
     {
       "id": 5154,
@@ -48720,9 +48747,9 @@
       "title": "Batman: Arkham Origins MacOS Port ",
       "url": "https://github.com/L0nkC/arkham-origins-mac",
       "hidden": false,
-      "status": "monitoring",
-      "detail": "HTTP 404 (awaiting next daily check)",
-      "consecutive_failures": 1
+      "status": "broken",
+      "detail": "HTTP 404",
+      "consecutive_failures": 2
     },
     {
       "id": 5225,
@@ -51240,7 +51267,7 @@
       "hidden": false,
       "status": "broken",
       "detail": "HTTP 404",
-      "consecutive_failures": 3
+      "consecutive_failures": 4
     },
     {
       "id": 5479,
@@ -52347,9 +52374,8 @@
       "title": "Project S-11 for Android ",
       "url": "https://github.com/wootbeer/ps11decomp",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/wootbeer/ps11decomp",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -52357,9 +52383,8 @@
       "title": "Project S-11 Recompilation",
       "url": "https://github.com/wootbeer/ps11decomp",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/wootbeer/ps11decomp",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -52377,9 +52402,8 @@
       "title": "Pure for Android",
       "url": "https://github.com/FranciscoNexus/ATV-s-Freestyle",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/FranciscoNexus/ATV-s-Freestyle",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -52387,9 +52411,8 @@
       "title": "The Last Story PC Port",
       "url": "https://github.com/thebradshaw/laststory-native",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/thebradshaw/laststory-native",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -52397,9 +52420,8 @@
       "title": "Mega Man X DOS for Android ",
       "url": "https://github.com/wootbeer/mmxdos",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/wootbeer/mmxdos",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -52407,9 +52429,8 @@
       "title": "Mega Man X DOS PC Port",
       "url": "https://github.com/wootbeer/mmxdos",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/wootbeer/mmxdos",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -52417,9 +52438,8 @@
       "title": "Final Fantasy 6 HD-2D PC Port",
       "url": "https://github.com/saieno/FF6-HD2D",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/saieno/FF6-HD2D",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -52436,9 +52456,8 @@
       "title": "Headhunter: Redemption PC Port",
       "url": "https://github.com/Atecep/Headhunter-Redemption-PC-Port",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/Atecep/Headhunter-Redemption-PC-Port",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -52446,9 +52465,8 @@
       "title": "The Matrix: Path of Neo Remastered PC Port",
       "url": "https://github.com/TheRealAfsan/Path-of-Neo-Remastered-Recomp",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/TheRealAfsan/Path-of-Neo-Remastered-Recomp",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -52456,9 +52474,8 @@
       "title": "Bugs Bunny: Lost in Time Reimplementation",
       "url": "https://github.com/Cpt-Proton/bblit-back-on-track",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/Cpt-Proton/bblit-back-on-track",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -52466,9 +52483,8 @@
       "title": "Golf: Tee It Up! PC Port",
       "url": "https://github.com/tazzkiller/GTIU_2026",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/tazzkiller/GTIU_2026",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -52476,9 +52492,8 @@
       "title": "Killzone HD PC Port 2",
       "url": "https://github.com/Simon3Sarkis/killzone-hd-pc-recomp",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/Simon3Sarkis/killzone-hd-pc-recomp",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -52486,9 +52501,8 @@
       "title": "Geometry Wars: Retro Evolved 2 PC Port 2",
       "url": "https://github.com/rauwman/vector-evolved",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/rauwman/vector-evolved",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -52496,9 +52510,8 @@
       "title": "Sonic & All-Stars Racing Transformed for Android ",
       "url": "https://github.com/JustMLC4real/Transformed-Mobile",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/JustMLC4real/Transformed-Mobile",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -52506,9 +52519,8 @@
       "title": "FlatOut Reimplementation",
       "url": "https://github.com/Torisutan/flatout-pc-sdl",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/Torisutan/flatout-pc-sdl",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -52516,9 +52528,8 @@
       "title": "Hot Wheels Micro Racers Reimplementation",
       "url": "https://github.com/Torisutan/hwmr-sdl",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/Torisutan/hwmr-sdl",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -52526,9 +52537,8 @@
       "title": "Final Fantasy 10 PC Port",
       "url": "https://github.com/Squall1904/ffx-recomp",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/Squall1904/ffx-recomp",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -52536,9 +52546,8 @@
       "title": "Tourist Trophy VR",
       "url": "https://github.com/sxdot/Tourist-Trophy-R-Spec",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/sxdot/Tourist-Trophy-R-Spec",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -52546,9 +52555,8 @@
       "title": "Tourist Trophy for Android ",
       "url": "https://github.com/sxdot/Tourist-Trophy-R-Spec",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/sxdot/Tourist-Trophy-R-Spec",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -52556,9 +52564,8 @@
       "title": "Tourist Trophy PC Port",
       "url": "https://github.com/sxdot/Tourist-Trophy-R-Spec",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/sxdot/Tourist-Trophy-R-Spec",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -52566,9 +52573,8 @@
       "title": "Conker's Bad Fur Day Recompilation 3",
       "url": "https://github.com/sholdee/conker-decomp",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/sholdee/conker-decomp",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -52576,9 +52582,8 @@
       "title": "The Incredible Hulk PC Port",
       "url": "https://github.com/GenryTheFox0/Project-Gamma",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/GenryTheFox0/Project-Gamma",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -52586,9 +52591,8 @@
       "title": "Chrono Trigger for Android ",
       "url": "https://github.com/jeff-strutb/chronotrigger",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/jeff-strutb/chronotrigger",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -52596,9 +52600,8 @@
       "title": "Chrono Trigger Recompilation",
       "url": "https://github.com/jeff-strutb/chronotrigger",
       "hidden": false,
-      "status": "working",
-      "detail": "HTTP 200",
-      "final_url": "https://github.com/jeff-strutb/chronotrigger",
+      "status": "other",
+      "detail": "HTTP 429",
       "consecutive_failures": 0
     },
     {
@@ -53049,6 +53052,176 @@
       "status": "working",
       "detail": "HTTP 200",
       "final_url": "https://github.com/ChunchunQ/afrika-pc",
+      "consecutive_failures": 0
+    },
+    {
+      "id": 5662,
+      "title": "Twisted Metal Recompilation",
+      "url": "https://github.com/AdeebMark/ScrapyardEngine",
+      "hidden": false,
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/AdeebMark/ScrapyardEngine",
+      "consecutive_failures": 0
+    },
+    {
+      "id": 5663,
+      "title": "Theocracy in Browser",
+      "url": "https://github.com/tihonove/theocracy",
+      "hidden": false,
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/tihonove/theocracy",
+      "consecutive_failures": 0
+    },
+    {
+      "id": 5664,
+      "title": "Final Fantasy XIII-2 Nintendo Switch 2 Port",
+      "url": "https://github.com/wesleyxdz/ffxiii-2-switch2",
+      "hidden": false,
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/wesleyxdz/ffxiii-2-switch2",
+      "consecutive_failures": 0
+    },
+    {
+      "id": 5665,
+      "title": "The Mark of Kri Recompilation",
+      "url": "https://github.com/tisquantum/kuzo",
+      "hidden": false,
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/tisquantum/kuzo",
+      "consecutive_failures": 0
+    },
+    {
+      "id": 5666,
+      "title": "Ignition Console Port",
+      "url": "https://github.com/F1r3f0x/RacingDynamite-3DS",
+      "hidden": false,
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/F1r3f0x/RacingDynamite-3DS",
+      "consecutive_failures": 0
+    },
+    {
+      "id": 5667,
+      "title": "Speedball 2: Brutal Deluxe Recompilation",
+      "url": "https://github.com/LetsPlaymaker/speedball2-brutally-enhanced",
+      "hidden": false,
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/LetsPlaymaker/speedball2-brutally-enhanced",
+      "consecutive_failures": 0
+    },
+    {
+      "id": 5668,
+      "title": "Metal Slug 2 PC Port",
+      "url": "https://github.com/Andreas711/MS2EX",
+      "hidden": false,
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/Andreas711/MS2EX",
+      "consecutive_failures": 0
+    },
+    {
+      "id": 5669,
+      "title": "Heavy Weapon: Atomic Tank Recompilation",
+      "url": "https://github.com/BlashtedPC/Heavy-Weapon-Xbox-360-Recompilation",
+      "hidden": false,
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/BlashtedPC/Heavy-Weapon-Xbox-360-Recompilation",
+      "consecutive_failures": 0
+    },
+    {
+      "id": 5670,
+      "title": "Diamonds & More Diamonds Recompilation",
+      "url": "https://github.com/tmcleroy/diamonds-recomp",
+      "hidden": false,
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/tmcleroy/diamonds-recomp",
+      "consecutive_failures": 0
+    },
+    {
+      "id": 5671,
+      "title": "Diamonds & More Diamonds for Android",
+      "url": "https://github.com/tmcleroy/diamonds-recomp",
+      "hidden": false,
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/tmcleroy/diamonds-recomp",
+      "consecutive_failures": 0
+    },
+    {
+      "id": 5672,
+      "title": "Final Fantasy Crystal Chronicles Recompilation",
+      "url": "https://github.com/ffccmmorpg/FFCCOnline",
+      "hidden": false,
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/ffccmmorpg/FFCCOnline",
+      "consecutive_failures": 0
+    },
+    {
+      "id": 5673,
+      "title": "Sonic Rush Recompilation",
+      "url": "https://github.com/QuessadaHouse/Sonic-Rush-Encore",
+      "hidden": false,
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/QuessadaHouse/Sonic-Rush-Encore",
+      "consecutive_failures": 0
+    },
+    {
+      "id": 5674,
+      "title": "Panzer Dragoon Orta Recompilation 3",
+      "url": "https://github.com/DanimanX/ReplicantDragoon",
+      "hidden": false,
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/DanimanX/ReplicantDragoon",
+      "consecutive_failures": 0
+    },
+    {
+      "id": 5675,
+      "title": "Panzer Dragoon Orta for Android",
+      "url": "https://github.com/DanimanX/ReplicantDragoon",
+      "hidden": false,
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/DanimanX/ReplicantDragoon",
+      "consecutive_failures": 0
+    },
+    {
+      "id": 5676,
+      "title": "Metal Slug Advance Recompilation",
+      "url": "https://github.com/nahuelx32/Slug-extra-advance",
+      "hidden": false,
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/nahuelx32/Slug-extra-advance",
+      "consecutive_failures": 0
+    },
+    {
+      "id": 5677,
+      "title": "The Legend of Zelda: Twilight Princess Courage Reborn PC Port",
+      "url": "https://github.com/Linifadomra/Courage-Reborn",
+      "hidden": false,
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/Linifadomra/Courage-Reborn",
+      "consecutive_failures": 0
+    },
+    {
+      "id": 5678,
+      "title": "Pikmin 3 Deluxe Recompilation",
+      "url": "https://github.com/Dvrkie13/Koppile",
+      "hidden": false,
+      "status": "working",
+      "detail": "HTTP 200",
+      "final_url": "https://github.com/Dvrkie13/Koppile",
       "consecutive_failures": 0
     },
     {
