@@ -112908,5 +112908,36 @@
     "date_added": "2026-12-30",
     "id": 5685,
     "page_slug": "kiss-psycho-circus-mod"
+  },
+  {
+    "title": "Shadowrun Port",
+    "category": "decompilations-recompilations",
+    "platform": "SNES",
+    "genre1": "rpg",
+    "genre2": "action",
+    "link": "https://github.com/HahahahWhataStory/Shadowjog",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🌃 SHADOWRUN — Shadowjog v0.2.0 brings the classic SNES cyberpunk RPG natively to PC with widescreen support, modern controls and extensive modding tools!\n\nDeveloped by HahahahWhataStory, this unofficial open-source reimplementation of Beam Software's 1993 action RPG, originally released for the Super Nintendo (SNES), features a new engine written in Rust for Windows.\n\n🔥 FEATURES:\n\n✅ NATIVE ENGINE — Reimplements the original gameplay in Rust, extracting game assets from your own SNES ROM.\n\n✅ ENHANCED DISPLAY — Optional widescreen support, graphical shaders and software rendering.\n\n✅ MODERNISED CONTROLS — Customisable keyboard bindings, mouse input and support for modern controllers.\n\n✅ QUALITY-OF-LIFE IMPROVEMENTS — Optional instant text, highlighted unread dialogue topics and contextual inventory actions.\n\n✅ WORLD EDITOR — Create and modify maps, rooms, objects, collision boundaries, triggers and dialogue.\n\n✅ LUA MOD SUPPORT — Modify existing gameplay scripts or create new interactions, events and custom content.\n\n🔥 ADDITIONAL IMPROVEMENTS:\n\n🔹 Controller vibration support.\n\n🔹 Hot-reloading of Lua scripts.\n\n🔹 Integrated tile editor with custom map creation.\n\n⚠️ This is an early release for Windows. Your own legally obtained US SNES ROM is required.\n\n⭐ Support the developer by starring the GitHub repository!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/HahahahWhataStory/Shadowjog\n\n📦 FREE DOWNLOAD v0.2.0:\n\n🔗 https://github.com/HahahahWhataStory/Shadowjog/releases/tag/v0.2.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5686-a9e03c6ef714bc46.webp",
+    "date_added": "2026-12-30",
+    "id": 5686,
+    "page_slug": "shadowrun-port"
   }
 ]
