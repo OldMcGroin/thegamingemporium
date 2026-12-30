@@ -112740,5 +112740,28 @@
     "date_added": "2026-12-30",
     "id": 5679,
     "page_slug": "rayman-3-hd-for-android"
+  },
+  {
+    "title": "Rayman 3 HD Nintendo Switch Port",
+    "category": "console-ports",
+    "platform": "",
+    "genre1": "platformer",
+    "genre2": "",
+    "link": "https://github.com/MysteriousAeon/rayman3-hd-recompiled",
+    "video_link": "https://www.youtube.com/watch?v=OxQLvGyhB7s",
+    "release_platforms": [],
+    "notes": "🌟 RAYMAN 3 HD — Rayman 3 HD Recompiled v2.0.0 introduces native Android and Nintendo Switch ports, a new Mod Workshop, level editing tools and major graphical improvements!\n\nDeveloped by MysteriousAeon, this unofficial static recompilation of Ubisoft's 2012 Xbox 360 3D platformer utilises ReXGlue technology, with major contributions from Kerekkilb9 to bring the game to additional platforms.\n\n🔥 NEW FEATURES & IMPROVEMENTS:\n\n✅ NATIVE ANDROID PORT — Smooth 60 FPS gameplay in tested areas on a Galaxy S23, customisable touchscreen controls and on-device installation.\n\n✅ NATIVE NINTENDO SWITCH PORT — Independent 720p, 900p and 1080p resolution options for handheld and docked gameplay.\n\n✅ NATIVE VULKAN RENDERER — Substantial performance improvements on Android and Nintendo Switch, courtesy of Kerekkilb9.\n\n✅ ENHANCED GRAPHICS — Improved high-FPS rendering, frame generation, dynamic resolution scaling, ultrawide support and expanded HD+ visual enhancements.\n\n✅ MOD WORKSHOP — Create and manage custom texture, dialogue, sound, music, cinematic and translation mods.\n\n✅ LEVEL REMIX TOOLS — Experimental 3D level viewer and limited object editing across 58 existing levels.\n\n🔥 ADDITIONAL IMPROVEMENTS:\n\n🔹 Improved Linux compatibility and RecompLauncher integration.\n\n🔹 Expanded accessibility, camera, audio and controller settings.\n\n🔹 Improved save recovery and shader precompilation.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux\n🔹 Android\n🔹 Nintendo Switch\n\n⚠️ Linux, Android and Nintendo Switch support remains experimental. Your own legally obtained Xbox 360 game files are required.\n\n⭐ Support the developers by starring the GitHub repository!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/MysteriousAeon/rayman3-hd-recompiled\n\n📦 FREE DOWNLOAD v2.0.0:\n\n🔗 https://github.com/MysteriousAeon/rayman3-hd-recompiled/releases/tag/v2.0.0\n\n🎥 OFFICIAL TRAILER:\n\n🔗 https://www.youtube.com/watch?v=OxQLvGyhB7s",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Rayman",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5680-052945539b1af73e.webp",
+    "date_added": "2026-12-30",
+    "id": 5680,
+    "page_slug": "rayman-3-hd-nintendo-switch-port"
   }
 ]
