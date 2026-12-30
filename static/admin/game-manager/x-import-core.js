@@ -667,6 +667,58 @@ function naturalSourcePlatform(intro,available){
   if(original.length){const distinct=[...new Set(original)];return distinct.length===1?distinct[0]:'';}
   return null; // No explicit natural-language source claim: use legacy inference.
 }
+// Original-game file requirements and directional headlines can identify a
+// source edition even when the introduction does not name its platform.
+// Match platforms as complete identities, not arbitrary title/feature words.
+function sourcePlatformMentions(text){
+  const nonConsole=[...ORIGINAL.filter(([label])=>['Arcade','DOS','Windows'].includes(label)),
+    ['Android',/\bAndroid\b/i],['iOS',/\biOS\b/i],['Linux',/\bLinux\b/i],['macOS',/\b(?:macOS|Mac OS)\b/i]];
+  const matches=[...consoleMentions(text),...nonConsole.flatMap(([label,re])=>[...text.matchAll(new RegExp(re.source,'gi'))].map(m=>({label,index:m.index,length:m[0].length})))]
+    .sort((a,b)=>a.index-b.index||b.length-a.length);
+  const picked=[];
+  for(const match of matches){
+    // Avoid the ordinary verb "switch"; keep the full console name and
+    // conventional title-case abbreviation.
+    if(match.label==='Nintendo Switch'&&text.slice(match.index,match.index+match.length)==='switch')continue;
+    if(!picked.some(x=>match.index<x.index+x.length&&x.index<match.index+match.length))picked.push(match);
+  }
+  return picked;
+}
+function sourceFromHeadlineAndFiles(detail,lines,available){
+  const labels=new Set();
+  // Only the source side of a directional statement is relevant. A console
+  // immediately preceding "Port"/"Recompilation" may instead be the target.
+  for(const m of detail.matchAll(/\b(?:brings?|bringing|ports?|porting|rebuilds?|rebuilding|from)\s+([^,;.!?\n]{1,140}?)(?=\s+(?:natively\s+)?(?:to|onto)\s+)/gi)){
+    // "brings the Nintendo Switch adventure to PC", not "brings Switch
+    // controller support to PC". Explicit "from [platform]" also qualifies.
+    if(!/^from\b/i.test(m[0])&&!/\bfrom\b/i.test(m[1])&&!/\b(?:game|title|classic|adventure|racer|shooter|RPG|JRPG|strategy|platformer|version|edition|release|adaptation|original)\b/i.test(m[1]))continue;
+    for(const platform of sourcePlatformMentions(m[1]))labels.add(platform.label);
+  }
+  // Platforms must be attached to a requirement for original game material,
+  // not host hardware, an optional controller or an emulator. This also
+  // accepts inline warning prose ending "... game files are required."
+  const material='(?:(?:game|retail|disc|cartridge)\\s+){0,2}(?:files?|data|assets?|ROMs?(?:\\s+sets?)?|ISOs?(?:\\s+images?)?|cop(?:y|ies)|discs?(?:\\s+images?)?|dumps?|cartridges?)';
+  const after=new RegExp('^\\s+(?:(?:original|supported|retail|North American|US|USA|European|PAL|NTSC|Japanese|JP|digital|physical)\\s+){0,4}'+material+'\\b','i');
+  const before=new RegExp('\\b'+material+'\\b[^,;.!?]{0,100}\\b(?:for|from|on)\\s*$','i');
+  const requirementVerb=/\b(?:require(?:s|d)?|needs?|must\s+(?:provide|own|supply)|you\s+need)\b/i;
+  for(const clause of lines.filter(line=>!/^#|https?:\/\//i.test(line)).flatMap(line=>line.split(/[.!?;](?:\s+|$)/))){
+    if(!affirmativeMatch(clause,requirementVerb))continue;
+    const mentions=sourcePlatformMentions(clause);
+    const relevant=new Set();
+    for(let i=0;i<mentions.length;i++){
+      const m=mentions[i];
+      if(after.test(clause.slice(m.index+m.length))||before.test(clause.slice(0,m.index)))relevant.add(i);
+    }
+    // "PS2 or GameCube game files" describes two possible sources, not
+    // a unique answer. Preserve ambiguity instead of selecting the last.
+    for(let i=mentions.length-1;i>0;i--)if(relevant.has(i)&&/^\s*(?:,\s*(?:and|or)?|and|or|\/|&)\s*$/i.test(clause.slice(mentions[i-1].index+mentions[i-1].length,mentions[i].index)))relevant.add(i-1);
+    for(const i of relevant)labels.add(mentions[i].label);
+  }
+  if(!labels.size)return null;
+  if(labels.size!==1)return '';
+  const [label]=labels;
+  return resolveDetail(label==='PlayStation 1'?'PlayStation':label,'platform',available)||resolveDetail(label,'platform',available)||'';
+}
 // Prefer the genre of the original game in the introduction, not a feature
 // in the headline. A secondary genre requires an explicit "with … elements"
 // phrase. Use the actual Manager options, including uncommon genre names.
@@ -780,7 +832,8 @@ export function parsePost(text, url, catalogueOptions={}) {
   const parts=headline.split(/\s+[—–]\s+/);
   const original=parts[0], detail=parts.slice(1).join(' — ');
   const intro=lines.slice(1).find(x=>/^(?:Developed|Created|Built|Originally|A native)/i.test(x))||lines[1]||'';
-  // Only derive original system from the introduction or explicit original copy requirement.
+  // Keep the original file requirement for title casing; source platform
+  // detection below also recognises natural requirement statements anywhere.
   const requirement=lines.find(x=>/^(?:💿|Requires)/u.test(x))||'';
   const fields=readGameDetails(lines),detailWarnings=[];
   const explicit=(field,kind,fallback)=>{
@@ -790,9 +843,10 @@ export function parsePost(text, url, catalogueOptions={}) {
     return matched;
   };
   const naturalPlatform=naturalSourcePlatform(intro,catalogueOptions.platform);
-  if(!Object.hasOwn(fields,'original platform')&&naturalPlatform==='')detailWarnings.push('conflicting original platform descriptions');
   const sourceConsole=consoleSource(intro,catalogueOptions.platform);
-  const platform=explicit('original platform','platform',naturalPlatform??sourceConsole??(ORIGINAL.find(([,r])=>r.test(intro))?.[0]||ORIGINAL.find(([,r])=>r.test(requirement))?.[0]||''));
+  const sourcePlatform=naturalPlatform??sourceConsole??sourceFromHeadlineAndFiles(detail,lines,catalogueOptions.platform);
+  if(!Object.hasOwn(fields,'original platform')&&sourcePlatform==='')detailWarnings.push('conflicting original platform descriptions');
+  const platform=explicit('original platform','platform',sourcePlatform??(ORIGINAL.find(([,r])=>r.test(intro))?.[0]||''));
   const originalConsole=consoleIdentity(platform);
   // Frame-rate claims such as 120 FPS are not first-person shooter genres.
   const genreContext=(intro+' '+detail).replace(/\b\d+(?:[.,]\d+)?\s*FPS\b/gi,'');
