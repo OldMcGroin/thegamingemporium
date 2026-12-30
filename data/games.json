@@ -113472,5 +113472,28 @@
     "date_added": "2026-12-30",
     "id": 5702,
     "page_slug": "carmageddon-pc-port"
+  },
+  {
+    "title": "Pikmin Nintendo 3DS Port",
+    "category": "console-ports",
+    "platform": "",
+    "genre1": "real-time-strategy",
+    "genre2": "",
+    "link": "https://github.com/BryanKAdams/Pikmin3DS",
+    "video_link": "",
+    "release_platforms": [],
+    "notes": "🌱 PIKMIN — Pikmin 3DS v0.1.0-beta.1 introduces an experimental native Nintendo 3DS port featuring stereoscopic 3D, touchscreen controls and original Story gameplay!\n\nDeveloped by BryanKAdamsTV, this unofficial console-to-console port of Nintendo's 2001 GameCube real-time strategy game targets New Nintendo 3DS and New Nintendo 2DS XL systems, utilising native PICA200 graphics rendering.\n\n🔥 FEATURES:\n\n✅ NATIVE PORT — Runs through a dedicated Nintendo 3DS application rather than traditional GameCube emulation.\n\n✅ ORIGINAL STORY — Loads original environments, game assets and Story content from your own GameCube disc image.\n\n✅ STEREOSCOPIC 3D — Standard, widescreen and stereoscopic display options on compatible systems.\n\n✅ TOUCHSCREEN SUPPORT — Bottom-screen squad management, radar and settings.\n\n✅ ENHANCED CONTROLS — Controller remapping, swarm controls and optional gyroscopic aiming.\n\n✅ SAVE SYSTEM — End-of-day saving and individual day save history.\n\n⚠️ This is an experimental beta. A separate QA build has demonstrated Story gameplay and successful saving and reloading. Full campaign completion and physical-console validation of the current release remain pending.\n\n💿 Requires an original USA GameCube disc image (GPIE01, Revision 1) and a valid DSP component from your own console.\n\n🤖 AI DISCLOSURE — The developer confirms extensive AI coding assistance.\n\n⭐ Support the developer with a GitHub star!\n\n💻 PROJECT & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/BryanKAdams/Pikmin3DS\n\n📦 FREE DOWNLOAD v0.1.0-beta.1:\n\n🔗 https://github.com/BryanKAdams/Pikmin3DS/releases/tag/v0.1.0-beta.1",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Pikmin",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5703-99eba11d197bdc6a.webp",
+    "date_added": "2026-12-30",
+    "id": 5703,
+    "page_slug": "pikmin-nintendo-3ds-port"
   }
 ]
