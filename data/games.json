@@ -113441,5 +113441,36 @@
     "date_added": "2026-12-30",
     "id": 5701,
     "page_slug": "road-rash-64-pc-port"
+  },
+  {
+    "title": "Carmageddon PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "DOS",
+    "genre1": "racing",
+    "genre2": "",
+    "link": "https://github.com/Julioevm/Dethrace-Overdrive",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🚗 CARMAGEDDON — Dethrace Overdrive v0.12.1 is out now, modernising the legendary combat racer with enhanced driving physics, widescreen graphics, improved cameras and a dedicated launcher!\n\nDeveloped by Julioevm, this enhanced fork of the Dethrace decompilation project rebuilds Stainless Software's 1997 DOS combat racing game in C for modern PCs using SDL3.\n\n🔥 FEATURES:\n\n✅ MODERNISED DRIVING — Optional 50 Hz physics, improved steering responsiveness, adjustable suspension damping and collision response.\n\n✅ ENHANCED GRAPHICS — Widescreen rendering, extended draw distances, texture filtering, dynamic lighting and vehicle shadows, with experimental OpenGL support.\n\n✅ IMPROVED CAMERAS — Classic, Modern and Cinematic chase cameras with adjustable stabilisation and right-stick rotation.\n\n✅ MODERN CONTROLLER SUPPORT — Analogue steering, trigger pedals, remappable controls and adjustable vibration.\n\n✅ TEST DRIVE MODE — Three standalone test tracks, configurable AI opponents and a custom Dethrace GT vehicle, playable without original game files.\n\n✅ DEDICATED LAUNCHER — Customisable Classic, Modern and Custom presets, with support for both Carmageddon and the Splat Pack expansion.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Redesigned HUD with digital instruments.\n🔹 Adjustable frame rate limits and display settings.\n🔹 Integrated vehicle model viewer.\n\n💿 Requires your own original Carmageddon or Splat Pack game files for the original campaigns. Test Drive mode is completely standalone.\n\n💻 Available natively for:\n\n🔹 Windows\n\n🛠️ Linux and macOS source-building instructions are also provided.\n\n🤖 AI DISCLOSURE — Claude-assisted contributions are present in the upstream Dethrace codebase.\n\n👏 Credit to Dethrace Labs and contributors for the original reverse-engineering project.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/Julioevm/Dethrace-Overdrive\n\n📦 FREE DOWNLOAD v0.12.1-overdrive:\n\n🔗 https://github.com/Julioevm/Dethrace-Overdrive/releases/tag/v0.12.1-overdrive",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5702-21e52222ebee630c.webp",
+    "date_added": "2026-12-30",
+    "id": 5702,
+    "page_slug": "carmageddon-pc-port"
   }
 ]
