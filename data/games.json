@@ -113246,5 +113246,28 @@
     "date_added": "2026-12-30",
     "id": 5695,
     "page_slug": "final-fantasy-6-remastered-pc-port"
+  },
+  {
+    "title": "Final Fantasy 6 Remastered for Android",
+    "category": "android-ports",
+    "platform": "",
+    "genre1": "rpg",
+    "genre2": "",
+    "link": "https://github.com/jeff-strutb/ff6",
+    "video_link": "",
+    "release_platforms": [],
+    "notes": "🔮 FINAL FANTASY VI — Final Fantasy VI Remastered v1.0 is out now, featuring a complete native decompilation, widescreen graphics, restored Japanese artwork and bonus content from the Game Boy Advance release!\n\nDeveloped by Jeffrey Wilbur (Strut B), this unofficial remaster of SquareSoft's legendary 1994 Super Nintendo RPG is built upon a 100% decompilation of the original game's code, utilising the NativeSHVC engine to run natively across desktop and mobile platforms without emulation.\n\n🔥 FEATURES:\n\n✅ COMPLETE DECOMPILATION — The developer reports 100% decompilation coverage, with both original regional ROMs reproduced byte-for-byte from reconstructed assembly.\n\n✅ ENHANCED GRAPHICS — True widescreen and ultrawide gameplay, higher-resolution world map rendering, smoother shading and an optional CRT filter.\n\n✅ RESTORED CONTENT — Uncensored Japanese artwork and seamless switching between English and Japanese during gameplay.\n\n✅ GBA BONUS CONTENT — Dragon's Den, Soul Shrine, additional espers, spells, equipment and the Kaiser Dragon, imported from your own Final Fantasy VI Advance ROMs.\n\n✅ RESTORED CINEMATICS — Optional PlayStation opening and ending cinematics with real-time neural-network upscaling.\n\n✅ QUALITY-OF-LIFE IMPROVEMENTS — 441 documented original-game bug fixes, quick saving anywhere, faster movement and reduced input latency.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Customisable keyboard and controller support.\n🔹 Dedicated mobile touchscreen controls.\n🔹 Post-ending save functionality.\n\n💿 Requires your own original US and Japanese SNES ROMs. Optional GBA ROMs and PlayStation disc images unlock additional content. No original game data is included.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux\n🔹 macOS\n🔹 Steam Deck / SteamOS\n🔹 Android\n🔹 iOS / iPadOS\n\n⚠️ The iOS release requires sideloading.\n\n🤖 AI DISCLOSURE — A specially trained neural network is used for optional real-time cinematic upscaling.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/jeff-strutb/ff6\n\n📦 FREE DOWNLOAD v1.0:\n\n🔗 https://github.com/jeff-strutb/ff6/releases/tag/v1.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Final Fantasy",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5696-77e72611233c9132.webp",
+    "date_added": "2026-12-30",
+    "id": 5696,
+    "page_slug": "final-fantasy-6-remastered-for-android"
   }
 ]
