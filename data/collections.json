@@ -1744,5 +1744,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/final-fantasy-crystal-chronicles-collection.webp"
+  },
+  {
+    "name": "Bakugan Battle Brawlers",
+    "slug": "bakugan-battle-brawlers",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/bakugan-battle-brawlers-collection.webp"
   }
 ]
