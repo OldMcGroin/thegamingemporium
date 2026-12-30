@@ -112763,5 +112763,50 @@
     "date_added": "2026-12-30",
     "id": 5680,
     "page_slug": "rayman-3-hd-nintendo-switch-port"
+  },
+  {
+    "title": "Geometry Wars: Galaxies Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "Wii",
+    "genre1": "top-down-shooter",
+    "genre2": "",
+    "link": "https://github.com/wootbeer/gwgrecomp",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🚀 GEOMETRY WARS: GALAXIES — GWGRecomp v0.1.0 brings the frantic twin-stick shooter to PC and Android with enhanced graphics, higher frame rates and cross-platform online multiplayer!\n\nDeveloped by wootbeer, this unofficial recompilation of Kuju Entertainment's 2007 top-down shooter originally released for Nintendo Wii utilises ModernGekko, DolRecomp and modified Dolphin technology, with dynamic recompilation by default and optional static recompilation.\n\n🔥 FEATURES:\n\n✅ ENHANCED GRAPHICS — Higher resolutions, anti-aliasing, improved texture filtering, true widescreen and ultrawide support.\n\n✅ HIGH FRAME RATES — Rendering above 60 FPS without altering the original gameplay speed.\n\n✅ ONLINE MULTIPLAYER — Up to four players with cross-platform PC and Android multiplayer, public lobbies, join codes and chat.\n\n✅ RESTORED LEADERBOARDS — Online score rankings restored through a new community server.\n\n✅ CUSTOMISABLE CONTROLS — Remappable twin-stick controllers, keyboard and mouse, touchscreen controls and four-player local multiplayer.\n\n✅ VISUAL ENHANCEMENTS — Optional CRT filters, scanlines, enhanced glow, colour adjustments and stereoscopic 3D support.\n\n🔥 ADDITIONAL IMPROVEMENTS:\n\n🔹 Custom texture packs, save states and Gecko code support.\n\n🔹 Lambda galaxy unlocked without requiring the Nintendo DS game.\n\n🔹 Optional Lossless Scaling frame generation on PC.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux\n🔹 Android\n\n🎮 Steam Deck support is included but remains untested.\n\n⚠️ This is a beta release requiring your own legally obtained Nintendo Wii game files.\n\n🤖 AI Usage: Extensive AI-assisted development using Anthropic's Claude Opus, confirmed through GitHub commit history.\n\n⭐ Support the developer by starring the GitHub repository!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/wootbeer/gwgrecomp\n\n📦 FREE DOWNLOAD v0.1.0:\n\n🔗 https://github.com/wootbeer/gwgrecomp/releases/tag/v0.1.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Geometry Wars",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5681-22da7710af559988.webp",
+    "date_added": "2026-12-30",
+    "id": 5681,
+    "page_slug": "geometry-wars-galaxies-recompilation"
   }
 ]
