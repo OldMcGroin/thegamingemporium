@@ -113269,5 +113269,36 @@
     "date_added": "2026-12-30",
     "id": 5696,
     "page_slug": "final-fantasy-6-remastered-for-android"
+  },
+  {
+    "title": "Earthbound Beginnings Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "SNES",
+    "genre1": "rpg",
+    "genre2": "",
+    "link": "https://github.com/rages4calm/EarthBoundBeginningsSNESRecomp",
+    "video_link": "https://youtu.be/adVCcKI550c?is=2ykXB-4uptJBQIhX",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🌎 EARTHBOUND BEGINNINGS — Recompilation v0.3.5 is out now, bringing the acclaimed fan-made SNES remake and its Redux edition to PC with optional widescreen support, rewind and enhanced performance!\n\nDeveloped by rages4calm, this unofficial static recompilation targets the 2026 SNES fan remake of Nintendo's 1989 Famicom RPG, Mother, allowing it to run on Windows through a combination of recompiled and interpreted code.\n\n🔥 FEATURES:\n\n✅ TWO EDITIONS — Supports EarthBound Beginnings Remake v1.2 and ShadowOne333's enhanced Redux edition.\n\n✅ WIDESCREEN SUPPORT — Optional 16:9, 21:9 and 32:9 displays with expanded scenery and no stretched graphics.\n\n✅ SMOOTHER GAMEPLAY — Improved character movement, scrolling and reduced slowdown.\n\n✅ SAVE STATES & REWIND — Twelve save-state slots, fast-forward functionality and optional gameplay rewind.\n\n✅ DISPLAY FILTERS — Customisable CRT and LCD shaders, pixel smoothing and fullscreen support.\n\n✅ CUSTOM LAUNCHER — Edition selection, configurable controls, automatic update checking and save backups.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 All gameplay enhancements are optional.\n🔹 Original story, dialogue and gameplay balance preserved.\n🔹 Separate save files for each edition.\n\n💿 Requires your own EarthBound (USA) SNES ROM patched with the supported remake or Redux edition.\n\n💻 Available natively for:\n\n🔹 Windows\n\n🚧 Approximately 97% of CPU work runs as recompiled code, with interpretation handling the remainder. A complete campaign playthrough remains unverified.\n\n🤖 AI DISCLOSURE — Development assistance from Claude Opus 5.6 and AI-generated launcher icon artwork are confirmed.\n\n👏 Full credit to Gabbi, H.S, Tomato and the entire EarthBound Beginnings Remake team for their years of development, and ShadowOne333 for the Redux edition.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/rages4calm/EarthBoundBeginningsSNESRecomp\n\n📦 FREE DOWNLOAD v0.3.5:\n\n🔗 https://github.com/rages4calm/EarthBoundBeginningsSNESRecomp/releases/tag/v0.3.5",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "EarthBound",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5697-acdde759dfd7790e.webp",
+    "date_added": "2026-12-30",
+    "id": 5697,
+    "page_slug": "earthbound-beginnings-recompilation"
   }
 ]
