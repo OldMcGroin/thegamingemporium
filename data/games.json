@@ -113033,5 +113033,36 @@
     "date_added": "2026-12-30",
     "id": 5689,
     "page_slug": "final-fantasy-crystal-chronicles-pc-port"
+  },
+  {
+    "title": "Bakugan Battle Brawlers Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "Xbox 360",
+    "genre1": "strategy",
+    "genre2": "",
+    "link": "https://github.com/ChunchunQ/bakugan-pc",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🔥 BAKUGAN BATTLE BRAWLERS — Recompilation v2026.12.30.1638 is out now, bringing the classic to PC with 4K graphics, 240 FPS and brand-new online multiplayer!\n\nDeveloped by ChunchunQ, this unofficial static recompilation of Now Production's 2009 Xbox 360 action-strategy game runs natively on Windows using the ReXGlue SDK and ReGPU's Direct3D 12 renderer.\n\n🔥 FEATURES:\n\n✅ ONLINE MULTIPLAYER — Introducing ranked 1v1 and 2v2 online battles, private rooms, friend invitations and leaderboards through NOBK Online.\n\n✅ NATIVE RECOMPILATION — Play directly on PC without requiring a traditional Xbox 360 emulator.\n\n✅ UP TO 240 FPS — Frame interpolation using original game geometry while preserving gameplay logic and speed.\n\n✅ ENHANCED GRAPHICS — Up to 4K resolution, with 21:9 ultrawide and 32:9 super ultrawide support.\n\n✅ MODERN RENDERING — NVIDIA DLSS, DLAA, DLSS 5, AMD FSR, MSAA and anisotropic filtering support.\n\n✅ LOCAL MULTIPLAYER — Battle with up to four players on a single PC, with Xbox, PlayStation and keyboard button prompts.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Turkish language support.\n🔹 Automatic updates and an in-game settings panel.\n🔹 Fixes for indefinite loading screens.\n\n💿 Requires your own original USA Xbox 360 game files. No original game files are included.\n\n💻 Available natively for:\n\n🔹 Windows\n\n⚠️ Online multiplayer, automatic updates, Turkish translation and the settings panel are exclusive to the downloadable build. The public source code currently supports offline gameplay.\n\n🤖 AI DISCLOSURE — Development assistance from Claude Opus 5.6 is confirmed in the GitHub commit history.\n\n📜 The public project code is licensed under MIT.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/ChunchunQ/bakugan-pc\n\n📦 FREE DOWNLOAD v2026.12.30.1638:\n\n🔗 https://github.com/ChunchunQ/bakugan-pc/releases/tag/v2026.12.30.1638",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5690-1f51965d8a9d16d5.webp",
+    "date_added": "2026-12-30",
+    "id": 5690,
+    "page_slug": "bakugan-battle-brawlers-recompilation"
   }
 ]
