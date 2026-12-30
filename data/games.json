@@ -113556,5 +113556,36 @@
     "date_added": "2026-12-30",
     "id": 5705,
     "page_slug": "final-fantasy-6-pixel-remaster-for-android"
+  },
+  {
+    "title": "Super Mario 64 DS Port",
+    "category": "decompilations-recompilations",
+    "platform": "Nintendo DS",
+    "genre1": "platformer",
+    "genre2": "",
+    "link": "https://github.com/SM64DS-DX/sm64ds-dx",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🍄 SUPER MARIO 64 DS — SM64DS DX v2026.12.30 launches with four-player co-op, ray tracing, ultrawide support and gameplay at up to 120 FPS!\n\nDeveloped by SM64DS-DX and built upon tangosdev's Super Mario 64 DS decompilation project, this unofficial native port brings Nintendo's 2004 Nintendo DS 3D platformer to macOS with extensive graphical enhancements, modernised controls and brand-new gameplay features.\n\n🔥 FEATURES:\n\n✅ ENHANCED GRAPHICS — Optional ray-traced shadows and reflections, ambient occlusion, MetalFX upscaling and improved lighting.\n\n✅ 120 FPS GAMEPLAY — High-resolution rendering with widescreen and ultrawide support up to 32:9.\n\n✅ FOUR-PLAYER CO-OP — Local drop-in/drop-out multiplayer throughout the main adventure, with split-screen and shared-screen options.\n\n✅ NEW VS BATTLE MODE — Competitive multiplayer across nine courses, featuring weapons, ammunition pickups and knockout battles.\n\n✅ REVAMPED MINIGAMES — All 36 original minigames support controller input, with rebuilt 3D characters replacing flat sprites.\n\n✅ MODERNISED CONTROLS — Analogue camera control, configurable movement styles, controller remapping and single-screen touchscreen-free gameplay.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Dynamic weather, interactive vegetation and environmental effects.\n\n🔹 Enhanced spatial audio and optional HD texture and voice packs.\n\n🔹 Original Nintendo DS gameplay mode with individually configurable enhancements.\n\n💻 Available natively for:\n\n🔹 macOS (Apple Silicon M1 or newer, macOS 15+)\n\n🚧 Windows, Linux, iOS, iPadOS and Android versions are planned.\n\n💿 Requires your own European Super Mario 64 DS ROM.\n\n📜 Open-source code released under the MIT Licence.\n\n🤖 AI DISCLOSURE — Extensive AI assistance was used for programming, logo design, optional HD textures and voice restoration, with developer oversight and playtesting.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/SM64DS-DX/sm64ds-dx\n\n📦 FREE DOWNLOAD v2026.12.30:\n\n🔗 https://github.com/SM64DS-DX/sm64ds-dx/releases/tag/v2026.12.30",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Super Mario",
+    "collection": "super-mario-64",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5706-578554b07f624c18.webp",
+    "date_added": "2026-12-30",
+    "id": 5706,
+    "page_slug": "super-mario-64-ds-port"
   }
 ]
