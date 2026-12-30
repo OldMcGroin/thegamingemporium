@@ -113410,5 +113410,36 @@
     "date_added": "2026-12-30",
     "id": 5700,
     "page_slug": "hogs-of-war-pc-port-2"
+  },
+  {
+    "title": "Road Rash 64 PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "Nintendo 64",
+    "genre1": "racing",
+    "genre2": "",
+    "link": "https://github.com/MistakenMuffins/OpenRoad64",
+    "video_link": "https://www.youtube.com/watch?v=ZPUZUnj7nQg",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🏍️ ROAD RASH 64 — OpenRoad64 v0.1 is out now, bringing the classic motorcycle combat racer to PC with 4K graphics, online multiplayer, dynamic weather and extensive mod support!\n\nDeveloped by MistakenMuffins, this unofficial native port of Pacific Coast Power and Light's 1999 Nintendo 64 racing game is built upon a 100% matching decompilation of the original game's code, utilising SDL3 and Vulkan on Windows.\n\n🔥 FEATURES:\n\n✅ COMPLETE GAME — Experience the full Big Game campaign, Thrash mode, police pursuits and the original motorcycle combat mechanics.\n\n✅ EXPANDED MULTIPLAYER — Up to four-player local split-screen, experimental online multiplayer and support for combining local and online players.\n\n✅ ENHANCED GRAPHICS — Up to 4K resolution, 32:9 super ultrawide support and higher frame rates.\n\n✅ MASSIVE RACES — Expanded rider limits allow potentially hundreds of competitors in a single race, depending on hardware performance.\n\n✅ DYNAMIC LIGHTING & WEATHER — Overhauled sunlight and shadows, adjustable time of day, rain, snow, fog and thunderstorms in multiplayer.\n\n✅ EXTENSIVE MOD SUPPORT — Built-in Lua scripting with support for custom content, gameplay modifications and multiplayer mod sharing.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 World Editor, Animation Maker and Object Editor.\n🔹 Race replays and fully customisable controls.\n🔹 Original physics with optional 60 Hz physics simulation.\n\n💿 Requires your own original Road Rash 64 USA v1.0 Nintendo 64 ROM. No original game assets are included.\n\n💻 Available natively for:\n\n🔹 Windows\n\n🚧 First public release. Network multiplayer has been tested over LAN, but internet multiplayer remains unverified.\n\n🤖 AI DISCLOSURE — Claude-assisted development is confirmed for the underlying decompilation project.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/MistakenMuffins/OpenRoad64\n\n📦 FREE DOWNLOAD v0.1:\n\n🔗 https://github.com/MistakenMuffins/OpenRoad64/releases/tag/v0.1\n\n🛠️ DECOMPILATION PROJECT:\n\n🔗 https://github.com/MistakenMuffins/RR64_Decomp\n\n🎥 GAMEPLAY VIDEO:\n\n🔗 https://www.youtube.com/watch?v=ZPUZUnj7nQg",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Road Rash",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5701-4cb9ece5452ce6f6.webp",
+    "date_added": "2026-12-30",
+    "id": 5701,
+    "page_slug": "road-rash-64-pc-port"
   }
 ]
