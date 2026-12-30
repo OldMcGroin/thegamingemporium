@@ -112686,5 +112686,36 @@
     "date_added": "2026-12-30",
     "id": 5677,
     "page_slug": "the-legend-of-zelda-twilight-princess-courage-reborn-pc-port"
+  },
+  {
+    "title": "Pikmin 3 Deluxe Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "Nintendo Switch",
+    "genre1": "real-time-strategy",
+    "genre2": "",
+    "link": "https://github.com/Dvrkie13/Koppile",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🌱 PIKMIN 3 DELUXE — Koppile Recompilation v0.1.2 brings the Nintendo Switch adventure natively to PC with enhanced graphics, high refresh rates, local multiplayer and mod support!\n\nDeveloped by Dvrkie13, this unofficial static recompilation of Nintendo's 2020 real-time strategy game translates the original ARM code into C, utilising a custom engine and Vulkan renderer inspired by Peiikai's LAS Recomp and ReTri projects.\n\n🔥 FEATURES:\n\n✅ NATIVE RECOMPILATION — Play directly on Windows without requiring a traditional Nintendo Switch emulator.\n\n✅ HIGH REFRESH RATES — Optional motion interpolation supporting 60, 120 and 144 FPS while preserving the original gameplay timing.\n\n✅ ENHANCED GRAPHICS — Native display resolutions, adjustable render scaling, FXAA, 16× anisotropic filtering and AMD FSR 1 upscaling.\n\n✅ LOCAL MULTIPLAYER — Two-player split-screen support across Story, Mission and Bingo Battle modes.\n\n✅ MODERNISED CONTROLS — Keyboard and mouse aiming, SDL3 controller support and configurable inputs.\n\n✅ MOD SUPPORT — Custom texture packs, modifications, console save compatibility and an integrated setup launcher.\n\n🔥 ADDITIONAL IMPROVEMENTS:\n\n🔹 Recomp Achievements integration through RecompLauncher.\n\n🔹 Built-in performance overlay and video recording.\n\n🔹 Windowed, borderless and fullscreen display modes.\n\n💻 Available natively for:\n\n🔹 Windows\n\n⚠️ An early playable release with some remaining bugs. Your own legally obtained Nintendo Switch game files, update 1.1.3 and console keys are required.\n\n🤖 AI Usage: AI-assisted development using Anthropic's Claude Opus, confirmed through GitHub commit history.\n\n⭐ Support the developer by starring the GitHub repository!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/Dvrkie13/Koppile\n\n📦 FREE DOWNLOAD v0.1.2:\n\n🔗 https://github.com/Dvrkie13/Koppile/releases/tag/v0.1.2",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Pikmin",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5678-f508f6344bccbe77.webp",
+    "date_added": "2026-12-30",
+    "id": 5678,
+    "page_slug": "pikmin-3-deluxe-recompilation"
   }
 ]
