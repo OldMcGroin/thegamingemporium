@@ -50,6 +50,9 @@ with sync_playwright() as pw:
         latest[6].update(title='Marvel Vs. Capcom 2 for Android',link='https://example.test/mvc2-android',category='android-ports')
         latest[8].update(series='Fresh Catalogue Series Fixture')
         latest[9].update(genre1='rail-shooter')
+        latest[10].update(title='Panzer Dragoon Saga Decompilation',series='Panzer Dragoon',category='decompilations-recompilations')
+        latest[11].update(title='Pikmin 2 Decompilation',series='Pikmin',category='decompilations-recompilations')
+        latest[12].update(title='Pikmin 4 PC Port',series='Pikmin',category='decompilations-recompilations')
 
 
         def intercept(route):
@@ -514,6 +517,16 @@ Developed by DanimanX, this unofficial static recompilation of Smilebit and SEGA
         assert page.locator('#tgeXCategory_1').input_value() == 'android-ports'
         assert page.locator('#tgeXGenre_1').input_value() == 'rail-shooter'
         assert page.locator('#tgeXGenre2_1').input_value() == ''
+        assert page.locator('#tgeXSeries').input_value() == 'Panzer Dragoon'
+        assert page.locator('#tgeXSeries_1').input_value() == 'Panzer Dragoon'
+        assert 'automatically selected: Panzer Dragoon' in page.locator('#tgeXSeriesHint').inner_text()
+        # A manual clear of the second category must not alter the first.
+        page.locator('#tgeXNext').click()
+        page.locator('#tgeXSeriesSearch_1').focus()
+        page.locator('#tgeXSeriesMatches_1').get_by_role('button',name='— No series —',exact=True).click()
+        assert page.locator('#tgeXSeries_1').input_value() == ''
+        page.locator('#tgeXPrev').click()
+        assert page.locator('#tgeXSeries').input_value() == 'Panzer Dragoon'
         assert len(writes)==4*int(live)
         # Reported gameplay on a Steam Deck LCD supports an explicitly
         # listed experimental native Linux release. Unverified models do
@@ -569,7 +582,19 @@ Developed by Dvrkie13, this unofficial static recompilation of Nintendo's 2020 r
             assert page.locator('#tgeXGenre').input_value() == 'real-time-strategy'
             assert page.locator('#tgeXPlatforms input[value="Windows"]').is_checked()
             assert page.locator('#tgeXPlatforms input:checked').count() == 1
+            assert page.locator('#tgeXSeries').input_value() == 'Pikmin'
             assert len(writes)==4*int(live)
+        # Fresh conflicting series data must pause the import for review,
+        # not silently retain or replace a formerly automatic assignment.
+        latest[11]['series']='Pikmin Other Series'
+        latest[12]['series']='Pikmin Different Series'
+        page.locator('#tgeXDraft').click()
+        page.wait_for_function("document.getElementById('tgeXActionStatus').textContent.includes('Existing series assignments have changed')")
+        assert page.locator('#tgeXSeries').input_value() == ''
+        assert 'Multiple possible series' in page.locator('#tgeXSeriesHint').inner_text()
+        result=page.evaluate("JSON.parse(localStorage.getItem('tge_manager_stage1_drafts')||'{}').games||[]")
+        assert not any(g.get('link')=='https://github.com/Dvrkie13/Koppile' for g in result)
+        assert len(writes)==4*int(live)
         assert not errors, errors
         print(('Production publishing (mocked)' if live else 'Preview draft')+': passed extraction, duplicate blocking, and save')
         page.close()

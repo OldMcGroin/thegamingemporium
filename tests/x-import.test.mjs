@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-import {parsePost,postId,canonicalProject,importProjectURL,projectKey,isSourceRepositoryURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,uniqueGameTitle,matchCollection,findRelatedProjects,nextCollectionGameTitle,planCategoryEntries,planReviewedEntries,categoryUsesPlatforms,publishPreparedEntries,releaseId,seriesNameKey,importSeriesChoices,searchImportSeries} from '../static/admin/game-manager/x-import-core.js';
+import {parsePost,postId,canonicalProject,importProjectURL,projectKey,isSourceRepositoryURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,uniqueGameTitle,matchCollection,findRelatedProjects,nextCollectionGameTitle,planCategoryEntries,planReviewedEntries,categoryUsesPlatforms,publishPreparedEntries,releaseId,seriesNameKey,importSeriesChoices,searchImportSeries,suggestImportSeries} from '../static/admin/game-manager/x-import-core.js';
 const url='https://x.com/TheEmporium83/status/2137235403518136813?s=19';
 const sample=`🏁 FLATOUT — FlatOut SDL v0.2.2 brings the classic destruction racer to modern platforms with uncapped frame rates, enhanced graphics, ultrawide support and restored four-player split-screen multiplayer!
 
@@ -1265,8 +1265,20 @@ test('each X import card has an independent optional series picker and saves onl
  const search=(c,text)=>{c.fields.SeriesSearch.value=text;c.fields.SeriesSearch.listeners.input();};
  const choose=(c,name)=>{const button=c.fields.SeriesMatches.children.find(x=>x.textContent===name);assert.ok(button);button.listeners.click();};
  assert.equal(ctx.readCard(pc).series,'');
- search(pc,'halo');choose(pc,'Halo');
+ // Simulate the automatic suggestion calculated from the fresh catalogue
+ // during extraction; both category cards start with the same suggestion.
+ ctx.parsed.seriesSuggestion={selected:'Halo',matches:['Halo'],reason:'existing game'};
+ ctx.initSeriesPicker(pc);ctx.initSeriesPicker(android);
+ assert.equal(ctx.readCard(pc).series,'Halo');
+ assert.equal(ctx.readCard(android).series,'Halo');
+ assert.equal(pc.seriesAuto,true);assert.equal(android.seriesAuto,true);
+ assert.match(pc.fields.SeriesHint.textContent,/automatically selected: Halo/);
+ pc.fields.SeriesSearch.listeners.focus();choose(pc,'— No series —');
+ assert.equal(ctx.readCard(pc).series,'');assert.equal(pc.seriesAuto,false);
+ assert.equal(ctx.readCard(android).series,'Halo');
+ search(pc,'halo');choose(pc,'Halo');assert.equal(pc.seriesAuto,false);
  search(android,'fresh');choose(android,'Fresh Series');
+ assert.equal(android.seriesAuto,false);
  assert.equal(ctx.readCard(pc).series,'Halo');
  assert.equal(ctx.readCard(android).series,'Fresh Series');
  search(android,'not found');
@@ -1784,4 +1796,84 @@ test('directional headlines and source file requirements identify the source, no
  const introPriority=parsePost('🎮 EXAMPLE — Recompilation brings the Nintendo Switch game to PC.\nDeveloped as a recompilation based on the Wii U release.\nRequires your own Nintendo Switch game files.','');
  assert.equal(introPriority.platform,'Wii U');
  assert.equal(make('Brings the PS4 shooter to PC','',{platform:['Windows']}).platform,'');
+});
+
+test('automatic series uses exact existing game assignments, specific family names and consistent catalogue aliases',()=>{
+ const published=[
+  {id:1,title:'Panzer Dragoon Orta PC Port',series:'Panzer Dragoon'},
+  {id:2,title:'Pikmin 2 Decompilation',series:'Pikmin'},
+  {id:3,title:'Pikmin 4 PC Port',series:'Pikmin'},
+  {id:4,title:'Killzone Shadow Fall PC Port 2',series:'Killzone'},
+  {id:5,title:'Mario Kart 64 Recompilation',series:'Super Mario'},
+  {id:6,title:'Mario Kart Wii Deluxe',series:'Super Mario'},
+  {id:7,title:'Sonic Adventure Recompilation',series:'Sonic The Hedgehog'},
+  {id:8,title:'Sonic Heroes PC Port',series:'Sonic the Hedgehog'},
+  {id:9,title:'Marvel vs. Capcom: Clash of Super Heroes Recompilation',series:'Marvel vs. Capcom'},
+  {id:10,title:'Marvel vs Capcom Infinite Mod',series:'Marvel'},
+  {id:11,title:'Halo 2 Recompilation 3',series:'Halo'},
+  {id:12,title:'Halo Wars PC Port',series:'Halo Wars'},
+  {id:13,title:'Metal Slug XX Recompilation',series:'Metal Slug'},
+  {id:14,title:'Metal Slug X Recompilation',series:'Metal Slug'},
+  {id:15,title:'Phantasy Star Portable 2 Infinity Recompilation for Android',series:'Phantasy Star'},
+  {id:16,title:"Marvel's Spider-Man 2 PC Port",series:'Spiderman'},
+  {id:17,title:'Final Fantasy 7 Recompilation',series:'Final Fantasy'},
+  {id:18,title:'Final Fantasy X PC Port',series:'Final Fantasy'},
+  {id:19,title:'Project A PC Port',series:'Unknown Series',hidden:true},
+ ];
+ const choices=importSeriesChoices(['Sonic the Hedgehog'],published);
+ const expected=[
+  ['Panzer Dragoon Orta','Panzer Dragoon','existing game'],
+  ['Pikmin 3 Deluxe','Pikmin','existing series family'],
+  ['Killzone Shadow Fall','Killzone','existing game'],
+  ['Mario Kart 8 Deluxe','Super Mario','catalogue family'],
+  ['Sonic Adventure 3','Sonic the Hedgehog','catalogue family'],
+  ['Marvel Vs. Capcom 2','Marvel vs. Capcom','existing series family'],
+  ['Halo 2','Halo','existing game'],
+  ['Halo Wars 2','Halo Wars','existing series family'],
+  ['Metal Slug 2','Metal Slug','existing series family'],
+  ['Phantasy Star Portable 2 Infinity','Phantasy Star','existing game'],
+  ["Marvel's Spider-Man 2",'Spiderman','existing game'],
+  ['Final Fantasy XIII-2','Final Fantasy','existing series family'],
+ ];
+ for(const [title,series,reason] of expected){
+  assert.deepEqual(suggestImportSeries(title,choices,published),{selected:series,matches:[series],reason},title);
+ }
+ assert.equal(suggestImportSeries('Halloween',choices,published).selected,'');
+ assert.equal(suggestImportSeries('Unknown Test',choices,published).selected,'');
+ assert.equal(suggestImportSeries('Project A',choices,published).selected,'');
+ assert.equal(suggestImportSeries('Halo 2 Recompilation 4',choices,published).selected,'Halo');
+ // Local edits to a known record supply the effective current assignment.
+ const drafts=[{id:1,series:'Panzer Dragoon Orta Series'}],updatedChoices=importSeriesChoices(choices,published,drafts);
+ assert.equal(suggestImportSeries('Panzer Dragoon Orta',updatedChoices,published,drafts).selected,'Panzer Dragoon Orta Series');
+ const differentGame=[...published,{id:20,title:'Halo 3 PC Port',series:'Halo'}];
+ assert.equal(suggestImportSeries('Halo 3',choices,differentGame).selected,'Halo');
+ // Do not infer series from the URL, notes, keywords or unrelated references.
+ const other={title:'New Adventure',series:'Halo',notes:'Inspired by Halo',link:'https://example.test/halo'};
+ assert.equal(suggestImportSeries('Other Adventure',choices,[...published,other]).selected,'');
+});
+
+test('automatic series leaves conflicting exact or family matches and weak prefixes unassigned',()=>{
+ const games=[
+  {title:'Alien Trilogy',series:'Alien'},
+  {title:'Alien Arena',series:'Alien Arena'},
+  {title:'Alien Legacy',series:'Alien Legacy'},
+  {title:'Ghost Recon PC Port',series:'Ghost Recon'},
+  {title:'Ghost in the Shell PC Port',series:'Ghost in the Shell'},
+  {title:'Blood 2 PC Port',series:'Blood'},
+  {title:'Mystery Game Recompilation',series:'Family A'},
+  {title:'Mystery Game for Android',series:'Family B'},
+  {title:'One Word Adventure PC Port',series:'One Word'},
+ ];
+ const choices=importSeriesChoices([],games);
+ assert.deepEqual(suggestImportSeries('Mystery Game',choices,games),{selected:'',matches:['Family A','Family B'],reason:'ambiguous'});
+ assert.equal(suggestImportSeries('Alien Soldier',choices,games).selected,'');
+ assert.equal(suggestImportSeries('Ghost of Yōtei',choices,games).selected,'');
+ assert.equal(suggestImportSeries('Blood Dragon',choices,games).selected,'');
+ assert.equal(suggestImportSeries('Not Alien Trilogy',choices,games).selected,'');
+ assert.equal(suggestImportSeries('One Word Adventure',choices,games).selected,'One Word');
+ // Do not create a new canonical series from a game title or an unrecognised value.
+ assert.equal(suggestImportSeries('Brand New Series',choices,games).selected,'');
+ assert.equal(suggestImportSeries('Mystery Game',[],games).selected,'');
+ const hidden=[...games,{title:'Mystery Game PC Port',series:'Other',hidden:true}];
+ assert.deepEqual(suggestImportSeries('Mystery Game',importSeriesChoices([],hidden),hidden).matches,['Family A','Family B']);
 });
