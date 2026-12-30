@@ -113095,5 +113095,36 @@
     "date_added": "2026-12-30",
     "id": 5691,
     "page_slug": "rockstar-games-presents-table-tennis-recompilation-3"
+  },
+  {
+    "title": "The Lord of the Rings: Conquest Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "Windows",
+    "genre1": "action",
+    "genre2": "",
+    "link": "https://github.com/christianortel/LOTR-Conquest-Recomp",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "⚔️ THE LORD OF THE RINGS: CONQUEST — Conquest Recompilation v0.4.1 is out now, restoring online multiplayer and campaign co-op alongside ultrawide support and enhanced graphics!\n\nDeveloped by christianortel, this unofficial static recompilation of Pandemic Studios' 2009 PC action game translates the original 32-bit x86 executable into Rust, producing a native Windows application.\n\n🔥 FEATURES:\n\n✅ RESTORED ONLINE MULTIPLAYER — Host and join public matches through a community-operated matchmaking server without requiring an account.\n\n✅ ONLINE CAMPAIGN CO-OP — Experience the campaign alongside a friend over the internet.\n\n✅ HIGH REFRESH RATES — Customisable frame rate limits with corrections to movement, camera behaviour and gameplay timing.\n\n✅ ULTRAWIDE SUPPORT — Supports 21:9 and 32:9 displays with adjustable HUD positioning and corrected aspect ratios.\n\n✅ ENHANCED GRAPHICS — Higher-resolution shadows, 16× anisotropic filtering and extended draw distances.\n\n✅ CUSTOM LAUNCHER — Automatic game detection, battlefield selection, friend invitations and update notifications.\n\n🔥 ADDITIONAL IMPROVEMENTS:\n\n🔹 Improved mouse input and remappable controller buttons.\n🔹 Corrections to high-frame-rate cutscene issues.\n🔹 Additional network security improvements in v0.4.1.\n\n💿 Requires your own original Windows installation of the game. Currently, only a specific English-language build of version 1.0.0.1 has been verified as compatible.\n\n💻 Available natively for:\n\n🔹 Windows\n\n🚧 Early development release. AMD and Intel graphics, Windows 10 and full 16-player matches remain untested.\n\n⚠️ Public multiplayer may still contain security vulnerabilities. The developer recommends private matches with trusted players if concerned.\n\n🤖 AI DISCLOSURE — The developer confirms that a substantial portion of the code and documentation was generated using AI, with Claude Opus 5.6 credited in the commit history.\n\n📜 Original project code is licensed under MIT.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/christianortel/LOTR-Conquest-Recomp\n\n📦 FREE DOWNLOAD v0.4.1:\n\n🔗 https://github.com/christianortel/LOTR-Conquest-Recomp/releases/tag/v0.4.1\n\n💬 DISCORD:\n\n🔗 https://discord.gg/FnmYZBuXJg",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "The Lord of the Rings",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5692-81804fe133b39853.webp",
+    "date_added": "2026-12-30",
+    "id": 5692,
+    "page_slug": "the-lord-of-the-rings-conquest-recompilation"
   }
 ]
