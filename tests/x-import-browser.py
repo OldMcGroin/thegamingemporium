@@ -528,6 +528,42 @@ Developed by DanimanX, this unofficial static recompilation of Smilebit and SEGA
         page.locator('#tgeXPrev').click()
         assert page.locator('#tgeXSeries').input_value() == 'Panzer Dragoon'
         assert len(writes)==4*int(live)
+        # Open-source engine reimplementation with a published but
+        # developer-untested Android build: two cards, not a playable claim.
+        page.locator('#tgeXClose').click()
+        page.get_by_role('button',name='Import from X').click()
+        page.locator('#tgeXText').fill("""⚔️ FINAL FANTASY VI PIXEL REMASTER — FFPR-ReIMPed v0.9.1 rebuilds the classic RPG for PC, Android and low-powered Linux handhelds!
+Developed by typing-cat, this unofficial engine reimplementation of Square Enix's 2022 Pixel Remaster is written in Rust.
+💻 Native builds available for:
+🔹 Windows
+🔹 Linux (x86-64)
+🔹 Linux (ARM64)
+🔹 Android
+⚠️ Windows, Android and ARM64 builds have not yet been tested by the developer.
+💿 Requires your own Steam copy of Final Fantasy VI Pixel Remaster.
+💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:
+🔗 https://github.com/typing-cat/FFPR-ReIMPed/
+📦 FREE DOWNLOAD v0.9.1:
+🔗 https://github.com/typing-cat/FFPR-ReIMPed/releases/tag/v0.9.1""")
+        page.locator('#tgeXParse').click()
+        page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Fields extracted')")
+        assert page.locator('#tgeXSelectionCount').inner_text() == 'Entries to import (2 selected)'
+        assert page.locator('#tgeXCategory').input_value() == 'open-source'
+        assert page.locator('#tgeXTitle').input_value() == 'Final Fantasy VI Pixel Remaster'
+        assert page.locator('#tgeXGenre').input_value() == 'rpg'
+        assert page.locator('#tgeXPlatformField').is_hidden()
+        assert page.locator('#tgeXReleaseField').is_hidden()
+        assert page.locator('#tgeXBuildHint').is_hidden()
+        page.locator('#tgeXNext').click()
+        assert page.locator('#tgeXCategory_1').input_value() == 'android-ports'
+        assert page.locator('#tgeXTitle_1').input_value() == 'Final Fantasy VI Pixel Remaster for Android'
+        assert page.locator('#tgeXGenre_1').input_value() == 'rpg'
+        assert page.locator('#tgeXPlatformField_1').is_hidden()
+        assert page.locator('#tgeXReleaseField_1').is_hidden()
+        assert page.locator('#tgeXBuildHint_1').is_visible()
+        assert 'developer has not tested' in page.locator('#tgeXBuildHint_1').inner_text()
+        assert page.locator('#tgeXProject_1').input_value() == 'https://github.com/typing-cat/FFPR-ReIMPed'
+        assert len(writes)==4*int(live)
         # Reported gameplay on a Steam Deck LCD supports an explicitly
         # listed experimental native Linux release. Unverified models do
         # not invalidate a positive test of another model.
