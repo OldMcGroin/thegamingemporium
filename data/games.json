@@ -66872,7 +66872,7 @@
     "platform": "PlayStation",
     "genre1": "strategy",
     "genre2": "",
-    "collection": "",
+    "collection": "hogs-of-war",
     "ai_usage": "",
     "weight": "",
     "hidden": false,
@@ -66886,7 +66886,10 @@
         "verification": "verified",
         "evidence_url": "https://github.com/Nero2611/FrontschweineRecomp/releases/download/v0.1.0/frontschweine-0.1.0-windows-x64.zip"
       }
-    ]
+    ],
+    "series": "",
+    "show_in_recent": true,
+    "page_slug": "hogs-of-war-recompilation"
   },
   {
     "id": 4093,
