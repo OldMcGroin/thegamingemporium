@@ -108,6 +108,36 @@ async function seriesArtworkState(env,slug,branch){
  try{const file=await github(env,'static/Images/Series/'+slug+'.webp?ref='+encodeURIComponent(branch));return {sha:file.sha,exists:true}}
  catch(e){if(e.status===404)return {sha:null,exists:false};throw e}
 }
+// Match tools/generate_browse_indexes.py and layouts/series/list.html.
+// Hidden records never count towards the public two-entry threshold.
+const browseSeriesSlug=name=>String(name||'').trim().toLowerCase().replace(/&/g,'and').replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').replace(/^the-/,'');
+const excludedPublicSeries=new Set(['disney','james bond','lego','marvel','nfl','spongebob squarepants','dragon ball fighterz']);
+function newlyVisibleSeries(list,record,previous){
+ if(!record||record.hidden)return null;
+ const slug=browseSeriesSlug(record.series);
+ if(!slug)return null;
+ const members=list.filter(g=>!g.hidden&&browseSeriesSlug(g.series)===slug);
+ // Use the display name chosen by the public index, including its exclusions.
+ const name=String(members[0]?.series||'').trim();
+ if(members.length!==2||excludedPublicSeries.has(name.toLowerCase()))return null;
+ if(previous&&!previous.hidden&&browseSeriesSlug(previous.series)===slug)return null;
+ return {name,slug,count:members.length};
+}
+async function checkNewSeriesArtwork(env,series,head){
+ if(!series)return null;
+ // The live layout recognises these three formats. Check at the same
+ // immutable commit used for publishing, so existing art is not overwritten.
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),3000);
+ try{
+  const checks=await Promise.allSettled(['webp','jpg','png'].map(ext=>github(env,'static/Images/Series/'+series.slug+'.'+ext+'?ref='+encodeURIComponent(head),{signal:controller.signal})));
+  if(checks.some(r=>r.status==='fulfilled'))return null;
+  const missing=checks.every(r=>r.status==='rejected'&&r.reason?.status===404);
+  return {...series,status:missing?'missing':'unknown',message:missing?
+   'Series artwork needed: '+series.name+' will appear in Browse By Series after deployment. Add a logo in Manager → Series (Edit Series).':
+   'New series: '+series.name+' will appear in Browse By Series after deployment. Its logo could not be verified; check Manager → Series.'};
+ }catch{return {...series,status:'unknown',message:'New series: '+series.name+'. Check its artwork in Manager → Series.'};}
+ finally{clearTimeout(timer);}
+}
 async function publishSeriesArtwork(env,body){
  const r=body.record;
  if(body.action!=='update'||!obj(r)||typeof r.name!=='string'||typeof r.slug!=='string'||r.name.length>250||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(r.slug)||r.slug.length>150||seriesSlug(r.name)!==r.slug)
@@ -350,6 +380,7 @@ export async function onRequestPost({request,env}){
    if(!cFile.list.some(c=>c.slug===record.collection))return reply({ok:false,code:'X_IMPORT_COLLECTION_MISSING',message:'The selected collection no longer exists. Edit the draft and select an existing collection.'},409);
   }
 
+  const seriesArtworkReminder=type==='game'?await checkNewSeriesArtwork(env,newlyVisibleSeries(list,list.find(g=>g.id===id),found[0]),head):null;
   const entries=[];
   stage='upload-catalogue';
   const jsonBlob=await github(env,'git/blobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({content:JSON.stringify(list,null,2)+'\n',encoding:'utf-8'})});
@@ -369,6 +400,6 @@ export async function onRequestPost({request,env}){
   // force:false prevents overwriting concurrent pushes. If this fails, the
   // branch remains unchanged: no orphan artwork file and no partial update.
   await github(env,'git/refs/heads/'+encodeURIComponent(branch),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({sha:commit.sha,force:false})});
-  return reply({ok:true,message:'Published to GitHub. Deployment may take a few minutes.',type,action,id,...(type==='game'?{record:list.find(g=>g.id===id),commit:commit.sha}:{})});
+  return reply({ok:true,message:'Published to GitHub. Deployment may take a few minutes.',type,action,id,...(type==='game'?{record:list.find(g=>g.id===id),commit:commit.sha,...(seriesArtworkReminder?{seriesArtworkReminder}:{})}:{})});
  }catch(e){console.error('Game Manager publish failed',{stage,githubStatus:Number.isInteger(e.status)?e.status:null},e);return reply({ok:false,message:[409,422].includes(e.status)?'GitHub changed during publishing. Refresh and try again.':'Publishing failed. Check Cloudflare function logs and GitHub permissions.'},[409,422].includes(e.status)?409:502)}
 }

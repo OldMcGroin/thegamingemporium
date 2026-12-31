@@ -112,7 +112,7 @@ test('authenticated POST commits nine distinct games, and retrying the same ID n
  const base=enc({alg:'RS256',kid:jwk.kid})+'.'+enc({iss:'https://'+env.ACCESS_TEAM_DOMAIN,aud:env.ACCESS_AUD,email:env.GAME_MANAGER_ADMIN_EMAIL,iat:now,exp:now+300});
  const token=base+'.'+Buffer.from(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',privateKey,new TextEncoder().encode(base))).toString('base64url');
  const originalFetch=globalThis.fetch;
- const sha='a'.repeat(40);let records=[],staged=[],commits=0,patches=0,treeEntries=[];
+ const sha='a'.repeat(40);let records=[],staged=[],commits=0,patches=0,treeEntries=[],seriesArtworkReads=[];
  globalThis.fetch=async(url,options={})=>{
   const method=options.method??'GET';
   if(url.includes('/cdn-cgi/access/certs'))return Response.json({keys:[jwk]});
@@ -125,6 +125,13 @@ test('authenticated POST commits nine distinct games, and retrying the same ID n
   if(url.includes('/git/ref/heads/main'))return Response.json({object:{sha}});
   if(url.includes('/git/commits/')&&method==='GET')return Response.json({tree:{sha}});
   if(url.includes('/contents/static/Images/Games/manager-'))return new Response('{}',{status:404});
+  if(url.includes('/contents/static/Images/Series/')){
+   assert.equal(new URL(url).searchParams.get('ref'),sha);
+   seriesArtworkReads.push(new URL(url).pathname.split('/').at(-1));
+   if(url.includes('/existing-logo.png?'))return Response.json({sha});
+   if(url.includes('/unknown-logo.webp?'))return new Response('{}',{status:503});
+   return new Response('{}',{status:404});
+  }
   if(url.endsWith('/git/blobs')&&method==='POST'){
    const body=JSON.parse(options.body);
    if(body.encoding==='utf-8')staged=JSON.parse(body.content);
@@ -258,6 +265,36 @@ test('authenticated POST commits nine distinct games, and retrying the same ID n
   assert.equal(replace.status,200);
   assert.equal((await replace.json()).record.image,replacement);
   assert.ok(treeEntries.some(x=>x.path==='static'+replacement));
+  // Public series eligibility mirrors the generated index: first visible
+  // entry does not qualify; hidden records don't count; two categories do.
+  const beforeArtworkReads=seriesArtworkReads.length;
+  const fateFirst=await submit(game(1040,{series:'Fate',source_import:'x-text'}));
+  assert.equal(fateFirst.status,200);assert.equal((await fateFirst.json()).seriesArtworkReminder,undefined);
+  const hiddenFate=await submit(game(1041,{series:'Fate',hidden:true}));
+  assert.equal(hiddenFate.status,200);assert.equal((await hiddenFate.json()).seriesArtworkReminder,undefined);
+  assert.equal(seriesArtworkReads.length,beforeArtworkReads);
+  const fateSecond=await submit(game(1042,{category:'console-ports',series:'Fate',source_import:'x-text',link:'https://example.test/1040'}));
+  assert.equal(fateSecond.status,200);const fateResult=await fateSecond.json();
+  assert.equal(fateResult.record.series,'Fate');
+  assert.equal(fateResult.seriesArtworkReminder.status,'missing');assert.equal(fateResult.seriesArtworkReminder.count,2);
+  assert.match(fateResult.seriesArtworkReminder.message,/Series artwork needed: Fate/);
+  assert.deepEqual(seriesArtworkReads.slice(beforeArtworkReads).sort(),['fate.jpg','fate.png','fate.webp']);
+  assert.equal(treeEntries.length,1); // no logo created or replaced
+  const fateThird=await submit(game(1043,{series:'Fate'}));assert.equal(fateThird.status,200);assert.equal((await fateThird.json()).seriesArtworkReminder,undefined);
+  for(const [id,name,wanted] of [[1050,'Existing Logo',undefined],[1060,'Unknown Logo','unknown'],[1070,'LEGO',undefined],[1080,"The Cats & Dog’s", 'missing']]){
+   const first=await submit(game(id,{series:name}));
+   assert.equal(first.status,200);assert.equal((await first.json()).seriesArtworkReminder,undefined);
+   const second=await submit(game(id+1,{series:name}));
+   assert.equal(second.status,200);const result=await second.json();
+   assert.equal(result.seriesArtworkReminder?.status,wanted);
+   if(id===1080)assert.equal(result.seriesArtworkReminder.slug,'cats-and-dogs');
+  }
+  // Existing game reassignment via normal Review & Publish also qualifies.
+  const old=records.find(g=>g.id===1043);
+  assert.equal((await submit(game(1090,{series:'New Series'}))).status,200);
+  const move=await request({type:'game',action:'update',before:old,record:{...old,series:'New Series'}});
+  assert.equal(move.status,200);assert.equal((await move.json()).seriesArtworkReminder.status,'missing');
+
 
 
 

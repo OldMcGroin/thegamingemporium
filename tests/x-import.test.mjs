@@ -1283,7 +1283,24 @@ test('each X import card has an independent optional series picker and saves onl
  assert.equal(ctx.readCard(android).series,'Fresh Series');
  search(android,'not found');
  assert.equal(android.fields.Series.value,'');
- assert.throws(()=>ctx.readCard(android),/Select a matching series/);
+ assert.throws(()=>ctx.readCard(android),e=>e.fieldName==='SeriesSearch'&&/Use new series/.test(e.message));
+ // The reported publish failure: typed search text previously could not
+ // create Fate. Explicit creation now works even with an existing partial match.
+ ctx.verifiedGames.push({series:'Threads of Fate'});
+ search(android,'Fate');choose(android,'Use new series: Fate');
+ assert.equal(ctx.readCard(android).series,'Fate');
+ search(pc,'fate');choose(pc,'Fate');
+ assert.equal(ctx.readCard(pc).series,'Fate');
+ assert.equal(pc.fields.SeriesMatches.children.some(x=>x.textContent==='Use new series: fate'),false);
+ const newSeriesRecords=planReviewedEntries([pc,android].map(c=>({record:ctx.readCard(c),automaticTitle:false})),[]).entries.map((r,i)=>({...r,id:i+2}));
+ const newSeriesBridge=await draftBridge();
+ await newSeriesBridge.bridge.stageMany(newSeriesRecords,[null,null]);
+ assert.deepEqual(newSeriesBridge.getStorage().games.filter(g=>g.id>1).map(g=>g.series),['Fate','Fate']);
+ const reminder={name:'Fate',status:'missing',message:'Series artwork needed: Fate'};
+ const newSeriesPublished=await publishPreparedEntries(newSeriesRecords,{send:async req=>({id:req.record.id,record:{...req.record},...(req.record.id===3?{seriesArtworkReminder:reminder}:{})})});
+ assert.equal(newSeriesPublished.failed,null);assert.deepEqual(newSeriesPublished.seriesArtworkReminders,[reminder]);
+ search(pc,'halo');choose(pc,'Halo');
+ search(android,'not found');
  choose(android,'— No series —');
  assert.equal(ctx.readCard(android).series,'');
  search(android,'metal');choose(android,'Metal Slug');
@@ -2084,4 +2101,53 @@ test('experimental console category candidates exclude source consoles, planned,
  assert.ok(!untested.release_platforms.some(r=>r.label==='PlayStation 5'));
  const contradicted=parsePost(projectChaldea.replace('PlayStation 5 — Experimental','PlayStation 5').replace('🚧 Development','⚠️ PlayStation 5 builds have not yet been tested by the developer.\n⚠️ PS5 is planned for the future.\n🚧 Development'));
  assert.deepEqual(contradicted.additionalCategories,[]);
+});
+
+test('Project Chaldea: unresolved Fate search focuses the exact field and retains both artwork files, then publishes both cards',async()=>{
+ const source=readFileSync(new URL('../static/admin/game-manager/x-import-ui.js',import.meta.url),'utf8');
+ const extract=(start,end)=>source.slice(source.indexOf(start),source.indexOf(end,source.indexOf(start)));
+ function element(value='',id=''){
+  return {value,id,hidden:true,textContent:'',children:[],listeners:{},attrs:{},files:[],
+   addEventListener(type,fn){this.listeners[type]=fn;},replaceChildren(...args){this.children=args;},append(...args){this.children.push(...args);},
+   querySelectorAll(){return [];},getAttribute(k){return this.attrs[k]??null;},setAttribute(k,v){this.attrs[k]=v;},removeAttribute(k){delete this.attrs[k];},
+   insertAdjacentElement(_,notice){this.notice=notice;},remove(){this.removed=true;},focus(){this.focused=true;},scrollIntoView(){this.scrolled=true;}};
+ }
+ const parsed=parsePost(projectChaldea);
+ const cards=['decompilations-recompilations','console-ports'].map((category,i)=>{
+  const fields={Title:element(i?'Fate/Grand Order Arcade PlayStation 5 Port':'Fate/Grand Order Arcade Recompilation'),Category:element(category),
+   Project:element(parsed.link),Platform:element('Arcade'),Genre:element('rpg'),Genre2:element('action'),Video:element(),Collection:element(),
+   Notes:element(projectChaldea),Recent:{checked:true},Platforms:element(),Series:element(),SeriesSearch:element('','series-'+i),SeriesHint:element(),SeriesMatches:element(),Artwork:element()};
+  fields.Artwork.files=[{name:'fixture-'+i+'.png'}];return {fields,titleEdited:true};
+ });
+ const [pc,consolePort]=cards,staged=[],writes=[],statuses=[];
+ const elements={tgeXText:element(projectChaldea),tgeXUrl:element(),tgeXFields:element()};
+ const ctx={field:(c,n)=>c.fields[n],bridge:{seriesChoices:()=>['Threads of Fate'],localRecords:()=>[],localDraftRecords:()=>[],latestPublished:async()=>[],latestCollections:async()=>[],stageMany:async(records,files)=>staged.push({records,files})},
+  verifiedGames:[],verifiedDrafts:[],verifiedRecords:[],verifiedCollections:[],parsed,loadedText:projectChaldea,loadedUrl:'',busy:false,active:consolePort,
+  $:id=>elements[id],make:(tag,label)=>({...element(),textContent:label}),seriesNameKey,importSeriesChoices,searchImportSeries,suggestImportSeries,
+  categoryLabel:v=>v,categoryUsesPlatforms,projectKey,importProjectURL,releaseId,planReviewedEntries,findTruncatedProjectMatches,isSourceRepositoryURL,findDuplicate,publishPreparedEntries,
+  refreshPlan(){},selectedCards:()=>cards,allCards:()=>cards,baseTitle:c=>c.fields.Title.value,renderNavigation(){},revealActionStatus(){},
+  setBusy(b){ctx.busy=b;},saveStatus:(message,error)=>statuses.push({message,error}),publishingStatus:async()=>({enabled:true}),relatedSignature:()=>'',collectionReminder:()=>'',confirm:()=>true,publisher:'/fixture',window:{},
+  post:async(_,req)=>{writes.push(req.record);return {id:req.record.id,record:{...req.record},...(writes.length===2?{seriesArtworkReminder:{message:'Series artwork needed: Fate'}}:{})};}};
+ vm.createContext(ctx);
+ vm.runInContext(extract(' function clearCardValidation(card){',' const allCards=')+
+  extract(' function availableSeries(){',' function relatedTo(card){')+
+  extract(' function readCard(card){',' function refreshPlan(){')+
+  extract(' async function save(publish){',' open.onclick=')+
+  '\nthis.save=save;this.initSeriesPicker=initSeriesPicker;',ctx);
+ ctx.initSeriesPicker(pc);ctx.initSeriesPicker(consolePort);
+ pc.fields.SeriesSearch.value='Fate';pc.fields.SeriesSearch.listeners.input();
+ await ctx.save(true);
+ assert.equal(staged.length,0);assert.equal(writes.length,0);
+ assert.equal(ctx.active,pc);assert.equal(pc.fields.SeriesSearch.attrs['aria-invalid'],'true');
+ assert.equal(pc.fields.SeriesSearch.focused,true);assert.equal(pc.fields.SeriesSearch.notice.scrolled,true);
+ assert.match(pc.fields.SeriesSearch.notice.textContent,/Use new series/);
+ assert.equal(ctx.busy,false);assert.equal(pc.fields.Artwork.files[0].name,'fixture-0.png');
+ pc.fields.SeriesMatches.children.find(x=>x.textContent==='Use new series: Fate').listeners.click();
+ assert.equal(pc.fields.SeriesSearch.attrs['aria-invalid'],undefined);
+ consolePort.fields.SeriesSearch.value='Fate';consolePort.fields.SeriesSearch.listeners.input();
+ consolePort.fields.SeriesMatches.children.find(x=>x.textContent==='Fate').listeners.click();
+ await ctx.save(true);
+ assert.equal(staged.length,1);assert.deepEqual(staged[0].files.map(f=>f.name),['fixture-0.png','fixture-1.png']);
+ assert.deepEqual(writes.map(r=>[r.category,r.series]),[['decompilations-recompilations','Fate'],['console-ports','Fate']]);
+ assert.match(statuses.at(-1).message,/Published to GitHub: 2 entries/);assert.match(statuses.at(-1).message,/Series artwork needed: Fate/);
 });
