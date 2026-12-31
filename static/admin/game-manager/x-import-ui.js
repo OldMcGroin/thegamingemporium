@@ -1,5 +1,5 @@
 const version=new URL(import.meta.url).searchParams.get('v')||'1';
-const {parsePost,postId,projectKey,importProjectURL,isSourceRepositoryURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,releaseId,matchCollection,findRelatedProjects,nextCollectionGameTitle,planReviewedEntries,categoryUsesPlatforms,publishPreparedEntries,seriesNameKey,importSeriesChoices,searchImportSeries,suggestImportSeries}=await import('./x-import-core.js?v='+encodeURIComponent(version));
+const {parsePost,postId,projectKey,importProjectURL,isSourceRepositoryURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,releaseId,matchCollection,findRelatedProjects,nextCollectionGameTitle,planReviewedEntries,categoryUsesPlatforms,publishPreparedEntries,seriesNameKey,importSeriesChoices,searchImportSeries,suggestImportSeries,suggestImportGenre}=await import('./x-import-core.js?v='+encodeURIComponent(version));
 const $=id=>document.getElementById(id);
 const make=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el};
 const publisher='/admin/game-manager/publish';
@@ -338,7 +338,7 @@ export function mountXImporter(bridge){
   </div>
   <div class="field" style="grid-column:1/-1"><label for="${id('Project')}">Project URL *</label><input ${node('Project')} type="url" list="${id('Links')}"><datalist ${node('Links')}></datalist><p class="muted" ${node('LinkHint')}></p></div>
   <div class="field" ${node('PlatformField')}><label for="${id('Platform')}">Original platform *</label><select ${node('Platform')}></select></div>
-  <div class="field"><label for="${id('Genre')}">Genre *</label><select ${node('Genre')}></select></div>
+  <div class="field"><label for="${id('Genre')}">Genre *</label><select ${node('Genre')}></select><p ${node('GenreHint')} class="muted" aria-live="polite" hidden></p></div>
   <div class="field"><label for="${id('Genre2')}">Second genre</label><select ${node('Genre2')}></select></div>
   <div class="field" style="grid-column:1/-1"><label for="${id('SeriesSearch')}">Series (optional)</label><input ${node('SeriesSearch')} type="search" maxlength="250" autocomplete="off" placeholder="Search series (e.g. Halo)">
    <input ${node('Series')} type="hidden"><div ${node('SeriesMatches')} class="x-series-matches" hidden></div><p ${node('SeriesHint')} class="muted" aria-live="polite">No series selected.</p>
@@ -359,6 +359,13 @@ export function mountXImporter(bridge){
   options(field(card,'Category'),'f_category',category);
   options(field(card,'Platform'),'f_platform',parsed.platform);
   options(field(card,'Genre'),'f_genre1',parsed.genre1);
+  const genreHint=field(card,'GenreHint');
+  if(parsed.genreSuggestion?.reason&&field(card,'Genre').value){
+   genreHint.hidden=false;
+   genreHint.textContent='Selected from existing catalogue entries ('+parsed.genreSuggestion.reason+'). Review or change if needed.';
+  }
+  field(card,'Genre').addEventListener('change',()=>{genreHint.hidden=true;});
+
   options(field(card,'Genre2'),'f_genre2',parsed.genre2);
   field(card,'Project').value=parsed.link;field(card,'Video').value=parsed.video_link;field(card,'Notes').value=parsed.notes;
   field(card,'Links').replaceChildren(...parsed.projectLinks.map(link=>new Option(link,link)));
@@ -528,7 +535,8 @@ export function mountXImporter(bridge){
    verifiedGames=latest;verifiedCollections=collections;verifiedDrafts=bridge.localDraftRecords();verifiedRecords=[...latest,...bridge.localRecords()];
    const duplicate=findDuplicate(verifiedRecords,entry),possible=findTruncatedProjectMatches(verifiedRecords,entry);
    const suggestion=suggestKnownGithubSource(entry,latest);
-   show(suggestion);setBusy(true);publishState=await publishingStatus();
+   const genreSuggestion=suggestImportGenre(entry,latest,choices('f_genre1'));
+   show({...suggestion,genre1:entry.genre1||genreSuggestion.genre1,genreSuggestion});setBusy(true);publishState=await publishingStatus();
    status(duplicate?'Already listed: '+duplicate.title+' (ID '+duplicate.id+'). That category will be skipped. Other selected categories can still be prepared.':
     possible.length?'Possible duplicate: a shortened GitHub link matches '+possible.map(g=>g.title+' (ID '+g.id+')').slice(0,5).join(', ')+(suggestion.knownSourceSuggested?'. Its full GitHub source address has been filled in from the catalogue. If this is a different project, paste its distinct complete GitHub URL before saving.':'. Paste the complete GitHub project URL to confirm it is a distinct project before saving.'):
     'Fields extracted. Review each category’s game details and artwork.'+

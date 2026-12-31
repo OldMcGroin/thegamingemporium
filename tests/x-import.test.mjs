@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-import {parsePost,postId,canonicalProject,importProjectURL,projectKey,isSourceRepositoryURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,uniqueGameTitle,matchCollection,findRelatedProjects,nextCollectionGameTitle,planCategoryEntries,planReviewedEntries,categoryUsesPlatforms,publishPreparedEntries,releaseId,seriesNameKey,importSeriesChoices,searchImportSeries,suggestImportSeries} from '../static/admin/game-manager/x-import-core.js';
+import {parsePost,postId,canonicalProject,importProjectURL,projectKey,isSourceRepositoryURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,uniqueGameTitle,matchCollection,findRelatedProjects,nextCollectionGameTitle,planCategoryEntries,planReviewedEntries,categoryUsesPlatforms,publishPreparedEntries,releaseId,seriesNameKey,importSeriesChoices,searchImportSeries,suggestImportSeries,suggestImportGenre} from '../static/admin/game-manager/x-import-core.js';
 const url='https://x.com/TheEmporium83/status/2137235403518136813?s=19';
 const sample=`🏁 FLATOUT — FlatOut SDL v0.2.2 brings the classic destruction racer to modern platforms with uncapped frame rates, enhanced graphics, ultrawide support and restored four-player split-screen multiplayer!
 
@@ -2303,4 +2303,44 @@ test('retired Console to PC category in historical write-ups maps to the active 
  assert.equal(parsed.emulatorBased,true);
  assert.deepEqual(parsed.release_platforms,[]);
  assert.ok(!Object.hasOwn(parsed.categoryTitles,'console-to-pc-port'));
+});
+
+const bioshockGenreFixtures=[
+ {id:1,title:'Bioshock - Native HDR Mod',series:'Bioshock',genre1:'first-person-shooter',genre2:''},
+ {id:2,title:'Bioshock - The War In Rapture',series:'Bioshock',genre1:'first-person-shooter',genre2:'action'},
+ {id:3,title:'BioShock Remastered VR',series:'BioShock',genre1:'first-person-shooter',genre2:'action'},
+ {id:4,title:'Bioshock Together - Co-op Mod',series:'Bioshock',genre1:'first-person-shooter'}
+];
+test('BioShock missing genre uses consistent published catalogue metadata across the matching series collection',()=>{
+ const parsed=parsePost(bioshockAndroid);
+ assert.equal(parsed.genre1,'');
+ assert.equal(parsed.genre2,'');
+ assert.deepEqual(suggestImportGenre(parsed,bioshockGenreFixtures),{genre1:'first-person-shooter',reason:'matching series collection'});
+ assert.equal(parsed.category,'android-ports');
+ assert.equal(suggestImportGenre(parsed,bioshockGenreFixtures,['rpg']).genre1,'');
+});
+test('genre fallback respects explicit genre text and conflicts instead of guessing',()=>{
+ const parsed=parsePost(bioshockAndroid);
+ assert.equal(suggestImportGenre({...parsed,genre1:'rpg'},bioshockGenreFixtures).genre1,'');
+ assert.equal(suggestImportGenre({...parsed,detailWarnings:['genre']},bioshockGenreFixtures).genre1,'');
+ assert.equal(suggestImportGenre({...parsed,detailWarnings:['conflicting genre descriptions']},bioshockGenreFixtures).genre1,'');
+ const conflicting=[...bioshockGenreFixtures,{title:'BioShock Puzzle',series:'BioShock',genre1:'puzzle'}];
+ assert.equal(suggestImportGenre(parsed,conflicting).genre1,'');
+ assert.equal(suggestImportGenre(parsed,[...bioshockGenreFixtures,{...conflicting.at(-1),hidden:true}]).genre1,'first-person-shooter');
+ assert.equal(suggestImportGenre(parsed,bioshockGenreFixtures.slice(0,1)).genre1,'');
+ assert.equal(suggestImportGenre({...parsed,originalTitle:'BioShock Racing'},bioshockGenreFixtures).genre1,'');
+ assert.equal(suggestImportGenre({...parsed,originalTitle:'Not BioShock Trilogy'},bioshockGenreFixtures).genre1,'');
+ assert.equal(suggestImportGenre(parsed,[]).genre1,'');
+});
+test('genre fallback uses exact game identity across categories, retaining sequel numbers and avoiding ambiguous records',()=>{
+ const entry={originalTitle:'Mystery Game 2',genre1:'',genre2:'',detailWarnings:[]};
+ const games=[
+  {title:'Mystery Game PC Port',genre1:'racing'},
+  {title:'Mystery Game 2 Recompilation 3',genre1:'rpg'},
+  {title:'Mystery Game 2 for Android',genre1:'rpg',genre2:'action'}
+ ];
+ assert.deepEqual(suggestImportGenre(entry,games),{genre1:'rpg',reason:'matching game'});
+ assert.equal(suggestImportGenre(entry,[games[0]]).genre1,'');
+ assert.equal(suggestImportGenre(entry,[...games,{title:'Mystery Game 2 Linux Port',genre1:'racing'}]).genre1,'');
+ assert.equal(suggestImportGenre(entry,[{title:'Mystery Game 2 VR',genre1:'jrpg'}],['rpg']).genre1,'rpg');
 });

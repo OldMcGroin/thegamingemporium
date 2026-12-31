@@ -114097,5 +114097,66 @@
     "date_added": "2026-12-31",
     "id": 5722,
     "page_slug": "death-rally"
+  },
+  {
+    "title": "Fate/Extra Ccc PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "PSP",
+    "genre1": "rpg",
+    "genre2": "",
+    "link": "https://github.com/KurigohantoKamehameha/ccc-decomp",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "⚔️ FATE/EXTRA CCC — A 100% matching decompilation and native PC port v0.1.1 brings the Japanese PSP RPG to modern computers with 4K resolution, 60 FPS and ultrawide support!\n\nDeveloped by KurigohantoKamehameha, this unofficial project successfully matches all 5,784 functions of the original 2013 PlayStation Portable game's own code in C and C++, providing the foundation for a native PC port.\n\n🔥 FEATURES:\n\n✅ ENHANCED GRAPHICS — Native rendering at resolutions up to 4K and beyond, with anti-aliasing and texture filtering.\n\n✅ 60 FPS SUPPORT — Smoother gameplay while maintaining the original game speed.\n\n✅ ULTRAWIDE SUPPORT — Adjustable aspect ratios from 4:3 through to 32:9, with adaptive menus and dialogue layouts.\n\n✅ MULTIPLE RENDERERS — Vulkan, Direct3D 12, OpenGL and software rendering.\n\n✅ MODERNISED CONTROLS — Remappable keyboard, mouse and controller inputs, with free camera controls.\n\n✅ QUALITY-OF-LIFE IMPROVEMENTS — Fast-forward, automatic dialogue progression, quick saves, autosaves and photo mode.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 English language support using the CCC Translation Team's separate fan translation.\n\n🔹 Modding support and compatibility with PPSSPP HD texture packs.\n\n🔹 Import and export original PSP save files.\n\n🔥 NEW IN v0.1.1:\n\n🔹 Fixes a game-breaking freeze during the English-translated Chapter 1 ending cinematic.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux\n\n🔜 Planned: macOS, touch controls and achievements.\n\n⚠️ Early release. Requires your own Fate/Extra CCC game image. Automated story testing has been completed, but a full manual playthrough remains outstanding.\n\n💻 SOURCE CODE:\nhttps://github.com/KurigohantoKamehameha/ccc-decomp\n\n📥 DOWNLOAD v0.1.1:\nhttps://github.com/KurigohantoKamehameha/ccc-decomp/releases/tag/port-0.1.1",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Fate",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5723-ca11e7f680abac08.webp",
+    "date_added": "2026-12-31",
+    "id": 5723,
+    "page_slug": "fate-extra-ccc-pc-port"
+  },
+  {
+    "title": "Bioshock Trilogy for Android",
+    "category": "android-ports",
+    "platform": "",
+    "genre1": "first-person-shooter",
+    "genre2": "",
+    "link": "https://github.com/loneskiii/bioshock-infinity",
+    "video_link": "",
+    "release_platforms": [],
+    "notes": "🌊 BIOSHOCK TRILOGY — BioShock ∞ v0.4 brings all three BioShock games natively to Android through a single application!\n\nDeveloped by loneskiii, this unofficial Android recompilation project utilises nx2android and nxnative technology to adapt the Nintendo Switch releases for ARM64 Android devices, with shaders translated to Vulkan.\n\n🎮 INCLUDED GAMES:\n\n🔹 BioShock Remastered\n🔹 BioShock 2 Remastered\n🔹 BioShock Infinite: The Complete Edition\n\n🔥 FEATURES:\n\n✅ NATIVE ANDROID EXECUTION — Builds playable versions directly on your device without requiring a traditional Nintendo Switch emulator.\n\n✅ FRAME GENERATION — Built-in 2x, 3x and 4x frame generation, alongside optional Lossless Scaling integration.\n\n✅ CUSTOM GRAPHICS — Adjustable resolution, dynamic resolution scaling, super resolution, field of view and individual graphical effects.\n\n✅ FLEXIBLE FRAME RATES — 30, 40, 60 FPS and uncapped frame rate options.\n\n✅ MODERN CONTROLS — Customisable touchscreen controls, physical controller support and vibration.\n\n✅ WIDESCREEN SUPPORT — Multiple aspect ratios up to 21:9, with automatic screen adjustment.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Integrated Turnip graphics driver for compatible Snapdragon devices.\n\n🔹 Performance monitoring and individual game settings.\n\n🔹 Internal storage and SD card installation options.\n\n💻 Available natively for:\n\n🔹 Android\n\n⚠️ Early release requiring Android 12 or newer and your own Nintendo Switch game files. All three games have been tested on the Retroid Pocket 6, but other devices and complete playthroughs remain untested.\n\n🤖 AI USAGE — The developer explicitly confirms AI-assisted development using Claude.\n\n💻 SOURCE CODE:\nhttps://github.com/loneskiii/bioshock-infinity\n\n📥 DOWNLOAD v0.4:\nhttps://github.com/loneskiii/bioshock-infinity/releases/tag/v0.4",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Bioshock",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5724-ade6b1551e466d6d.webp",
+    "date_added": "2026-12-31",
+    "id": 5724,
+    "page_slug": "bioshock-trilogy-for-android"
   }
 ]
