@@ -177,7 +177,7 @@
       }else publishedThisSession.add(publishKey(change));
       if(request.imageUpload&&window.tgeClearPendingImage){try{await window.tgeClearPendingImage(request.record.image)}catch(e){console.warn('Published artwork draft cleanup failed',e)}}
       button.textContent='Published to '+publishBranch;
-      alert('Published to '+publishBranch+'. The live deployment may take a few minutes.');
+      alert('Published to '+publishBranch+'. The live deployment may take a few minutes.'+(result.seriesArtworkReminder?.message?'\n\n'+result.seriesArtworkReminder.message:''));
       try{await review()}catch(e){console.warn('Published successfully; review refresh failed',e)}
     }catch(error){
       button.textContent='Publish failed - retry';
