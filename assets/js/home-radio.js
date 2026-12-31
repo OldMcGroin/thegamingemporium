@@ -88,24 +88,67 @@
     } catch (error) {}
   }
 
+  function isOutsidePublicSite(href, base) {
+    try {
+      var url = new URL(href, base);
+      return (url.protocol === 'https:' || url.protocol === 'http:') &&
+        (url.origin !== window.location.origin || /^\/admin(?:\/|$)/i.test(url.pathname));
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function stopPlayback() {
+    if (!loaded) return false;
+    frame.replaceChildren();
+    frame.hidden = true;
+    loaded = false;
+    load.hidden = false;
+    minimise.hidden = true;
+    stop.hidden = true;
+    note.textContent = defaultNote;
+    syncPanel();
+    return true;
+  }
+
+  function stopForDeparture() {
+    if (!stopPlayback()) return;
+    // Allow the outbound link's default action (including opening its new
+    // tab) to finish before tearing down the site's browsing iframe.
+    window.setTimeout(function () {
+      if (!loaded && !document.hidden) exitRadioMode();
+    }, 0);
+  }
+
   function publicBrowseLink(event) {
-    // Don't frame external sites or the private Game Manager, and don't let
-    // an ordinary link deliberately navigate the outer radio document.
-    if (!(event.target instanceof event.currentTarget.defaultView.Element)) return;
-    var link = event.target.closest('a[href]');
+    // Ordinary public-site navigation keeps the radio alive. External and
+    // private links open separately, and end only the embedded session.
+    if (event.type === 'auxclick' && event.button !== 1) return;
+    var element = event.target;
+    if (!element || typeof element.closest !== 'function') return;
+    var video = element.closest('.pill--video[data-video]');
+    if (video && event.type !== 'auxclick' &&
+        (event.type !== 'keydown' || event.key === 'Enter' || event.key === ' ') &&
+        isOutsidePublicSite(video.getAttribute('data-video'), event.currentTarget.location.href)) {
+      stopForDeparture();
+      return;
+    }
+    if (event.type === 'keydown') return; // Normal anchors also dispatch a click.
+    var link = element.closest('a[href]');
     if (!link || link.hasAttribute('download')) return;
     var url;
     try { url = new URL(link.href, event.currentTarget.location.href); }
     catch (error) { return; }
     if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
     var target = (link.getAttribute('target') || '').toLowerCase();
-    if (url.origin !== window.location.origin || /^\/admin(?:\/|$)/i.test(url.pathname)) {
+    if (isOutsidePublicSite(url.href, event.currentTarget.location.href)) {
       if (!target || target === '_self' || target === '_top' || target === '_parent') {
         link.setAttribute('target', '_blank');
         var rel = (link.getAttribute('rel') || '').split(/\s+/).filter(Boolean);
         if (rel.indexOf('noopener') < 0) rel.push('noopener');
         link.setAttribute('rel', rel.join(' '));
       }
+      stopForDeparture();
     } else if (target === '_top' || target === '_parent') {
       link.setAttribute('target', '_self');
     }
@@ -123,6 +166,8 @@
     if (!childDocument || childDocument === observedDocument) return;
     observedDocument = childDocument;
     childDocument.addEventListener('click', publicBrowseLink, true);
+    childDocument.addEventListener('auxclick', publicBrowseLink, true);
+    childDocument.addEventListener('keydown', publicBrowseLink, true);
     browserFrame.contentWindow.addEventListener('hashchange', mirrorURL);
     browserFrame.contentWindow.addEventListener('popstate', mirrorURL);
     if (childThemeObserver) childThemeObserver.disconnect();
@@ -202,7 +247,7 @@
     minimise.hidden = false;
     stop.hidden = false;
     note.textContent = inRadioMode ?
-      'Minimise to keep listening while browsing. Stop the player to exit radio mode.' :
+      'Minimise to keep listening on the site. Music stops when you leave or switch tabs.' :
       'Minimise to keep listening on this page. Open in a new tab to listen while navigating.';
     syncPanel();
     minimise.focus();
@@ -213,15 +258,34 @@
     summary.focus();
   });
   stop.addEventListener('click', function () {
-    frame.replaceChildren();
-    frame.hidden = true;
-    loaded = false;
-    load.hidden = false;
-    minimise.hidden = true;
-    stop.hidden = true;
-    note.textContent = defaultNote;
-    syncPanel();
+    stopPlayback();
     exitRadioMode();
     if (!browserFrame) load.focus();
+  });
+
+  // Opening the independent Chiptunes.app tab must not also keep the
+  // embedded session playing, which could create two overlapping tracks.
+  function radioExternalLink(event) {
+    if (event.type === 'auxclick' && event.button !== 1) return;
+    var element = event.target;
+    var link = element && typeof element.closest === 'function' && element.closest('a[href]');
+    if (link && isOutsidePublicSite(link.href, window.location.href)) stopForDeparture();
+  }
+  radio.addEventListener('click', radioExternalLink);
+  radio.addEventListener('auxclick', radioExternalLink);
+
+  // The dock can be minimised, but switching away from the site tab must
+  // end the embedded session. A separately opened player is independent.
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stopPlayback();
+    else if (browserFrame && !loaded) exitRadioMode();
+  });
+
+  // Real browser navigation or tab closure ends the embedded session even
+  // when the page is retained in the browser's back/forward cache. Never
+  // attempt an alternate navigation during pagehide.
+  window.addEventListener('pagehide', stopPlayback);
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted && browserFrame && !loaded) exitRadioMode();
   });
 })();
