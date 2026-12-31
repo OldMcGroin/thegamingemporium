@@ -686,6 +686,28 @@ Developed by Dvrkie13, this unofficial static recompilation of Nintendo's 2020 r
         result=page.evaluate("JSON.parse(localStorage.getItem('tge_manager_stage1_drafts')||'{}').games||[]")
         assert not any(g.get('link')=='https://github.com/Dvrkie13/Koppile' for g in result)
         assert len(writes)==4*int(live)
+        # Android-only static recompilations are Android Ports, not two
+        # records. Negated emulator requirements are not compatibility flags.
+        page.locator('#tgeXClose').click()
+        page.get_by_role('button',name='Import from X').click()
+        bioshock = """🌊 BIOSHOCK TRILOGY — BioShock ∞ v0.4 brings all three BioShock games natively to Android through a single application!
+Developed by loneskiii, this unofficial Android recompilation project utilises nx2android and nxnative technology to adapt the Nintendo Switch releases for ARM64 Android devices, with shaders translated to Vulkan.
+✅ NATIVE ANDROID EXECUTION — Builds playable versions directly on your device without requiring a traditional Nintendo Switch emulator.
+💻 Available natively for:
+🔹 Android
+⚠️ Early release requiring Android 12 or newer and your own Nintendo Switch game files. All three games have been tested on the Retroid Pocket 6, but other devices and complete playthroughs remain untested.
+💻 SOURCE CODE:
+https://github.com/loneskiii/bioshock-infinity"""
+        page.locator('#tgeXText').fill(bioshock)
+        page.locator('#tgeXParse').click()
+        page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Fields extracted')")
+        assert page.locator('#tgeXSelectionCount').inner_text() == 'Entries to import (1 selected)'
+        assert page.locator('#tgeXCategory').input_value() == 'android-ports'
+        assert page.locator('#tgeXTitle').input_value() == 'Bioshock Trilogy for Android'
+        assert page.locator('#tgeXPlatformField').is_hidden()
+        assert page.locator('#tgeXReleaseField').is_hidden()
+        assert page.locator('#tgeXCollectionField').is_hidden()
+        assert len(writes)==4*int(live)
         assert not errors, errors
         print(('Production publishing (mocked)' if live else 'Preview draft')+': passed extraction, duplicate blocking, and save')
         page.close()

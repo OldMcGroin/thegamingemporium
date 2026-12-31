@@ -761,6 +761,17 @@ export const RELEASE = [
 const RELEASE_NOT_CONFIRMED=/\b(?:untested|unverified|unplayable|never\s+(?:been\s+)?(?:tested|verified|confirmed|played)|(?:hasn['’]t|haven['’]t|wasn['’]t|weren['’]t)\s+(?:yet\s+|been\s+)*(?:tested|verified|confirmed|playable)|not\s+(?:yet\s+|been\s+|successfully\s+)*(?:tested|verified|confirmed|playable|working|run|released)|not\s+yet\s+been\s+tested|no\s+(?:playable|working|gameplay)|(?:cannot|can['’]t|never)\s+(?:reach|start|enter)\s+(?:the\s+)?gameplay|testing\s+(?:is\s+)?(?:planned|pending|required)|planned|coming soon|unsupported|source[ -]only|build from source|fails?\s+to\s+(?:run|boot|launch|load|play)|failed\s+(?:to\s+(?:run|boot|launch|load|play)|testing|tests?)|crashes?\s+(?:before|at|on)\s+(?:the\s+)?(?:boot|launch|startup|title screen)|(?:only|just)\s+(?:boots?|launches?|reaches?\s+(?:the\s+)?(?:menus?|title screen)))\b/i;
 const RELEASE_COMPATIBILITY=/\b(?:Proton|Wine|emulat(?:or|ion)|compatibility[ -](?:only|layer))\b/i;
 const PLAYABLE_RELEASE_EVIDENCE=/\b(?:playable|successfully\s+tested|(?:fully|thoroughly|extensively)\s+tested|(?:confirmed|verified|demonstrated)\s+to\s+(?:run|work|play)|(?:runs?|works?)\s+(?:well|smoothly|natively|at\s+\d)|(?:gameplay|in[ -]game)\b[^.!?;]{0,80}?\btested|tested\b[^.!?;]{0,100}?\b(?:gameplay|in[ -]game|\d{3,4}p|\d+(?:\.\d+)?\s*FPS))\b/i;
+// Compatibility caveats describe actual dependencies, not native releases
+// explicitly stating they run without an emulator, Proton or Wine. Check
+// each mention so an unrelated negation never hides a real dependency.
+function releaseUsesCompatibility(text){
+  return [...text.matchAll(new RegExp(RELEASE_COMPATIBILITY.source,'gi'))].some(match=>{
+    const before=text.slice(0,match.index),after=text.slice(match.index+match[0].length);
+    const negated=/\b(?:without\s+(?:(?:requiring|needing|using|relying\s+on|the\s+need\s+for)\s+)?|(?:does\s+not|do\s+not|doesn['’]t|don['’]t)\s+(?:require|need|use)\s+|no\s+(?:need\s+for\s+)?)((?:(?:a|an|the|traditional|conventional|external|separate|additional|original|Nintendo|Switch|PlayStation|PS[1-5]|Xbox|360|Windows|Linux|PC)\s+)*)$/i.test(before)
+      ||/^\s+(?:(?:is|are)\s+)?(?:not\s+(?:required|needed|used|necessary)|unnecessary)\b/i.test(after);
+    return !negated;
+  });
+}
 function releaseBuildCaveats(lines){
   const developerUntested=/^(?:(?:not|never)\s+(?:yet\s+|been\s+)*(?:tested|verified)|untested|unverified)\s+by\s+(?:the\s+)?developers?\s*$/i;
   return lines.filter(line=>!/^#|https?:\/\//i.test(line))
@@ -768,7 +779,7 @@ function releaseBuildCaveats(lines){
     .map(clause=>clause.replace(/^[^\p{L}\p{N}]+/u,'').trim())
     .flatMap(clause=>{
       const match=clause.match(/^(.{1,110}?)\s+(?:native\s+)?(?:builds?|releases?|versions?|ports?)\s+(?:(?:have|has|had|is|are|was|were|remain|remains|will be)\s+)?(.+)$/i);
-      if(!match||!RELEASE_NOT_CONFIRMED.test(match[2])&&!RELEASE_COMPATIBILITY.test(match[2]))return [];
+      if(!match||!RELEASE_NOT_CONFIRMED.test(match[2])&&!releaseUsesCompatibility(match[2]))return [];
       return [{subject:match[1],developerUntested:developerUntested.test(match[2].trim())}];
     });
 }
@@ -984,7 +995,17 @@ export function parsePost(text, url, catalogueOptions={}) {
     ||/\b(?:to|for|onto|targeting)\s+(?:modern\s+)?(?:PCs?\b(?! Engine)|Windows\b|Linux\b|macOS\b)/i.test(detail+' '+intro);
   const otherDeclaredTarget=lines.some(line=>/^[^\p{L}\p{N}]*(?:target (?:platforms?|consoles?)|destination (?:platforms?|consoles?))\s*:/iu.test(line)&&/\b(?:Windows|PC(?! Engine)|Linux|macOS|Android|iOS|Browser|Meta Quest)\b/i.test(line));
   const consoleOnly=portProject&&originalConsole&&destinationConsoles.length&&!nonConsoleRelease&&!desktopHeadline&&!otherDeclaredTarget;
-  if(consoleCategory&&consoleOnly&&(['decompilations-recompilations','console-to-pc-port','console-ports','in-the-works'].includes(category)||(!category&&!Object.hasOwn(fields,'category'))))category=consoleCategory;
+  const portClassification=['decompilations-recompilations','console-to-pc-port','console-ports','in-the-works'].includes(category)||(!category&&!Object.hasOwn(fields,'category'));
+  if(consoleCategory&&consoleOnly&&portClassification)category=consoleCategory;
+  // Android-only native ports belong in Android Ports regardless of whether
+  // recompilation or decompilation is the method. Use actual current release
+  // evidence, not the original system, historical PC versions or future plans.
+  // Distinct available desktop/console/other builds preserve multi-category
+  // imports; engine reimplementations, mods and fan games keep their own type.
+  const androidCategory=resolveDetail('android-ports','category',categoryChoices);
+  const androidOnly=portProject&&nativeEvidence&&androidAvailable&&originalKey!=='android'&&
+    [...targets,...availableUntested,...hostPlatforms].every(label=>label==='Android');
+  if(androidCategory&&androidOnly&&portClassification)category=androidCategory;
   const titleConsoleTargets=category===consoleCategory?destinationConsoles:consoleCategoryTargets;
   const addCategory=value=>{
     if(value&&value!==category&&!additionalCategories.includes(value))additionalCategories.push(value);
@@ -998,7 +1019,7 @@ export function parsePost(text, url, catalogueOptions={}) {
       if(!matched){detailWarnings.push('additional categories: '+label);continue;}
       // Do not automatically tick a contradictory platform classification.
       // Users can still select any category after checking the project.
-      if(consoleOnly&&category===consoleCategory&&matched==='decompilations-recompilations')continue;
+      if(((consoleOnly&&category===consoleCategory)||(androidOnly&&category===androidCategory))&&matched==='decompilations-recompilations')continue;
       if((matched==='android-ports'&&(!androidAvailable||originalKey==='android'))||
          (matched==='browser-based'&&!targets.has('Browser'))||
          (matched==='console-ports'&&!consoleTarget)){
