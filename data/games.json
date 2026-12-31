@@ -114135,5 +114135,28 @@
     "date_added": "2026-12-31",
     "id": 5723,
     "page_slug": "fate-extra-ccc-pc-port"
+  },
+  {
+    "title": "Bioshock Trilogy for Android",
+    "category": "android-ports",
+    "platform": "",
+    "genre1": "first-person-shooter",
+    "genre2": "",
+    "link": "https://github.com/loneskiii/bioshock-infinity",
+    "video_link": "",
+    "release_platforms": [],
+    "notes": "🌊 BIOSHOCK TRILOGY — BioShock ∞ v0.4 brings all three BioShock games natively to Android through a single application!\n\nDeveloped by loneskiii, this unofficial Android recompilation project utilises nx2android and nxnative technology to adapt the Nintendo Switch releases for ARM64 Android devices, with shaders translated to Vulkan.\n\n🎮 INCLUDED GAMES:\n\n🔹 BioShock Remastered\n🔹 BioShock 2 Remastered\n🔹 BioShock Infinite: The Complete Edition\n\n🔥 FEATURES:\n\n✅ NATIVE ANDROID EXECUTION — Builds playable versions directly on your device without requiring a traditional Nintendo Switch emulator.\n\n✅ FRAME GENERATION — Built-in 2x, 3x and 4x frame generation, alongside optional Lossless Scaling integration.\n\n✅ CUSTOM GRAPHICS — Adjustable resolution, dynamic resolution scaling, super resolution, field of view and individual graphical effects.\n\n✅ FLEXIBLE FRAME RATES — 30, 40, 60 FPS and uncapped frame rate options.\n\n✅ MODERN CONTROLS — Customisable touchscreen controls, physical controller support and vibration.\n\n✅ WIDESCREEN SUPPORT — Multiple aspect ratios up to 21:9, with automatic screen adjustment.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Integrated Turnip graphics driver for compatible Snapdragon devices.\n\n🔹 Performance monitoring and individual game settings.\n\n🔹 Internal storage and SD card installation options.\n\n💻 Available natively for:\n\n🔹 Android\n\n⚠️ Early release requiring Android 12 or newer and your own Nintendo Switch game files. All three games have been tested on the Retroid Pocket 6, but other devices and complete playthroughs remain untested.\n\n🤖 AI USAGE — The developer explicitly confirms AI-assisted development using Claude.\n\n💻 SOURCE CODE:\nhttps://github.com/loneskiii/bioshock-infinity\n\n📥 DOWNLOAD v0.4:\nhttps://github.com/loneskiii/bioshock-infinity/releases/tag/v0.4",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Bioshock",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5724-ade6b1551e466d6d.webp",
+    "date_added": "2026-12-31",
+    "id": 5724,
+    "page_slug": "bioshock-trilogy-for-android"
   }
 ]
