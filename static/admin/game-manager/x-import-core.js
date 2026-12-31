@@ -755,9 +755,9 @@ export const RELEASE = [
  ['Wii',/\bWii(?! U)\b/i],['GameCube',/\bGameCube\b/i],['Nintendo DS',/\bNintendo DS\b/i],
  ...consoles.filter(([label])=>!['Nintendo Switch 2','Nintendo Switch','PS Vita','PSP','PlayStation 4','PlayStation 5','PlayStation 3','PlayStation 1','Xbox 360','Xbox Series X|S','Xbox','Nintendo 64','Nintendo 3DS','Wii U','Wii','GameCube','Nintendo DS'].includes(label))
 ];
-// Experimental is a maturity warning, not necessarily a lack of a playable
-// release. Only lift that warning when the same write-up supplies positive
-// gameplay/test evidence tied to an already listed native target.
+// Experimental is a maturity warning, not necessarily a lack of a release.
+// Select a listed target with positive gameplay evidence, or an explicitly
+// available native experimental console build as a reviewable suggestion.
 const RELEASE_NOT_CONFIRMED=/\b(?:untested|unverified|unplayable|never\s+(?:been\s+)?(?:tested|verified|confirmed|played)|(?:hasn['’]t|haven['’]t|wasn['’]t|weren['’]t)\s+(?:yet\s+|been\s+)*(?:tested|verified|confirmed|playable)|not\s+(?:yet\s+|been\s+|successfully\s+)*(?:tested|verified|confirmed|playable|working|run|released)|not\s+yet\s+been\s+tested|no\s+(?:playable|working|gameplay)|(?:cannot|can['’]t|never)\s+(?:reach|start|enter)\s+(?:the\s+)?gameplay|testing\s+(?:is\s+)?(?:planned|pending|required)|planned|coming soon|unsupported|source[ -]only|build from source|fails?\s+to\s+(?:run|boot|launch|load|play)|failed\s+(?:to\s+(?:run|boot|launch|load|play)|testing|tests?)|crashes?\s+(?:before|at|on)\s+(?:the\s+)?(?:boot|launch|startup|title screen)|(?:only|just)\s+(?:boots?|launches?|reaches?\s+(?:the\s+)?(?:menus?|title screen)))\b/i;
 const RELEASE_COMPATIBILITY=/\b(?:Proton|Wine|emulat(?:or|ion)|compatibility[ -](?:only|layer))\b/i;
 const PLAYABLE_RELEASE_EVIDENCE=/\b(?:playable|successfully\s+tested|(?:fully|thoroughly|extensively)\s+tested|(?:confirmed|verified|demonstrated)\s+to\s+(?:run|work|play)|(?:runs?|works?)\s+(?:well|smoothly|natively|at\s+\d)|(?:gameplay|in[ -]game)\b[^.!?;]{0,80}?\btested|tested\b[^.!?;]{0,100}?\b(?:gameplay|in[ -]game|\d{3,4}p|\d+(?:\.\d+)?\s*FPS))\b/i;
@@ -772,10 +772,10 @@ function releaseBuildCaveats(lines){
       return [{subject:match[1],developerUntested:developerUntested.test(match[2].trim())}];
     });
 }
-// Category candidates and playable-release checks serve different purposes.
-// A native console build listed as experimental can merit a category card
+// A native console build listed as experimental can be suggested for review
 // when the text also identifies current support or downloadable availability.
-// The extra evidence avoids treating a bare experimental target as a release.
+// Bare experimental targets and explicitly untested or incompatible builds
+// remain unchecked; the administrator still confirms actual playability.
 function consoleReleaseClaims(label,lines){
   return lines.filter(line=>!/^#|https?:\/\//i.test(line))
     .flatMap(line=>line.split(/[.!?;](?:\s+|$)/)).map(line=>line.trim()).filter(Boolean)
@@ -938,13 +938,21 @@ export function parsePost(text, url, catalogueOptions={}) {
         availableUntested.push(label);
       continue;
     }
-    if(!nativeEvidence||RELEASE_NOT_CONFIRMED.test(row)||(experimental&&!testedExperimentalRelease(label,re,row,lines,nativeIndex>=0))) {
+    // The same evidence already used to prepare a console category card
+    // also merits ticking the corresponding native release for review.
+    // Never infer a release from the original/source console, bare mention,
+    // a controller, a planned build, or an explicitly untested build.
+    const consoleExperimental=experimental&&consoleLabels.has(label);
+    const contradictoryConsole=consoleExperimental&&consoleReleaseClaims(label,lines).some(clause=>consoleReleaseContradiction(clause));
+    const tested=experimental&&!contradictoryConsole&&testedExperimentalRelease(label,re,row,lines,nativeIndex>=0);
+    const availableConsole=consoleExperimental&&!tested&&!contradictoryConsole&&label!==originalConsole&&
+      availableExperimentalConsole(label,row,lines.filter(line=>!releaseLines.includes(line)),nativeIndex>=0);
+    if(!nativeEvidence||RELEASE_NOT_CONFIRMED.test(row)||(experimental&&!tested&&!availableConsole)) {
       uncertain.push(label);
-      if(experimental&&availableExperimentalConsole(label,row,lines.filter(line=>!releaseLines.includes(line)),nativeIndex>=0))
-        experimentalConsoleBuilds.push(label);
       continue;
     }
-    if(experimental)testedExperimental.push(label);
+    if(tested)testedExperimental.push(label);
+    else if(availableConsole)experimentalConsoleBuilds.push(label);
     release_platforms.push({id:releaseId(label),label,classification:label==='Browser'?'hosted':'downloadable',verification:'manual',evidence_url:source});
   }
   let category=explicit('category','category',inferCategory(original,fields['project type']||detail,intro,raw,release_platforms,hostPlatforms));
@@ -952,8 +960,8 @@ export function parsePost(text, url, catalogueOptions={}) {
   const additionalCategories=[];
   const targets=new Set(release_platforms.map(r=>r.label));
   const implementationProject=category==='open-source'&&engineImplementation;
-  // Platform-specific category listings can describe an available build
-  // with a testing caveat; native release checkboxes must remain clear.
+  // Explicitly developer-untested builds may merit category entries,
+  // but remain unchecked as release platforms.
   const androidAvailable=targets.has('Android')||availableUntested.includes('Android');
   const portProject=/\b(?:port(?:s|ed|ing)?|recompil(?:ation|ed)|decompil(?:ation|ed))\b/i.test(projectDescription)
     ||(['decompilations-recompilations','console-to-pc-port','console-ports','in-the-works'].includes(category)&&Boolean(reconstructionEvidence(projectDescription)));
@@ -1021,7 +1029,7 @@ export function parsePost(text, url, catalogueOptions={}) {
   const title=parts.length>1?formatTitle(original,detail,intro,category,platform,release_platforms,fields['project type'],titleConsoleTargets,requirement):'';
   const categoryTitles=Object.fromEntries(categoryChoices.map(o=>typeof o==='string'?o:o.value).filter(Boolean).map(c=>[c,parts.length>1?formatTitle(original,detail,intro,c,platform,release_platforms,fields['project type'],titleConsoleTargets,requirement):'']));
   const links=extractPostLinks(lines);
-  return {title,originalTitle:parts.length>1?original:'',category,additionalCategories,categoryTitles,platform,genre1,genre2,detailWarnings,...links,release_platforms,uncertain,testedExperimental,availableUntested,reviewConsoleTargets,hostPlatforms,emulatorBased,
+  return {title,originalTitle:parts.length>1?original:'',category,additionalCategories,categoryTitles,platform,genre1,genre2,detailWarnings,...links,release_platforms,uncertain,testedExperimental,experimentalConsoleBuilds,availableUntested,reviewConsoleTargets,hostPlatforms,emulatorBased,
     notes:raw.split(/\n(?:🌐|#)/u)[0].trim().slice(0,12000),source_x_post:source,source_import:'x-text'};
 }
 

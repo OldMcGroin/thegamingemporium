@@ -2028,7 +2028,7 @@ Developed by Dimi-Sama, this unofficial static recompilation of the 2018 arcade 
 🔗 https://thegamingemporium.com
 #FateGrandOrder #FGOArcade #ProjectChaldea #Recompilation #PCGaming #SteamDeck #PS5 #GamePreservation #TheGamingEmporium`;
 
-test('Project Chaldea prepares both a PC recompilation and experimental PS5 port without declaring PS5 playable',()=>{
+test('Project Chaldea preselects Windows, Linux and experimental PlayStation 5 while preparing both category cards for review',()=>{
  const p=parsePost(projectChaldea);
  assert.equal(p.title,'Fate/Grand Order Arcade Recompilation');
  assert.equal(p.category,'decompilations-recompilations');
@@ -2038,12 +2038,14 @@ test('Project Chaldea prepares both a PC recompilation and experimental PS5 port
  assert.equal(p.link,'https://github.com/Dimi-Sama/Project-Chaldea');
  assert.deepEqual(p.additionalCategories,['console-ports']);
  assert.equal(p.categoryTitles['console-ports'],'Fate/Grand Order Arcade PlayStation 5 Port');
- assert.deepEqual(p.release_platforms.map(r=>r.label),['Windows','Linux']);
- assert.deepEqual(p.uncertain,['PlayStation 5']);
+ assert.deepEqual(p.release_platforms.map(r=>r.label),['Windows','Linux','PlayStation 5']);
+ assert.deepEqual(p.uncertain,[]);
+ assert.deepEqual(p.testedExperimental,[]);
+ assert.deepEqual(p.experimentalConsoleBuilds,['PlayStation 5']);
  assert.deepEqual(p.reviewConsoleTargets,['PlayStation 5']);
  const plan=planCategoryEntries(p,p,[p.category,...p.additionalCategories],[],[]);
  assert.deepEqual(plan.entries.map(r=>[r.category,r.title,r.platform,r.release_platforms.map(x=>x.label),r.link]),[
-  ['decompilations-recompilations',p.title,'Arcade',['Windows','Linux'],p.link],
+  ['decompilations-recompilations',p.title,'Arcade',['Windows','Linux','PlayStation 5'],p.link],
   ['console-ports','Fate/Grand Order Arcade PlayStation 5 Port','',[],p.link],
  ]);
  assert.deepEqual(plan.skipped,[]);
@@ -2057,21 +2059,31 @@ test('experimental console listings require native availability and corroboratin
   projectChaldea.replace(' and experimentally to PS5',''),
   projectChaldea.replace(' and experimentally to PS5','').replace('🔹 Experimental native PS5 homebrew support.','').replace('PlayStation 5 — Experimental','PlayStation 5 (experimental downloadable build)'),
   projectChaldea.replace(' and experimentally to PS5','').replace('🔹 Experimental native PS5 homebrew support.','🔹 PS5 homebrew build is now available.'),
- ])assert.deepEqual(parsePost(text).reviewConsoleTargets,['PlayStation 5']);
+ ]){
+  const p=parsePost(text);
+  assert.deepEqual(p.reviewConsoleTargets,['PlayStation 5']);
+  assert.deepEqual(p.experimentalConsoleBuilds,['PlayStation 5']);
+  assert.ok(p.release_platforms.some(r=>r.id==='playstation-5'));
+  assert.deepEqual(p.testedExperimental,[]);
+ }
  for(const [alias,label] of [['Switch 2','Nintendo Switch 2'],['PS Vita','PS Vita'],['Xbox 360','Xbox 360'],['Wii U','Wii U']]){
   const p=parsePost(projectChaldea.replaceAll('PS5',alias).replaceAll('PlayStation 5',label));
   assert.deepEqual(p.additionalCategories,['console-ports'],label);
   assert.deepEqual(p.reviewConsoleTargets,[label],label);
   assert.ok(p.categoryTitles['console-ports'].endsWith(label+' Port'),label);
-  assert.ok(!p.release_platforms.some(r=>r.label===label),label);
+  assert.ok(p.release_platforms.some(r=>r.label===label),label);
+  assert.deepEqual(p.experimentalConsoleBuilds,[label],label);
  }
  const multi=parsePost(projectChaldea.replace('🔹 PlayStation 5 — Experimental','🔹 PS Vita\n🔹 PlayStation 5 — Experimental'));
  assert.deepEqual(multi.additionalCategories,['console-ports']);
  assert.equal(multi.categoryTitles['console-ports'],'Fate/Grand Order Arcade PS Vita and PlayStation 5 Port');
  assert.ok(multi.release_platforms.some(r=>r.label==='PS Vita'));
+ assert.ok(multi.release_platforms.some(r=>r.label==='PlayStation 5'));
+ assert.deepEqual(multi.experimentalConsoleBuilds,['PlayStation 5']);
  assert.deepEqual(multi.reviewConsoleTargets,['PlayStation 5']);
  const tested=parsePost(projectChaldea.replace('🚧 Development','🎮 PlayStation 5 gameplay has been successfully tested.\n🚧 Development'));
  assert.deepEqual(tested.testedExperimental,['PlayStation 5']);
+ assert.deepEqual(tested.experimentalConsoleBuilds,[]);
  assert.ok(tested.release_platforms.some(r=>r.label==='PlayStation 5'));
  assert.deepEqual(tested.reviewConsoleTargets,[]);
 });
@@ -2085,11 +2097,13 @@ test('experimental console category candidates exclude source consoles, planned,
   projectChaldea.replace('2018 arcade action RPG','2018 PS5 action RPG').replace('Japanese arcade game','Japanese game'),
   projectChaldea.replace('Available natively for:','Target systems:'),
   ...['planned','experimental source-only','experimental build from source','experimental (unsupported)','experimental (emulation)','experimental (not playable)','experimental (not yet available)'].map(status=>projectChaldea.replace('PlayStation 5 — Experimental','PlayStation 5 — '+status)),
-  ...['PS5 is planned for the future.','PS5 builds are source-only.','PS5 is not yet playable.','PS5 builds run through an emulator.','PS5 builds have not yet been released.','PS5 is no longer available.'].map(warning=>projectChaldea.replace('🚧 Development','⚠️ '+warning+'\n🚧 Development')),
+  ...['PS5 is planned for the future.','PS5 builds are source-only.','PS5 is not yet playable.','PS5 builds run through an emulator.','PS5 builds have not yet been released.','PS5 is no longer available.','PS5 builds remain untested.','PS5 is unverified.','PS5 builds have not been tested by the developer.'].map(warning=>projectChaldea.replace('🚧 Development','⚠️ '+warning+'\n🚧 Development')),
  ]){
   const p=parsePost(post);
   assert.deepEqual(p.additionalCategories,[],post);
   assert.deepEqual(p.reviewConsoleTargets,[],post);
+  assert.deepEqual(p.experimentalConsoleBuilds,[],post);
+  assert.ok(!p.release_platforms.some(r=>r.label==='PlayStation 5'),post);
  }
  const none=parsePost(projectChaldea.replace('🔥 FEATURES:','🎮 GAME DETAILS:\n🔹 Additional categories: None\n🔥 FEATURES:'));
  assert.deepEqual(none.additionalCategories,[]);
@@ -2117,6 +2131,10 @@ test('Project Chaldea: unresolved Fate search focuses the exact field and retain
   const fields={Title:element(i?'Fate/Grand Order Arcade PlayStation 5 Port':'Fate/Grand Order Arcade Recompilation'),Category:element(category),
    Project:element(parsed.link),Platform:element('Arcade'),Genre:element('rpg'),Genre2:element('action'),Video:element(),Collection:element(),
    Notes:element(projectChaldea),Recent:{checked:true},Platforms:element(),Series:element(),SeriesSearch:element('','series-'+i),SeriesHint:element(),SeriesMatches:element(),Artwork:element()};
+  // Mirror the checkbox state created by createCard, including the
+  // experimentally available PS5 release. Only the recompilation card
+  // should retain these values when staged/published.
+  fields.Platforms.querySelectorAll=selector=>selector==='input:checked'?parsed.release_platforms.map(r=>({value:r.label})):[];
   fields.Artwork.files=[{name:'fixture-'+i+'.png'}];return {fields,titleEdited:true};
  });
  const [pc,consolePort]=cards,staged=[],writes=[],statuses=[];
@@ -2149,5 +2167,6 @@ test('Project Chaldea: unresolved Fate search focuses the exact field and retain
  await ctx.save(true);
  assert.equal(staged.length,1);assert.deepEqual(staged[0].files.map(f=>f.name),['fixture-0.png','fixture-1.png']);
  assert.deepEqual(writes.map(r=>[r.category,r.series]),[['decompilations-recompilations','Fate'],['console-ports','Fate']]);
+ assert.deepEqual(writes.map(r=>Array.from(r.release_platforms,p=>p.id)),[['windows','linux','playstation-5'],[]]);
  assert.match(statuses.at(-1).message,/Published to GitHub: 2 entries/);assert.match(statuses.at(-1).message,/Series artwork needed: Fate/);
 });
