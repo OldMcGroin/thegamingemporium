@@ -1,0 +1,24 @@
+<details class="emporium-radio" data-emporium-radio>
+  <summary class="emporium-radio__summary">
+    <span class="emporium-radio__icon" aria-hidden="true">♫</span>
+    <span class="emporium-radio__heading">
+      <strong>Gaming Emporium Radio</strong>
+      <span>Retro game music · Chiptunes.app</span>
+    </span>
+    <span class="emporium-radio__loaded" data-radio-loaded hidden>Player open</span>
+    <span class="emporium-radio__chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="emporium-radio__body">
+    <div class="emporium-radio__actions">
+      <button class="emporium-radio__button emporium-radio__button--primary" type="button" data-radio-load hidden>Load music player</button>
+      <button class="emporium-radio__button" type="button" data-radio-unload hidden>Close player</button>
+      <a class="emporium-radio__button" href="https://chiptunes.app/" target="_blank" rel="noopener noreferrer">Open player in new tab ↗</a>
+    </div>
+    <p class="emporium-radio__note">Open in a new tab to keep listening while navigating between Emporium pages.</p>
+    <div class="emporium-radio__frame" data-radio-frame hidden></div>
+    <template data-radio-template>
+      <iframe src="https://chiptunes.app/?embed=deck" title="Chiptunes.app music player" width="100%" height="640" allow="autoplay; clipboard-write; fullscreen" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </template>
+    <p class="emporium-radio__credit">Music player by <a href="https://chiptunes.app/" target="_blank" rel="noopener noreferrer">Chiptunes.app</a>.</p>
+  </div>
+</details>
