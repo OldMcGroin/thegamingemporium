@@ -114043,5 +114043,36 @@
     "date_added": "2026-12-31",
     "id": 5720,
     "page_slug": "time-crisis-3-pc-port"
+  },
+  {
+    "title": "The Mark of Kri Recompilation 2",
+    "category": "decompilations-recompilations",
+    "platform": "PlayStation 2",
+    "genre1": "adventure",
+    "genre2": "action",
+    "link": "https://github.com/glhj2814/MarkOfKriRecomp",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "⚔️ THE MARK OF KRI — The Mark of Kri Recompilation v0.1.3 Alpha brings the PlayStation 2 action-adventure natively to PC with enhanced graphics, higher frame rates and experimental ray tracing!\n\nDeveloped by glhj2814, this unofficial static recompilation of the 2002 PlayStation 2 classic utilises PS2Recomp by ran-j and contributors to translate the original MIPS code into C++.\n\n🔥 FEATURES:\n\n✅ ENHANCED RESOLUTION — Up to 4x internal rendering resolution, with experimental options reaching 8x.\n\n✅ HIGH FRAME RATES — 60 FPS support, with experimental higher frame rates up to 240 FPS and AMD FSR frame generation.\n\n✅ MODERN GRAPHICS — HDR, SMAA, SSAA, AMD CAS sharpening and experimental ray-traced shadows and reflections.\n\n✅ WIDESCREEN SUPPORT — Native 16:9 presentation with experimental 21:9 and 32:9 ultrawide modes.\n\n✅ MODERNISED CONTROLS — Remappable keyboard, mouse and controller inputs, dynamic button prompts and an experimental modern camera.\n\n✅ AUTOMATED INSTALLER — Builds the native game executable from your own disc image, with integrated launcher and in-game PC settings.\n\n🔥 NEW IN v0.1.3:\n\n🔹 Experimental 5x, 6x and 8x rendering resolution options.\n\n🔹 Dedicated audio settings and improved widescreen HUD presentation.\n\n🔹 Integrated launcher updates and crash reporting.\n\n💻 Available natively for:\n\n🔹 Windows\n\n🔜 Planned: Linux and Steam Deck.\n\n⚠️ Early alpha. The complete game has not yet been playtested, and only NVIDIA graphics cards have been tested. Requires your own USA disc image (SCUS-97140).\n\n🤖 AI USAGE — AI-assisted development confirmed through GitHub commit records crediting Claude.\n\n💻 SOURCE CODE:\nhttps://github.com/glhj2814/MarkOfKriRecomp\n\n📥 DOWNLOAD v0.1.3 Alpha:\nhttps://github.com/glhj2814/MarkOfKriRecomp/releases/tag/v0.1.3-alpha",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "The Mark of Kri",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5721-9df58dc295afbcf9.webp",
+    "date_added": "2026-12-31",
+    "id": 5721,
+    "page_slug": "the-mark-of-kri-recompilation-2"
   }
 ]
