@@ -113631,5 +113631,36 @@
     "date_added": "2026-12-31",
     "id": 5707,
     "page_slug": "hitman-2-silent-assassin-recompilation"
+  },
+  {
+    "title": "2Nd Super Robot Wars Original Generation Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "PlayStation 3",
+    "genre1": "rpg",
+    "genre2": "",
+    "link": "https://github.com/pipotoufikxyz-lgtm/2nd-super-robot-wars-og-pc-port",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🤖 2ND SUPER ROBOT WARS ORIGINAL GENERATION — Recompilation v1.0.0 brings the Japan-exclusive PS3 tactical RPG natively to PC with English translation support!\n\nDeveloped by pipotoufikxyz-lgtm, this unofficial static recompilation of the 2012 PlayStation 3 release utilises Ned Heller's ps3recomp toolkit and DirectX 12, alongside the community-developed og2-translation project.\n\n🔥 FEATURES:\n\n✅ NATIVE RECOMPILATION — Runs directly on Windows without requiring PS3 emulation during gameplay.\n\n✅ 60 FPS GAMEPLAY — Near-60 FPS performance with corrected game timing.\n\n✅ ENGLISH TRANSLATION — Integrated community translation for story sequences, battles and menus.\n\n✅ MODERNISED CONTROLS — Keyboard and XInput controller support.\n\n✅ DISPLAY OPTIONS — Resizable windows and fullscreen support.\n\n✅ ENHANCED SAVE MANAGEMENT — Displays chapter information, funds, turn counts and save dates.\n\n🔥 ADDITIONAL IMPROVEMENTS:\n\n🔹 Corrected sound effects and voice playback.\n\n🔹 Improved textures, transparency and shader rendering.\n\n🔹 Automated installation and recompilation through a dedicated launcher.\n\n💻 Available natively for:\n\n🔹 Windows\n\n🚧 Currently tested up to Turn 2 of Mission 3. Full campaign compatibility remains unverified.\n\n💿 Requires your own decrypted Japanese PS3 game dump (BLJS10133).\n\n📜 Open-source code released under the MIT Licence.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/pipotoufikxyz-lgtm/2nd-super-robot-wars-og-pc-port\n\n📦 FREE DOWNLOAD v1.0.0:\n\n🔗 https://github.com/pipotoufikxyz-lgtm/2nd-super-robot-wars-og-pc-port/releases/tag/v1.0.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5708-7cf374bee0d6f3c2.webp",
+    "date_added": "2026-12-31",
+    "id": 5708,
+    "page_slug": "2nd-super-robot-wars-original-generation-recompilation"
   }
 ]
