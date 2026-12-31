@@ -113989,5 +113989,28 @@
     "date_added": "2026-12-31",
     "id": 5718,
     "page_slug": "the-legend-of-zelda-a-link-to-the-past-pc-port"
+  },
+  {
+    "title": "The Legend of Zelda: A Link to the Past for Android",
+    "category": "android-ports",
+    "platform": "",
+    "genre1": "adventure",
+    "genre2": "action",
+    "link": "https://github.com/Lejiww/Triforge",
+    "video_link": "",
+    "release_platforms": [],
+    "notes": "🗡️ THE LEGEND OF ZELDA: A LINK TO THE PAST — Triforge v1.13.1 brings four-player cooperative multiplayer, enhanced graphics and extensive modding support to modern platforms!\n\nDeveloped by Lejiww and contributors, this unofficial native port of the 1991 SNES action-adventure translates the reverse-engineered C code from snesrev's Zelda3 project into C#.\n\n🔥 FEATURES:\n\n✅ FOUR-PLAYER CO-OP — Explore Hyrule together through shared-screen, split-screen or local network multiplayer.\n\n✅ ENHANCED GRAPHICS — Widescreen support, smoother motion above 60 FPS, improved lighting, water effects and reflections.\n\n✅ EXTENSIVE MODDING SUPPORT — Dedicated C# modding API and integrated community mod catalogue.\n\n✅ GAME DEVELOPMENT EDITOR — Create custom adventures, maps, events and gameplay mechanics using a pre-alpha visual editor.\n\n✅ CUSTOMISABLE CONTROLS — Remappable inputs, configurable HUD and touchscreen support.\n\n✅ INTEGRATED LAUNCHER — Manage game profiles, saves, modifications and automatic updates.\n\n🔥 NEW IN v1.13.1:\n\n🔹 Restores visibility of players two to four during unmodified multiplayer sessions.\n\n🔹 Fixes missing multiplayer map indicators.\n\n🔹 Restores quick-select item displays.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux\n🔹 macOS\n🔹 Android\n🔹 Fire TV (compatible devices, experimental)\n\n⚠️ Multiplayer remains in beta. Internet-based cooperative gameplay is still in development. Requires your own original SNES ROM.\n\n💻 SOURCE CODE:\nhttps://github.com/Lejiww/Triforge\n\n📥 DOWNLOAD v1.13.1:\nhttps://github.com/Lejiww/Triforge/releases/tag/v1.13.1",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "The Legend of Zelda",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5719-721f19994cccd562.webp",
+    "date_added": "2026-12-31",
+    "id": 5719,
+    "page_slug": "the-legend-of-zelda-a-link-to-the-past-for-android-5719"
   }
 ]
