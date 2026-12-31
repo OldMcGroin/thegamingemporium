@@ -1163,7 +1163,7 @@ export function planReviewedEntries(reviewed,records){
 // response. Never automatically retry a write; the review screen reconciles
 // the local drafts against the authoritative catalogue.
 export async function publishPreparedEntries(records,{send,readImage,clearImage=async()=>{},onProgress=()=>{}}){
-  const confirmed=[];
+  const confirmed=[],seriesArtworkReminders=[];
   for(const [index,record] of records.entries()){
     try{
       onProgress(index+1,records.length,record);
@@ -1180,8 +1180,9 @@ export async function publishPreparedEntries(records,{send,readImage,clearImage=
          String(published.series||'')!==String(record.series||'')||
          String(published.image||'')!==String(record.image||''))throw Error('Publication could not be verified.');
       confirmed.push(record);
+      if(result.seriesArtworkReminder?.message)seriesArtworkReminders.push(result.seriesArtworkReminder);
       if(record.image)try{await clearImage(record.image)}catch{}
-    }catch(error){return {confirmed,failed:{record,message:error?.message||String(error)}};}
+    }catch(error){return {confirmed,seriesArtworkReminders,failed:{record,message:error?.message||String(error)}};}
   }
-  return {confirmed,failed:null};
+  return {confirmed,seriesArtworkReminders,failed:null};
 }
