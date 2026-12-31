@@ -114012,5 +114012,36 @@
     "date_added": "2026-12-31",
     "id": 5719,
     "page_slug": "the-legend-of-zelda-a-link-to-the-past-for-android-5719"
+  },
+  {
+    "title": "Time Crisis 3 PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "Arcade",
+    "genre1": "rail-shooter",
+    "genre2": "light-gun-shooter",
+    "link": "https://github.com/davidptrssvea/Time-Crisis-3-Recomp",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🔫 TIME CRISIS 3 — Time Crisis 3 Recomp v0.1.3 brings the original arcade rail shooter natively to PC with lightgun support, widescreen graphics and cooperative multiplayer!\n\nDeveloped by davidptrssvea, this unofficial native recompilation targets the 2003 Namco System 246 arcade release, utilising technology derived from PS2Recomp.\n\n🔥 FEATURES:\n\n✅ COOPERATIVE MULTIPLAYER — Solo gameplay as either player, local split-screen and network multiplayer over LAN.\n\n✅ LIGHTGUN SUPPORT — Mouse, keyboard, controller and lightgun compatibility with individual player calibration.\n\n✅ ENHANCED PRESENTATION — Widescreen rendering and high-definition HUD.\n\n✅ CHAPTER SELECTION — Jump directly into individual chapters.\n\n✅ CUSTOM AUDIO SETTINGS — Independent volume controls for music, voices and sound effects.\n\n✅ INTEGRATED INSTALLER — Automatically builds the game from your own arcade media, with launcher, profiles and update functionality.\n\n🔥 ADDITIONAL IMPROVEMENTS:\n\n🔹 Improved movie rendering and reduced interlacing artefacts.\n\n🔹 Automated testing has reached the ending across all three supported arcade board revisions.\n\n🔹 Optional integration with Sveakungen Arcade v0.2.6.\n\n💻 Available natively for:\n\n🔹 Windows\n\n⚠️ Requires your own supported arcade program card data, DVD image and Namco System 246 BIOS. Occasional audio interruptions may occur with the TST2 board revision.\n\n🤖 AI USAGE — The optional Sveakungen Arcade launcher is available with AI-generated artwork or without AI artwork.\n\n💻 SOURCE CODE:\nhttps://github.com/davidptrssvea/Time-Crisis-3-Recomp\n\n📥 DOWNLOAD v0.1.3:\nhttps://github.com/davidptrssvea/Time-Crisis-3-Recomp/releases/tag/v0.1.3",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Time Crisis",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5720-e4c0f9f3423481a2.webp",
+    "date_added": "2026-12-31",
+    "id": 5720,
+    "page_slug": "time-crisis-3-pc-port"
   }
 ]
