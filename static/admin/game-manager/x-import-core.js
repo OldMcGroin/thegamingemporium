@@ -772,6 +772,41 @@ function releaseBuildCaveats(lines){
       return [{subject:match[1],developerUntested:developerUntested.test(match[2].trim())}];
     });
 }
+// Category candidates and playable-release checks serve different purposes.
+// A native console build listed as experimental can merit a category card
+// when the text also identifies current support or downloadable availability.
+// The extra evidence avoids treating a bare experimental target as a release.
+function consoleReleaseClaims(label,lines){
+  return lines.filter(line=>!/^#|https?:\/\//i.test(line))
+    .flatMap(line=>line.split(/[.!?;](?:\s+|$)/)).map(line=>line.trim()).filter(Boolean)
+    .filter(clause=>consoleMentions(clause).some(m=>m.label===label));
+}
+function consoleReleaseContradiction(clause,allowDeveloperUntested=false){
+  return futureTarget.test(clause)||RELEASE_COMPATIBILITY.test(clause)||
+    /\b(?:no longer\s+(?:available|supported)|cancelled|canceled|unreleased)\b/i.test(clause)||
+    (RELEASE_NOT_CONFIRMED.test(clause)&&!(allowDeveloperUntested&&releaseBuildCaveats([clause]).some(w=>w.developerUntested)))||
+    /\b(?:no|not|never|without|rather than|instead of)\s+(?:\w+\s+){0,6}(?:support|builds?|ports?|releases?|kits?)\b/i.test(clause);
+}
+function availableExperimentalConsole(label,row,lines,nativeList){
+  if(!nativeList||!consoleLabels.has(label)||consoleReleaseContradiction(row))return false;
+  const clauses=consoleReleaseClaims(label,lines);
+  // Clear platform-specific negative evidence overrides availability claims.
+  if(clauses.some(clause=>consoleReleaseContradiction(clause)))return false;
+  return [row,...clauses].some(clause=>consoleMentions(clause).some(m=>{
+    if(m.label!==label)return false;
+    const before=clause.slice(0,m.index),after=clause.slice(m.index+m.length);
+    // "Experimental native PS5 homebrew support" or "brings ... experimentally
+    // to PS5" corroborates an explicitly listed experimental native release.
+    // "PS5 controller support", stray console names and version numbers do not.
+    return (/\b(?:experimental|native)\s+(?:(?:experimental|native|homebrew)\s+)*$/i.test(before)&&
+      /^\s+(?:homebrew\s+)?(?:support|builds?|ports?|releases?|kits?)\b/i.test(after))||
+      (/\b(?:brings?|bringing|ports?|ported|rebuilds?|runs?|available)\b/i.test(before)&&
+       /\b(?:experimentally|natively|available)\s+(?:to|on|for)\s*$/i.test(before))||
+      /^\s+(?:(?:experimental|native|homebrew)\s+)*(?:(?:ports?|builds?|releases?|kits?)\s+)?(?:(?:is|are|has been|have been)\s+)?(?:now\s+)?(?:available|downloadable|published|released)\b/i.test(after)||
+      (/\b(?:downloadable|available\s+for\s+download|published\s+(?:build|release|kit)|released\s+(?:build|kit))\b/i.test(clause)&&
+       consoleMentions(clause).every(other=>other.label===label));
+  }));
+}
 function testedExperimentalRelease(label,re,row,lines,nativeList){
   if(RELEASE_NOT_CONFIRMED.test(row)||RELEASE_COMPATIBILITY.test(row))return false;
   const clauses=lines.filter(line=>!/^#|https?:\/\//i.test(line))
@@ -818,7 +853,7 @@ function formatTitle(original,detail,intro,category,platform,release,projectType
   else if(category==='english-translation-patches')suffix=platform?' - '+platform:'English Translation Patch';
   else if(category==='decompilations-recompilations'||category==='in-the-works'||category==='console-to-pc-port'||category==='console-ports'){
     if(category==='console-ports'){
-      // Name confirmed console releases or the explicitly targeted console.
+      // Name confirmed/available console releases or the explicitly targeted console.
       // Planned secondary ports and incidental platform mentions are excluded.
       const names=consoles.length>1?consoles.slice(0,-1).join(', ')+' and '+consoles[consoles.length-1]:consoles[0];
       suffix=names?names+' Port':'Console Port';
@@ -879,7 +914,7 @@ export function parsePost(text, url, catalogueOptions={}) {
     if(!/^🔹|^[-•]\s/u.test(lines[i]))break;
     releaseLines.push(lines[i]);
   }
-  const uncertain=[],hostPlatforms=[],testedExperimental=[],availableUntested=[];
+  const uncertain=[],hostPlatforms=[],testedExperimental=[],availableUntested=[],experimentalConsoleBuilds=[];
   const caveats=releaseBuildCaveats(lines.filter(line=>!releaseLines.includes(line)));
   const release_platforms=[];
   const releaseConsoles=new Map(releaseLines.map(row=>[row,new Set(consoleMentions(row).map(m=>m.label))]));
@@ -903,7 +938,12 @@ export function parsePost(text, url, catalogueOptions={}) {
         availableUntested.push(label);
       continue;
     }
-    if(!nativeEvidence||RELEASE_NOT_CONFIRMED.test(row)||(experimental&&!testedExperimentalRelease(label,re,row,lines,nativeIndex>=0))) {uncertain.push(label);continue;}
+    if(!nativeEvidence||RELEASE_NOT_CONFIRMED.test(row)||(experimental&&!testedExperimentalRelease(label,re,row,lines,nativeIndex>=0))) {
+      uncertain.push(label);
+      if(experimental&&availableExperimentalConsole(label,row,lines.filter(line=>!releaseLines.includes(line)),nativeIndex>=0))
+        experimentalConsoleBuilds.push(label);
+      continue;
+    }
     if(experimental)testedExperimental.push(label);
     release_platforms.push({id:releaseId(label),label,classification:label==='Browser'?'hosted':'downloadable',verification:'manual',evidence_url:source});
   }
@@ -920,13 +960,16 @@ export function parsePost(text, url, catalogueOptions={}) {
   const originalKey=collectionKey(platform);
   const sameOriginal=label=>collectionKey(label)===originalKey||Boolean(originalConsole&&originalConsole===label);
   const playableConsoleTargets=release_platforms.filter(r=>consoleLabels.has(r.label)&&!sameOriginal(r.label)).map(r=>r.label);
-  const consoleTarget=Boolean(platform&&playableConsoleTargets.length);
+  const reviewConsoleTargets=[...new Set([...experimentalConsoleBuilds,...availableUntested])].filter(label=>consoleLabels.has(label)&&!sameOriginal(label)&&
+    !consoleReleaseClaims(label,lines).some(clause=>consoleReleaseContradiction(clause,availableUntested.includes(label))));
+  const consoleCategoryTargets=[...new Set([...playableConsoleTargets,...reviewConsoleTargets])];
+  const consoleTarget=Boolean(platform&&consoleCategoryTargets.length);
   const namedTargets=namedConsoleTargets(detail,intro,lines,originalConsole);
-  const destinationConsoles=[...new Set([...playableConsoleTargets,...namedTargets])];
+  const destinationConsoles=[...new Set([...consoleCategoryTargets,...namedTargets])];
   // A console destination is a platform classification, not a technology.
   // A console-only cross-console port belongs in Console To Console Ports
   // even when static recompilation is how it was built. A multi-platform
-  // project retains separate Decompilation and confirmed console entries.
+  // project retains separate Decompilation and console entries for review.
   const consoleCategory=resolveDetail('console-ports','category',categoryChoices);
   const nonConsoleRelease=release_platforms.some(r=>!consoleLabels.has(r.label))||hostPlatforms.some(label=>!consoleLabels.has(label));
   const desktopHeadline=/\b(?:PC|Windows|Linux|macOS)\s+(?:(?:native|static)\s+)*(?:port|recompilation|source[\s\u2010-\u2015-]+(?:level|code)\s+reconstruction)\b/i.test(detail)
@@ -934,7 +977,7 @@ export function parsePost(text, url, catalogueOptions={}) {
   const otherDeclaredTarget=lines.some(line=>/^[^\p{L}\p{N}]*(?:target (?:platforms?|consoles?)|destination (?:platforms?|consoles?))\s*:/iu.test(line)&&/\b(?:Windows|PC(?! Engine)|Linux|macOS|Android|iOS|Browser|Meta Quest)\b/i.test(line));
   const consoleOnly=portProject&&originalConsole&&destinationConsoles.length&&!nonConsoleRelease&&!desktopHeadline&&!otherDeclaredTarget;
   if(consoleCategory&&consoleOnly&&(['decompilations-recompilations','console-to-pc-port','console-ports','in-the-works'].includes(category)||(!category&&!Object.hasOwn(fields,'category'))))category=consoleCategory;
-  const titleConsoleTargets=category===consoleCategory?destinationConsoles:playableConsoleTargets;
+  const titleConsoleTargets=category===consoleCategory?destinationConsoles:consoleCategoryTargets;
   const addCategory=value=>{
     if(value&&value!==category&&!additionalCategories.includes(value))additionalCategories.push(value);
   };
@@ -957,8 +1000,8 @@ export function parsePost(text, url, catalogueOptions={}) {
       addCategory(matched);
     }
   }
-  // Verified native targets merit separate platform listings, not mere
-  // compatibility claims, future plans or the original platform itself.
+  // Verified native targets and clearly available reviewable builds merit
+  // separate platform listings, not compatibility claims or future plans.
   // Non-platform categories must be explicitly classified or hand-selected;
   // an open-source licence/mod support alone does not make a new category.
   if(!noExtras){
@@ -978,7 +1021,7 @@ export function parsePost(text, url, catalogueOptions={}) {
   const title=parts.length>1?formatTitle(original,detail,intro,category,platform,release_platforms,fields['project type'],titleConsoleTargets,requirement):'';
   const categoryTitles=Object.fromEntries(categoryChoices.map(o=>typeof o==='string'?o:o.value).filter(Boolean).map(c=>[c,parts.length>1?formatTitle(original,detail,intro,c,platform,release_platforms,fields['project type'],titleConsoleTargets,requirement):'']));
   const links=extractPostLinks(lines);
-  return {title,originalTitle:parts.length>1?original:'',category,additionalCategories,categoryTitles,platform,genre1,genre2,detailWarnings,...links,release_platforms,uncertain,testedExperimental,availableUntested,hostPlatforms,emulatorBased,
+  return {title,originalTitle:parts.length>1?original:'',category,additionalCategories,categoryTitles,platform,genre1,genre2,detailWarnings,...links,release_platforms,uncertain,testedExperimental,availableUntested,reviewConsoleTargets,hostPlatforms,emulatorBased,
     notes:raw.split(/\n(?:🌐|#)/u)[0].trim().slice(0,12000),source_x_post:source,source_import:'x-text'};
 }
 
