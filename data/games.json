@@ -113906,5 +113906,36 @@
     "date_added": "2026-12-31",
     "id": 5716,
     "page_slug": "pokemon-platinum-in-browser"
+  },
+  {
+    "title": "Puppeteer Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "PlayStation 3",
+    "genre1": "platformer",
+    "genre2": "",
+    "link": "https://github.com/MrBrentSke/Puppeteer-Recompiled",
+    "video_link": "https://youtu.be/p5PzXVbgQvk?is=KYbfc9Rq5gQsPR7P",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🎭 PUPPETEER — Puppeteer: Recompiled v0.1.5 brings the PlayStation 3 exclusive natively to PC with 4K resolution, 60 FPS and enhanced theatrical lighting!\n\nDeveloped by MrBrenske, this unofficial static recompilation of the 2013 PlayStation 3 platformer utilises ps3recomp-ce to translate the original PowerPC and SPU code into a native Windows executable.\n\n🔥 FEATURES:\n\n✅ ENHANCED RESOLUTION — Adjustable resolutions from 720p up to 4K.\n\n✅ 60 FPS SUPPORT — GPU-generated intermediate frames enable smoother gameplay while retaining the original 30 FPS game logic.\n\n✅ ENHANCED THEATRICAL LIGHTING — Light beams, soft shadows, indirect lighting and glow effects.\n\n✅ MODERN CONTROLS — Fully remappable keyboard, mouse and controller support.\n\n✅ AUTOMATED GAME LAUNCHER — Builds the native executable directly from your own game files, with RecompLauncher compatibility.\n\n✅ INTEGRATED DEBUG MODE — Free camera, cheats, model viewer and texture viewer.\n\n🔥 NEW IN v0.1.5:\n\n🔹 Improved frame pacing for smoother gameplay.\n\n🔹 Reduced GPU waiting in 60 FPS mode.\n\n🔹 Shader preparation during startup to reduce stuttering during scene transitions.\n\n💻 Available natively for:\n\n🔹 Windows\n\n⚠️ Work in progress. Automated testing reaches the game's credits, but normal gameplay testing continues. Two-player mode remains untested. Requires your own European disc version (BCES00935 v1.00).\n\n🤖 AI USAGE — The developer explicitly confirms AI-assisted development using Claude.\n\n💻 SOURCE CODE:\nhttps://github.com/MrBrentSke/Puppeteer-Recompiled\n\n📥 DOWNLOAD v0.1.5:\nhttps://github.com/MrBrentSke/Puppeteer-Recompiled/releases/tag/v0.1.5",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Puppeteer",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5717-5ba21fad0f464e25.webp",
+    "date_added": "2026-12-31",
+    "id": 5717,
+    "page_slug": "puppeteer-recompilation"
   }
 ]
