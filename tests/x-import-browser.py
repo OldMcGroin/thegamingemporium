@@ -564,8 +564,9 @@ Developed by typing-cat, this unofficial engine reimplementation of Square Enix'
         assert 'developer has not tested' in page.locator('#tgeXBuildHint_1').inner_text()
         assert page.locator('#tgeXProject_1').input_value() == 'https://github.com/typing-cat/FFPR-ReIMPed'
         assert len(writes)==4*int(live)
-        # Project Chaldea has a native experimental PS5 release, but its
-        # playability has not been confirmed. It still gets a console card.
+        # Project Chaldea has a reported native experimental PS5 release.
+        # Preselect it for review, with the unconfirmed gameplay warning,
+        # and prepare the separate console card.
         page.locator('#tgeXClose').click()
         page.get_by_role('button',name='Import from X').click()
         page.locator('#tgeXText').fill("""⚔️ FATE/GRAND ORDER ARCADE — Project Chaldea v0.1.0 brings the Japanese arcade game natively to PC, Steam Deck and experimentally to PS5!
@@ -588,8 +589,9 @@ Developed by Dimi-Sama, this unofficial static recompilation of the 2018 arcade 
         assert page.locator('#tgeXPlatform').input_value() == 'Arcade'
         assert page.locator('#tgeXPlatforms input[value="Windows"]').is_checked()
         assert page.locator('#tgeXPlatforms input[value="Linux"]').is_checked()
-        assert not page.locator('#tgeXPlatforms input[value="PlayStation 5"]').is_checked()
-        assert 'Requires manual verification: PlayStation 5' in page.locator('#tgeXCaveat').inner_text()
+        assert page.locator('#tgeXPlatforms input[value="PlayStation 5"]').is_checked()
+        assert 'Experimental native console release selected for review: PlayStation 5' in page.locator('#tgeXCaveat').inner_text()
+        assert 'gameplay is not independently confirmed' in page.locator('#tgeXCaveat').inner_text()
         assert page.locator('#tgeXBuildHint').is_hidden()
         # The reported failure: a new, unconfirmed series typed on the first
         # card must focus that field, not snap to the card heading.
