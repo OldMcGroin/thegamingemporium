@@ -113806,5 +113806,36 @@
     "date_added": "2026-12-31",
     "id": 5712,
     "page_slug": "fate-grand-order-arcade-playstation-5-port"
+  },
+  {
+    "title": "Wipeout Forever - 9 Wipeout Games in One",
+    "category": "decompilations-recompilations",
+    "platform": "PlayStation",
+    "genre1": "racing",
+    "genre2": "",
+    "link": "https://companycompany.company/products/wipeout-forever",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🚀 WIPEOUT FOREVER — An ambitious fan preservation project unifying nine anti-gravity racing games into one modern native engine, featuring 178 circuits, over 110 ships, ray tracing and cross-platform multiplayer!\n\nDeveloped by Shokunin (@tetrisgm), a contributor to the Retro Porting Toolkit, this extraordinary project goes far beyond a conventional recompilation. Combining existing decompilation research, native simulation cores and extensive engine reconstruction, it preserves each game's individual physics and handling within a unified modern engine.\n\nAt its initial announcement, WipEout Forever alone comprised over 56,000 lines of code, including 35,000 lines of clean-room Rust code.\n\n🔥 SUPPORTED GAMES:\n\n🔹 WipEout\n🔹 WipEout 2097 / XL\n🔹 WipEout 64\n🔹 WipEout 3 Special Edition\n🔹 WipEout Pure\n🔹 WipEout Pulse\n🔹 WipEout HD / Fury\n🔹 WipEout 2048\n🔹 BallisticNG\n\n🔥 FEATURES:\n\n✅ MASSIVE CONTENT LIBRARY — 178 circuits, eight combat arenas, over 110 ships, 30 racing teams and 13 gameplay modes.\n\n✅ AUTHENTIC PHYSICS — Each game retains its distinctive handling, weapons, flight characteristics and racing rules.\n\n✅ MODERN ULTRA GRAPHICS — Ray tracing, global illumination, 4x HD textures, dynamic weather, HDR and over 100 visual enhancements.\n\n✅ UNIFIED CAMPAIGN — An 87-event Forever Grid, 22 Grand Prix Cups and cross-game ship selection.\n\n✅ CROSS-PLATFORM MULTIPLAYER — Four-player local split-screen and online multiplayer with rollback netcode.\n\n✅ EXPANDED GAME MODES — Zone Mode across all 178 circuits, Zone Battle, Eliminator and dedicated Arena Battle environments.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Full 3D cockpit views and modernised controls with analogue airbrakes and solo rewind.\n\n🔹 Switch between authentic classic graphics and enhanced modern visuals.\n\n🔹 Interactive history museum, ship gallery, custom soundtracks and Photo Mode.\n\n💻 Native public beta builds available for:\n\n🔹 Windows\n🔹 Linux\n🔹 macOS — Apple Silicon\n🔹 Android\n\n🚧 Physical Steam Deck and Android hardware testing remains ongoing.\n\n💿 Requires your own legally obtained game files. This is a non-commercial fan preservation project.\n\n🤖 AI DISCLOSURE — Extensive AI-assisted development, including engine programming, asset importers, shaders and texture enhancements, under the developer's direction.",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Wipeout",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5713-2cb6395db1039a47.webp",
+    "date_added": "2026-12-31",
+    "id": 5713,
+    "page_slug": "wipeout-forever-9-wipeout-games-in-one"
   }
 ]
