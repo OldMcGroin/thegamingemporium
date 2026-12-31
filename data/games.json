@@ -113860,5 +113860,28 @@
     "date_added": "2026-12-31",
     "id": 5714,
     "page_slug": "my-ninja-dream-in-browser"
+  },
+  {
+    "title": "Streets of Rage SNES Port",
+    "category": "console-ports",
+    "platform": "",
+    "genre1": "beat-em-up",
+    "genre2": "",
+    "link": "https://github.com/fabioad/sor1",
+    "video_link": "",
+    "release_platforms": [],
+    "notes": "👊 STREETS OF RAGE — An incredible unofficial SNES Port v0.0.1 brings SEGA's classic Mega Drive beat ’em up to Nintendo's 16-bit rival!\n\nDeveloped by Fabio AD (fabioad), this console-to-console port utilises static recompilation to translate the original 1991 Mega Drive game's Motorola 68000 instructions into native SNES 65816 assembly, alongside manually rewritten hardware-specific routines.\n\n🔥 FEATURES:\n\n✅ FULL GAME PORT — Recompiles the original Streets of Rage for the Super Nintendo.\n\n✅ NATIVE SNES EXECUTION — Runs as a 2 MB HiROM/FastROM cartridge without requiring additional enhancement chips.\n\n✅ LOCAL MULTIPLAYER — Retains two-player cooperative gameplay.\n\n✅ OPTIMISED GAME ENGINE — Performance-critical collision, animation and object-handling routines rewritten specifically for SNES hardware.\n\n✅ ADAPTED GRAPHICS — Mega Drive graphics commands converted for the SNES graphics processor, with a redesigned HUD accommodating its narrower resolution.\n\n✅ ADAPTED AUDIO — Utilises SNESMOD for music and sound effect playback.\n\n⚠️ Early release tested through Snes9x. Original hardware compatibility remains unverified. Slowdown, sprite flickering and brief pauses during music transitions may occur.\n\n💻 SOURCE CODE:\nhttps://github.com/fabioad/sor1\n\n📥 RELEASE v0.0.1:\nhttps://github.com/fabioad/sor1/releases/tag/v0.0.1",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Streets of Rage",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5715-198c2dfbea3c18fd.webp",
+    "date_added": "2026-12-31",
+    "id": 5715,
+    "page_slug": "streets-of-rage-snes-port"
   }
 ]
