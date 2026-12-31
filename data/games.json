@@ -113837,5 +113837,28 @@
     "date_added": "2026-12-31",
     "id": 5713,
     "page_slug": "wipeout-forever-9-wipeout-games-in-one"
+  },
+  {
+    "title": "My Ninja Dream in Browser",
+    "category": "browser-based",
+    "platform": "",
+    "genre1": "rpg",
+    "genre2": "action",
+    "link": "https://github.com/jovien-pro/my-ninja-dream",
+    "video_link": "",
+    "release_platforms": [],
+    "notes": "🍃 MY NINJA DREAM — An ambitious Naruto and Boruto fan-made open-world action RPG featuring 246 playable characters, 136 quests and an enormous seamless world, playable directly in your browser!\n\nDeveloped by Jovien (@JChappex), this unofficial fan game recreates the ninja universe using Three.js and JavaScript, with programmatically constructed 3D characters and environments. The developer has now made the project's source code publicly available.\n\n🔥 FEATURES:\n\n✅ MASSIVE OPEN WORLD — Explore a continuous 3,600 × 2,600 km map spanning five nations, 120 locations and 59 towns and villages.\n\n✅ 246 PLAYABLE CHARACTERS — Take control of an extensive roster from the Naruto and Boruto universes.\n\n✅ ORIGINAL STORY CAMPAIGN — Progress from Academy student to Hokage across 136 quests with three possible endings.\n\n✅ NINJA COMBAT — Sword fighting, aerial combinations, elemental techniques and Tailed Beast transformations.\n\n✅ SQUAD SYSTEM — Recruit from 48 potential allies, assemble three-person teams and perform combined attacks.\n\n✅ THREE GAME MODES — Story-driven Adventure, unrestricted Free Roam and wave-based Battle mode.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Fishing, ramen preparation, home customisation and shrine puzzles.\n\n🔹 English and French language support, with keyboard, touchscreen and controller compatibility.\n\n🔹 Offline play supported through a locally compiled HTML build.\n\n💻 SOURCE CODE:\nhttps://github.com/jovien-pro/my-ninja-dream\n\n🎮 PLAY IN YOUR BROWSER:\nhttps://jovien.fr/",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Naruto",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5714-a3ff4b86edd6fcda.webp",
+    "date_added": "2026-12-31",
+    "id": 5714,
+    "page_slug": "my-ninja-dream-in-browser"
   }
 ]
