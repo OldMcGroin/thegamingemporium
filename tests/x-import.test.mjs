@@ -2170,3 +2170,127 @@ test('Project Chaldea: unresolved Fate search focuses the exact field and retain
  assert.deepEqual(writes.map(r=>Array.from(r.release_platforms,p=>p.id)),[['windows','linux','playstation-5'],[]]);
  assert.match(statuses.at(-1).message,/Published to GitHub: 2 entries/);assert.match(statuses.at(-1).message,/Series artwork needed: Fate/);
 });
+
+const bioshockAndroid=`🌊 BIOSHOCK TRILOGY — BioShock ∞ v0.4 brings all three BioShock games natively to Android through a single application!
+
+Developed by loneskiii, this unofficial Android recompilation project utilises nx2android and nxnative technology to adapt the Nintendo Switch releases for ARM64 Android devices, with shaders translated to Vulkan.
+
+🎮 INCLUDED GAMES:
+
+🔹 BioShock Remastered
+🔹 BioShock 2 Remastered
+🔹 BioShock Infinite: The Complete Edition
+
+🔥 FEATURES:
+
+✅ NATIVE ANDROID EXECUTION — Builds playable versions directly on your device without requiring a traditional Nintendo Switch emulator.
+
+✅ FRAME GENERATION — Built-in 2x, 3x and 4x frame generation, alongside optional Lossless Scaling integration.
+
+✅ CUSTOM GRAPHICS — Adjustable resolution, dynamic resolution scaling, super resolution, field of view and individual graphical effects.
+
+✅ FLEXIBLE FRAME RATES — 30, 40, 60 FPS and uncapped frame rate options.
+
+✅ MODERN CONTROLS — Customisable touchscreen controls, physical controller support and vibration.
+
+✅ WIDESCREEN SUPPORT — Multiple aspect ratios up to 21:9, with automatic screen adjustment.
+
+🔥 ADDITIONAL FEATURES:
+
+🔹 Integrated Turnip graphics driver for compatible Snapdragon devices.
+
+🔹 Performance monitoring and individual game settings.
+
+🔹 Internal storage and SD card installation options.
+
+💻 Available natively for:
+
+🔹 Android
+
+⚠️ Early release requiring Android 12 or newer and your own Nintendo Switch game files. All three games have been tested on the Retroid Pocket 6, but other devices and complete playthroughs remain untested.
+
+🤖 AI USAGE — The developer explicitly confirms AI-assisted development using Claude.
+
+💻 SOURCE CODE:
+https://github.com/loneskiii/bioshock-infinity
+
+📥 DOWNLOAD v0.4:
+https://github.com/loneskiii/bioshock-infinity/releases/tag/v0.4
+
+🌐 Discover more Android ports at The Gaming Emporium:
+https://www.thegamingemporium.com/
+
+#BioShock #BioShock2 #BioShockInfinite #AndroidGaming #AndroidPorts #Recompilation #TheGamingEmporium`;
+
+test('BioShock Trilogy Android-only recompilation prepares just Android Ports, not a duplicate recompilation entry',()=>{
+ const p=parsePost(bioshockAndroid);
+ assert.equal(p.category,'android-ports');
+ assert.equal(p.title,'Bioshock Trilogy for Android');
+ assert.equal(p.platform,'Nintendo Switch');
+ assert.equal(p.link,'https://github.com/loneskiii/bioshock-infinity');
+ assert.deepEqual(p.additionalCategories,[]);
+ assert.deepEqual(p.release_platforms.map(r=>r.label),['Android']);
+ assert.deepEqual(p.uncertain,[]);
+ assert.equal(p.emulatorBased,false);
+ const plan=planCategoryEntries(p,p,[p.category,...p.additionalCategories],[],[]);
+ assert.deepEqual(plan.entries.map(r=>[r.category,r.title,r.platform,r.release_platforms]),[['android-ports',p.title,'',[]]]);
+ assert.deepEqual(plan.skipped,[]);
+ // Even an explicitly labelled recompilation is a technology, not a
+ // second site listing when Android is its sole destination.
+ const explicit=bioshockAndroid.replace('🎮 INCLUDED GAMES:','🎮 GAME DETAILS:\n🔹 Category: Decompilations & Recompilations\n🔹 Additional categories: Decompilations & Recompilations; Android Ports\n🔹 Original platform: Nintendo Switch\n🔹 Genre: First-Person Shooter\n\n🎮 INCLUDED GAMES:');
+ const labelled=parsePost(explicit);
+ assert.equal(labelled.category,'android-ports');assert.deepEqual(labelled.additionalCategories,[]);
+ assert.equal(labelled.genre1,'first-person-shooter');
+});
+
+test('Android-exclusive rule uses current native releases rather than future plans, source versions or incidental mentions',()=>{
+ const make=(rows,post=bioshockAndroid)=>parsePost(post.replace('🔹 Android\n\n⚠️',rows.map(r=>'🔹 '+r).join('\n')+'\n\n⚠️'));
+ for(const row of ['Windows (planned)','Linux (Proton)','macOS (source-only)','PS Vita (unsupported)','PlayStation 5 (coming soon)']){
+  const p=make(['Android',row]);
+  assert.equal(p.category,'android-ports',row);assert.deepEqual(p.additionalCategories,[],row);
+ }
+ for(const system of ['Windows','Linux','macOS','PS Vita','Browser']){
+  const p=make(['Android',system]);
+  assert.equal(p.category,'decompilations-recompilations',system);
+  assert.ok(p.additionalCategories.includes('android-ports'),system);
+  assert.ok(p.release_platforms.some(r=>r.label===system),system);
+ }
+ const uncertain=make(['Android','Windows'],bioshockAndroid.replace('🤖 AI USAGE','⚠️ Windows builds have not yet been tested by the developer.\n🤖 AI USAGE'));
+ assert.equal(uncertain.category,'decompilations-recompilations');
+ assert.deepEqual(uncertain.additionalCategories,['android-ports']);
+ const future=make(['Android'],bioshockAndroid.replace('🤖 AI USAGE','🚧 Windows support is planned.\n🤖 AI USAGE'));
+ assert.equal(future.category,'android-ports');
+ const fromPC=make(['Android'],bioshockAndroid.replaceAll('Nintendo Switch','Windows'));
+ assert.equal(fromPC.platform,'Windows');assert.equal(fromPC.category,'android-ports');
+ const originalAndroid=make(['Android'],bioshockAndroid.replaceAll('Nintendo Switch releases','Android releases').replaceAll('Nintendo Switch game files','Android game files').replace('🎮 INCLUDED GAMES:','🎮 GAME DETAILS:\n🔹 Original platform: Android\n\n🎮 INCLUDED GAMES:'));
+ assert.equal(originalAndroid.platform,'Android');assert.equal(originalAndroid.category,'decompilations-recompilations');
+ const engine=parsePost(bioshockAndroid.replace('Android recompilation project','open-source engine reimplementation'));
+ assert.equal(engine.category,'open-source');assert.deepEqual(engine.additionalCategories,['android-ports']);
+ for(const row of ['Android (planned)','Android (source-only)','Android (unsupported)','Android (untested)','Android (emulator)']){
+  const p=make([row]);assert.notEqual(p.category,'android-ports',row);assert.ok(!p.additionalCategories.includes('android-ports'),row);
+ }
+});
+
+test('Android native build status distinguishes negated emulation requirements from real dependencies',()=>{
+ const make=claim=>parsePost(bioshockAndroid.replace('✅ NATIVE ANDROID EXECUTION — Builds playable versions directly on your device without requiring a traditional Nintendo Switch emulator.',claim));
+ for(const claim of [
+  '✅ NATIVE ANDROID EXECUTION — Builds playable versions directly on your device without requiring a traditional Nintendo Switch emulator.',
+  'Android builds run natively without using an emulator.',
+  'Android builds run natively; no emulator is required.',
+  'Android builds run natively without Wine; Proton is not required.',
+  'Android builds run natively with no need for a compatibility layer.',
+  'Android builds run directly; an emulator is not required.'
+ ]){
+  const p=make(claim);assert.equal(p.category,'android-ports',claim);assert.deepEqual(p.uncertain,[],claim);
+ }
+ for(const claim of [
+  'Android builds require a Nintendo Switch emulator.',
+  'Android builds use Proton.',
+  'Android builds run without Wine but rely on Proton.',
+  'Android builds run without requiring a Nintendo Switch emulator but require a compatibility layer.',
+  'Android builds — untested.',
+  'Android builds are not yet playable.'
+ ]){
+  const p=make(claim);assert.notEqual(p.category,'android-ports',claim);assert.deepEqual(p.release_platforms,[],claim);
+ }
+});
