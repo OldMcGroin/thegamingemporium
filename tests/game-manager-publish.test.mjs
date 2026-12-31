@@ -3,6 +3,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
+import {createHash,webcrypto} from 'node:crypto';
 import {onRequestGet,onRequestPost} from '../functions/admin/game-manager/publish.js';
 
 const source=readFileSync(new URL('../static/admin/game-manager/review-publish.js',import.meta.url),'utf8');
@@ -91,6 +92,10 @@ test('authenticated reconciliation requests only selected data, verifies gates a
  globalThis.fetch=async(url,options={})=>{
   assert.equal(options.method??'GET','GET');
   if(url.includes('/cdn-cgi/access/certs'))return Response.json({keys:[jwk]});
+  if(url.includes('/contents/static/Images/Series/')){
+   assert.ok(url.endsWith('?ref=main'));
+   return url.includes('/army-of-two.webp?')?Response.json({sha:'b'.repeat(40)}):Response.json({}, {status:404});
+  }
   reads++;assert.ok(url.includes('/contents/data/games.json?ref=main'));
   if(failure)return new Response('{}',{status:502});
   return Response.json({sha:'a'.repeat(40),encoding:'base64',content:Buffer.from(JSON.stringify(records)).toString('base64')});
@@ -99,6 +104,10 @@ test('authenticated reconciliation requests only selected data, verifies gates a
   const r=await get('100,108');assert.equal(r.status,200);assert.equal(r.headers.get('Cache-Control'),'no-store');assert.deepEqual((await r.json()).records,[records[0],records[8]]);
   assert.equal((await get('100,100')).status,400);assert.equal((await get('0')).status,400);
   assert.equal((await get('100',{...env,GAME_MANAGER_PRODUCTION_APPROVED:'false'})).status,403);
+  assert.equal(reads,1);
+  const seriesStatus=slug=>onRequestGet({request:new Request('https://example.test/admin/game-manager/publish?seriesSlug='+slug,{headers:{'Cf-Access-Jwt-Assertion':token}}),env});
+  assert.deepEqual(await (await seriesStatus('army-of-two')).json(),{ok:true,branch:'main',sha:'b'.repeat(40),exists:true});
+  assert.deepEqual(await (await seriesStatus('astro-bot')).json(),{ok:true,branch:'main',sha:null,exists:false});
   assert.equal(reads,1);
   records=[records[0],records[0]];assert.equal((await get('100')).status,409);
   failure=true;assert.equal((await get('100')).status,502);
@@ -404,3 +413,125 @@ test('public retries never overwrite a recovered image or an image that changed 
   assert.match(layout,/onerror="[^\n]*tgeRetryGameArtwork\(this\)[^\n]*placeholder\.jpg/);
  }
 });
+
+// Regression coverage for Series artwork review and publishing.
+{
+const source=readFileSync(new URL('../static/admin/game-manager/review-publish.js',import.meta.url),'utf8');
+const artwork=(suffix)=>'data:image/webp;base64,'+Buffer.from('RIFF0000WEBP'+suffix).toString('base64');
+const hash=image=>{
+ const bytes=Buffer.from(image.split(',')[1],'base64');
+ return createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+};
+const army={name:'Army of Two',image:artwork('army'),sourceImage:artwork('original'),framing:{zoom:100,x:50,y:50}};
+const astro={name:'Astro Bot',image:artwork('astro')};
+const newer={...army,image:artwork('new')};
+const clone=x=>JSON.parse(JSON.stringify(x));
+function browser({drafts={'army of two':army,'astro bot':astro},remote={},verifyFailure=false,branch='main',postFailure=false,onPost,onVerify,storageFailure=false}={}){
+ class Element{
+  constructor(tag){this.tagName=tag;this.children=[];this.style={};this.listeners={};}
+  append(...children){this.children.push(...children)}
+  replaceChildren(){this.children=[]}
+  addEventListener(name,fn){this.listeners[name]=fn}
+  insertAdjacentElement(_,el){this.children.push(el)}
+  scrollIntoView(){}
+ }
+ const toolbar=new Element('toolbar'),memory=clone(drafts);
+ const storage=new Map([['tge_series_drafts_v1',JSON.stringify(drafts)],['tge_manager_stage1_drafts','{"games":[],"collections":[],"extra":"preserve"}']]);
+ const games=Object.values(drafts).map((d,i)=>({id:i+1,title:d.name,link:'https://example.test/'+i,series:d.name}));
+ const requests=[],alerts=[];
+ let seriesRenders=0;
+ const setStored=(k,v)=>{const latest=JSON.parse(storage.get('tge_series_drafts_v1'));latest[k]=v;storage.set('tge_series_drafts_v1',JSON.stringify(latest))};
+ const fetch=async(url,options={})=>{
+  requests.push([url,options]);
+  if(options.method==='POST'){
+   const body=JSON.parse(options.body);
+   if(postFailure)return Response.json({ok:false,message:'publish failed'},{status:502});
+   remote[body.record.slug]=hash('data:image/webp;base64,'+body.imageUpload.base64);
+   if(onPost)onPost({memory,setStored});
+   return Response.json({ok:true,type:'series',id:body.record.slug});
+  }
+  if(url.includes('seriesSlug=')){
+   const slug=new URL('https://example.test'+url).searchParams.get('seriesSlug');
+   if(onVerify)onVerify({slug,memory,setStored});
+   if(verifyFailure)return Response.json({ok:false,message:'offline'},{status:502});
+   const sha=remote[slug]??null;
+   return Response.json({ok:true,branch,sha,exists:sha!==null});
+  }
+  return Response.json({ok:true,branch:'main',enabled:true});
+ };
+ const context={console:{warn(){},error(){}},document:{createElement:t=>new Element(t),querySelector:()=>toolbar},window:{tgeSeriesDrafts:memory,confirm:()=>true},
+  localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>{if(storageFailure&&k==='tge_series_drafts_v1')throw Error('storage unavailable');storage.set(k,v)}},
+  baseline:clone(games),games,collections:[],baselineCollections:[],fetch,alert:x=>alerts.push(x),confirm:()=>true,
+  atob,TextEncoder,Uint8Array,crypto:webcrypto,tgeSeriesKey:n=>String(n||'').trim().toLowerCase(),tgeRenderSeries:()=>seriesRenders++};
+ vm.runInNewContext(source,context);
+ const nodes=el=>[el,...el.children.flatMap(nodes)];
+ return {review:()=>toolbar.children[0].listeners.click(),text:()=>nodes(toolbar).map(x=>x.textContent||'').join('\n'),
+  publishButtons:()=>nodes(toolbar).filter(x=>x.tagName==='button'&&x.textContent==='Publish this series'),
+  stored:()=>JSON.parse(storage.get('tge_series_drafts_v1')),gameStorage:()=>JSON.parse(storage.get('tge_manager_stage1_drafts')),
+  renders:()=>seriesRenders,requests,alerts,memory};
+}
+test('already-committed artwork disappears, while different and unrelated drafts survive',async()=>{
+ const b=browser({remote:{'army-of-two':hash(army.image),'astro-bot':hash(newer.image)}});
+ await b.review();
+ assert.match(b.text(),/1 local changes found/);
+ assert.match(b.text(),/1 already-published Series artwork draft cleared/);
+ assert.deepEqual(b.stored(),{'astro bot':astro});
+ assert.deepEqual(b.memory,{'astro bot':astro});
+ assert.equal(b.renders(),1);
+ assert.equal(b.publishButtons().length,1);
+ assert.equal(b.publishButtons()[0].disabled,false);
+ assert.equal(b.gameStorage().extra,'preserve');
+ assert.ok(b.requests.every(([,options])=>options.method!=='POST'));
+});
+test('successful upload clears exact draft immediately, without a deployment or republish',async()=>{
+ const b=browser({drafts:{'army of two':army}});
+ await b.review();await b.publishButtons()[0].listeners.click();
+ assert.deepEqual(b.stored(),{});assert.deepEqual(b.memory,{});
+ assert.match(b.text(),/0 local changes found/);
+ assert.equal(b.publishButtons().length,0);
+ assert.equal(b.requests.filter(([,o])=>o.method==='POST').length,1);
+ const reopened=browser({drafts:b.stored()});await reopened.review();
+ assert.equal(reopened.publishButtons().length,0);
+});
+test('failed publish retains the draft and allows retry after reopening review',async()=>{
+ const b=browser({drafts:{'army of two':army},postFailure:true});
+ await b.review();await b.publishButtons()[0].listeners.click();
+ assert.deepEqual(b.stored(),{'army of two':army});
+ assert.match(b.alerts.at(-1),/Publishing failed/);
+ await b.review();assert.equal(b.publishButtons()[0].disabled,false);
+});
+test('missing file enables publishing; failed verification or unexpected branch does not',async()=>{
+ for(const args of [{},{verifyFailure:true},{branch:'game-manager-publishing-test'}]){
+  const b=browser({...args,drafts:{'army of two':army}});
+  await b.review();
+  assert.deepEqual(b.stored(),{'army of two':army});
+  assert.equal(Boolean(b.publishButtons()[0].disabled),Boolean(args.verifyFailure||args.branch));
+ }
+});
+test('a newer revision saved while the original is publishing stays available in the same session',async()=>{
+ const b=browser({drafts:{'army of two':army},onPost:({memory,setStored})=>{memory['army of two']=newer;setStored('army of two',newer)}});
+ await b.review();await b.publishButtons()[0].listeners.click();
+ assert.deepEqual(b.stored(),{'army of two':newer});
+ assert.equal(b.publishButtons().length,1);assert.equal(b.publishButtons()[0].disabled,false);
+});
+test('a newer revision saved in another tab is not erased during reconciliation',async()=>{
+ const b=browser({drafts:{'army of two':army},remote:{'army-of-two':hash(army.image)},onVerify:({setStored})=>setStored('army of two',newer)});
+ await b.review();
+ assert.deepEqual(b.stored(),{'army of two':newer});
+ assert.equal(b.publishButtons().length,0);
+ assert.match(b.text(),/already published; local cleanup deferred/);
+});
+test('cleanup preserves newly saved unrelated storage entries',async()=>{
+ const b=browser({drafts:{'army of two':army},remote:{'army-of-two':hash(army.image)},onVerify:({setStored})=>setStored('astro bot',astro)});
+ await b.review();
+ assert.deepEqual(b.stored(),{'astro bot':astro});
+});
+test('storage cleanup failure does not expose a republish button or remove the in-memory draft',async()=>{
+ const b=browser({drafts:{'army of two':army},remote:{'army-of-two':hash(army.image)},storageFailure:true});
+ await b.review();
+ assert.deepEqual(b.stored(),{'army of two':army});
+ assert.deepEqual(b.memory,{'army of two':army});
+ assert.equal(b.publishButtons().length,0);
+ assert.match(b.text(),/local cleanup deferred/);
+});
+}
