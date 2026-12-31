@@ -113738,5 +113738,50 @@
     "date_added": "2026-12-31",
     "id": 5710,
     "page_slug": "mega-recomp-a-new-way-to-play-sega-mega-drive-and-genesis-games-on-modern-hardware-combining-native-recompilation-with-low-latency-emulation"
+  },
+  {
+    "title": "Fate/Grand Order Arcade Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "Arcade",
+    "genre1": "rpg",
+    "genre2": "action",
+    "link": "https://github.com/Dimi-Sama/Project-Chaldea",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "playstation-5",
+        "label": "PlayStation 5",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "⚔️ FATE/GRAND ORDER ARCADE — Project Chaldea v0.1.0 brings the Japanese arcade game natively to PC, Steam Deck and experimentally to PS5!\n\nDeveloped by Dimi-Sama, this unofficial static recompilation of the 2018 arcade action RPG translates the original executable into C, utilising a custom Rust-based runtime and Vulkan renderer.\n\n🔥 FEATURES:\n\n✅ ENHANCED GRAPHICS — Up to 4K resolution, adjustable shadows, anti-aliasing, bloom and depth of field.\n\n✅ HIGH FRAME RATES — Supports up to 180 FPS, with frame rates above 60 FPS considered experimental.\n\n✅ MODERN UPSCALING — NVIDIA DLSS and multiple AMD FSR versions, including FSR 4.1 on compatible systems.\n\n✅ OFFLINE GAMEPLAY — Local summons, quests and battles without connecting to the original arcade network.\n\n✅ MODERNISED CONTROLS — Keyboard, mouse and gamepad support, including navigation of touchscreen menus.\n\n✅ ENGLISH TRANSLATION — Integrated support for scooby's community-developed translation pack.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Up to 32 individual Master profiles with separate saves and backups.\n\n🔹 Automated recompilation through a dedicated launcher.\n\n🔹 Experimental native PS5 homebrew support.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux — Including Steam Deck\n🔹 PlayStation 5 — Experimental\n\n🚧 Development is temporarily paused while the developer focuses on another recompilation project. Online multiplayer is not supported or planned.\n\n💿 Requires your own copy of Fate/Grand Order Arcade, version 11.51.\n\n📜 Open-source code released under the GPL-3.0 Licence.\n\n🤖 AI DISCLOSURE — Repository commits confirm AI coding assistance from Claude.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/Dimi-Sama/Project-Chaldea\n\n📦 FREE DOWNLOAD v0.1.0:\n\n🔗 https://github.com/Dimi-Sama/Project-Chaldea/releases/tag/v0.1.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Fate",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5711-f3acd772352dac7f.webp",
+    "date_added": "2026-12-31",
+    "id": 5711,
+    "page_slug": "fate-grand-order-arcade-recompilation"
   }
 ]
