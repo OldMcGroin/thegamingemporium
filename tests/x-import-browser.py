@@ -591,7 +591,23 @@ Developed by Dimi-Sama, this unofficial static recompilation of the 2018 arcade 
         assert not page.locator('#tgeXPlatforms input[value="PlayStation 5"]').is_checked()
         assert 'Requires manual verification: PlayStation 5' in page.locator('#tgeXCaveat').inner_text()
         assert page.locator('#tgeXBuildHint').is_hidden()
+        # The reported failure: a new, unconfirmed series typed on the first
+        # card must focus that field, not snap to the card heading.
+        page.locator('#tgeXSeriesSearch').fill('Fate Series Fixture')
         page.locator('#tgeXNext').click()
+        page.locator('#tgeXPublish' if live else '#tgeXDraft').click()
+        page.locator('#tgeXSeriesSearch-error').wait_for(state='visible')
+        assert page.locator('#tgeXSeriesSearch').get_attribute('aria-invalid') == 'true'
+        assert page.locator('#tgeXSeriesSearch').evaluate('(el) => document.activeElement === el')
+        assert 'Use new series' in page.locator('#tgeXSeriesSearch-error').inner_text()
+        assert len(writes)==4*int(live)
+        page.locator('#tgeXSeriesMatches').get_by_role('button',name='Use new series: Fate Series Fixture',exact=True).click()
+        assert page.locator('#tgeXSeries').input_value() == 'Fate Series Fixture'
+        assert page.locator('#tgeXSeriesSearch').get_attribute('aria-invalid') is None
+        page.locator('#tgeXNext').click()
+        page.locator('#tgeXSeriesSearch_1').fill('Fate Series Fixture')
+        page.locator('#tgeXSeriesMatches_1').get_by_role('button',name='Fate Series Fixture',exact=True).click()
+        assert page.locator('#tgeXSeries_1').input_value() == 'Fate Series Fixture'
         assert page.locator('#tgeXCategory_1').input_value() == 'console-ports'
         assert page.locator('#tgeXTitle_1').input_value() == 'Fate/Grand Order Arcade PlayStation 5 Port'
         assert page.locator('#tgeXPlatformField_1').is_hidden()
