@@ -1141,6 +1141,33 @@ export function suggestImportSeries(originalTitle,choices,published=[],drafts=[]
   return none;
 }
 
+// Fall back to already published metadata only when the post provides no
+// primary genre. Exact game names outrank franchise-wide evidence; never
+// guess from a single series member for an unrelated sequel or spin-off.
+export function suggestImportGenre(entry,published=[],available){
+  const none={genre1:'',reason:''};
+  if(entry.genre1||entry.detailWarnings?.some(w=>/genre/i.test(w)))return none;
+  const title=seriesGameKey(entry.originalTitle||entry.title);
+  if(!title)return none;
+  const games=published.filter(g=>g&&!g.hidden&&typeof g.title==='string');
+  const agreed=(records,reason,min=1)=>{
+    const classified=records.filter(g=>String(g.genre1||'').trim());
+    if(new Set(classified.map(g=>seriesGameKey(g.title))).size<min)return none;
+    const genres=new Set(classified.map(g=>resolveDetail(g.genre1,'genre',available)));
+    if(genres.size!==1||genres.has(''))return none;
+    return {genre1:[...genres][0],reason};
+  };
+  const exact=games.filter(g=>seriesGameKey(g.title)===title);
+  if(exact.some(g=>g.genre1))return agreed(exact,'matching game');
+  // A named trilogy/collection can use a consistent primary genre from
+  // multiple catalogue titles in that exact series. Do not copy optional
+  // second genres, infer from a loose title prefix, or break disagreements.
+  const family=title.replace(/ (?:trilogy|collection|anthology|compilation)$/,'');
+  if(family===title||!family)return none;
+  const members=games.filter(g=>seriesLabelKey(g.series)===family&&beginsSeries(seriesGameKey(g.title),family));
+  return agreed(members,'matching series collection',2);
+}
+
 export const categoryUsesPlatforms=category=>category==='decompilations-recompilations';
 function categoryMetadata(record){
   return categoryUsesPlatforms(record.category)?record:{...record,collection:'',platform:'',release_platforms:[]};
