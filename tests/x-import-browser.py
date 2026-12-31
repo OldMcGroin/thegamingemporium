@@ -53,6 +53,8 @@ with sync_playwright() as pw:
         latest[10].update(title='Panzer Dragoon Saga Decompilation',series='Panzer Dragoon',category='decompilations-recompilations')
         latest[11].update(title='Pikmin 2 Decompilation',series='Pikmin',category='decompilations-recompilations')
         latest[12].update(title='Pikmin 4 PC Port',series='Pikmin',category='decompilations-recompilations')
+        latest[13].update(title='Bioshock - Native HDR Mod',series='Bioshock',category='mods',genre1='first-person-shooter')
+        latest[14].update(title='BioShock Remastered VR',series='BioShock',category='vr-ports',genre1='first-person-shooter',genre2='action')
 
 
         def intercept(route):
@@ -704,6 +706,13 @@ https://github.com/loneskiii/bioshock-infinity"""
         assert page.locator('#tgeXSelectionCount').inner_text() == 'Entries to import (1 selected)'
         assert page.locator('#tgeXCategory').input_value() == 'android-ports'
         assert page.locator('#tgeXTitle').input_value() == 'Bioshock Trilogy for Android'
+        assert page.locator('#tgeXGenre').input_value() == 'first-person-shooter'
+        assert page.locator('#tgeXGenre2').input_value() == ''
+        assert 'existing catalogue entries' in page.locator('#tgeXGenreHint').inner_text()
+        assert page.locator('#tgeXGenreHint').is_visible()
+        page.locator('#tgeXGenre').select_option('racing')
+        assert page.locator('#tgeXGenreHint').is_hidden()
+        assert page.locator('#tgeXGenre').input_value() == 'racing'
         assert page.locator('#tgeXPlatformField').is_hidden()
         assert page.locator('#tgeXReleaseField').is_hidden()
         assert page.locator('#tgeXCollectionField').is_hidden()
