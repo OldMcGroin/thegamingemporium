@@ -564,6 +564,43 @@ Developed by typing-cat, this unofficial engine reimplementation of Square Enix'
         assert 'developer has not tested' in page.locator('#tgeXBuildHint_1').inner_text()
         assert page.locator('#tgeXProject_1').input_value() == 'https://github.com/typing-cat/FFPR-ReIMPed'
         assert len(writes)==4*int(live)
+        # Project Chaldea has a native experimental PS5 release, but its
+        # playability has not been confirmed. It still gets a console card.
+        page.locator('#tgeXClose').click()
+        page.get_by_role('button',name='Import from X').click()
+        page.locator('#tgeXText').fill("""⚔️ FATE/GRAND ORDER ARCADE — Project Chaldea v0.1.0 brings the Japanese arcade game natively to PC, Steam Deck and experimentally to PS5!
+Developed by Dimi-Sama, this unofficial static recompilation of the 2018 arcade action RPG translates the original executable into C.
+🔥 ADDITIONAL FEATURES:
+🔹 Experimental native PS5 homebrew support.
+💻 Available natively for:
+🔹 Windows
+🔹 Linux — Including Steam Deck
+🔹 PlayStation 5 — Experimental
+💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:
+🔗 https://github.com/Dimi-Sama/Project-Chaldea
+📦 FREE DOWNLOAD v0.1.0:
+🔗 https://github.com/Dimi-Sama/Project-Chaldea/releases/tag/v0.1.0""")
+        page.locator('#tgeXParse').click()
+        page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Fields extracted')")
+        assert page.locator('#tgeXSelectionCount').inner_text() == 'Entries to import (2 selected)'
+        assert page.locator('#tgeXCategory').input_value() == 'decompilations-recompilations'
+        assert page.locator('#tgeXTitle').input_value() == 'Fate/Grand Order Arcade Recompilation'
+        assert page.locator('#tgeXPlatform').input_value() == 'Arcade'
+        assert page.locator('#tgeXPlatforms input[value="Windows"]').is_checked()
+        assert page.locator('#tgeXPlatforms input[value="Linux"]').is_checked()
+        assert not page.locator('#tgeXPlatforms input[value="PlayStation 5"]').is_checked()
+        assert 'Requires manual verification: PlayStation 5' in page.locator('#tgeXCaveat').inner_text()
+        assert page.locator('#tgeXBuildHint').is_hidden()
+        page.locator('#tgeXNext').click()
+        assert page.locator('#tgeXCategory_1').input_value() == 'console-ports'
+        assert page.locator('#tgeXTitle_1').input_value() == 'Fate/Grand Order Arcade PlayStation 5 Port'
+        assert page.locator('#tgeXPlatformField_1').is_hidden()
+        assert page.locator('#tgeXReleaseField_1').is_hidden()
+        assert page.locator('#tgeXBuildHint_1').is_visible()
+        assert 'PlayStation 5' in page.locator('#tgeXBuildHint_1').inner_text()
+        assert 'playability is not confirmed' in page.locator('#tgeXBuildHint_1').inner_text()
+        assert page.locator('#tgeXProject_1').input_value() == 'https://github.com/Dimi-Sama/Project-Chaldea'
+        assert len(writes)==4*int(live)
         # Reported gameplay on a Steam Deck LCD supports an explicitly
         # listed experimental native Linux release. Unverified models do
         # not invalidate a positive test of another model.
