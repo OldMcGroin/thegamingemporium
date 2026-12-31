@@ -113662,5 +113662,36 @@
     "date_added": "2026-12-31",
     "id": 5708,
     "page_slug": "2nd-super-robot-wars-original-generation-recompilation"
+  },
+  {
+    "title": "Star Fox Zero Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "Wii U",
+    "genre1": "rail-shooter",
+    "genre2": "",
+    "link": "https://github.com/TimeLincoln/project-gyrowing",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🦊 STAR FOX ZERO — Project Gyrowing v0.1.0 brings the Wii U shooter natively to PC with dual-stick controls, optional gyro aiming and single-screen gameplay!\n\nDeveloped by TimeLincoln, this unofficial static recompilation of Nintendo's 2016 rail shooter utilises the 3dWorldRecomp toolkit to bring the original Wii U game to Windows and Linux.\n\n🔥 FEATURES:\n\n✅ NATIVE RECOMPILATION — Runs directly on PC without requiring a traditional Wii U emulator.\n\n✅ MODERNISED CONTROLS — Redesigned dual-analogue-stick control scheme with optional gyroscopic aiming.\n\n✅ SINGLE-SCREEN GAMEPLAY — Switch between cockpit and external views without requiring a separate GamePad display.\n\n✅ KEYBOARD & MOUSE — Dedicated controls for piloting, aiming and combat.\n\n✅ ADAPTIVE BUTTON PROMPTS — Supports Wii U, Xbox, PlayStation and keyboard button indicators.\n\n✅ CHEAT MENU — Optional infinite health, upgraded lasers, unlockable stages and alternative Arwing variants.\n\n💻 Available natively for:\n\n🔹 Linux\n🔹 Windows — Experimental build\n\n🚧 Early development release. Linux testing has demonstrated tutorial gameplay at 60 FPS. Full campaign compatibility, SteamOS and physical Windows testing remain unverified.\n\n💿 Requires your own USA Wii U copy of Star Fox Zero.\n\n📜 Open-source code released under the GPL-3.0 Licence.\n\n🤖 AI DISCLOSURE — Repository commits confirm AI coding assistance from Claude.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/TimeLincoln/project-gyrowing\n\n📦 FREE DOWNLOAD v0.1.0:\n\n🔗 https://github.com/TimeLincoln/project-gyrowing/releases/tag/v0.1.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Star Fox",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5709-6bf429f8b2eb731b.webp",
+    "date_added": "2026-12-31",
+    "id": 5709,
+    "page_slug": "star-fox-zero-recompilation"
   }
 ]
