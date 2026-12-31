@@ -7,7 +7,7 @@
   color:var(--text);
   box-shadow:0 6px 24px rgba(0,0,0,.14);
 }
-.emporium-radio [hidden]{display:none!important}
+.emporium-radio[hidden],.emporium-radio [hidden]{display:none!important}
 .emporium-radio__summary{
   display:flex;
   align-items:center;
@@ -42,8 +42,7 @@
   flex:1;
 }
 .emporium-radio__heading strong{font-size:16px;line-height:1.25;font-weight:800}
-.emporium-radio__heading>span,.emporium-radio__loaded{color:var(--muted);font-size:12px;line-height:1.35}
-.emporium-radio__loaded{white-space:nowrap;font-weight:650}
+.emporium-radio__heading>span{color:var(--muted);font-size:12px;line-height:1.35}
 .emporium-radio__chevron{
   width:10px;height:10px;
   border-right:2px solid currentColor;border-bottom:2px solid currentColor;
@@ -51,7 +50,7 @@
   margin:0 4px 4px 2px;
   flex-shrink:0;
 }
-.emporium-radio[open] .emporium-radio__chevron{transform:rotate(225deg);margin-bottom:0}
+.emporium-radio__panel[open] .emporium-radio__chevron{transform:rotate(225deg);margin-bottom:0}
 .emporium-radio__body{
   border-top:1px solid var(--border);
   padding:14px;
@@ -82,7 +81,7 @@
 }
 .emporium-radio__credit a{color:var(--text);text-decoration:underline;text-underline-offset:2px}
 .emporium-radio__frame{
-  margin-top:12px;
+  margin:0 14px 14px;
   min-width:0;
   overflow:hidden;
   border:1px solid var(--border);
@@ -95,7 +94,45 @@ html[data-theme="light"] .emporium-radio :focus-visible{outline-color:#785a06}
 @media(max-width:600px){
   .emporium-radio__summary{gap:9px;padding:10px 12px}
   .emporium-radio__heading strong{font-size:15px}
-  .emporium-radio__loaded{display:none}
   .emporium-radio__body{padding:10px}
   .emporium-radio__actions>*{flex:1 1 155px;text-align:center}
 }
+
+/* Radio mode is opt-in. The original page remains untouched for regular visitors.
+   The radio is moved once, BEFORE creating the external iframe, so navigation
+   never reparents or resets an already playing music session. */
+html.tge-radio-shell-active,body.tge-radio-shell{overflow:hidden;overscroll-behavior:none}
+body.tge-radio-shell>.site-bg{display:none!important}
+.tge-radio-browse-frame{
+  position:fixed;inset:0 auto auto 0;
+  display:block;width:100%;height:calc(100vh - var(--tge-radio-dock-height,64px));
+  height:calc(100dvh - var(--tge-radio-dock-height,64px));
+  border:0;background:#111;z-index:100;
+}
+body.tge-radio-shell>.emporium-radio{
+  position:fixed;left:0;right:0;bottom:0;
+  z-index:101;margin:0;
+  border-radius:16px 16px 0 0;
+  background:#121212;
+  box-shadow:0 -4px 24px rgba(0,0,0,.4);
+  max-height:84vh;max-height:84dvh;
+  overflow:auto;overscroll-behavior:contain;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html[data-theme="light"] body.tge-radio-shell>.emporium-radio{background:#e2e8f0}
+body.tge-radio-shell>.emporium-radio .emporium-radio__summary{
+  position:sticky;top:0;z-index:1;background:inherit;
+}
+/* Do not display:none, remove, or navigate the loaded iframe when minimising:
+   it remains in the same document, at its normal size, clipped out of view. */
+.emporium-radio[data-radio-minimised] .emporium-radio__frame:not([hidden]){
+  position:absolute;top:0;left:0;right:0;height:640px;margin:0;
+  clip-path:inset(100%);pointer-events:none;overflow:hidden;
+}
+@media(max-width:600px){
+  .emporium-radio__frame{margin:0 10px 10px}
+  body.tge-radio-shell>.emporium-radio{max-height:86vh;max-height:86dvh}
+}
+body.tge-radio-shell>.emporium-radio .emporium-radio__summary{background:#121212}
+html[data-theme="light"] body.tge-radio-shell>.emporium-radio .emporium-radio__summary{background:#e2e8f0}
+body.tge-radio-shell>.emporium-radio[data-radio-minimised]{overflow:hidden}
