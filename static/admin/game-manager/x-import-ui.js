@@ -345,7 +345,7 @@ export function mountXImporter(bridge){
   </div>
   <div class="field"><label for="${id('Video')}">Video link</label><input ${node('Video')} type="url"></div>
   </div>
-  <fieldset ${node('ReleaseField')}><legend>Playable native release platforms</legend><p class="muted">Confirm actual playable releases. Planned, untested, source-only and compatibility-only builds are not automatically selected. Experimental releases require evidence of playable testing.</p><div ${node('Platforms')} class="x-release-grid"></div></fieldset>
+  <fieldset ${node('ReleaseField')}><legend>Playable native release platforms</legend><p class="muted">Confirm actual playable releases. Planned, untested, source-only and compatibility-only builds are not automatically selected. Experimental native console builds with current availability are also suggested for review.</p><div ${node('Platforms')} class="x-release-grid"></div></fieldset>
   <p ${node('Caveat')} class="muted"></p>
   <div class="field"><label for="${id('Notes')}">Write-up / notes</label><textarea ${node('Notes')} rows="4" maxlength="12000"></textarea></div>
   <fieldset><legend>Artwork (optional)</legend><div class="field"><label for="${id('Artwork')}">Upload artwork for this entry</label><input ${node('Artwork')} type="file" accept="image/jpeg,image/png,image/webp,image/avif"></div>
@@ -377,6 +377,7 @@ export function mountXImporter(bridge){
   }
   field(card,'Caveat').textContent=[
    parsed.testedExperimental.length?'Experimental release with reported gameplay testing: '+parsed.testedExperimental.join(', ')+'. Selected for review; development limitations still apply.':'',
+   parsed.experimentalConsoleBuilds?.length?'Experimental native console release selected for review: '+parsed.experimentalConsoleBuilds.join(', ')+'. Availability is reported, but gameplay is not independently confirmed. Untick if the project does not have a playable release.':'',
    parsed.uncertain.length?'Requires manual verification: '+parsed.uncertain.join(', ')+'. Check only if you have confirmed a playable release.':'Check that the listed release platforms are correct.'
   ].filter(Boolean).join(' ');
   collectionOptions(card);platformVisibility(card);suggestTitle(card);initSeriesPicker(card);
