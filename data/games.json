@@ -114074,5 +114074,28 @@
     "date_added": "2026-12-31",
     "id": 5721,
     "page_slug": "the-mark-of-kri-recompilation-2"
+  },
+  {
+    "title": "Death Rally",
+    "category": "open-source",
+    "platform": "",
+    "genre1": "racing",
+    "genre2": "",
+    "link": "https://github.com/karjonas/rustrally",
+    "video_link": "",
+    "release_platforms": [],
+    "notes": "🏁 DEATH RALLY — Rust Rally v1.0.0 brings Remedy Entertainment's classic combat racing game to modern systems with widescreen support and improved compatibility!\n\nDeveloped by Jonas Karlsson (karjonas), this open-source reimplementation of the 1996 DOS racing game rewrites Enrique Somolinos' reverse-engineered DreeRally project from C into Rust.\n\n🔥 FEATURES:\n\n✅ AUTHENTIC GAMEPLAY — Preserves the original driving physics and gameplay, verified against 160 recorded gameplay sessions.\n\n✅ WIDESCREEN SUPPORT — Expanded track visibility and widescreen menus.\n\n✅ MODERN RENDERING — Vulkan, Direct3D 12, Metal and OpenGL rendering backends.\n\n✅ IMPROVED VISIBILITY — Optional transparency around scenery obscuring the player's vehicle.\n\n✅ MODERN LAUNCHER — Integrated settings, automatic extraction of original game files and controller support.\n\n✅ MODDING & TRANSLATIONS — Modding capabilities alongside Spanish, Portuguese and Italian translations.\n\n💻 Available natively for:\n\n🔹 Linux\n🔹 Windows (untested)\n\n⚠️ macOS support is intended but remains untested and has no downloadable build. Multiplayer is not currently implemented.\n\n🆓 Requires the original Death Rally game files, available through the game's existing freeware release.\n\n🤖 AI USAGE — The developer explicitly confirms that the code and documentation were generated using Claude, with human direction, testing and verification.\n\n💻 SOURCE CODE:\nhttps://github.com/karjonas/rustrally\n\n📥 DOWNLOAD v1.0.0:\nhttps://github.com/karjonas/rustrally/releases/tag/v1.0.0\n\n📦 ORIGINAL FREEWARE GAME:\nhttps://www.moddb.com/groups/free-software-initiative/downloads/death-rally-windows-full-version",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5722-2a5ff8b684aa6a90.webp",
+    "date_added": "2026-12-31",
+    "id": 5722,
+    "page_slug": "death-rally"
   }
 ]
