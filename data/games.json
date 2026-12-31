@@ -113693,5 +113693,50 @@
     "date_added": "2026-12-31",
     "id": 5709,
     "page_slug": "star-fox-zero-recompilation"
+  },
+  {
+    "title": "Mega Recomp - a new way to play Sega Mega Drive and Genesis games on modern hardware, combining native recompilation with low-latency emulation",
+    "category": "decompilations-recompilations",
+    "platform": "Arcade",
+    "genre1": "utility",
+    "genre2": "",
+    "link": "https://continuearcade.com/mega-recomp/",
+    "video_link": "https://youtu.be/lFQd5P_ptKE",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "⚡ MEGA RECOMP — v0.1 introduces a new way to play Sega Mega Drive and Genesis games on modern hardware, combining native recompilation with low-latency emulation!\n\nDeveloped by Continue Arcade, Mega Recomp is a free gaming utility that automatically translates original Motorola 68000 game code into native machine code, while emulating the console's graphics and audio hardware.\n\n🔥 FEATURES:\n\n✅ AUTOMATIC RECOMPILATION — Translates games in the background while you play, switching to native code once accuracy and performance checks are passed.\n\n✅ LOW INPUT LATENCY — Designed to reduce controller response times and compensate for some of the original game's input delay.\n\n✅ CROSS-PLATFORM MULTIPLAYER — Two-player gaming across devices connected to the same local network.\n\n✅ SIX DISPLAY FILTERS — Sharp, Smooth, Scanlines, Aperture Grille, Arcade and Old TV.\n\n✅ ACCURACY CHECKING — Falls back to emulation whenever recompiled code fails validation.\n\n✅ FREE INCLUDED GAME — Comes bundled with Tailwind, an original game developed by Continue Arcade.\n\n💻 Available for:\n\n🔹 Windows\n🔹 macOS — Apple Silicon\n🔹 Linux — Including Steam Deck\n\n🚧 iPhone and iPad versions are coming soon and will utilise emulation rather than native recompilation.\n\n🆓 Completely free, with no advertising, accounts or subscriptions.\n\n💿 Requires your own Mega Drive or Genesis ROMs for commercial games.\n\n📦 FREE DOWNLOAD & OFFICIAL WEBSITE:\n\n🔗 https://continuearcade.com/mega-recomp/\n\n🎥 VIDEO PRESENTATION:\n\n🔗 https://youtu.be/lFQd5P_ptKE",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "launchers",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5710-4a3e33114e223d46.webp",
+    "date_added": "2026-12-31",
+    "id": 5710,
+    "page_slug": "mega-recomp-a-new-way-to-play-sega-mega-drive-and-genesis-games-on-modern-hardware-combining-native-recompilation-with-low-latency-emulation"
   }
 ]
