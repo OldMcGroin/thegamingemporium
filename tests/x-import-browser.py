@@ -264,11 +264,11 @@ Developed as a native PC and Android port of a Sega Saturn action game.
         page.locator('#tgeXCategoryChooser summary').click()
         assert page.locator('#tgeXCategoryPlan').inner_text().count('Already listed') == 2
         # A manually picked category is supported, not just Android.
-        page.locator('#tgeXAdditionalCategories input[value="console-to-pc-port"]').check()
+        page.locator('#tgeXAdditionalCategories input[value="mods"]').check()
         page.locator('#tgeXDraft').click()
         page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Saved one local draft')")
         result = page.evaluate("JSON.parse(localStorage.getItem('tge_manager_stage1_drafts')).games.filter(g=>g.link==='https://github.com/test/multi-category-fixture')")
-        assert {g['category'] for g in result} == {'decompilations-recompilations','android-ports','console-to-pc-port'}
+        assert {g['category'] for g in result} == {'decompilations-recompilations','android-ports','mods'}
         assert len({g['id'] for g in result}) == 3
         assert len(writes) == 3*int(live)
         # A distinct project for the same game must suggest grouping, without
@@ -456,7 +456,7 @@ Developed by Andreas711, this unofficial source-level reconstruction of SNK's 19
         assert page.locator('#tgeXSelectionCount').inner_text() == 'Entries to import (1 selected)'
         assert len(writes)==4*int(live)
         # Emulator host is detected from the generic availability heading,
-        # but the native-only fields are not shown for Console To PC Ports.
+        # and the merged category must not imply a native release.
         page.locator('#tgeXClose').click()
         page.get_by_role('button',name='Import from X').click()
         page.locator('#tgeXText').fill("""⚔️ GHOST OF YŌTEI — Unofficial PC Port v0.5.1 is now available!
@@ -468,11 +468,11 @@ Developed by alielmorsy, this experimental PC port of Sucker Punch Productions' 
         page.locator('#tgeXParse').click()
         page.wait_for_function("document.getElementById('tgeXStatus').textContent.includes('Fields extracted')")
         assert page.locator('#tgeXTitle').input_value() == 'Ghost of Yōtei PC Port'
-        assert page.locator('#tgeXCategory').input_value() == 'console-to-pc-port'
+        assert page.locator('#tgeXCategory').input_value() == 'decompilations-recompilations'
         assert page.locator('#tgeXHostHint').is_visible()
         assert 'Windows' in page.locator('#tgeXHostHint').inner_text()
-        assert page.locator('#tgeXPlatformField').is_hidden()
-        assert page.locator('#tgeXReleaseField').is_hidden()
+        assert page.locator('#tgeXPlatformField').is_visible()
+        assert page.locator('#tgeXReleaseField').is_visible()
         assert page.locator('#tgeXPlatforms input:checked').count() == 0
         # A real recompilation with the same generic heading selects Windows.
         page.locator('#tgeXClose').click()

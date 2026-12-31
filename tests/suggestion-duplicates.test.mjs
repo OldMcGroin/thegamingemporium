@@ -201,3 +201,10 @@ test('frontend submits a novel project normally; failed check does not report su
   assert.equal(failed.calls.length,1);
   assert.equal(failed.resets(),0);
 });
+
+test('stale suggestion form category is saved under the active category', async()=>{
+ const f=fixture();
+ const r=await f.post(submit,'https://example.test/legacy-port-category',{category:'console-to-pc-port'});
+ assert.equal(r.status,201);
+ assert.equal(f.rows()[0].category,'decompilations-recompilations');
+});

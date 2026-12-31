@@ -575,7 +575,7 @@ const GENRES=[
 const detailAliases={
   category:{'decompilations and recompilations':'decompilations recompilations',
     'fan games and homebrew':'fan games','vr':'vr ports','utilities':'utility',
-    'console to pc ports':'console to pc port','console to console':'console ports','console to console port':'console ports','console to console ports':'console ports','console port':'console ports'},
+    'console to pc port':'decompilations recompilations','console to pc ports':'decompilations recompilations','console to console':'console ports','console to console port':'console ports','console to console ports':'console ports','console port':'console ports'},
   platform:{'pc':'windows','playstation 1':'playstation','ps1':'playstation',
     'psx':'playstation','ps2':'playstation 2','ps3':'playstation 3',
     'ps4':'playstation 4','ps5':'playstation 5','n64':'nintendo 64',
@@ -597,7 +597,7 @@ const detailAliases={
     'side scrolling run and gun':'run and gun','side scrolling run and gun shooter':'run and gun'}
 };
 const detailDefaults={
-  category:[...CATEGORY.map(([value])=>value),'in-the-works'],
+  category:[...CATEGORY.map(([value])=>value).filter(value=>value!=='console-to-pc-port'),'in-the-works'],
   platform:[...new Set([...ORIGINAL.map(([value])=>value),...consoles.filter(([value])=>value!=='PlayStation 1').map(([value])=>value),'Android','iOS'])],
   genre:GENRES.map(([value])=>value)
 };
@@ -618,6 +618,7 @@ function readGameDetails(lines){
 function resolveDetail(raw,kind,available){
   const key=collectionKey(raw);
   if(!key)return '';
+  if(kind==='category'&&['console to pc port','console to pc ports'].includes(key))return resolveDetail('decompilations-recompilations',kind,available);
   const choices=(available??detailDefaults[kind]).map(value=>typeof value==='string'?{value,label:value}:value);
   const match=key=>{
     const exact=choices.find(o=>collectionKey(o.value)===key||collectionKey(o.label)===key);
@@ -967,7 +968,9 @@ export function parsePost(text, url, catalogueOptions={}) {
     release_platforms.push({id:releaseId(label),label,classification:label==='Browser'?'hosted':'downloadable',verification:'manual',evidence_url:source});
   }
   let category=explicit('category','category',inferCategory(original,fields['project type']||detail,intro,raw,release_platforms,hostPlatforms));
-  const categoryChoices=catalogueOptions.category??detailDefaults.category;
+  // The retired slug is only an internal inference signal; never publish it.
+  if(category==='console-to-pc-port')category='decompilations-recompilations';
+  const categoryChoices=(catalogueOptions.category??detailDefaults.category).filter(o=>(typeof o==='string'?o:o.value)!=='console-to-pc-port');
   const additionalCategories=[];
   const targets=new Set(release_platforms.map(r=>r.label));
   const implementationProject=category==='open-source'&&engineImplementation;

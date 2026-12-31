@@ -275,6 +275,10 @@ export async function onRequestPost({request,env}){
  if(body?.type==='game'&&body.action==='delete')return deleteGame(env,body);
  if(body?.type==='series')return publishSeriesArtwork(env,body);
  if(!obj(body)||!['game','collection'].includes(body.type)||!['create','update'].includes(body.action)||!obj(body.record))return reply({ok:false,message:'Invalid publish request.'},400);
+ // Map retired category on both the record and optimistic-concurrency snapshot.
+ if(body.type==="game"){
+  for(const item of [body.record,body.before])if(item?.category==="console-to-pc-port")item.category="decompilations-recompilations";
+ }
  const {type,action,record,before}=body,err=validate(type,record);if(err)return reply({ok:false,message:err},400);
  const imageUpload=body.imageUpload;
  if(imageUpload!==undefined){

@@ -21,7 +21,7 @@
 -}}
 {{- $label := index $types $category | default "gaming project" -}}
 {{- if eq $category "decompilations-recompilations" -}}
-  {{- $label = "decompilation or recompilation project" -}}
+  {{- $label = "decompilation, recompilation or PC port project" -}}
   {{- if findRE "recompil|recompiled|\\brecomp\\b" $name -}}
     {{- $label = "recompilation project" -}}
   {{- else if findRE "decompil|\\bdecomp\\b" $name -}}
