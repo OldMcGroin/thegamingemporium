@@ -113883,5 +113883,28 @@
     "date_added": "2026-12-31",
     "id": 5715,
     "page_slug": "streets-of-rage-snes-port"
+  },
+  {
+    "title": "Pokémon Platinum in Browser",
+    "category": "browser-based",
+    "platform": "",
+    "genre1": "rpg",
+    "genre2": "adventure",
+    "link": "https://play.opensinnoh.com/",
+    "video_link": "",
+    "release_platforms": [],
+    "notes": "⚡ POKÉMON PLATINUM — OpenSinnoh v0.40.0 Beta brings the complete Nintendo DS adventure to web browsers, with optional Johto expansion and modern quality-of-life improvements!\n\nDeveloped by Dennis Snijder and contributors, OpenSinnoh is an open-source engine reimplementation of the 2008 Nintendo DS RPG, built using TypeScript, Three.js and Pokémon Showdown's battle simulator. It runs directly in your browser without console emulation.\n\n🔥 FEATURES:\n\n✅ COMPLETE STORY — Play through the entire Sinnoh adventure, including the Distortion World, Elite Four and extensive post-game content.\n\n✅ JOHTO EXPANSION — Explore the HeartGold and SoulSilver storyline after completing Platinum, using your existing team and save.\n\n✅ AUTHENTIC BATTLE SYSTEM — Wild encounters, trainer battles, double battles and original move animations.\n\n✅ MODERN IMPROVEMENTS — Following Pokémon, fast-forward, automatic running, EV/IV viewing, cheats and customisable controls.\n\n✅ MOBILE SUPPORT — Dedicated touchscreen interface, portrait and landscape layouts, controller compatibility and offline play.\n\n✅ MODDING SUPPORT — Create and install custom content using dedicated modding tools and TypeScript scripting.\n\n🔥 NEW IN v0.40.0:\n\n🔹 Japanese and Korean Pokémon Platinum ROM support.\n\n🔹 Expanded multilingual support for the Johto expansion.\n\n🔹 Improved memory management during extended gameplay sessions.\n\n⚠️ Currently in beta. Requires your own Pokémon Platinum ROM, with HeartGold or SoulSilver required for the optional Johto expansion. Wireless multiplayer is not supported.\n\n🤖 AI USAGE — AI-assisted development confirmed through GitHub contributions using Cursor.\n\n💻 SOURCE CODE:\nhttps://github.com/DennisSnijder/open-sinnoh\n\n📥 RELEASE v0.40.0 Beta:\nhttps://github.com/DennisSnijder/open-sinnoh/releases/tag/v0.40.0-beta",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Pokemon",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5716-7c6110cded4d7fd4.webp",
+    "date_added": "2026-12-31",
+    "id": 5716,
+    "page_slug": "pokemon-platinum-in-browser"
   }
 ]
