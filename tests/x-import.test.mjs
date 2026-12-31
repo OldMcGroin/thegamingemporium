@@ -1973,3 +1973,115 @@ test('developer-untested availability does not override planned, source-only, in
  assert.deepEqual(conflict.additionalCategories,[]);
  assert.ok(!conflict.availableUntested.includes('Android'));
 });
+
+const projectChaldea=`⚔️ FATE/GRAND ORDER ARCADE — Project Chaldea v0.1.0 brings the Japanese arcade game natively to PC, Steam Deck and experimentally to PS5!
+
+Developed by Dimi-Sama, this unofficial static recompilation of the 2018 arcade action RPG translates the original executable into C, utilising a custom Rust-based runtime and Vulkan renderer.
+
+🔥 FEATURES:
+
+✅ ENHANCED GRAPHICS — Up to 4K resolution, adjustable shadows, anti-aliasing, bloom and depth of field.
+✅ HIGH FRAME RATES — Supports up to 180 FPS, with frame rates above 60 FPS considered experimental.
+✅ MODERN UPSCALING — NVIDIA DLSS and multiple AMD FSR versions, including FSR 4.1 on compatible systems.
+✅ OFFLINE GAMEPLAY — Local summons, quests and battles without connecting to the original arcade network.
+✅ MODERNISED CONTROLS — Keyboard, mouse and gamepad support, including navigation of touchscreen menus.
+✅ ENGLISH TRANSLATION — Integrated support for scooby's community-developed translation pack.
+
+🔥 ADDITIONAL FEATURES:
+🔹 Up to 32 individual Master profiles with separate saves and backups.
+🔹 Automated recompilation through a dedicated launcher.
+🔹 Experimental native PS5 homebrew support.
+
+💻 Available natively for:
+🔹 Windows
+🔹 Linux — Including Steam Deck
+🔹 PlayStation 5 — Experimental
+
+🚧 Development is temporarily paused while the developer focuses on another recompilation project. Online multiplayer is not supported or planned.
+💿 Requires your own copy of Fate/Grand Order Arcade, version 11.51.
+📜 Open-source code released under the GPL-3.0 Licence.
+🤖 AI DISCLOSURE — Repository commits confirm AI coding assistance from Claude.
+⭐ Support the developer with a GitHub star!
+
+💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:
+🔗 https://github.com/Dimi-Sama/Project-Chaldea
+📦 FREE DOWNLOAD v0.1.0:
+🔗 https://github.com/Dimi-Sama/Project-Chaldea/releases/tag/v0.1.0
+🌐 Discover more PC ports, recompilations and fan projects:
+🔗 https://thegamingemporium.com
+#FateGrandOrder #FGOArcade #ProjectChaldea #Recompilation #PCGaming #SteamDeck #PS5 #GamePreservation #TheGamingEmporium`;
+
+test('Project Chaldea prepares both a PC recompilation and experimental PS5 port without declaring PS5 playable',()=>{
+ const p=parsePost(projectChaldea);
+ assert.equal(p.title,'Fate/Grand Order Arcade Recompilation');
+ assert.equal(p.category,'decompilations-recompilations');
+ assert.equal(p.platform,'Arcade');
+ assert.equal(p.genre1,'rpg');
+ assert.equal(p.genre2,'action');
+ assert.equal(p.link,'https://github.com/Dimi-Sama/Project-Chaldea');
+ assert.deepEqual(p.additionalCategories,['console-ports']);
+ assert.equal(p.categoryTitles['console-ports'],'Fate/Grand Order Arcade PlayStation 5 Port');
+ assert.deepEqual(p.release_platforms.map(r=>r.label),['Windows','Linux']);
+ assert.deepEqual(p.uncertain,['PlayStation 5']);
+ assert.deepEqual(p.reviewConsoleTargets,['PlayStation 5']);
+ const plan=planCategoryEntries(p,p,[p.category,...p.additionalCategories],[],[]);
+ assert.deepEqual(plan.entries.map(r=>[r.category,r.title,r.platform,r.release_platforms.map(x=>x.label),r.link]),[
+  ['decompilations-recompilations',p.title,'Arcade',['Windows','Linux'],p.link],
+  ['console-ports','Fate/Grand Order Arcade PlayStation 5 Port','',[],p.link],
+ ]);
+ assert.deepEqual(plan.skipped,[]);
+});
+
+test('experimental console listings require native availability and corroborating current support, across console families',()=>{
+ // The two positive statements are independently sufficient; neither
+ // requires an X API, link fetch or an assertion of verified gameplay.
+ for(const text of [
+  projectChaldea.replace('🔹 Experimental native PS5 homebrew support.',''),
+  projectChaldea.replace(' and experimentally to PS5',''),
+  projectChaldea.replace(' and experimentally to PS5','').replace('🔹 Experimental native PS5 homebrew support.','').replace('PlayStation 5 — Experimental','PlayStation 5 (experimental downloadable build)'),
+  projectChaldea.replace(' and experimentally to PS5','').replace('🔹 Experimental native PS5 homebrew support.','🔹 PS5 homebrew build is now available.'),
+ ])assert.deepEqual(parsePost(text).reviewConsoleTargets,['PlayStation 5']);
+ for(const [alias,label] of [['Switch 2','Nintendo Switch 2'],['PS Vita','PS Vita'],['Xbox 360','Xbox 360'],['Wii U','Wii U']]){
+  const p=parsePost(projectChaldea.replaceAll('PS5',alias).replaceAll('PlayStation 5',label));
+  assert.deepEqual(p.additionalCategories,['console-ports'],label);
+  assert.deepEqual(p.reviewConsoleTargets,[label],label);
+  assert.ok(p.categoryTitles['console-ports'].endsWith(label+' Port'),label);
+  assert.ok(!p.release_platforms.some(r=>r.label===label),label);
+ }
+ const multi=parsePost(projectChaldea.replace('🔹 PlayStation 5 — Experimental','🔹 PS Vita\n🔹 PlayStation 5 — Experimental'));
+ assert.deepEqual(multi.additionalCategories,['console-ports']);
+ assert.equal(multi.categoryTitles['console-ports'],'Fate/Grand Order Arcade PS Vita and PlayStation 5 Port');
+ assert.ok(multi.release_platforms.some(r=>r.label==='PS Vita'));
+ assert.deepEqual(multi.reviewConsoleTargets,['PlayStation 5']);
+ const tested=parsePost(projectChaldea.replace('🚧 Development','🎮 PlayStation 5 gameplay has been successfully tested.\n🚧 Development'));
+ assert.deepEqual(tested.testedExperimental,['PlayStation 5']);
+ assert.ok(tested.release_platforms.some(r=>r.label==='PlayStation 5'));
+ assert.deepEqual(tested.reviewConsoleTargets,[]);
+});
+
+test('experimental console category candidates exclude source consoles, planned, unavailable, compatibility and source-only targets',()=>{
+ const bare=projectChaldea.replace(' and experimentally to PS5','').replace('🔹 Experimental native PS5 homebrew support.','');
+ for(const post of [
+  bare,
+  bare.replace('🔹 Automated recompilation through a dedicated launcher.','🔹 Native PS5 controller support.'),
+  projectChaldea.replace('🔹 PlayStation 5 — Experimental',''),
+  projectChaldea.replace('2018 arcade action RPG','2018 PS5 action RPG').replace('Japanese arcade game','Japanese game'),
+  projectChaldea.replace('Available natively for:','Target systems:'),
+  ...['planned','experimental source-only','experimental build from source','experimental (unsupported)','experimental (emulation)','experimental (not playable)','experimental (not yet available)'].map(status=>projectChaldea.replace('PlayStation 5 — Experimental','PlayStation 5 — '+status)),
+  ...['PS5 is planned for the future.','PS5 builds are source-only.','PS5 is not yet playable.','PS5 builds run through an emulator.','PS5 builds have not yet been released.','PS5 is no longer available.'].map(warning=>projectChaldea.replace('🚧 Development','⚠️ '+warning+'\n🚧 Development')),
+ ]){
+  const p=parsePost(post);
+  assert.deepEqual(p.additionalCategories,[],post);
+  assert.deepEqual(p.reviewConsoleTargets,[],post);
+ }
+ const none=parsePost(projectChaldea.replace('🔥 FEATURES:','🎮 GAME DETAILS:\n🔹 Additional categories: None\n🔥 FEATURES:'));
+ assert.deepEqual(none.additionalCategories,[]);
+ // Same as the Android policy: an expressly available bare console build
+ // with only a developer-testing caveat is a reviewable category candidate.
+ const untested=parsePost(projectChaldea.replace('PlayStation 5 — Experimental','PlayStation 5').replace('🚧 Development','⚠️ PlayStation 5 builds have not yet been tested by the developer.\n🚧 Development'));
+ assert.deepEqual(untested.additionalCategories,['console-ports']);
+ assert.deepEqual(untested.reviewConsoleTargets,['PlayStation 5']);
+ assert.ok(!untested.release_platforms.some(r=>r.label==='PlayStation 5'));
+ const contradicted=parsePost(projectChaldea.replace('PlayStation 5 — Experimental','PlayStation 5').replace('🚧 Development','⚠️ PlayStation 5 builds have not yet been tested by the developer.\n⚠️ PS5 is planned for the future.\n🚧 Development'));
+ assert.deepEqual(contradicted.additionalCategories,[]);
+});
