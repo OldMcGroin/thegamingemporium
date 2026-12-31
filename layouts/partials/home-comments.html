@@ -1,23 +1,87 @@
 <div class="home-comments">
   <h2 class="home-comments__title">Comments</h2>
-  <div class="home-comments__embed">
-    <script src="https://giscus.app/client.js"
-        data-repo="OldMcGroin/gaming-emporium-comments"
-        data-repo-id="R_kgDOQ9bMRg"
-        data-category="General"
-        data-category-id="DIC_kwDOQ9bMRs4C1L5E"
-        {{/* Pin the homepage to its existing discussion (#1) to preserve all comments/reactions. */}}
-        data-mapping="number"
-        data-term="1"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="top"
-        data-theme="dark"
-        data-lang="en"
-        data-loading="lazy"
-        crossorigin="anonymous"
-        async>
+  <div class="home-comments__embed" data-comments-widget
+       data-repo="OldMcGroin/gaming-emporium-comments"
+       data-repo-id="R_kgDOQ9bMRg"
+       data-category="General"
+       data-category-id="DIC_kwDOQ9bMRs4C1L5E"
+       {{/* Pin the homepage to its existing discussion (#1) to preserve all comments/reactions. */}}
+       data-mapping="number"
+       data-term="1"
+       data-strict="0"
+       data-reactions-enabled="1"
+       data-emit-metadata="0"
+       data-input-position="top"
+       data-theme="dark"
+       data-lang="en">
+    <p data-comments-status role="status" hidden>Loading comments…</p>
+    <p data-comments-fallback hidden>Comments are taking longer than expected.
+      <button type="button" class="load-more-btn" data-comments-retry>Retry comments</button>
+      <a href="https://github.com/OldMcGroin/gaming-emporium-comments/discussions/1" target="_blank" rel="noopener noreferrer">Open the original discussion on GitHub ↗</a>
+    </p>
+    <script>
+      (function () {
+        var container = document.currentScript.parentElement;
+        var status = container.querySelector('[data-comments-status]');
+        var fallback = container.querySelector('[data-comments-fallback]');
+        var retry = container.querySelector('[data-comments-retry]');
+        var ready = false;
+        var timeout;
+        var script;
+
+        function showFallback() {
+          if (ready) return;
+          status.hidden = true;
+          fallback.hidden = false;
+        }
+        function startWaiting() {
+          ready = false;
+          status.hidden = false;
+          fallback.hidden = true;
+          if (timeout) window.clearTimeout(timeout);
+          timeout = window.setTimeout(showFallback, 15000);
+        }
+        function onWidgetMessage(event) {
+          if (event.origin !== 'https://giscus.app') return;
+          var widget = container.querySelector('iframe.giscus-frame');
+          if (!widget || event.source !== widget.contentWindow) return;
+          var message = event.data && event.data.giscus;
+          if (!message) return;
+          if (typeof message.resizeHeight === 'number' && message.resizeHeight > 0) {
+            ready = true;
+            status.hidden = true;
+            fallback.hidden = true;
+            if (timeout) window.clearTimeout(timeout);
+          }
+        }
+        function loadWidget() {
+          startWaiting();
+          var existing = container.querySelector('iframe.giscus-frame');
+          if (existing) {
+            // Retry the same discussion/session without creating another
+            // widget or disturbing the separate music player.
+            existing.loading = 'eager';
+            existing.src = existing.src;
+            return;
+          }
+          if (script) script.remove();
+          script = document.createElement('script');
+          Object.keys(container.dataset).forEach(function (key) {
+            if (key !== 'commentsWidget') script.dataset[key] = container.dataset[key];
+          });
+          // Eager iframe loading avoids the lazy-load stall in both the
+          // ordinary homepage and the radio's nested browsing view.
+          script.dataset.loading = 'eager';
+          script.crossOrigin = 'anonymous';
+          script.async = true;
+          script.addEventListener('error', showFallback);
+          script.src = 'https://giscus.app/client.js';
+          container.appendChild(script);
+        }
+        window.addEventListener('message', onWidgetMessage);
+        retry.addEventListener('click', loadWidget);
+        loadWidget();
+      })();
     </script>
   </div>
 </div>
