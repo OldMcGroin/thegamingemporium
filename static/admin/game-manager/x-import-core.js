@@ -298,12 +298,26 @@ function usesEmulator(text){
     !/^\s*(?:for (?:testing|verification|comparison|reference)|as (?:a )?reference|to (?:test|verify|compare))\b/i.test(text.slice(match.index+match[0].length)));
 }
 // Source reconstruction is another route to a native game implementation.
-// Require original code evidence, not merely a rebuilt asset, clean-room
-// engine recreation, visual remaster, emulation wrapper or mod support.
+// The catalogue also groups explicit native rewrites of the original game
+// itself here. Neither a rewritten tool/asset, clean-room engine, visual
+// remaster, emulation wrapper nor mod support establishes a game rewrite.
 const SOURCE_RECONSTRUCTION=/\b(?:(?:source[\s\u2010-\u2015-]+(?:level|code)|(?:original\s+)?(?:machine|assembly|game)\s+code)\s+reconstruct(?:ion|ed|ing)|reconstruct(?:s|ed|ing|ion\s+of)\s+(?:the\s+)?(?:original\s+)?(?:game\s+)?(?:source|machine|assembly|game)\s+code)\b/i;
 const ORIGINAL_CODE_TRANSLATION=/\b(?:translat(?:e[sd]?|ing|ion(?:\s+of)?)|convert(?:s|ed|ing))\s+(?:the\s+)?(?:original\s+)?(?:[\w.-]+\s+){0,4}(?:machine\s+code|assembly(?:\s+code)?|(?:game|binary)\s+code)\b[^.!?\n]{0,100}?\b(?:into|to)\s+(?:(?:portable|native|modern)\s+)*(?:C\+\+(?:\d{2})?|C(?:\d{2})?|C#|Rust|Zig|Java(?:Script)?)(?![\w+])/i;
+const NATIVE_GAME_REWRITE=/\bnative\s+(?:(?:PC|Windows|Linux|macOS|Android|console)\s+)?rewrite\s+of\s+([^,;.!?\n]{1,120}?\b(?:game|title|classic)\b)/i;
+const REWRITE_COMPONENT=/\b(?:engine|launcher|installer|editor|tool(?:kit)?|renderer|graphics|assets?|textures?|sound|music|dialogue|menus?|files?|controls?|interface|emulator|wrapper|mod(?:s|ification)?|website|documentation)\b/i;
+function nativeGameRewriteEvidence(text){
+  if(usesEmulator(text))return null;
+  const match=affirmativeMatch(text,NATIVE_GAME_REWRITE);
+  if(!match||REWRITE_COMPONENT.test(match[1]))return null;
+  const tail=text.slice(match.index+match[0].length);
+  // Inspect the first game noun; don't backtrack to a later mention of a
+  // game to reclassify a launcher, game engine or other separate component.
+  if(/^['’]s\b/i.test(tail)||/^\s+/.test(tail)&&REWRITE_COMPONENT.test(tail.trim().split(/\s+/)[0]))return null;
+  return match;
+}
 function reconstructionEvidence(text){
-  const matches=[SOURCE_RECONSTRUCTION.exec(text),ORIGINAL_CODE_TRANSLATION.exec(text)].filter(Boolean).sort((a,b)=>a.index-b.index);
+  const rewrite=nativeGameRewriteEvidence(text);
+  const matches=[SOURCE_RECONSTRUCTION.exec(text),ORIGINAL_CODE_TRANSLATION.exec(text),rewrite].filter(Boolean).sort((a,b)=>a.index-b.index);
   return matches.find(m=>!(/\b(?:not|no|without|rather than|instead of|planned|future)\s+(?:(?:an?|the|any|actual|unofficial|manual|native)\s+)*$/i.test(text.slice(Math.max(0,m.index-70),m.index))))||null;
 }
 
@@ -454,7 +468,7 @@ const ORIGINAL = [
  ['Nintendo 64',/\b(?:Nintendo 64|N64)\b/i],['GameCube',/\b(?:GameCube|Game Cube)\b/i],
  ['Wii U',/\bWii U\b/i],['Wii',/\b(?:Nintendo )?Wii\b/i],
  ['Game Boy Advance',/\b(?:Game Boy Advance|GBA)\b/i],['Game Boy Color',/\bGame Boy Colou?r\b/i],
- ['Game Boy',/\bGame Boy\b/i],['SNES',/\b(?:SNES|Super Nintendo)\b/i],['NES',/\b(?:NES|Nintendo Entertainment System)\b/i],
+ ['Game Boy',/\bGame Boy\b/i],['SNES',/\b(?:SNES|Super Nintendo|Super[ -]?Famicom|SFC)\b/i],['NES',/\b(?:NES|Nintendo Entertainment System)\b/i],
  ['PS Vita',/\b(?:PS Vita|PlayStation Vita)\b/i],['PSP',/\b(?:PSP|PlayStation Portable)\b/i],
  ['Sega Dreamcast',/\bDreamcast\b/i],['Sega Saturn',/\bSaturn\b/i],
  ['Sega Megadrive',/\b(?:Mega Drive|Megadrive|Sega Genesis)\b/i],
@@ -579,6 +593,7 @@ const detailAliases={
   platform:{'pc':'windows','playstation 1':'playstation','ps1':'playstation',
     'psx':'playstation','ps2':'playstation 2','ps3':'playstation 3',
     'ps4':'playstation 4','ps5':'playstation 5','n64':'nintendo 64',
+    'super famicom':'snes','super nintendo':'snes','super nintendo entertainment system':'snes','sfc':'snes',
     'game boy colour':'game boy color','nintendo wii':'wii','dreamcast':'sega dreamcast','playstation portable':'psp','sega genesis':'sega megadrive','mega drive':'sega megadrive'},
   genre:{...RPG_ALIASES,'beatemup':'beat em up',
     'beat em ups':'beat em up','shoot em ups':'shoot em up','fps':'first person shooter',
