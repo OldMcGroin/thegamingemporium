@@ -1758,5 +1758,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/hogs-of-war-collection.webp"
+  },
+  {
+    "name": "The Mark of Kri",
+    "slug": "the-mark-of-kri",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/the-mark-of-kri-collection.webp"
   }
 ]
