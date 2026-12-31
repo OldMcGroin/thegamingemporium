@@ -1,0 +1,26 @@
+<section class="emporium-radio" data-emporium-radio aria-label="Gaming Emporium Radio">
+  <details class="emporium-radio__panel" data-radio-panel>
+    <summary class="emporium-radio__summary">
+      <span class="emporium-radio__icon" aria-hidden="true">♫</span>
+      <span class="emporium-radio__heading">
+        <strong>Gaming Emporium Radio</strong>
+        <span data-radio-subtitle>Retro game music · Chiptunes.app</span>
+      </span>
+      <span class="emporium-radio__chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="emporium-radio__body">
+      <div class="emporium-radio__actions">
+        <button class="emporium-radio__button emporium-radio__button--primary" type="button" data-radio-load hidden>Load music player</button>
+        <button class="emporium-radio__button emporium-radio__button--primary" type="button" data-radio-minimise hidden>Minimise player</button>
+        <button class="emporium-radio__button" type="button" data-radio-unload hidden>Stop player &amp; exit radio mode</button>
+        <a class="emporium-radio__button" href="https://chiptunes.app/" target="_blank" rel="noopener noreferrer">Open player in new tab ↗</a>
+      </div>
+      <p class="emporium-radio__note" data-radio-note>Load the player to listen while browsing The Gaming Emporium in the same tab.</p>
+      <p class="emporium-radio__credit">Music player by <a href="https://chiptunes.app/" target="_blank" rel="noopener noreferrer">Chiptunes.app</a>.</p>
+    </div>
+  </details>
+  <div class="emporium-radio__frame" data-radio-frame hidden></div>
+  <template data-radio-template>
+    <iframe src="https://chiptunes.app/?embed=deck" title="Chiptunes.app music player" width="100%" height="640" allow="autoplay; clipboard-write; fullscreen" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </template>
+</section>

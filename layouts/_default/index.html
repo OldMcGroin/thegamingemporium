@@ -9,6 +9,12 @@
 
   {{ partial "share.html" . }}
 
+  {{ if .IsHome }}
+    {{ partial "home-radio.html" . }}
+    {{ $radioJS := resources.Get "js/home-radio.js" | minify | fingerprint }}
+    <script src="{{ $radioJS.RelPermalink }}" integrity="{{ $radioJS.Data.Integrity }}" crossorigin="anonymous" defer></script>
+  {{ end }}
+
   {{/* Helper to gather numbered images for a home card */}}
   {{/* Usage: pass base (string), and returns slice of URLs */}}
 
@@ -158,6 +164,10 @@
 
 {{/* Preload the first (initially visible) home card image for a snappier first paint */}}
 {{ define "preloads" }}
+  {{ if .IsHome }}
+    {{ $radioCSS := resources.Get "css/home-radio.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $radioCSS.RelPermalink }}" integrity="{{ $radioCSS.Data.Integrity }}" crossorigin="anonymous" />
+  {{ end }}
   {{ $img := "" }}
   {{ range $ext := slice "webp" "jpg" "png" }}
     {{ if eq $img "" }}
