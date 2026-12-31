@@ -11,7 +11,8 @@ export async function onRequestPost(context) {
     const body = await request.json().catch(() => ({}));
     const title = String(body.game_title || "").trim();
     const link = String(body.game_link || "").trim();
-    const category = String(body.category || "").trim();
+    const requestedCategory = String(body.category || "").trim();
+    const category = requestedCategory === "console-to-pc-port" ? "decompilations-recompilations" : requestedCategory;
     const honeypot = String(body.website || "").trim();
 
     if (honeypot) return reply({ ok: true }, 200);
@@ -164,7 +165,6 @@ const CATEGORY_LABELS = Object.freeze({
   "android-ports": "Android Ports",
   "browser-based": "Browser Based",
   "console-ports": "Console To Console Ports",
-  "console-to-pc-port": "Console To PC Ports",
   "decompilations-recompilations": "Decompilations & Recompilations",
   "english-translation-patches": "English Translation Patches",
   "fan-games": "Fan Games & Homebrew",

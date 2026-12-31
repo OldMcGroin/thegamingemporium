@@ -10,7 +10,7 @@ OUT = ROOT / 'static' / 'js' / 'tge-feature-data.js'
 
 def category_label(slug):
     overrides = {
-        'console-to-pc-port': 'Console To PC Ports',
+        'console-to-pc-port': 'Decompilations & Recompilations',
         'console-ports': 'Console To Console Ports',
         'in-the-works': 'In The Works',
         'decompilations-recompilations': 'Decompilations & Recompilations',

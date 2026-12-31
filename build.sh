@@ -10,6 +10,7 @@ python3 tools/generate_collection_pages.py
 echo "Generating series pages..."
 python3 tools/generate_series_pages.py
 python3 tools/generate_browse_indexes.py
+python3 tools/generate_feature_data.py --include-hidden 0
 
 echo "Generating search index..."
 python3 tools/generate_search_index.py

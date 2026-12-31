@@ -533,7 +533,7 @@ test('all manager categories can be additional explicit categories, distinct and
  assert.deepEqual(parsed.additionalCategories,['mods','fan-games','open-source','texture-packs','rom-hacks','utility','english-translation-patches','guides','android-ports']);
  assert.ok(parsed.detailWarnings.includes('additional categories: Imaginary'));
  const explicit=parsePost(bulkSlash.replace('Additional categories: Android Ports','Additional categories: Preserved Games; Abandonware; Console to PC Port; Console Ports; VR; Browser-Based; In the Works').replace('🔹 Android','🔹 Android\n🔹 Nintendo Switch\n🔹 Browser'));
- assert.deepEqual(explicit.additionalCategories,['preserved-games','abandonware','console-to-pc-port','console-ports','vr-ports','browser-based','in-the-works','android-ports']);
+ assert.deepEqual(explicit.additionalCategories,['preserved-games','abandonware','console-ports','vr-ports','browser-based','in-the-works','android-ports']);
 });
 test('verified native platform categories are proposed but planned/untested/compatibility release mentions are not',()=>{
  const old=bulkSlash.replace('🔹 Additional categories: Android Ports\n','');
@@ -636,7 +636,7 @@ test('reviewed categories preserve independent edits and only decompilation reco
 test('platform metadata is exclusive to Decompilations & Recompilations',()=>{
  const decomp='decompilations-recompilations';
  assert.equal(categoryUsesPlatforms(decomp),true);
- for(const category of ['android-ports','mods','fan-games','open-source','console-ports','browser-based','guides','in-the-works','vr-ports','console-to-pc-port','rom-hacks','preserved-games']){
+ for(const category of ['android-ports','mods','fan-games','open-source','console-ports','browser-based','guides','in-the-works','vr-ports','rom-hacks','preserved-games']){
   assert.equal(categoryUsesPlatforms(category),false);
   const record={category,title:'Example',link:'https://example.test/project',platform:'Windows',release_platforms:[{id:'linux'}],collection:'example'};
   const plan=planReviewedEntries([{record,automaticTitle:false}],[]);
@@ -1396,7 +1396,7 @@ Developed by Andreas711, this unofficial source-level reconstruction of SNK's 19
 🌐 Discover more PC ports, recompilations and fan projects:
 🔗 https://thegamingemporium.com
 #MetalSlug2 #MetalSlug #SNK #NeoGeo #Decompilation #ReverseEngineering #GamePreservation #RetroGaming #RunAndGun #PCGaming`;
- const choices={category:['decompilations-recompilations','console-to-pc-port','mods','android-ports','console-ports'],genre:[{value:'run-and-gun',label:'Run & Gun'},'action','shoot-em-up'],platform:['Neo Geo','Arcade','Windows']};
+ const choices={category:['decompilations-recompilations','mods','android-ports','console-ports'],genre:[{value:'run-and-gun',label:'Run & Gun'},'action','shoot-em-up'],platform:['Neo Geo','Arcade','Windows']};
  for(const options of [{},choices]){
   const p=parsePost(post,'',options);
   assert.equal(p.title,'Metal Slug 2 PC Port');
@@ -1437,7 +1437,7 @@ test('direct reconstruction of original source and machine code qualifies; incid
  const unfinished=parsePost('🎮 EXAMPLE — Source-level reconstruction\nDeveloped as a source-level reconstruction of the N64 game.\n🚧 Not yet playable.');
  assert.equal(unfinished.category,'in-the-works');
  assert.equal(make('as an open-source engine recreation of the original game.').category,'open-source');
- assert.equal(make('as an emulation wrapper for the original game, without source-level reconstruction.').category,'console-to-pc-port');
+ assert.equal(make('as an emulation wrapper for the original game, without source-level reconstruction.').category,'decompilations-recompilations');
  assert.equal(make('as a texture pack with reconstruction of the original graphics.').category,'texture-packs');
  assert.equal(make('as a mod for a source-level reconstruction of the original game.','Mod v1.0').category,'mods');
  assert.equal(make('as a mod for a source-level reconstruction of the original game.').category,'mods');
@@ -1473,14 +1473,14 @@ Developed by alielmorsy, this experimental PC port of Sucker Punch Productions' 
  for(const heading of ['Available for:','Available natively for:','Available on:']){
   const p=parsePost(post.replace('Available for:',heading),'');
   assert.equal(p.title,'Ghost of Yōtei PC Port');
-  assert.equal(p.category,'console-to-pc-port');
+  assert.equal(p.category,'decompilations-recompilations');
   assert.equal(p.platform,'PlayStation 5');
   assert.equal(p.link,'https://github.com/alielmorsy/yotei-port');
   assert.equal(p.emulatorBased,true);
   assert.deepEqual(p.hostPlatforms,['Windows']);
   assert.deepEqual(p.release_platforms,[]);
   assert.deepEqual(p.additionalCategories,[]);
-  assert.equal(categoryUsesPlatforms(p.category),false);
+  assert.equal(categoryUsesPlatforms(p.category),true);
  }
 });
 
@@ -1505,12 +1505,12 @@ test('generic availability headings distinguish native releases from uncertain, 
  assert.deepEqual(uncertain.uncertain,['Windows']);
  assert.deepEqual(uncertain.hostPlatforms,[]);
  const fallback=make('as an emulation wrapper rather than static recompilation of the PS3 game.','Emulation wrapper',['Windows','Linux (experimental)','macOS (planned)']);
- assert.equal(fallback.category,'console-to-pc-port');
+ assert.equal(fallback.category,'decompilations-recompilations');
  assert.equal(fallback.title,'Example Port');
  assert.deepEqual(fallback.hostPlatforms,['Windows']);
  assert.deepEqual(fallback.release_platforms,[]);
  const negated=make('as a PC port of the PS3 game, not a native recompilation.','PC Port',['Windows']);
- assert.equal(negated.category,'console-to-pc-port');
+ assert.equal(negated.category,'decompilations-recompilations');
  assert.deepEqual(negated.release_platforms,[]);
  assert.deepEqual(negated.uncertain,['Windows']);
  const native=make('as a static recompilation of the N64 game tested through an emulator during development.','Recompilation',['Windows','Linux (Proton)','Android (emulator)']);
@@ -2295,6 +2295,15 @@ test('Android native build status distinguishes negated emulation requirements f
  }
 });
 
+test('retired Console to PC category in historical write-ups maps to the active category',()=>{
+ const post='🎮 EXAMPLE — PC Port\nDeveloped as an emulation wrapper of the original PlayStation game.\n🎮 GAME DETAILS:\n🔹 Category: Console To PC Ports\n🔹 Project type: PC port\n💻 Available for:\n🔹 Windows\nhttps://github.com/example/game';
+ const parsed=parsePost(post,'',{category:['decompilations-recompilations','console-ports','console-to-pc-port']});
+ assert.equal(parsed.category,'decompilations-recompilations');
+ assert.deepEqual(parsed.additionalCategories,[]);
+ assert.equal(parsed.emulatorBased,true);
+ assert.deepEqual(parsed.release_platforms,[]);
+ assert.ok(!Object.hasOwn(parsed.categoryTitles,'console-to-pc-port'));
+});
 
 const bioshockGenreFixtures=[
  {id:1,title:'Bioshock - Native HDR Mod',series:'Bioshock',genre1:'first-person-shooter',genre2:''},

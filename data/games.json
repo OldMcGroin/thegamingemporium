@@ -760,7 +760,7 @@
   {
     "id": 61,
     "title": "Doom RPG",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://www.doomworld.com/forum/topic/129997-doom-rpg-port-reverse-engineering-update-version-022-source-code-release/",
     "genre1": "rpg",
     "genre2": "",
@@ -773,7 +773,7 @@
   {
     "id": 62,
     "title": "Doom 2 RPG",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://www.doomworld.com/forum/topic/135602-doom-ii-rpg-port-reverse-engineering-version-01-source-code-release/",
     "genre1": "rpg",
     "genre2": "",
@@ -4698,7 +4698,7 @@
   {
     "id": 362,
     "title": "Wolfenstein RPG",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://www.doomworld.com/forum/topic/151475",
     "genre1": "rpg",
     "genre2": "",
@@ -6066,7 +6066,7 @@
   {
     "id": 454,
     "title": "Half-Life: Decay PC Port",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://steamcommunity.com/sharedfiles/filedetails/?id=376774460",
     "genre1": "first-person-shooter",
     "genre2": "",
@@ -6118,7 +6118,7 @@
   {
     "id": 458,
     "title": "Infinity Blade",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://infinity-blade-pc.en.uptodown.com/windows",
     "genre1": "action",
     "genre2": "rpg",
@@ -6131,7 +6131,7 @@
   {
     "id": 459,
     "title": "Infinity Blade 2",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://infinity-blade-ii-pc.en.uptodown.com/windows",
     "genre1": "action",
     "genre2": "rpg",
@@ -6376,7 +6376,7 @@
   {
     "id": 474,
     "title": "Link: Faces of Evil & Zelda: Wand of Gamelon Remastered",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://archive.org/details/FOER-and-WOGR",
     "genre1": "platformer",
     "genre2": "action",
@@ -6468,7 +6468,7 @@
   {
     "id": 480,
     "title": "Mega Man Legends PC Port",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://www.rockman-corner.com/2025/08/mega-man-legends-pc-port-gets.html?m=1",
     "genre1": "action",
     "genre2": "rpg",
@@ -7047,7 +7047,7 @@
   {
     "id": 520,
     "title": "Portal: Still Alive PC Port",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://www.moddb.com/mods/still-alive-for-steam-deck",
     "genre1": "puzzle",
     "genre2": "platformer",
@@ -7363,7 +7363,7 @@
   {
     "id": 534,
     "title": "The Simpsons Hit & Run PC Port",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://youtu.be/QV-70fe4hWc?si=F0Ne5n0lMlxeUhth",
     "genre1": "sandbox",
     "genre2": "action",
@@ -13669,7 +13669,7 @@
   {
     "id": 986,
     "title": "The Simpsons Hit & Run - Futurama Overhaul Mod",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://youtu.be/JKPz3PE7_4s?si=NJxOrfo5alaNzB9C",
     "genre1": "sandbox",
     "genre2": "action",
@@ -20099,7 +20099,7 @@
   {
     "id": 1485,
     "title": "PsyDoom",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://github.com/BodbDearg/PsyDoom/releases/tag/preview-builds%2F1.2.0-preview1",
     "genre1": "first-person-shooter",
     "genre2": "",
@@ -23335,7 +23335,7 @@
   {
     "id": 1724,
     "title": "Rockman EXE Phantom of Network PC Port​",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://github.com/StraDaMa/PoN_PC",
     "genre1": "action",
     "genre2": "strategy",
@@ -33094,7 +33094,7 @@
   {
     "id": 2387,
     "title": "Virtua Racing PC Emulation",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://github.com/wanszai/Virtua-Racing---XBOXONE-Windows",
     "genre1": "racing",
     "genre2": "",
@@ -33107,7 +33107,7 @@
   {
     "id": 2388,
     "title": "Virtua Fighter PC Emulation",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://github.com/wanszai/Virtua-Fighter---XboxOne-Windows",
     "genre1": "fighting",
     "genre2": "",
@@ -33250,7 +33250,7 @@
   {
     "id": 2399,
     "title": "Gears of War 2 PC Port",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://www.moddb.com/mods/gears-of-war-2-hollow/downloads/gears-of-war-2-hollow-launcher",
     "genre1": "third-person-shooter",
     "genre2": "",
@@ -33763,7 +33763,7 @@
   {
     "id": 2422,
     "title": "Sega Rally Championship PC Emulation",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://github.com/wanszai/Sega-Rally-Championship-PC-Xbox360-Series-X-/releases/tag/1.0.0",
     "genre1": "racing",
     "genre2": "",
@@ -35193,7 +35193,7 @@
   {
     "id": 2511,
     "title": "Syphon Filter PC Port",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://github.com/Madxbio97/SF-pc-port",
     "genre1": "stealth",
     "genre2": "third-person-shooter",
@@ -38247,7 +38247,7 @@
   {
     "id": 2714,
     "title": "Ridge Racer Collection",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://github.com/wanszai/Ridge-Racer-Collection",
     "genre1": "racing",
     "genre2": "",
@@ -38632,7 +38632,7 @@
   {
     "id": 2736,
     "title": "Jackie Chan Stuntmaster PC Port",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://github.com/GABRIELNNK/ReChan",
     "genre1": "fighting",
     "genre2": "action",
@@ -38645,7 +38645,7 @@
   {
     "id": 2737,
     "title": "Jackie Chan Stuntmaster PC Port - Steam Deck Fork",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://github.com/GABRIELNNK/ReChan/releases/tag/ReChan_v1.0.2-beta_Steamdeck",
     "genre1": "fighting",
     "genre2": "action",
@@ -39180,7 +39180,7 @@
   {
     "id": 2775,
     "title": "Command & Conquer 64 PC Port",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://cnc3dgame.com/",
     "genre1": "strategy",
     "genre2": "resource-management",
@@ -40756,7 +40756,7 @@
   {
     "id": 2875,
     "title": "Kirpich - Tetris PC Port",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://github.com/etroimcasso/Kirpich",
     "genre1": "puzzle",
     "genre2": "",
@@ -41774,7 +41774,7 @@
   {
     "id": 2931,
     "title": "Sonic and the Secret Rings PC Port",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://gamejolt.com/games/project_reignition/1082591",
     "genre1": "platformer",
     "genre2": "",
@@ -42540,7 +42540,7 @@
   {
     "id": 2960,
     "title": "Nelumbo - Lotus Trilogy PC Port",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "platform": "",
     "link": "https://almost-there-games.itch.io/nelumbo",
     "genre1": "racing",
@@ -43212,7 +43212,7 @@
   {
     "id": 2987,
     "title": "The Settlers PC Port",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "platform": "",
     "link": "https://polytricity.itch.io/settlers-gm",
     "genre1": "strategy",
@@ -45686,7 +45686,7 @@
   {
     "id": 3103,
     "title": "Wipeout XL PC Port",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "platform": "",
     "link": "https://github.com/NJH-1001/Wipeout2K97XL",
     "genre1": "racing",
@@ -48039,7 +48039,7 @@
   {
     "id": 3221,
     "title": "Rabbids Go Home PC Port",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "platform": "",
     "link": "https://github.com/Eggscantfly/Rabbids-Go-Home-WiiConverted",
     "genre1": "action",
@@ -52076,7 +52076,7 @@
   {
     "id": 3355,
     "title": "Infinity Blade 3 PC Port",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "platform": "",
     "link": "https://archive.org/details/infinity-blade-3-pc",
     "genre1": "action",
@@ -54463,7 +54463,7 @@
   {
     "id": 3490,
     "title": "P.T Silent Hills PC Port",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "platform": "",
     "link": "https://transfer.it/t/fViYTF8BDDxC",
     "genre1": "survival-horror",
@@ -54475,7 +54475,7 @@
   {
     "id": 3491,
     "title": "P.T Silent Hills PC Port 2",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "platform": "",
     "link": "https://transfer.it/t/oIzdHRtBTJSJ",
     "genre1": "survival-horror",
@@ -55999,7 +55999,7 @@
   {
     "id": 3589,
     "title": "Gears Of War 3 PC Port",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "platform": "",
     "link": "https://archive.org/details/project-jacinto",
     "genre1": "third-person-shootet",
@@ -56011,7 +56011,7 @@
   {
     "id": 3590,
     "title": "Gears Of War 3 PC Port Multipatch",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "platform": "",
     "link": "https://www.nexusmods.com/gearsofwar3/mods/27?tab=files",
     "genre1": "third-person-shootet",
@@ -58448,7 +58448,7 @@
   {
     "id": 3710,
     "title": "Forza Horizon 2 PC Launcher",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "platform": "",
     "link": "https://almost-there-games.itch.io/azimuth",
     "genre1": "racing",
@@ -58888,7 +58888,7 @@
   {
     "id": 3731,
     "title": "Tails Adventure PC Port",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "platform": "",
     "link": "https://github.com/mechakotik/tails-adventure",
     "genre1": "platformer",
@@ -59679,7 +59679,7 @@
   {
     "id": 3770,
     "title": "Star Wars: Episode 3 - Revenge of the Sith with Multiplayer PC Port",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "platform": "",
     "link": "https://github.com/jedijosh920/SWROTS-PC",
     "genre1": "action",
@@ -60011,7 +60011,7 @@
   {
     "id": 3783,
     "title": "NHL 24 Emulation Port",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "platform": "PlayStation 4",
     "link": "https://github.com/HajDEO/nhl24pc",
     "genre1": "sports",
@@ -61344,7 +61344,7 @@
   {
     "id": 3853,
     "title": "Forza Motorsport 5 PC Launcher - Race One Hub",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "platform": "",
     "link": "https://github.com/LoZazaMastro/RaceOneHub",
     "genre1": "racing",
@@ -62472,7 +62472,7 @@
   {
     "id": 3903,
     "title": "Driveclub Emulation Wrapper for PC",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "platform": "",
     "link": "https://github.com/ondrejeder/Driveclub-pc-wrapper",
     "genre1": "racing",
@@ -66614,7 +66614,7 @@
   {
     "id": 4083,
     "title": "Fist of the North Star: Lost Paradise PC Port",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://github.com/ItalianKuze/port-ga-gotoku",
     "video_link": "",
     "platform": "PlayStation 4",
@@ -68150,7 +68150,7 @@
   {
     "id": 4137,
     "title": "Halo 5: Guardians Campaign on PC",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://github.com/danielmccluskey/halo5onpc",
     "video_link": "",
     "platform": "Xbox One",
@@ -70865,7 +70865,7 @@
   {
     "id": 4231,
     "title": "OpenCNC 3D - A PC version of Command & Conquer 64 including Red Alert.",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://www.opencnc3d.com/?utm_source=chatgpt.com",
     "video_link": "https://youtu.be/_-W_Q_vQD_I?si=uxbQyml1J--RYz7-",
     "platform": "",
@@ -93594,7 +93594,7 @@
   {
     "id": 5035,
     "title": "Uncharted 3 Multiplayer Free Community Server on PC and PS3 ",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://github.com/Sasiraj123/Uncharted-Multiplayer-on-PC",
     "video_link": "",
     "platform": "",
@@ -99943,7 +99943,7 @@
   {
     "id": 5254,
     "title": "Tomba! Nintendo 3DS Port ",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "link": "https://github.com/afsenovilla/Tombi-Decomp",
     "video_link": "",
     "platform": "",
@@ -111595,7 +111595,7 @@
   },
   {
     "title": "God of War: Sons of Sparta PC Port 2",
-    "category": "console-to-pc-port",
+    "category": "decompilations-recompilations",
     "platform": "",
     "genre1": "platformer",
     "genre2": "action",

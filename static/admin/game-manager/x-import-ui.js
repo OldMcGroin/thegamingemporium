@@ -26,7 +26,7 @@ async function publishingStatus(){
   return p.enabled===true&&p.branch==='main'?{enabled:true,reason:''}:{enabled:false,reason:'Live publishing is not enabled for the approved production branch. You can save drafts instead.'};
  }catch{return {enabled:false,reason:'Unable to verify live publishing. Check your Manager sign-in and try again, or save drafts.'};}
 }
-const categoryNames={'decompilations-recompilations':'Decompilations & Recompilations','android-ports':'Android Ports','vr-ports':'VR Ports','fan-games':'Fan Games & Homebrew','console-to-pc-port':'Console to PC Port','console-ports':'Console To Console Ports'};
+const categoryNames={'decompilations-recompilations':'Decompilations & Recompilations','android-ports':'Android Ports','vr-ports':'VR Ports','fan-games':'Fan Games & Homebrew','console-ports':'Console To Console Ports'};
 const categoryLabel=value=>{
  const label=[...$('f_category').options].find(o=>o.value===value)?.textContent;
  return categoryNames[value]||(label&&label!==value?label:String(value||'').replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase()));
