@@ -114158,5 +114158,36 @@
     "date_added": "2026-12-31",
     "id": 5724,
     "page_slug": "bioshock-trilogy-for-android"
+  },
+  {
+    "title": "Front Mission: Gun Hazard PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "SNES",
+    "genre1": "rpg",
+    "genre2": "action",
+    "link": "https://github.com/adilsabry68/gun-hazard-reloaded",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🤖 FRONT MISSION: GUN HAZARD — Gun Hazard Reloaded v0.1 Alpha brings the classic Super Famicom mech-based action RPG natively to PC with modern controls and multilingual support!\n\nDeveloped by Adil (adilsabry68), this unofficial native rewrite of the 1996 Super Famicom title utilises C++ and the Godot Engine to recreate the original gameplay.\n\n🔥 FEATURES:\n\n✅ NATIVE PC ENGINE — Rebuilt using Godot and C++, without requiring console emulation.\n\n✅ CLASSIC & MODERN CONTROLS — Four control configurations, including traditional and twin-stick aiming.\n\n✅ MULTILINGUAL SUPPORT — Japanese, English and French language options.\n\n✅ RPG PROGRESSION — Experience points, character levels, equipment mastery and persistent progression.\n\n✅ SAVE SYSTEM — Four save slots with support for loading and replaying the opening mission.\n\n✅ INTEGRATED LAUNCHER — Original ROM verification, configurable controls and audio settings.\n\n💻 Available natively for:\n\n🔹 Windows\n\n⚠️ This is an early playable location-test demo covering the opening Bergen port mission. Additional levels, shops and the hangar remain under development. Requires your own Japanese Super Famicom ROM.\n\n🤖 AI USAGE — Development, reverse engineering, testing and documentation are assisted by Claude and Codex. The developer confirms that no in-game artwork, music or dialogue is AI-generated.\n\n💻 SOURCE CODE:\nhttps://github.com/adilsabry68/gun-hazard-reloaded\n\n📥 DOWNLOAD v0.1 Alpha:\nhttps://github.com/adilsabry68/gun-hazard-reloaded/releases/tag/prerelase",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Front Mission",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5725-277c84048f5ed751.webp",
+    "date_added": "2026-12-31",
+    "id": 5725,
+    "page_slug": "front-mission-gun-hazard-pc-port"
   }
 ]
