@@ -240,7 +240,7 @@ export async function onRequestGet({request,env}){
   if(!gate.enabled)return reply({ok:false,message:'Publishing disabled.'},403);
   const slug=new URL(request.url).searchParams.get('seriesSlug');
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)||slug.length>150)return reply({ok:false,message:'Invalid Series slug.'},400);
-  try{return reply({ok:true,...await seriesArtworkState(env,slug,gate.branch)})}catch{return reply({ok:false,message:'Cannot check Series artwork.'},502)}
+  try{return reply({ok:true,branch:gate.branch,...await seriesArtworkState(env,slug,gate.branch)})}catch{return reply({ok:false,message:'Cannot check Series artwork.'},502)}
  }
  // Read-only reconciliation against GitHub, not the potentially stale Pages build.
  // Same administrator authentication and branch gate as publishing; no writes.

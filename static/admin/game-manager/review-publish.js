@@ -120,6 +120,35 @@
     if(remaining.length!==raw.games.length)localStorage.setItem('tge_manager_stage1_drafts',JSON.stringify({...raw,games:remaining}));
   }
 
+  // GitHub's file SHA is the SHA-1 of the Git blob header plus the exact
+  // uploaded bytes, not of the data URL or a resized live-site image.
+  async function seriesImageSha(image){
+    const upload=dataURLUpload(image);
+    if(!upload)throw Error('Invalid WebP artwork draft');
+    const bytes=Uint8Array.from(atob(upload.base64),c=>c.charCodeAt(0));
+    const header=new TextEncoder().encode('blob '+bytes.length+'\0');
+    const blob=new Uint8Array(header.length+bytes.length);
+    blob.set(header);blob.set(bytes,header.length);
+    const digest=await crypto.subtle.digest('SHA-1',blob);
+    return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+  }
+  // Remove only the exact saved revision that was verified or uploaded.
+  // Read storage again in case the same series was edited during a request
+  // or another tab saved unrelated drafts. Never overwrite those changes.
+  function clearPublishedSeriesDraft(key,snapshot){
+    const memory=window.tgeSeriesDrafts||{};
+    const stored=JSON.parse(localStorage.getItem('tge_series_drafts_v1')||'{}');
+    if(!stored||typeof stored!=='object'||Array.isArray(stored))throw Error('Invalid Series draft storage');
+    if(canonicalRecord(memory[key])!==snapshot)throw Error('Series draft changed; refresh review');
+    if(Object.prototype.hasOwnProperty.call(stored,key)){
+      if(canonicalRecord(stored[key])!==snapshot)throw Error('Series draft changed in another tab; reload before reviewing');
+      delete stored[key];
+      localStorage.setItem('tge_series_drafts_v1',JSON.stringify(stored));
+    }
+    delete memory[key];
+    try{if(typeof tgeRenderSeries==='function')tgeRenderSeries()}catch(e){console.warn('Series list refresh failed',e)}
+  }
+
   function publishKey(change){return change.type+":"+String(change.key);}
 
   function confirmPublish(change){
@@ -137,7 +166,7 @@
   }
 
   async function submitPublish(change,button){
-    if(change.verificationBlocked){alert('Verify this game against GitHub before publishing.');return;}
+    if(change.verificationBlocked){alert('Verify this change against GitHub before publishing.');return;}
     if(!statusChecked||!publishEnabled){alert('Publishing is disabled or has not been verified. Refresh Review & Publish.');return;}
     if(publishedThisSession.has(publishKey(change))){alert('Already published during this session.');return;}
     if(!confirmPublish(change))return;
@@ -174,6 +203,11 @@
       if(!response.ok||!result.ok)throw new Error(result.message||'Publishing failed');
       if(change.type==='Game'&&result.record&&matchesPublished(request.record,result.record)){
         gameReceipts.set(Number(change.key),result.record);
+      }else if(change.type==='Series'){
+        // A successful POST has committed the exact artwork bytes. Do not
+        // wait for Pages to deploy or mark the whole series as published:
+        // the administrator may already have saved a newer revision.
+        try{clearPublishedSeriesDraft(change.draftKey,change.draftSnapshot)}catch(e){console.warn('Series artwork published; local cleanup deferred',e)}
       }else publishedThisSession.add(publishKey(change));
       if(request.imageUpload&&window.tgeClearPendingImage){try{await window.tgeClearPendingImage(request.record.image)}catch(e){console.warn('Published artwork draft cleanup failed',e)}}
       button.textContent='Published to '+publishBranch;
@@ -344,17 +378,33 @@
       const artworkPending=Boolean(c.image&&window.tgeHasPendingImage&&await window.tgeHasPendingImage(c.image));
       if(!original||!eq(original,c)||artworkPending)report.push({type:'Collection',key:c.slug,original,current:c,artworkPending});
     }
+    let clearedSeriesCount=0;
     for(const [key,draft] of Object.entries(window.tgeSeriesDrafts||{})){
       if(!draft?.image)continue;
       const name=String(draft.name||'').trim(),slug=seriesSlug(name);
       if(!name||!slug||!games.some(g=>tgeSeriesKey(g.series)===key)){report.push({error:'Series draft '+name+' has no matching game series; artwork cannot publish.'});continue;}
-      const item={type:'Series',key:slug,current:{name,slug,image:draft.image},artworkPending:true,expectedImageSha:null};
-      if(publishEnabled){try{const r=await fetch('/admin/game-manager/publish?seriesSlug='+encodeURIComponent(slug),{credentials:'same-origin',cache:'no-store'});const result=await r.json();if(!r.ok||!result.ok)throw Error(result.message||'Artwork status unavailable');item.expectedImageSha=result.sha;}catch(e){report.push({error:'Cannot verify Series artwork '+name+': '+e.message});continue;}}
+      const item={type:'Series',key:slug,current:{name,slug,image:draft.image},artworkPending:true,expectedImageSha:null,draftKey:key,draftSnapshot:canonicalRecord(draft)};
+      if(publishEnabled){
+        try{
+          const r=await fetch('/admin/game-manager/publish?seriesSlug='+encodeURIComponent(slug),{credentials:'same-origin',cache:'no-store'});
+          const result=await r.json();
+          if(!r.ok||!result.ok||result.branch!==publishBranch||
+             !((result.exists===true&&typeof result.sha==='string'&&/^[a-f0-9]{40}$/i.test(result.sha))||(result.exists===false&&result.sha===null)))
+            throw Error(result.message||'Artwork status unavailable');
+          item.expectedImageSha=result.sha;
+          if(result.exists&&await seriesImageSha(item.current.image)===result.sha.toLowerCase()){
+            try{clearPublishedSeriesDraft(key,item.draftSnapshot);clearedSeriesCount++}
+            catch(e){report.push({error:'Series artwork '+name+' is already published; local cleanup deferred: '+e.message});}
+            continue;
+          }
+        }catch(e){report.push({error:'Cannot verify Series artwork '+name+': '+e.message+'. Your draft remains safe; refresh review.'});item.verificationBlocked=true;}
+      }
       report.push(item);
     }
     const errors=report.filter(x=>x.error),changes=report.filter(x=>!x.error);
     content.append(el('p',`${changes.length} local changes found (${changes.filter(x=>x.type==='Game').length} games, ${changes.filter(x=>x.type==='Collection').length} collections, ${changes.filter(x=>x.type==='Series').length} series artwork drafts).`));
     if(committedCount)content.append(el('p',committedCount+' game drafts already committed to GitHub; '+awaitingDeployment+' awaiting the live deployment. Do not republish.','muted'));
+    if(clearedSeriesCount)content.append(el('p',clearedSeriesCount+' already-published Series artwork draft'+(clearedSeriesCount===1?'':'s')+' cleared.','muted'));
     if(errors.length){const warning=el('p',errors.map(x=>x.error).join('\n'));warning.style.cssText='color:#ffcb8a;white-space:pre-wrap';content.append(warning)}
     if(!changes.length&&!errors.length&&!committedCount)content.append(el('p','No differences from the embedded baseline were found.','muted'));
     if(changes.length){
@@ -371,7 +421,7 @@
       const publish=el('button',publishedThisSession.has(publishKey(x))?'Published to '+publishBranch:'Publish this '+x.type.toLowerCase());
       publish.type='button';
       publish.disabled=!publishEnabled||publishedThisSession.has(publishKey(x))||Boolean(x.verificationBlocked);
-      if(x.verificationBlocked)item.append(el('p','GitHub verification is unavailable or this ID is already occupied. Keep the draft and refresh review before retrying.','muted'));
+      if(x.verificationBlocked)item.append(el('p',x.type==='Series'?'Artwork verification is unavailable. Keep the draft and refresh review before retrying.':'GitHub verification is unavailable or this ID is already occupied. Keep the draft and refresh review before retrying.','muted'));
       publish.title=publishEnabled?'Publishes to '+publishBranch:'Server-side publishing is disabled or unavailable';
       publish.style.marginTop='10px';
       publish.addEventListener('click',()=>submitPublish(x,publish));
