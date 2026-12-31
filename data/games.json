@@ -113587,5 +113587,36 @@
     "date_added": "2026-12-30",
     "id": 5706,
     "page_slug": "super-mario-64-ds-port"
+  },
+  {
+    "title": "Hitman 2: Silent Assassin Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "Windows",
+    "genre1": "action",
+    "genre2": "stealth",
+    "link": "https://github.com/PanosK92/hitman_2_silent_assassin",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🎯 HITMAN 2: SILENT ASSASSIN — Recompilation v1.4 revitalises the classic stealth adventure with ray tracing, remastered assets, modern controls and restored cut content!\n\nDeveloped by Panos Karabelas (@panoskarabelas), this unofficial static recompilation of IO Interactive's 2002 stealth action game translates the original 32-bit Windows executable into C++, bringing it natively to modern 64-bit Windows systems using DirectX 12 and Vulkan.\n\n🔥 FEATURES:\n\n✅ RAY-TRACED LIGHTING — Global illumination from Spartan Engine, physically based rendering, real-time shadows and volumetric lighting.\n\n✅ ENHANCED PERFORMANCE — 4K resolution, ultrawide support, unlocked frame rates, HDR, DLSS, FSR and XeSS.\n\n✅ REMASTERED ASSETS — Optional high-resolution textures, upgraded weapon models, environmental props and HD fonts.\n\n✅ MODERNISED CONTROLS — Independent camera movement, adjustable field of view, improved animations and modern inventory controls.\n\n✅ RESTORED CUT CONTENT — Previously unused dialogue, equipment, training instructions and reconstructed mission content.\n\n✅ CUSTOMISABLE GAMEPLAY — Revised guard behaviour, improved interactions, additional gameplay options and optional cheats.\n\n🔥 NEW IN v1.4:\n\n🔹 Improved environmental shadow rendering in St. Petersburg.\n\n🔹 Refined character reflections and clothing materials.\n\n💻 Available natively for:\n\n🔹 Windows\n\n🚧 Experimental Linux and Steam Deck compatibility through Proton. Full Steam Deck gameplay remains unverified.\n\n💿 Requires the original English Steam edition of Hitman 2: Silent Assassin (2002), version 1.02.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/PanosK92/hitman_2_silent_assassin\n\n📦 FREE DOWNLOAD v1.4:\n\n🔗 https://github.com/PanosK92/hitman_2_silent_assassin/releases/tag/v1.4",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5707-6748519eb2ba6c91.webp",
+    "date_added": "2026-12-31",
+    "id": 5707,
+    "page_slug": "hitman-2-silent-assassin-recompilation"
   }
 ]
