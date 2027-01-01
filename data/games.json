@@ -114998,5 +114998,28 @@
     "date_added": "2027-01-01",
     "id": 5748,
     "page_slug": "pro-evolution-soccer-6-for-android"
+  },
+  {
+    "title": "Hades for Android",
+    "category": "android-ports",
+    "platform": "",
+    "genre1": "rpg",
+    "genre2": "action",
+    "link": "https://github.com/MatiasGBT/PlutoAndroid",
+    "video_link": "",
+    "release_platforms": [],
+    "notes": "🔥 HADES — PlutoAndroid v0.1.1 brings Supergiant Games' acclaimed roguelite action RPG natively to Android with custom touchscreen controls, ultrawide support and up to 120 FPS options!\n\nDeveloped by MatiasGBT, this unofficial Android port of the 2020 Nintendo Switch release utilises ARM64 static recompilation and Vulkan rendering, converting the original game directly on your phone without requiring a PC or emulator.\n\n🔥 FEATURES:\n\n✅ NATIVE ANDROID EXECUTION — Automated on-device recompilation with background processing and resumable installation.\n\n✅ TOUCHSCREEN CONTROLS — Customisable button positioning, sizing, opacity and directional attack aiming.\n\n✅ ENHANCED GRAPHICS — Up to 2400×1080 resolution, native ultrawide support and selectable 30, 60, 90 and 120 FPS modes.\n\n✅ CONTROLLER SUPPORT — Compatible with Bluetooth Xbox, DualShock, DualSense and generic controllers.\n\n✅ CUSTOMISABLE HUD — Adjustable interface elements, including health, objectives and boons.\n\n✅ OFFLINE EXPERIENCE — No advertisements, accounts, analytics or required internet connection.\n\n🔥 NEW IN v0.1.1:\n\n🔹 Save files accessible through Android's file manager.\n\n🔹 RecompLauncher cloud save integration, currently untested.\n\n💻 Available natively for:\n\n🔹 Android\n\n⚠️ Early release, tested at 60 FPS on a Motorola Edge 40. Requires Android 10 or later, Vulkan 1.1 and your own extracted Nintendo Switch game files, version 1.0.38233. A complete playthrough remains unverified.\n\n🤖 AI USAGE: Development commits identify Anthropic's Claude as a contributing coding assistant.\n\n💻 SOURCE CODE:\nhttps://github.com/MatiasGBT/PlutoAndroid\n\n📥 DOWNLOAD v0.1.1:\nhttps://github.com/MatiasGBT/PlutoAndroid/releases/tag/v0.1.1",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Hades",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5749-0d1d27776237ec9d.webp",
+    "date_added": "2027-01-01",
+    "id": 5749,
+    "page_slug": "hades-for-android"
   }
 ]
