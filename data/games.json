@@ -114318,5 +114318,43 @@
     "date_added": "2027-01-01",
     "id": 5729,
     "page_slug": "the-legend-of-zelda-ocarina-of-time-3d-majora-s-mask-3d-for-android"
+  },
+  {
+    "title": "Disaster Report",
+    "category": "decompilations-recompilations",
+    "platform": "PlayStation 2",
+    "genre1": "adventure",
+    "genre2": "",
+    "link": "https://github.com/Arial-Bold/Aftershock",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🌋 DISASTER REPORT — Aftershock v1.0.0 delivers a function-by-function decompilation of Irem's PlayStation 2 earthquake survival adventure!\n\nDeveloped by Arial-Bold, this preservation project reconstructs the source code of the 2003 North American PlayStation 2 release, providing a foundation for future native ports.\n\n🔥 FEATURES:\n\n✅ DECOMPILED GAME CODE — 5,087 main game functions reconstructed in C.\n\n✅ LEVEL CODE — 3,201 unique functions covering 71 levels.\n\n✅ HARDWARE DOCUMENTATION — Includes graphics processor programs, sound drivers and supporting processor modules.\n\n✅ ASSET EXTRACTION — Extracts original game resources from your own disc image.\n\n✅ EXTENSIVE VERIFICATION — 8,515 of 9,188 functions passed instruction-level comparison tests.\n\n✅ STORY VALIDATION — Automated testing across 23 story routes produced matching results for every ending.\n\n💻 Decompilation utility available for:\n\n🔹 Windows\n🔹 macOS (Intel and Apple Silicon)\n\n⚠️ This is a source-only decompilation, not a playable native PC port. Requires your own unmodified North American game image (SLUS-20561).\n\n💻 SOURCE CODE:\nhttps://github.com/Arial-Bold/Aftershock\n\n📥 DOWNLOAD v1.0.0:\nhttps://github.com/Arial-Bold/Aftershock/releases/tag/v1.0.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Disaster Report",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5730-0a2a57f706deedfc.webp",
+    "date_added": "2027-01-01",
+    "id": 5730,
+    "page_slug": "disaster-report"
   }
 ]
