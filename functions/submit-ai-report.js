@@ -1,3 +1,5 @@
+import { approveAutomatically, isProductionApproval, isReportClassification } from './_shared/ai-report-approval.js';
+
 // Keep the existing IP hash namespace so historical reports also count for deduplication.
 // No hourly/daily/lifetime quota: only a brief burst guard and one report per project/IP.
 const BURST_LIMIT = 5;
@@ -53,7 +55,7 @@ export async function onRequestPost({request,env,waitUntil}) {
     const title=String(b.game_title||'').trim(),link=String(b.game_link||'').trim(),evidence=String(b.evidence_url||'').trim(),details=String(b.details||'').trim(),classification=String(b.classification||'');
     if(b.website)return json({ok:true});
     const validUrl=v=>{try{const u=new URL(v);return ['http:','https:'].includes(u.protocol)}catch{return false}};
-    if(title.length<2||title.length>120||!validUrl(link)||link.length>500||(evidence&&!validUrl(evidence))||evidence.length>1000||details.length>2000||!['none','light','heavy'].includes(classification))return json({message:'Please provide a valid project and classification.'},400);
+    if(title.length<2||title.length>120||!validUrl(link)||link.length>500||(evidence&&!validUrl(evidence))||evidence.length>1000||details.length>2000||!isReportClassification(classification))return json({message:'Please provide a valid project and classification.'},400);
     const ip=request.headers.get('CF-Connecting-IP');
     if(!ip)return json({message:'Unable to verify your connection. Please try again.'},403);
     const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ip+':tge-ai-reports-v1'));const hash=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
@@ -80,6 +82,12 @@ export async function onRequestPost({request,env,waitUntil}) {
       return json({message:'Reports are being submitted too quickly. Please wait a few seconds and try again.'},429,{'Retry-After':String(BURST_SECONDS)});
     }
     if(env.RESEND_API_KEY&&env.SUGGESTION_NOTIFY_FROM&&env.SUGGESTION_NOTIFY_TO){waitUntil(fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({from:env.SUGGESTION_NOTIFY_FROM,to:[env.SUGGESTION_NOTIFY_TO],subject:'AI usage report: '+project.title,text:`Project: ${project.title}\nLink: ${project.url}\nSuggested: ${classification}\nAdditional Details/Evidence: ${details}\nReview: https://thegamingemporium.com/admin/ai-reports/`})}).catch(console.error));}
+    const reportId = result.meta.last_row_id;
+    if (Number.isSafeInteger(reportId) && reportId > 0) {
+      waitUntil((async () => {
+        if (await isProductionApproval(request, env)) await approveAutomatically(env, reportId);
+      })().catch(error => console.error('Automatic AI report approval could not start', { reportId, error })));
+    }
     return json({ok:true},201);
   }catch(e){console.error(e);return json({message:'Could not save report.'},500)}
 }
