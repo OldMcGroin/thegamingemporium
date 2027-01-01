@@ -1981,6 +1981,157 @@ test('native build headings and engine reimplementations support Android with or
  assert.deepEqual(parsePost(licenceOnly).additionalCategories,[]);
 });
 
+const burroughsPost=`⚔️ SHIN MEGAMI TENSEI IV — Burroughs brings Atlus' acclaimed RPG to PC and Android through a completely recreated game engine, featuring enhanced graphics, higher frame rates and modern controls!
+
+Developed by Delfioh, this unofficial open-source engine reimplementation of the 2013 Nintendo 3DS RPG is built using C# and Godot. Rather than recompiling or emulating the original executable, it recreates the game's internal logic while interpreting its original scripts and assets.
+
+🔥 FEATURES:
+
+✅ ENHANCED PERFORMANCE — Supports 30 FPS, 60 FPS and display refresh rate options without altering the original gameplay timing.
+
+✅ IMPROVED GRAPHICS — Animation interpolation, improved texture filtering, dynamic resolution scaling and up to 4x MSAA.
+
+✅ WIDESCREEN SUPPORT — Expanded field of view with a redesigned single-screen interface.
+
+✅ RECREATED COMBAT — Press Turn battles, demon negotiation, fusion, skill inheritance and enemy AI.
+
+✅ STORY PROGRESSION — Automated testing has reached all four endings and completed all 114 side quests.
+
+✅ MODERN CONTROLS — Keyboard, controller and touchscreen support, including right-stick camera movement.
+
+🔥 ADDITIONAL FEATURES:
+
+🔹 Quick saves and automatic saving.
+🔹 New Game+ support.
+🔹 NativeAOT Android compilation.
+
+🚧 DEVELOPMENT STATUS — Approximately 97% of the original game's features have been implemented, according to the developer. Extensive human playtesting is still required.
+
+⚠️ StreetPass, Digital Devil Service and DLC are not currently supported.
+
+💿 Requires your own decrypted USA copy of Shin Megami Tensei IV. No original game assets are included.
+
+💻 Native platforms supported through source builds:
+
+🔹 Windows
+🔹 Linux
+🔹 Android
+
+🛠️ Building from source is currently required. Android requires version 11 or later and a 64-bit device.
+
+🤖 AI DISCLOSURE — The developer confirms that Claude assisted extensively with coding, testing and documentation.
+
+📜 Released under the MIT licence.
+
+⭐ Support the developer with a GitHub star!
+
+💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:
+🔗 https://github.com/Delfioh/Burroughs
+
+🌐 Discover more PC ports, recompilations and fan projects:
+🔗 https://thegamingemporium.com
+
+#ShinMegamiTenseiIV #SMTIV #Burroughs #Godot #Nintendo3DS #PCGaming #AndroidGaming #OpenSource #GamingEmporium`;
+
+test('Burroughs source-build native platform list prepares Open Source and Android Ports without inventing releases',()=>{
+ const p=parsePost(burroughsPost);
+ assert.equal(p.title,'Shin Megami Tensei IV');
+ assert.equal(p.category,'open-source');
+ assert.deepEqual(p.additionalCategories,['android-ports']);
+ assert.equal(p.categoryTitles['android-ports'],'Shin Megami Tensei IV for Android');
+ assert.equal(p.platform,'Nintendo 3DS');
+ assert.equal(p.link,'https://github.com/Delfioh/Burroughs');
+ assert.equal(p.emulatorBased,false);
+ assert.deepEqual(p.sourceBuildTargets,['Windows','Linux','Android']);
+ assert.deepEqual(p.release_platforms,[]);
+ assert.deepEqual(p.uncertain,['Windows','Linux','Android']);
+ const plan=planCategoryEntries(p,p,[p.category,...p.additionalCategories],[],[]);
+ assert.deepEqual(plan.entries.map(r=>[r.category,r.title,r.platform,r.release_platforms]),[
+  ['open-source','Shin Megami Tensei IV','',[]],
+  ['android-ports','Shin Megami Tensei IV for Android','',[]]
+ ]);
+});
+
+test('native platform headings recognise supported platforms, source-build qualifiers and alternative list markers',()=>{
+ const heading='Native platforms supported through source builds:';
+ const noGlobalNote=burroughsPost.replace('🛠️ Building from source is currently required. Android requires version 11 or later and a 64-bit device.','');
+ for(const variant of [
+  heading,'Native platforms supported via source builds:','Supported native platforms (source builds):',
+  'Native platforms (build from source):','Native source builds available for:',
+  'Platforms supported natively through source builds:','Supported platforms via source compilation:'
+ ]){
+  const p=parsePost(noGlobalNote.replace(heading,variant));
+  assert.deepEqual(p.additionalCategories,['android-ports'],variant);
+  assert.deepEqual(p.sourceBuildTargets,['Windows','Linux','Android'],variant);
+  assert.deepEqual(p.release_platforms,[],variant);
+ }
+ for(const variant of [
+  'Native platforms:','Native platforms supported:','Supported native platforms:',
+  'Native release platforms:','Platforms supported natively:','Native platform support:','Supported platforms:'
+ ]){
+  const p=parsePost(noGlobalNote.replace(heading,variant));
+  assert.deepEqual(p.additionalCategories,['android-ports'],variant);
+  assert.deepEqual(p.release_platforms.map(r=>r.label),['Windows','Linux','Android'],variant);
+  assert.deepEqual(p.sourceBuildTargets,[],variant);
+  // A separate global build requirement should not turn into a download.
+  const source=parsePost(burroughsPost.replace(heading,variant));
+  assert.deepEqual(source.additionalCategories,['android-ports'],variant);
+  assert.deepEqual(source.sourceBuildTargets,['Windows','Linux','Android'],variant);
+  assert.deepEqual(source.release_platforms,[],variant);
+ }
+ for(const marker of ['🔸 ','• ','* ','- ','▪️ ','']){
+  const p=parsePost(noGlobalNote.replace(/🔹 (Windows|Linux|Android)(?=\n)/g,marker+'$1'));
+  assert.deepEqual(p.sourceBuildTargets,['Windows','Linux','Android'],marker);
+  assert.deepEqual(p.additionalCategories,['android-ports'],marker);
+ }
+ const annotated=parsePost(noGlobalNote.replace('🔹 Android\n\n','🔹 Android (build from source)\n\n'));
+ assert.deepEqual(annotated.sourceBuildTargets,['Windows','Linux','Android']);
+});
+
+test('source-build support and downloadable release sections are independent',()=>{
+ const p=parsePost(burroughsPost.replace('💻 Native platforms supported through source builds:\n\n🔹 Windows\n🔹 Linux\n🔹 Android',
+  '💻 Native builds available for:\n🔹 Windows\n🔹 Linux\n\n💻 Native platforms supported through source builds:\n🔹 Android')
+  .replace('🛠️ Building from source is currently required. Android requires version 11 or later and a 64-bit device.',''));
+ assert.deepEqual(p.release_platforms.map(r=>r.label),['Windows','Linux']);
+ assert.deepEqual(p.sourceBuildTargets,['Android']);
+ assert.deepEqual(p.additionalCategories,['android-ports']);
+ const explicitDownload=parsePost(burroughsPost.replace('🤖 AI DISCLOSURE','📱 Android — Native APK available for download.\n\n🤖 AI DISCLOSURE'));
+ assert.deepEqual(explicitDownload.release_platforms.map(r=>r.label),['Android']);
+ assert.deepEqual(explicitDownload.sourceBuildTargets,['Windows','Linux']);
+});
+
+test('source-build platform support does not promote planned, unsupported or incidental Android mentions',()=>{
+ for(const heading of ['Planned native platforms:','Future native platforms supported through source builds:','Platforms not yet supported:','Native platforms planned:','Controller support:']){
+  const p=parsePost(burroughsPost.replace('Native platforms supported through source builds:',heading));
+  assert.deepEqual(p.additionalCategories,[],heading);
+  assert.ok(!p.sourceBuildTargets.includes('Android'),heading);
+ }
+ for(const row of ['Android (planned)','Android (unsupported)','Android (source-only)','Android (not available)','Android (untested)','Android (experimental)','Android (emulator)','Android (Proton)','Android (not playable)']){
+  const p=parsePost(burroughsPost.replace('🔹 Android\n','🔹 '+row+'\n'));
+  assert.deepEqual(p.additionalCategories,[],row);
+  assert.ok(!p.sourceBuildTargets.includes('Android'),row);
+ }
+ for(const caveat of ['Android support is planned.','Android is not yet supported.','Android builds are unplayable.','Android builds work through an emulator.','Android builds remain untested.']){
+  const p=parsePost(burroughsPost.replace('🤖 AI DISCLOSURE','⚠️ '+caveat+'\n🤖 AI DISCLOSURE'));
+  assert.deepEqual(p.additionalCategories,[],caveat);
+  assert.ok(!p.sourceBuildTargets.includes('Android'),caveat);
+ }
+ const unfamiliar=parsePost(burroughsPost.replace('Native platforms supported through source builds:', 'Native platforms with a special build process:'));
+ assert.ok(unfamiliar.detailWarnings.some(w=>w.includes('unrecognised platform-list heading')));
+ assert.deepEqual(unfamiliar.additionalCategories,[]);
+ const incidental=parsePost(burroughsPost.replace('🔹 Android\n',''));
+ assert.deepEqual(incidental.additionalCategories,[]);
+ const original=parsePost(burroughsPost.replace('2013 Nintendo 3DS RPG','2018 Android RPG'));
+ assert.deepEqual(original.additionalCategories,[]);
+ const explicitOriginal=parsePost(burroughsPost.replace('2013 Nintendo 3DS RPG','2018 Android RPG').replace('your own decrypted USA copy','your own Android copy'));
+ assert.equal(explicitOriginal.platform,'Android');
+ assert.deepEqual(explicitOriginal.additionalCategories,[]);
+ const wrapper=parsePost(burroughsPost.replace(/this unofficial open-source engine reimplementation[^\n]+/,'this emulator-based port of the 2013 Nintendo 3DS RPG runs through an emulator.'));
+ assert.equal(wrapper.emulatorBased,true);
+ assert.deepEqual(wrapper.sourceBuildTargets,[]);
+ assert.deepEqual(wrapper.additionalCategories,[]);
+});
+
 test('developer-untested availability does not override planned, source-only, incompatible or unavailable Android releases',()=>{
  for(const row of ['Android (planned)','Android (source-only)','Android (unsupported)','Android (untested)','Android (experimental)','Android (emulator)','Android (Proton)','Android (not available)']){
   const p=parsePost(ffprReimp.replace('🔹 Android','🔹 '+row));
