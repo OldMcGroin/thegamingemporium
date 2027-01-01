@@ -786,6 +786,30 @@ export const RELEASE = [
  ['Wii',/\bWii(?! U)\b/i],['GameCube',/\bGameCube\b/i],['Nintendo DS',/\bNintendo DS\b/i],
  ...consoles.filter(([label])=>!['Nintendo Switch 2','Nintendo Switch','PS Vita','PSP','PlayStation 4','PlayStation 5','PlayStation 3','PlayStation 1','Xbox 360','Xbox Series X|S','Xbox','Nintendo 64','Nintendo 3DS','Wii U','Wii','GameCube','Nintendo DS'].includes(label))
 ];
+// Recognise the meaning of an availability heading, not one exact X-post
+// template. A source-build qualifier identifies supported build targets,
+// not necessarily downloadable or verified playable releases.
+function platformListHeading(line){
+  const match=line.match(/^[^\p{L}\p{N}]*(.+?)\s*:\s*$/u);
+  if(!match)return null;
+  let heading=match[1].trim().replace(/\s+/g,' ').toLowerCase();
+  const sourceSuffix=/\s*(?:(?:through|via|using|from|by|with)\s+(?:source builds?|source compilation|building from source)|\((?:source builds?|build(?:ing)? from source(?: required)?|source compilation(?: required)?)\))$/i;
+  let sourceBuild=sourceSuffix.test(heading);
+  heading=heading.replace(sourceSuffix,'').trim();
+  if(/\bsource builds?\b/i.test(heading)){
+    sourceBuild=true;
+    heading=heading.replace(/\bsource builds?\b/i,'builds');
+  }
+  const native=/^(?:currently )?(?:(?:available natively|native (?:builds?|releases?) (?:currently )?available|available native (?:builds?|releases?)) (?:for|on)|(?:(?:currently )?(?:supported|available|playable) )?native (?:release )?platforms?(?: (?:currently )?(?:supported|available))?|platforms? (?:currently )?(?:supported|available) natively|(?:supported|available) platforms? natively|native platform (?:support|availability)|native (?:builds?|releases?)(?: (?:for|on))?)$/i.test(heading);
+  const generic=/^(?:currently )?(?:available (?:for|on|(?:release )?platforms?)|supported (?:release )?platforms?|platforms? (?:currently )?(?:supported|available))$/i.test(heading);
+  return native||generic?{native,sourceBuild}:null;
+}
+function platformListRow(line){
+  // The original list markers remain supported. Accept common alternative
+  // bullets and bare platform labels too, but don't scan unrelated prose.
+  if(/^(?:🔹|🔸|▪️?|▫️?|●|◦|[-•*+]\s)/u.test(line))return true;
+  return RELEASE.some(([label,re])=>new RegExp('^(?:'+re.source+')(?:\\s*\\([^)]*\\))?\\s*\\.?$','i').test(line));
+}
 // A separately formatted platform status is not necessarily a bullet in
 // the main availability list (e.g. "📱 Android — Experimental native release
 // available, tested ..."). Require a platform label and explicit current
@@ -972,45 +996,78 @@ export function parsePost(text, url, catalogueOptions={}) {
     (g!=='rail-shooter'||affirmativeMatch(genreContext,RAIL_SHOOTER))&&
     (g!=='party-game'||affirmativeMatch(genreContext,PARTY_GAME))&&
     (g!=='run-and-gun'||!TOP_DOWN_SHOOTER.test(genreContext))).map(([g])=>g==='party-game'?resolveDetail(g,'genre',catalogueOptions.genre):g);
-  const nativeHeading=/^[^\p{L}\p{N}]*(?:currently\s+)?(?:available\s+natively|native\s+(?:builds?|releases?)\s+(?:currently\s+)?available|available\s+native\s+(?:builds?|releases?))\s+(?:for|on)\s*:\s*$/iu;
-  const availabilityHeading=/^[^\p{L}\p{N}]*(?:currently\s+)?available\s+(?:for|on|(?:release\s+)?platforms?)\s*:\s*$/iu;
-  const nativeIndex=lines.findIndex(x=>nativeHeading.test(x));
-  const releaseIndex=nativeIndex>=0?nativeIndex:lines.findIndex(x=>availabilityHeading.test(x));
+  const sections=new Map(lines.map((line,i)=>[i,platformListHeading(line)]).filter(([,heading])=>heading));
+  const hasNativeList=[...sections.values()].some(heading=>heading.native);
+  for(let i=0;i<lines.length-1;i++){
+    const heading=lines[i].replace(/^[^\p{L}\p{N}]+/u,'');
+    if(sections.has(i)||!/:$/.test(heading)||!(/\b(?:platforms?|native (?:builds?|releases?))\b/i.test(heading))||
+       /\b(?:planned|future|upcoming|unsupported|not|unavailable|experimental|compatibility|original|source platform|target platforms?)\b/i.test(heading))continue;
+    const next=lines[i+1].replace(/^[^\p{L}\p{N}]+/u,'');
+    if(platformListRow(lines[i+1])&&RELEASE.some(([,re])=>new RegExp('^(?:'+re.source+')','i').test(next)))
+      detailWarnings.push('unrecognised platform-list heading: '+heading.replace(/:$/,''));
+  }
   const projectDescription=[fields['project type'],detail,intro].filter(Boolean).join(' ');
   const emulatorBased=usesEmulator(projectDescription);
   const engineImplementation=Boolean(affirmativeMatch(projectDescription,ENGINE_REIMPLEMENTATION));
-  const nativeEvidence=!emulatorBased&&(nativeIndex>=0||engineImplementation||Boolean(affirmativeMatch(projectDescription,decompType)||reconstructionEvidence(projectDescription)||affirmativeMatch(projectDescription,NATIVE_PORT)));
-  const releaseLines=[];
+  const nativeEvidence=!emulatorBased&&(hasNativeList||engineImplementation||Boolean(affirmativeMatch(projectDescription,decompType)||reconstructionEvidence(projectDescription)||affirmativeMatch(projectDescription,NATIVE_PORT)));
+  const sourceBuildRequired=lines.some(line=>/^[^\p{L}\p{N}]*(?:(?:building|compiling) from source|a source build|source builds?|source compilation) (?:(?:is|are) )?(?:currently )?(?:required|necessary)\b/i.test(line));
+  const releaseRows=new Map();
   const standaloneStatuses=new Map(lines.slice(1).map(line=>[line,standaloneReleaseStatus(line)]).filter(([,label])=>label));
-  if(releaseIndex>=0)for(let i=releaseIndex+1;i<lines.length;i++){
-    if(!/^🔹|^[-•]\s/u.test(lines[i])&&!standaloneStatuses.has(lines[i]))break;
-    releaseLines.push(lines[i]);
+  for(const [index,heading] of sections)for(let i=index+1;i<lines.length;i++){
+    if(sections.has(i)||(!platformListRow(lines[i])&&!standaloneStatuses.has(lines[i])))break;
+    const sourceBuild=heading.sourceBuild||sourceBuildRequired;
+    // The same listed row can occur in two sections. Prefer explicit
+    // release evidence over source-build support, without double counting.
+    releaseRows.set(lines[i],(releaseRows.get(lines[i])??true)&&sourceBuild);
   }
-  // Also accept explicit platform-specific release statements after a
-  // separate section or caveat, regardless of the emoji or list marker.
-  for(const row of standaloneStatuses.keys())if(!releaseLines.includes(row))releaseLines.push(row);
-  const uncertain=[],hostPlatforms=[],testedExperimental=[],availableUntested=[],experimentalConsoleBuilds=[];
+  // Accept explicit platform-specific release statements beyond the list.
+  // Such a statement is distinct evidence from the source build heading.
+  for(const row of standaloneStatuses.keys())releaseRows.set(row,false);
+  const releaseLines=[...releaseRows.keys()];
+  const uncertain=[],hostPlatforms=[],testedExperimental=[],availableUntested=[],experimentalConsoleBuilds=[],sourceBuildTargets=[];
   const caveats=releaseBuildCaveats(lines.filter(line=>!releaseLines.includes(line)));
   const release_platforms=[];
   const releaseConsoles=new Map(releaseLines.map(row=>[row,new Set(consoleMentions(row).map(m=>m.label))]));
   for(const [label,re] of RELEASE){
-    const row=releaseLines.find(s=>standaloneStatuses.has(s)?standaloneStatuses.get(s)===label:consoleLabels.has(label)?releaseConsoles.get(s).has(label):re.test(s));
-    if(!row||/\b(?:planned|coming soon|unsupported|not available|proton|wine|source.only|build from source)\b/i.test(row))continue;
-    const experimental=/\bexperimental\b/i.test(row);
-    const wslReview=label==='Linux'&&WSL_MENTION.test(row);
-    const needsReview=RELEASE_NOT_CONFIRMED.test(row)||experimental||wslReview;
+    const rows=releaseLines.filter(s=>standaloneStatuses.has(s)?standaloneStatuses.get(s)===label:consoleLabels.has(label)?releaseConsoles.get(s).has(label):re.test(s));
+    const row=rows.find(s=>!releaseRows.get(s))||rows[0];
+    if(!row)continue;
+    const sourceBuild=releaseRows.get(row);
+    // A build-from-source annotation is expected in an explicitly supported
+    // source-build section. A bare source-only row remains insufficient.
+    const status=sourceBuild?row.replace(/\bbuild(?:ing)? from source(?: required)?\b/gi,''):row;
+    if(/\b(?:planned|coming soon|unsupported|not available|proton|wine|source.only|build from source)\b/i.test(status))continue;
+    const experimental=/\bexperimental\b/i.test(status);
+    const wslReview=label==='Linux'&&WSL_MENTION.test(status);
+    const needsReview=RELEASE_NOT_CONFIRMED.test(status)||experimental||wslReview;
     if(emulatorBased){
       if(!needsReview)hostPlatforms.push(label);
       continue;
     }
     if(/\b(?:emulator|emulation|compatibility.only)\b/i.test(row))continue;
     const warnings=caveats.filter(({subject})=>consoleLabels.has(label)?consoleMentions(subject).some(m=>m.label===label):re.test(subject));
+    if(sourceBuild){
+      // A clearly supported native build-from-source target can justify
+      // an Android category card for review. Do not claim it is a
+      // downloadable/playable release or override negative build status.
+      uncertain.push(label);
+      const directNegative=lines.some(line=>{
+        const clause=line.replace(/^[^\p{L}\p{N}]+/u,'');
+        const prefix=new RegExp('^(?:'+re.source+')\\b(?:\\s+(?:native\\s+)?(?:support|builds?|ports?|releases?|versions?))?\\s+(?:(?:is|are|remains?|will be)\\s+)?','i').exec(clause);
+        if(!prefix)return false;
+        const rest=clause.slice(prefix[0].length);
+        return /^(?:planned|coming soon|unsupported|not (?:yet )?(?:supported|available|playable)|unavailable|unplayable|requires? (?:an? )?emulator|works? (?:through|via) (?:an? )?emulator)\b/i.test(rest);
+      });
+      if(nativeEvidence&&!needsReview&&!directNegative&&warnings.every(w=>w.developerUntested))
+        sourceBuildTargets.push(label);
+      continue;
+    }
     if(warnings.length){
       uncertain.push(label);
       // A clearly listed native build may be downloadable even when its
       // developer has not tested it. That is a category candidate, not
       // a confirmed playable native release. Contradictions take priority.
-      if(nativeIndex>=0&&!needsReview&&!RELEASE_COMPATIBILITY.test(row)&&warnings.every(w=>w.developerUntested))
+      if(hasNativeList&&!needsReview&&!RELEASE_COMPATIBILITY.test(row)&&warnings.every(w=>w.developerUntested))
         availableUntested.push(label);
       continue;
     }
@@ -1020,9 +1077,9 @@ export function parsePost(text, url, catalogueOptions={}) {
     // a controller, a planned build, or an explicitly untested build.
     const consoleExperimental=experimental&&consoleLabels.has(label);
     const contradictoryConsole=consoleExperimental&&consoleReleaseClaims(label,lines).some(clause=>consoleReleaseContradiction(clause));
-    const tested=experimental&&!contradictoryConsole&&testedExperimentalRelease(label,re,row,lines,nativeIndex>=0);
+    const tested=experimental&&!contradictoryConsole&&testedExperimentalRelease(label,re,row,lines,hasNativeList);
     const availableConsole=consoleExperimental&&!tested&&!contradictoryConsole&&label!==originalConsole&&
-      availableExperimentalConsole(label,row,lines.filter(line=>!releaseLines.includes(line)),nativeIndex>=0);
+      availableExperimentalConsole(label,row,lines.filter(line=>!releaseLines.includes(line)),hasNativeList);
     if(!nativeEvidence||wslReview||RELEASE_NOT_CONFIRMED.test(row)||(experimental&&!tested&&!availableConsole)) {
       uncertain.push(label);
       continue;
@@ -1041,7 +1098,7 @@ export function parsePost(text, url, catalogueOptions={}) {
   const implementationProject=category==='open-source'&&engineImplementation;
   // Explicitly developer-untested builds may merit category entries,
   // but remain unchecked as release platforms.
-  const androidAvailable=targets.has('Android')||availableUntested.includes('Android');
+  const androidAvailable=targets.has('Android')||availableUntested.includes('Android')||sourceBuildTargets.includes('Android');
   const typedPort=['decompilations-recompilations','console-ports','in-the-works'].includes(category);
   const portProject=/\b(?:port(?:s|ed|ing)?|recompil(?:ation|ed)|decompil(?:ation|ed))\b/i.test(projectDescription)
     ||(typedPort&&Boolean(reconstructionEvidence(projectDescription)||nativeEvidence&&affirmativeMatch(projectDescription,NATIVE_PORT)));
@@ -1051,7 +1108,7 @@ export function parsePost(text, url, catalogueOptions={}) {
   // still work. Do not infer an Android port if Android may be a source.
   const androidSource=originalKey==='android'||(!platform&&(
     sourceCandidates.includes('Android')||/\bAndroid\b/i.test(fields['original platform']||'')||
-    /\b(?:originally (?:released|launched|published) (?:on|for)|the original|(?:recompilation|port|rewrite|remaster) of|based on|from)\s+(?:(?:the|an?|original|\d{4})\s+)*Android(?:\s+(?:game|release|version|edition|copy|build|port|ROM)\b|\s*[,.;]|$)/i.test(intro)));
+    /\b(?:originally (?:released|launched|published) (?:on|for)|the original|(?:recompilation|port|rewrite|remaster|reimplementation) of|based on|from)\s+(?:(?:the|an?|original|\d{4})\s+)*Android(?:\s+(?:game|release|version|edition|copy|build|port|ROM|RPG|JRPG)\b|\s*[,.;]|$)/i.test(intro)));
 
   const sameOriginal=label=>collectionKey(label)===originalKey||Boolean(originalConsole&&originalConsole===label);
   const playableConsoleTargets=release_platforms.filter(r=>consoleLabels.has(r.label)&&!sameOriginal(r.label)).map(r=>r.label);
@@ -1066,7 +1123,7 @@ export function parsePost(text, url, catalogueOptions={}) {
   // even when static recompilation is how it was built. A multi-platform
   // project retains separate Decompilation and console entries for review.
   const consoleCategory=resolveDetail('console-ports','category',categoryChoices);
-  const nonConsoleRelease=release_platforms.some(r=>!consoleLabels.has(r.label))||hostPlatforms.some(label=>!consoleLabels.has(label));
+  const nonConsoleRelease=release_platforms.some(r=>!consoleLabels.has(r.label))||hostPlatforms.some(label=>!consoleLabels.has(label))||sourceBuildTargets.some(label=>!consoleLabels.has(label));
   const desktopHeadline=/\b(?:PC|Windows|Linux|macOS)\s+(?:(?:native|static)\s+)*(?:port|recompilation|source[\s\u2010-\u2015-]+(?:level|code)\s+reconstruction)\b/i.test(detail)
     ||/\b(?:to|for|onto|targeting)\s+(?:modern\s+)?(?:PCs?\b(?! Engine)|Windows\b|Linux\b|macOS\b)/i.test(detail+' '+intro);
   const otherDeclaredTarget=lines.some(line=>/^[^\p{L}\p{N}]*(?:target (?:platforms?|consoles?)|destination (?:platforms?|consoles?))\s*:/iu.test(line)&&/\b(?:Windows|PC(?! Engine)|Linux|macOS|Android|iOS|Browser|Meta Quest)\b/i.test(line));
@@ -1080,7 +1137,7 @@ export function parsePost(text, url, catalogueOptions={}) {
   // imports; engine reimplementations, mods and fan games keep their own type.
   const androidCategory=resolveDetail('android-ports','category',categoryChoices);
   const androidOnly=portProject&&nativeEvidence&&androidAvailable&&!androidSource&&
-    [...targets,...availableUntested,...hostPlatforms].every(label=>label==='Android');
+    [...targets,...availableUntested,...sourceBuildTargets,...hostPlatforms].every(label=>label==='Android');
   if(androidCategory&&androidOnly&&portClassification)category=androidCategory;
   const titleConsoleTargets=category===consoleCategory?destinationConsoles:consoleCategoryTargets;
   const addCategory=value=>{
@@ -1126,7 +1183,7 @@ export function parsePost(text, url, catalogueOptions={}) {
   const title=parts.length>1?formatTitle(original,detail,intro,category,platform,release_platforms,fields['project type'],titleConsoleTargets,requirement):'';
   const categoryTitles=Object.fromEntries(categoryChoices.map(o=>typeof o==='string'?o:o.value).filter(Boolean).map(c=>[c,parts.length>1?formatTitle(original,detail,intro,c,platform,release_platforms,fields['project type'],titleConsoleTargets,requirement):'']));
   const links=extractPostLinks(lines);
-  return {title,originalTitle:parts.length>1?original:'',category,additionalCategories,categoryTitles,platform,genre1,genre2,detailWarnings,...links,release_platforms,uncertain,testedExperimental,experimentalConsoleBuilds,availableUntested,reviewConsoleTargets,hostPlatforms,emulatorBased,
+  return {title,originalTitle:parts.length>1?original:'',category,additionalCategories,categoryTitles,platform,genre1,genre2,detailWarnings,...links,release_platforms,uncertain,testedExperimental,experimentalConsoleBuilds,availableUntested,sourceBuildTargets,reviewConsoleTargets,hostPlatforms,emulatorBased,
     notes:raw.split(/\n(?:🌐|#)/u)[0].trim().slice(0,12000),source_x_post:source,source_import:'x-text'};
 }
 
