@@ -70804,7 +70804,7 @@
     "platform": "PlayStation 4",
     "genre1": "action",
     "genre2": "rpg",
-    "collection": "",
+    "collection": "odin-sphere-leifthrasir",
     "ai_usage": "",
     "weight": "",
     "hidden": false,
@@ -70825,7 +70825,10 @@
         "verification": "verified",
         "evidence_url": "https://github.com/saulob/odin-sphere-leifthrasir-pc/releases/download/v0.2.3/OdinSphereLeifthrasirPC-v0.2.3-windows-x64.zip"
       }
-    ]
+    ],
+    "series": "Odin Sphere Leifthrasir",
+    "show_in_recent": true,
+    "page_slug": "odin-sphere-leifthrasir-pc-port"
   },
   {
     "id": 4230,
