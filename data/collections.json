@@ -1779,5 +1779,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/fire-emblem-path-of-radiance-collection.webp"
+  },
+  {
+    "name": "Grabbed by the Ghoulies",
+    "slug": "grabbed-by-the-ghoulies",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/grabbed-by-the-ghoulies-collection.webp"
   }
 ]
