@@ -114356,5 +114356,36 @@
     "date_added": "2027-01-01",
     "id": 5730,
     "page_slug": "disaster-report"
+  },
+  {
+    "title": "Alter Echo Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "Xbox",
+    "genre1": "adventure",
+    "genre2": "action",
+    "link": "https://github.com/glhj2814/Alter-Echo-PC-Port",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "⚔️ ALTER ECHO — Alter Echo Recompilation v0.1.1 brings the original Xbox action-adventure natively to PC with ray tracing, 4K resolution and AMD FSR 3 frame generation!\n\nDeveloped by glhj2814, this unofficial static recompilation of the 2003 original Xbox game utilises XboxXBERecomp to bring the shape-shifting action-adventure to modern Windows systems.\n\n🔥 FEATURES:\n\n✅ ENHANCED RESOLUTION — 4K and beyond, with ultrawide support up to 32:9.\n\n✅ HIGH FRAME RATES — Adjustable frame rates up to 240 FPS or uncapped, with AMD FSR 3 upscaling and frame generation.\n\n✅ RAY TRACING — Ray-traced shadows, ambient occlusion, indirect lighting and optional path-traced lighting.\n\n✅ MODERN RENDERERS — DirectX 11, DirectX 12 and Vulkan, with HDR10 and extensive anti-aliasing options.\n\n✅ MODERNISED CONTROLS — Free camera, keyboard and mouse support, controller vibration and unified controls across all three character forms.\n\n✅ HD ASSET OPTIONS — Optional enhanced textures, cinematics and audio generated locally from your own game files.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Integrated texture replacement and modding support.\n\n🔹 Adjustable Time Dilation speed.\n\n🔹 Automatic launcher updates and in-game PC settings.\n\n🔥 NEW IN v0.1.1:\n\n🔹 Restores enemy shadows when ray tracing is enabled.\n\n🔹 Fixes unintended renderer switching when closing the game.\n\n🔹 Improved crash reporting with enhanced privacy protection.\n\n💻 Available natively for:\n\n🔹 Windows\n\n🔜 Planned: Linux and Steam Deck.\n\n⚠️ Work in progress. A complete playthrough has not yet been verified, and AMD and Intel graphics cards remain untested. Requires your own original Xbox game files.\n\n🤖 AI USAGE — The developer explicitly confirms that Claude generated a substantial portion of the project's code.\n\n💻 SOURCE CODE:\nhttps://github.com/glhj2814/Alter-Echo-PC-Port\n\n📥 DOWNLOAD v0.1.1:\nhttps://github.com/glhj2814/Alter-Echo-PC-Port/releases/tag/v0.1.1",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Alter Echo",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5731-8413af4cb3871fcb.webp",
+    "date_added": "2027-01-01",
+    "id": 5731,
+    "page_slug": "alter-echo-recompilation"
   }
 ]
