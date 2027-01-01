@@ -114591,5 +114591,28 @@
     "date_added": "2027-01-01",
     "id": 5736,
     "page_slug": "odin-sphere-leifthrasir-pc-port-2"
+  },
+  {
+    "title": "Odin Sphere Leifthrasir for Android",
+    "category": "android-ports",
+    "platform": "",
+    "genre1": "rpg",
+    "genre2": "action",
+    "link": "https://github.com/Roman215/Psypher",
+    "video_link": "",
+    "release_platforms": [],
+    "notes": "⚔️ ODIN SPHERE LEIFTHRASIR — Psypher v0.9.1 brings Vanillaware's acclaimed action RPG natively to PC, Mac and Android with enhanced visuals, ultrawide support and unlocked frame rates!\n\nDeveloped by Roman215, this unofficial native remaster of the 2016 action RPG rebuilds the PlayStation 3 and PlayStation 4 versions using Unreal Engine 5, alongside a lightweight SDL/Vulkan implementation for additional platforms.\n\n🔥 FEATURES:\n\n✅ COMPLETE GAME — Includes both Refined and Classic modes, covering all five character stories and their endings.\n\n✅ ENHANCED GRAPHICS — High-resolution artwork, ultrawide support and high-refresh-rate rendering without altering gameplay speed.\n\n✅ EXPANDED SAVE SYSTEM — Up to 100 save slots per mode, quick saves, autosaves and PS3/PS4 save importing.\n\n✅ CUSTOMISABLE GAMEPLAY — Adjustable experience, money, item drops, health bonuses and inventory capacity.\n\n✅ MODERN CONTROLS — Fully remappable controller, keyboard and mouse inputs, alongside Android touchscreen controls.\n\n✅ ACHIEVEMENTS — Original trophies, 48 additional Classic Mode trophies and RetroAchievements integration.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Custom artwork, audio, voice and text mods.\n\n🔹 Optional fixes for original game bugs.\n\n🔹 Multilingual support based on your game files.\n\n🔥 NEW IN v0.9.1:\n\n🔹 Fixed Classic Mode inventory softlocks.\n\n🔹 Corrected interface and tutorial issues.\n\n🔹 Improved RecompLauncher integration.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux\n🔹 macOS\n🔹 Android\n\n⚠️ Both game modes are implemented, although playtesting remains limited. Native Linux and macOS builds are available but remain largely untested on physical hardware.\n\nRequires your own supported PlayStation 3 or PlayStation 4 game files.\n\n💻 SOURCE CODE:\nhttps://github.com/Roman215/Psypher\n\n📥 DOWNLOAD v0.9.1:\nhttps://github.com/Roman215/Psypher/releases/tag/v0.9.1",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Odin Sphere Leifthrasir",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5737-8da08284448fedb8.webp",
+    "date_added": "2027-01-01",
+    "id": 5737,
+    "page_slug": "odin-sphere-leifthrasir-for-android"
   }
 ]
