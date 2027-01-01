@@ -77483,8 +77483,8 @@
     "platform": "Xbox",
     "genre1": "action",
     "genre2": "adventure",
-    "series": "",
-    "collection": "",
+    "series": "Grabbed by the Ghoulies",
+    "collection": "grabbed-by-the-ghoulies",
     "ai_usage": "light",
     "weight": "",
     "hidden": false,
@@ -77498,7 +77498,9 @@
         "verification": "verified",
         "evidence_url": "https://github.com/SeveerJ/Ghoulies_PC_Recomp/releases/download/v0.1_Beta/GhouliesPC_Setup_v0.1_beta.exe"
       }
-    ]
+    ],
+    "show_in_recent": true,
+    "page_slug": "grabbed-by-the-ghoulies-recompilation"
   },
   {
     "id": 4468,
