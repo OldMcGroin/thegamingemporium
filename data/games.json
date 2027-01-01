@@ -115329,5 +115329,57 @@
     "date_added": "2027-01-01",
     "id": 5757,
     "page_slug": "hydro-thunder-hurricane-recompilation-2"
+  },
+  {
+    "title": "Super Mario World 2: Yoshi's Island PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "SNES",
+    "genre1": "platformer",
+    "genre2": "",
+    "link": "https://github.com/deaconblue5/Island",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🥚 SUPER MARIO WORLD 2: YOSHI'S ISLAND — Island v0.5.7 is out now, bringing the SNES classic to modern platforms with widescreen support, up to 240 FPS and additional Super Mario Advance 3 content!\n\nDeveloped by deaconblue5, this unofficial enhanced port of Nintendo's 1995 SNES platformer combines partially decompiled native C code with original hardware emulation, with the long-term goal of achieving a complete native decompilation.\n\n🔥 FEATURES:\n\n✅ HIGH FRAME RATES — Smooth camera movement, sprites and scenery at up to 240 FPS while preserving original gameplay timing.\n\n✅ WIDESCREEN SUPPORT — True 16:9 presentation with experimental 21:9 and 32:9 ultrawide options.\n\n✅ SUPER MARIO ADVANCE 3 CONTENT — Optional separate GBA campaign with revised level layouts, six additional Secret stages, voices and score tallies.\n\n✅ ENHANCED GRAPHICS — High-resolution Mode 7 rendering, CRT filters, desktop Slang shaders and HDR support on compatible displays.\n\n✅ QUALITY-OF-LIFE IMPROVEMENTS — Quick-save slots, portable save backups and an integrated speedrun timer with splits.\n\n✅ CUSTOMISATION — Adjustable Yoshi colours, custom soundtracks, remappable controls and customisable Android touchscreen controls.\n\n🔥 NEW IN v0.5.7:\n\n🔹 Improved widescreen transitions and ultrawide sprite rendering.\n🔹 Enhanced camera tracking and high frame rate rendering.\n🔹 Additional CRT shader presets.\n\n💿 Requires your own supported SNES ROM. Super Mario Advance 3 and Yoshi's Story ROMs are optional for additional content.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux\n🔹 macOS (Intel & Apple Silicon)\n🔹 Android\n\n🚧 The developer reports 64.18% provisional native C source coverage, with all 48 main SNES stages and their bosses covered by playtests and recorded input sequences.\n\n⚠️ This is not yet a complete decompilation, and additional hardware testing is required.\n\n🛠️ Additional credits to Raidenthequick, TheGreekBrit, brunovalads and jeff-strutb.\n\n📜 Original project code released under the GPL-3.0-only licence.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/deaconblue5/Island\n\n📦 FREE DOWNLOAD v0.5.7:\n\n🔗 https://github.com/deaconblue5/Island/releases/tag/v0.5.7",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Super Mario",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5758-7f757298f4422ba8.webp",
+    "date_added": "2027-01-01",
+    "id": 5758,
+    "page_slug": "super-mario-world-2-yoshi-s-island-pc-port"
   }
 ]
