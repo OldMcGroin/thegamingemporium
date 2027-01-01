@@ -5,6 +5,7 @@ on:
       - 'functions/admin/game-manager/publish.js'
       - 'static/admin/game-manager/**'
       - 'tests/game-manager-publish.test.mjs'
+      - 'tests/manager-collections.test.mjs'
       - '.github/workflows/game-manager-publish-regression.yml'
   push:
     branches: [main, 'test/game-manager-publish-fix']
@@ -12,6 +13,7 @@ on:
       - 'functions/admin/game-manager/publish.js'
       - 'static/admin/game-manager/**'
       - 'tests/game-manager-publish.test.mjs'
+      - 'tests/manager-collections.test.mjs'
       - '.github/workflows/game-manager-publish-regression.yml'
 permissions:
   contents: read
@@ -23,4 +25,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node --test tests/game-manager-publish.test.mjs
+      - run: node --test tests/game-manager-publish.test.mjs tests/manager-collections.test.mjs

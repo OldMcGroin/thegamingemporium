@@ -1,7 +1,7 @@
 """Mobile Manager collections and custom Original Platform regression; no real writes."""
 import os
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 root = Path(__file__).resolve().parents[1]
 manager = root / 'static/admin/game-manager'
@@ -97,11 +97,15 @@ with sync_playwright() as pw:
     page.evaluate("""() => {const i=games.findIndex(g=>g.collection==='bloodborne'&&g.notes==='UNSAVED EDIT');
       games[i]={...baseline.find(g=>g.id===games[i].id)};persistDrafts();}""")
     rejection = True
-    remove.click()
+    with page.expect_response(lambda r: r.request.method == 'POST' and r.url.endswith('/publish')):
+        remove.click()
+    expect(remove).to_be_enabled()
     assert len(writes)==1 and page.locator('#collectionList .collection').count()==1
     assert 'Membership changed' in prompts[-1]
     rejection = False
-    remove.click()
+    with page.expect_response(lambda r: r.request.method == 'POST' and r.url.endswith('/publish')):
+        remove.click()
+    page.locator('#collectionList').get_by_text('No matching collections.').wait_for()
     assert len(writes)==2 and writes[-1]['before']==original and writes[-1]['expectedGameIds']==expected
     assert page.locator('#collectionList').get_by_text('No matching collections.').is_visible()
     assert page.evaluate("!baselineCollections.some(c=>c.slug==='bloodborne') && !collections.some(c=>c.slug==='bloodborne')")

@@ -30,7 +30,7 @@ function browser({baseline=[],drafts=fixtures,remote=fixtures.map(published),fai
   const ids=new URL('https://example.test'+url).searchParams.get('gameIds').split(',').map(Number);
   return Response.json({ok:true,branch:'main',records:remote.filter(g=>ids.includes(g.id))});
  }return Response.json({ok:true,branch:'main',enabled:true});};
- const context={console,document:{createElement:t=>new Element(t),querySelector:()=>toolbar},window:{},localStorage:{getItem:()=>storage,setItem:(_,v)=>storage=v},baseline:baselineCopy,games,collections:[],baselineCollections:[],fetch,alert(){},confirm:()=>false};
+ const context={console,document:{createElement:t=>new Element(t),querySelector:()=>toolbar,getElementById:()=>null},window:{},localStorage:{getItem:()=>storage,setItem:(_,v)=>storage=v},baseline:baselineCopy,games,collections:[],baselineCollections:[],fetch,alert(){},confirm:()=>false};
  vm.runInNewContext(source,context);
  const nodes=(el)=>[el,...el.children.flatMap(nodes)];
  return {review:()=>toolbar.children[0].listeners.click(),text:()=>nodes(toolbar).map(x=>x.textContent||'').join('\n'),buttons:()=>nodes(toolbar).filter(x=>x.tagName==='button'),storage:()=>JSON.parse(storage),requests};
@@ -459,7 +459,7 @@ function browser({drafts={'army of two':army,'astro bot':astro},remote={},verify
   }
   return Response.json({ok:true,branch:'main',enabled:true});
  };
- const context={console:{warn(){},error(){}},document:{createElement:t=>new Element(t),querySelector:()=>toolbar},window:{tgeSeriesDrafts:memory,confirm:()=>true},
+ const context={console:{warn(){},error(){}},document:{createElement:t=>new Element(t),querySelector:()=>toolbar,getElementById:()=>null},window:{tgeSeriesDrafts:memory,confirm:()=>true},
   localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>{if(storageFailure&&k==='tge_series_drafts_v1')throw Error('storage unavailable');storage.set(k,v)}},
   baseline:clone(games),games,collections:[],baselineCollections:[],fetch,alert:x=>alerts.push(x),confirm:()=>true,
   atob,TextEncoder,Uint8Array,crypto:webcrypto,tgeSeriesKey:n=>String(n||'').trim().toLowerCase(),tgeRenderSeries:()=>seriesRenders++};

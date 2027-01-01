@@ -6,6 +6,7 @@ on:
       - 'tools/refresh_manager.py'
       - 'data/games.json'
       - 'tests/genre-dropdown*'
+      - 'tests/manager-collections-platform-browser.py'
       - '.github/workflows/genre-dropdown-regression.yml'
   push:
     branches: [main]
@@ -14,6 +15,7 @@ on:
       - 'tools/refresh_manager.py'
       - 'data/games.json'
       - 'tests/genre-dropdown*'
+      - 'tests/manager-collections-platform-browser.py'
       - '.github/workflows/genre-dropdown-regression.yml'
 permissions:
   contents: read
@@ -33,3 +35,4 @@ jobs:
       - run: pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium firefox
       - run: python tests/genre-dropdown-browser.py
+      - run: python tests/manager-collections-platform-browser.py
