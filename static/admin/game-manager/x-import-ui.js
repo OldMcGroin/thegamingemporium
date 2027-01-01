@@ -117,6 +117,7 @@ export function mountXImporter(bridge){
  <p id="tgeXPublishHint" class="muted" style="overflow-wrap:anywhere"></p>
  </section><p id="tgeXActionStatus" role="status" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere" hidden></p><button id="tgeXClose" type="button" style="margin-top:14px">Close</button>`;
  document.body.append(dlg);
+ const customOriginalPlatforms=new Set();
  let parsed=null,busy=false,publishState={enabled:false,reason:''},loadedText='',loadedUrl='',verifiedGames=[],verifiedCollections=[],verifiedDrafts=[],verifiedRecords=[],additionalSelected=new Set(),primary=null,active=null,extras=new Map(),sequence=0;
  const status=msg=>$('tgeXStatus').textContent=msg;
  function saveStatus(msg,error=false){
@@ -346,7 +347,7 @@ export function mountXImporter(bridge){
    <div ${node('CollectionSuggestion')} class="x-collection-suggestion" role="status" aria-live="polite" hidden></div>
   </div>
   <div class="field" style="grid-column:1/-1"><label for="${id('Project')}">Project URL *</label><input ${node('Project')} type="url" list="${id('Links')}"><datalist ${node('Links')}></datalist><p class="muted" ${node('LinkHint')}></p></div>
-  <div class="field" ${node('PlatformField')}><label for="${id('Platform')}">Original platform *</label><select ${node('Platform')}></select></div>
+  <div class="field" ${node('PlatformField')}><label for="${id('Platform')}">Original platform *</label><button ${node('NewPlatform')} type="button" style="margin-bottom:6px">+ New</button><select ${node('Platform')}></select></div>
   <div class="field"><label for="${id('Genre')}">Genre *</label><select ${node('Genre')}></select><p ${node('GenreHint')} class="muted" aria-live="polite" hidden></p></div>
   <div class="field"><label for="${id('Genre2')}">Second genre</label><select ${node('Genre2')}></select></div>
   <div class="field" style="grid-column:1/-1"><label for="${id('SeriesSearch')}">Series (optional)</label><input ${node('SeriesSearch')} type="search" maxlength="250" autocomplete="off" placeholder="Search series (e.g. Halo)">
@@ -367,6 +368,26 @@ export function mountXImporter(bridge){
   });
   options(field(card,'Category'),'f_category',category);
   options(field(card,'Platform'),'f_platform',parsed.platform);
+  const platformSelect=field(card,'Platform');
+  for(const name of customOriginalPlatforms)
+   if(![...platformSelect.options].some(o=>o.value.toLocaleLowerCase('en')===name.toLocaleLowerCase('en')))platformSelect.add(new Option(name,name));
+  field(card,'NewPlatform').addEventListener('click',()=>{
+   const value=prompt('New platform name:')?.trim();if(!value)return;
+   if(value.length>250){alert('Platform name must be 250 characters or fewer.');return;}
+   const key=value.toLocaleLowerCase('en');
+   const existing=[...platformSelect.options].find(o=>o.value.toLocaleLowerCase('en')===key);
+   const name=existing?.value||value;
+   customOriginalPlatforms.add(name);
+   // Make the new choice available to every category card without changing
+   // any of their current selections. Future cards also receive the option.
+   for(const other of allCards()){
+    const select=field(other,'Platform');
+    if(![...select.options].some(o=>o.value.toLocaleLowerCase('en')===key))select.add(new Option(name,name));
+   }
+   if(!existing&&![...platformSelect.options].some(o=>o.value===name))platformSelect.add(new Option(name,name));
+   platformSelect.value=name;
+   platformSelect.dispatchEvent(new Event('input',{bubbles:true}));
+  });
   options(field(card,'Genre'),'f_genre1',parsed.genre1);
   const genreHint=field(card,'GenreHint');
   if(parsed.genreSuggestion?.reason&&field(card,'Genre').value){
