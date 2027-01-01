@@ -114494,5 +114494,50 @@
     "date_added": "2027-01-01",
     "id": 5734,
     "page_slug": "monster-hunter-2-dos-pc-port"
+  },
+  {
+    "title": "Resident Evil Outbreak & Outbreak File #2 PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "PlayStation 2",
+    "genre1": "survival-horror",
+    "genre2": "",
+    "link": "https://github.com/HAB3X/OpenOutbreak",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🧟 RESIDENT EVIL OUTBREAK & OUTBREAK FILE #2 — OpenOutbreak v0.5.1 Beta brings both survival horror classics natively to PC and Mac with 8K graphics, 120 FPS and four-player online multiplayer!\n\nDeveloped by HAB3X, with contributions from zm2283145, rashidmoviestar and others, this unofficial native port of Capcom's 2003 and 2004 PlayStation 2 survival horror games is built upon a byte-matching decompilation of both Japanese releases, replacing the project's previous recompilation approach.\n\n🔥 FEATURES:\n\n✅ TWO COMPLETE GAMES — All ten scenarios across both titles are playable in English.\n\n✅ ENHANCED GRAPHICS — Up to 8K resolution, 60 or 120 FPS, widescreen, ultrawide, soft shadows and HD texture pack support.\n\n✅ ONLINE MULTIPLAYER — Four-player cooperative gameplay with private rooms, proximity voice chat and custom rules.\n\n✅ THREE CAMERA MODES — Switch between classic fixed camera angles, third-person and first-person perspectives.\n\n✅ CUSTOM GAMEPLAY — Adjustable difficulty, enemy and item randomisers, daily challenges and extensive cheats.\n\n✅ IMPROVED AI COMPANIONS — Responsive partners that follow commands, with support for up to seven companions in the original Outbreak.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 5.1 and 7.1 surround sound.\n\n🔹 Photo mode, customisable controls and PCSX2 save importing.\n\n🔹 Automatic launcher updates and additional unlockable characters.\n\n🔥 NEW IN v0.5.1 BETA:\n\n🔹 Multiple crash fixes, improved enemy spawning and companion behaviour.\n\n🔹 Camera, texture, menu and photo mode improvements.\n\n🔹 OBSRV server listing and support for adding custom servers.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux (x86-64 & ARM64)\n🔹 macOS (Intel & Apple Silicon)\n\n⚠️ Currently in beta. Requires your own Japanese PlayStation 2 game discs. No original game assets are included.\n\n💻 DECOMPILATION SOURCE CODE:\nhttps://github.com/HAB3X/Biohazard-1-2-Decomp\n\n💻 OPENOUTBREAK PROJECT:\nhttps://github.com/HAB3X/OpenOutbreak\n\n📥 DOWNLOAD v0.5.1 BETA:\nhttps://github.com/HAB3X/OpenOutbreak/releases/tag/v0.5.1-beta",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Resident Evil",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5735-d6ac08c9d9b3b5db.webp",
+    "date_added": "2027-01-01",
+    "id": 5735,
+    "page_slug": "resident-evil-outbreak-outbreak-file-2-pc-port"
   }
 ]
