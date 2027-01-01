@@ -114617,5 +114617,43 @@
     "date_added": "2027-01-01",
     "id": 5737,
     "page_slug": "odin-sphere-leifthrasir-for-android"
+  },
+  {
+    "title": "Killzone 2 Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "PlayStation 3",
+    "genre1": "first-person-shooter",
+    "genre2": "",
+    "link": "https://github.com/BevelTipDrip/K2XPC-BTD-Collaboration",
+    "video_link": "https://youtu.be/e51osAXKnmE?si=YeW45IO-C5o3hNV2",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🔥 KILLZONE 2 — K2XPC BTD Edition v0.2.0 delivers major performance improvements, targeting a stable 90 FPS on Steam Deck OLED and significantly smoother gameplay on desktop PCs!\n\nDeveloped by BevelTipDrip, this unofficial performance-focused fork of dodoflump's K2XPC static recompilation brings Guerrilla Games' 2009 PlayStation 3 first-person shooter natively to Windows and Linux, utilising x86-64 code and Vulkan rendering.\n\n🔥 FEATURES:\n\n✅ STEAM DECK OPTIMISATION — Approaches a consistent 90 FPS on Steam Deck OLED in the developer's benchmarked combat sequences.\n\n✅ NATIVE SPU REIMPLEMENTATION — Rewrites demanding PS3 processing routines to reduce CPU overhead.\n\n✅ GPU ACCELERATION — Transfers character animation processing to the GPU, reducing CPU workload.\n\n✅ IMPROVED FRAME PACING — Smoother frame delivery, variable refresh rate support and custom frame rate limits.\n\n✅ ENHANCED GRAPHICS — 4K resolution, ultrawide support, HDR, adjustable shadows and extended detail distances.\n\n✅ MODERNISED CONTROLS — Mouse and keyboard support, customisable controller layouts and gyro aiming.\n\n🔥 NEW IN v0.2.0:\n\n🔹 Significantly reduced frame drops during intensive combat sequences.\n\n🔹 New distance-based soft shadow options.\n\n🔹 Improved particle processing, rendering efficiency and multithreaded performance.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux (Steam Deck AppImage)\n\n⚠️ This is an experimental fork based on K2XPC v1.2.1. Online multiplayer from newer upstream releases is not yet incorporated. Full campaign testing on this particular build remains incomplete, and desktop Linux remains untested.\n\nRequires your own PlayStation 3 game files.\n\n🤖 AI USAGE: Development commits identify Anthropic's Claude as a contributing coding assistant.\n\n💻 SOURCE CODE:\nhttps://github.com/BevelTipDrip/K2XPC-BTD-Collaboration\n\n📥 DOWNLOAD v0.2.0:\nhttps://github.com/BevelTipDrip/K2XPC-BTD-Collaboration/releases/tag/btd-0.2.0\n\n👤 ORIGINAL PROJECT CREDIT:\nhttps://github.com/dodoflump/K2XPC",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Killzone",
+    "collection": "killzone-2",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5738-e42b3a4a1340715b.webp",
+    "date_added": "2027-01-01",
+    "id": 5738,
+    "page_slug": "killzone-2-recompilation"
   }
 ]
