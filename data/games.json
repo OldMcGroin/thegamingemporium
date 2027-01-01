@@ -114189,5 +114189,50 @@
     "date_added": "2026-12-31",
     "id": 5725,
     "page_slug": "front-mission-gun-hazard-pc-port"
+  },
+  {
+    "title": "Overcooked! All You Can Eat Port",
+    "category": "decompilations-recompilations",
+    "platform": "Nintendo Switch",
+    "genre1": "party-game",
+    "genre2": "",
+    "link": "https://github.com/PedroCavalcanti-coder/Overcooked_Recomp",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🍳 OVERCOOKED! ALL YOU CAN EAT — Overcooked Recomp v1.2.0 brings cross-platform cooperative cooking chaos to Windows, Linux and Android!\n\nDeveloped by Pedro Cavalcanti (PedroCavalcanti-coder), this unofficial port of the cooperative cooking party game targets the Nintendo Switch release, utilising dynamic recompilation through Dynarmic on PC and direct ARM64 execution on Android, with Vulkan rendering.\n\n🔥 FEATURES:\n\n✅ FOUR-PLAYER MULTIPLAYER — Local cooperative gameplay, LAN multiplayer and experimental internet connectivity.\n\n✅ CROSS-PLATFORM PLAY — PC and Android players can join the same multiplayer session.\n\n✅ ENHANCED GRAPHICS — Adjustable rendering resolution, frame rate limits and VSync.\n\n✅ TOUCHSCREEN CONTROLS — Customisable on-screen buttons with adjustable positions and sizes.\n\n✅ MULTILINGUAL SUPPORT — All 11 original game languages supported.\n\n✅ CUSTOM LEVEL CREATION — Browser-based level editor included with the source code.\n\n🔥 NEW IN v1.2.0:\n\n🔹 PC-to-Android multiplayer and internet-based invitations.\n\n🔹 Improved mobile performance and reduced memory consumption.\n\n🔹 Automatic shader compilation directly on Android devices.\n\n💻 Available platforms:\n\n🔹 Windows\n🔹 Linux\n🔹 Android\n\n⚠️ Early release. Linux has only been tested through WSL, while Android testing has been conducted on a Samsung Galaxy A54. Requires your own extracted Nintendo Switch game files, version 1.0.10.\n\n🤖 AI USAGE — AI-assisted development confirmed through GitHub commit records crediting Claude.\n\n💻 SOURCE CODE:\nhttps://github.com/PedroCavalcanti-coder/Overcooked_Recomp\n\n📥 DOWNLOAD v1.2.0:\nhttps://github.com/PedroCavalcanti-coder/Overcooked_Recomp/releases/tag/v1.2.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5726-ffad878b0fb322b7.webp",
+    "date_added": "2027-01-01",
+    "id": 5726,
+    "page_slug": "overcooked-all-you-can-eat-port"
   }
 ]
