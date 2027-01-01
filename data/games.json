@@ -114882,5 +114882,36 @@
     "date_added": "2027-01-01",
     "id": 5744,
     "page_slug": "pokemon-legends-arceus-recompilation-3"
+  },
+  {
+    "title": "Resident Evil 4 MacOS Port",
+    "category": "decompilations-recompilations",
+    "platform": "GameCube",
+    "genre1": "survival-horror",
+    "genre2": "",
+    "link": "https://github.com/kvinpp/hey-stranger",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🧟 RESIDENT EVIL 4 — Hey, Stranger v0.3.0 brings Capcom's iconic survival horror game natively to Apple Silicon Macs with Metal rendering, 60 FPS presentation and modern camera controls!\n\nDeveloped by kvinpp, this unofficial native recompilation of the 2005 Nintendo GameCube game builds upon st4rwhx's Nightjar project and the Resident Evil 4 decompilation work by adonis-singh.\n\n🔥 FEATURES:\n\n✅ NATIVE MAC RENDERING — OpenGL 4.1, Metal and experimental Metal 4 graphics support.\n\n✅ SMOOTHER GAMEPLAY — Optional 60 FPS frame interpolation while preserving the original 30 FPS game simulation.\n\n✅ MODERNISED CONTROLS — Remappable keyboard and mouse controls, native mouse aiming and adaptive button prompts.\n\n✅ ENHANCED CAMERA — Adjustable field of view, camera distance and an optional over-the-shoulder crosshair.\n\n✅ HD TEXTURE SUPPORT — Integrated installation support for the GameCube conversion of the Resident Evil 4 HD Project.\n\n✅ CUSTOMISABLE INTERFACE — Six menu styles, twelve interface languages and configurable performance monitoring.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Experimental character model and animation enhancements.\n\n🔹 Adjustable laser sight colour and opacity.\n\n🔹 Automated game building through a standalone Mac application.\n\n🔥 NEW IN v0.3.0:\n\n🔹 Restored mouse-wheel binocular zoom.\n\n🔹 Improved mouse-controlled binocular movement and aiming.\n\n💻 Available natively for:\n\n🔹 macOS (Apple Silicon)\n\n⚠️ Currently an experimental release, tested on an M1 MacBook Pro. A complete playthrough has not yet been verified. Requires both original USA GameCube game discs.\n\n🤖 AI USAGE: Development commits identify Anthropic's Claude as a contributing coding assistant.\n\n💻 SOURCE CODE:\nhttps://github.com/kvinpp/hey-stranger\n\n📥 DOWNLOAD v0.3.0:\nhttps://github.com/kvinpp/hey-stranger/releases/tag/v0.3.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Resident Evil",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5745-1e53363d2ebad369.webp",
+    "date_added": "2027-01-01",
+    "id": 5745,
+    "page_slug": "resident-evil-4-macos-port"
   }
 ]
