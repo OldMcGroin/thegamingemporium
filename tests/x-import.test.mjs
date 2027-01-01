@@ -2344,3 +2344,101 @@ test('genre fallback uses exact game identity across categories, retaining seque
  assert.equal(suggestImportGenre(entry,[...games,{title:'Mystery Game 2 Linux Port',genre1:'racing'}]).genre1,'');
  assert.equal(suggestImportGenre(entry,[{title:'Mystery Game 2 VR',genre1:'jrpg'}],['rpg']).genre1,'rpg');
 });
+
+
+const gunHazardRewrite=`🤖 FRONT MISSION: GUN HAZARD — Gun Hazard Reloaded v0.1 Alpha brings the classic Super Famicom mech-based action RPG natively to PC with modern controls and multilingual support!
+
+Developed by Adil (adilsabry68), this unofficial native rewrite of the 1996 Super Famicom title utilises C++ and the Godot Engine to recreate the original gameplay.
+
+🔥 FEATURES:
+
+✅ NATIVE PC ENGINE — Rebuilt using Godot and C++, without requiring console emulation.
+
+✅ CLASSIC & MODERN CONTROLS — Four control configurations, including traditional and twin-stick aiming.
+
+✅ MULTILINGUAL SUPPORT — Japanese, English and French language options.
+
+✅ RPG PROGRESSION — Experience points, character levels, equipment mastery and persistent progression.
+
+✅ SAVE SYSTEM — Four save slots with support for loading and replaying the opening mission.
+
+✅ INTEGRATED LAUNCHER — Original ROM verification, configurable controls and audio settings.
+
+💻 Available natively for:
+
+🔹 Windows
+
+⚠️ This is an early playable location-test demo covering the opening Bergen port mission. Additional levels, shops and the hangar remain under development. Requires your own Japanese Super Famicom ROM.
+
+🤖 AI USAGE — Development, reverse engineering, testing and documentation are assisted by Claude and Codex. The developer confirms that no in-game artwork, music or dialogue is AI-generated.
+
+💻 SOURCE CODE:
+https://github.com/adilsabry68/gun-hazard-reloaded
+
+📥 DOWNLOAD v0.1 Alpha:
+https://github.com/adilsabry68/gun-hazard-reloaded/releases/tag/prerelase
+
+🌐 Discover more gaming preservation projects at The Gaming Emporium:
+https://www.thegamingemporium.com/
+
+#FrontMission #GunHazard #GunHazardReloaded #SNES #SuperFamicom #PCGaming #GamePreservation #TheGamingEmporium`;
+
+test('Gun Hazard Reloaded native rewrite selects Decompilations & Recompilations, SNES and native Windows',()=>{
+ const choices={category:['decompilations-recompilations','android-ports','console-ports','open-source','mods','fan-games','in-the-works'],platform:['SNES','Nintendo Switch','Windows'],genre:['rpg','action']};
+ for(const options of [{},choices]){
+  const p=parsePost(gunHazardRewrite,'',options);
+  assert.equal(p.category,'decompilations-recompilations');
+  assert.equal(p.title,'Front Mission: Gun Hazard PC Port');
+  assert.equal(p.platform,'SNES');
+  assert.equal(p.genre1,'rpg');
+  assert.equal(p.link,'https://github.com/adilsabry68/gun-hazard-reloaded');
+  assert.deepEqual(p.release_platforms.map(r=>r.id),['windows']);
+  assert.deepEqual(p.additionalCategories,[]);
+  assert.equal(p.emulatorBased,false);
+ }
+});
+test('native game rewrite follows existing destination and development rules',()=>{
+ const make=(intro,systems=['Windows'],other='')=>parsePost('🎮 EXAMPLE — Project v1.0\nDeveloped '+intro+'\n💻 Available natively for:\n'+systems.map(s=>'🔹 '+s).join('\n')+'\n'+other+'\nhttps://github.com/example/project');
+ const multi=make('as a native rewrite of the original N64 game.',['Windows','Android']);
+ assert.equal(multi.category,'decompilations-recompilations');
+ assert.deepEqual(multi.additionalCategories,['android-ports']);
+ const android=make('as a native rewrite of the original SNES game.',['Android']);
+ assert.equal(android.category,'android-ports');
+ assert.deepEqual(android.additionalCategories,[]);
+ const consolePort=make('as a native rewrite of the original N64 game.',['PlayStation 2']);
+ assert.equal(consolePort.category,'console-ports');
+ assert.equal(consolePort.title,'Example PlayStation 2 Port');
+ assert.equal(make('as a native rewrite of the original Super Famicom game.',[],'🚧 Not yet playable.').category,'in-the-works');
+ const generic=make('as an unofficial native rewrite of the Super Famicom title.').notes.replace('Available natively for:','Available for:');
+ assert.equal(parsePost(generic).release_platforms[0].id,'windows');
+ const labelled=gunHazardRewrite.replace('🔥 FEATURES:','🎮 GAME DETAILS:\n🔹 Original platform: Super Famicom\n\n🔥 FEATURES:');
+ assert.equal(parsePost(labelled).platform,'SNES');
+});
+test('game rewrite evidence must describe the game itself, not tools, dependencies, emulation or a hypothetical rewrite',()=>{
+ const make=intro=>parsePost('🎮 EXAMPLE — Project v1.0\nDeveloped '+intro+'\n💻 Available natively for:\n🔹 Windows');
+ for(const intro of [
+   'as a native rewrite of the original game launcher.',
+   'as a native rewrite of the original game launcher for the SNES title.',
+   'as a native rewrite of the launcher for the original SNES game.',
+   "as a native rewrite of the original game's launcher.",
+   'as a native rewrite of the original game engine.',
+   'as a native rewrite of the original game assets.',
+   'as a native rewrite of the original game music.',
+   'as a planned native rewrite of the original SNES game.'
+ ])assert.notEqual(make(intro).category,'decompilations-recompilations',intro);
+ // The site now groups emulator-based PC ports into the same category, but
+ // a claimed rewrite must never turn emulator hosts into native releases.
+ for(const intro of [
+   'as an emulation wrapper rather than a native rewrite of the SNES title.',
+   'as a native rewrite of the SNES title that uses an emulator.'
+ ]){
+  const wrapper=make(intro);
+  assert.equal(wrapper.category,'decompilations-recompilations');
+  assert.equal(wrapper.emulatorBased,true);
+  assert.deepEqual(wrapper.release_platforms,[]);
+  assert.deepEqual(wrapper.hostPlatforms,['Windows']);
+ }
+ assert.equal(make('as a mod for a native rewrite of the original SNES game.').category,'mods');
+ assert.equal(make('as a fan game based on a native rewrite of the original SNES game.').category,'fan-games');
+ assert.equal(make('as an open-source engine reimplementation of the SNES game.').category,'open-source');
+});
