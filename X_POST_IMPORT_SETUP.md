@@ -43,3 +43,5 @@ No additional API keys, paid services, billing or Cloudflare bindings. The impor
 - For a local fully mocked browser flow with no production requests, use `python3 tests/x-import-browser.py` with Python Playwright and its installed Chromium (or set `CHROMIUM_PATH`).
 - Verify the preview with a disposable browser-local draft: no test catalogue entries, no calls to the real publisher and no live test records. Do not use the normal Review & Publish action to test a preview sharing production bindings.
 - Review the extracted fields, then approve merging the PR separately.
+
+For the administrator’s Pokémon and Digimon franchise taxonomy, both **RPG** and **Creature Collector** are preselected for matching franchise titles or an existing Pokémon/Digimon Series assignment, including spin-offs, even when the write-up describes another genre. Selecting either Series manually in the X import card also applies this pair. Existing non-franchise series and incidental mentions are not reclassified. Both genre fields remain editable for review.

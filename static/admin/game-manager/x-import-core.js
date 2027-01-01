@@ -1212,15 +1212,34 @@ export function suggestImportSeries(originalTitle,choices,published=[],drafts=[]
   return none;
 }
 
+// Administrator's explicit franchise taxonomy: Pokémon and Digimon use
+// these two genres even for spin-offs. A deliberate different series wins
+// over title text; incidental mentions of these franchises never qualify.
+export function franchiseGenreDefaults(entry,available){
+  const series=seriesLabelKey(entry.series);
+  const title=seriesGameKey(entry.originalTitle||entry.title);
+  const family=series?['pokemon','digimon'].includes(series):
+    /^(?:pokemon|digimon|pocket monsters|pokerogue|pokemmo|pokepark)(?: |$)/.test(title)&&
+    !/^(?:pokemon|digimon) (?:inspired|like|style|clone)\b/.test(title);
+  if(!family)return null;
+  const genre1=resolveDetail('rpg','genre',available);
+  const genre2=resolveDetail('creature-collector','genre',available??[...detailDefaults.genre,'creature-collector']);
+  if(!genre1||!genre2||genre1===genre2)return null;
+  return {genre1,genre2,reason:'franchise rule'};
+}
+
 // Fall back to already published metadata only when the post provides no
 // primary genre. Exact game names outrank franchise-wide evidence; never
 // guess from a single series member for an unrelated sequel or spin-off.
 export function suggestImportGenre(entry,published=[],available){
   const none={genre1:'',reason:''};
-  if(entry.genre1||entry.detailWarnings?.some(w=>/genre/i.test(w)))return none;
   const title=seriesGameKey(entry.originalTitle||entry.title);
   if(!title)return none;
   const games=published.filter(g=>g&&!g.hidden&&typeof g.title==='string');
+  const exactSeries=[...new Set(games.filter(g=>seriesGameKey(g.title)===title&&g.series).map(g=>seriesLabelKey(g.series)))];
+  const franchise=franchiseGenreDefaults({...entry,series:entry.series||(exactSeries.length===1?exactSeries[0]:'')},available);
+  if(franchise&&(!exactSeries.length||exactSeries.length===1||entry.series))return franchise;
+  if(entry.genre1||entry.detailWarnings?.some(w=>/genre/i.test(w)))return none;
   const agreed=(records,reason,min=1)=>{
     const classified=records.filter(g=>String(g.genre1||'').trim());
     if(new Set(classified.map(g=>seriesGameKey(g.title))).size<min)return none;
