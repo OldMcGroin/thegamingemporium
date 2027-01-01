@@ -115517,5 +115517,36 @@
     "date_added": "2027-01-01",
     "id": 5762,
     "page_slug": "shin-megami-tensei-iv-for-android"
+  },
+  {
+    "title": "Golden Axe: The Revenge of Death Adder Port",
+    "category": "decompilations-recompilations",
+    "platform": "Arcade",
+    "genre1": "beat-em-up",
+    "genre2": "",
+    "link": "https://github.com/tworth801/GoldenAxeRDARecomp",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🪓 GOLDEN AXE: THE REVENGE OF DEATH ADDER — Golden Axe RDA Recomp v1.0.1 brings SEGA's legendary arcade beat 'em up to Windows with 4K resolution, ultrawide support and spectacular graphical enhancements!\n\nDeveloped by tworth801, this unofficial project recreates the surrounding graphics, audio and input systems of the 1992 SEGA System 32 arcade classic, with an optional static recompiler that translates the original game program into C++.\n\n🔥 FEATURES:\n\n✅ TRUE WIDESCREEN — Supports 16:9, 16:10 and 21:9 aspect ratios without stretching the original artwork.\n\n✅ ENHANCED GRAPHICS — Up to 4K resolution with xBR, ScaleFX, AMD FSR 1.0, Anime4K and SMAA.\n\n✅ SMOOTH MOTION — Frame interpolation supporting 120 FPS and higher display refresh rates.\n\n✅ ADVANCED VISUAL EFFECTS — Dynamic lighting, shadows, HDR bloom, depth of field, god rays and experimental ray-traced lighting.\n\n✅ LOCAL MULTIPLAYER — Supports up to four simultaneous players with modern controller support.\n\n✅ CUSTOMISABLE SETTINGS — Adjustable difficulty, lives, free play, graphics effects and independent audio controls.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Instant switching between enhanced and original visuals.\n🔹 Experimental GPU particles and smoke effects.\n🔹 RecompLauncher integration with automated setup and backups.\n\n🔥 NEW IN v1.0.1:\n\n🔹 Refined GPU particle effects, restricting sparks and ash to fire, magic and combat impacts.\n\n💿 Requires your own original arcade ROM set (World, Rev B). No original game files are included.\n\n💻 Available for:\n\n🔹 Windows\n\n🛠️ The public download uses a built-in processor core. A separate native static recompilation can be built from source using your own ROM.\n\n📜 Released under the BSD 3-Clause licence, with processor and arcade hardware implementations based on MAME.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n🔗 https://github.com/tworth801/GoldenAxeRDARecomp\n\n📦 FREE DOWNLOAD:\n🔗 https://github.com/tworth801/GoldenAxeRDARecomp/releases/latest\n\n🚀 RECOMPLAUNCHER:\n🔗 https://recomplauncher.com",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Golden Axe",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5763-c5c9d3639076a9cc.webp",
+    "date_added": "2027-01-01",
+    "id": 5763,
+    "page_slug": "golden-axe-the-revenge-of-death-adder-port"
   }
 ]
