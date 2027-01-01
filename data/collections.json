@@ -1772,5 +1772,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/odin-sphere-leifthrasir-collection.webp"
+  },
+  {
+    "name": "Fire Emblem: Path of Radiance",
+    "slug": "fire-emblem-path-of-radiance",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/fire-emblem-path-of-radiance-collection.webp"
   }
 ]
