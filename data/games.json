@@ -114456,5 +114456,43 @@
     "date_added": "2027-01-01",
     "id": 5733,
     "page_slug": "baroque-yuganda-mousou-pc-port"
+  },
+  {
+    "title": "Monster Hunter 2 (Dos) PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "PlayStation 2",
+    "genre1": "rpg",
+    "genre2": "action",
+    "link": "https://github.com/Batenkaitos-dev/openmh2",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🐉 MONSTER HUNTER 2 (DOS) — OpenMH2 v1.2.2 brings the classic PlayStation 2 action RPG natively to PC with up to 144 FPS, enhanced graphics and restored offline access to online quests!\n\nDeveloped by Batenkaitos-dev, this unofficial native PC port of Capcom's 2006 action RPG is built upon a 100% matching decompilation of the original game, utilising SDL3, Vulkan and paraLLEl-GS. No PS2 emulator or BIOS is required.\n\n🔥 FEATURES:\n\n✅ HIGH FRAME RATES — Supports 60, 120 and 144 FPS while preserving the original gameplay speed.\n\n✅ ENHANCED GRAPHICS — Native widescreen, resolutions up to 2560×1792, repositionable HUD elements and up to 16x anti-aliasing.\n\n✅ OFFLINE DUNDORMA — Access the original online town, complete online quests and earn Hunter Rank without an internet connection.\n\n✅ MODERNISED CONTROLS — Right-stick camera movement, alternative Monster Hunter Frontier controls and full gamepad navigation.\n\n✅ CUSTOM CONTENT — Supports HD texture packs and community-created translation packs.\n\n✅ QUALITY OF LIFE — Ten save state slots, faster loading, fast-forward functionality, free camera and photo mode.\n\n🔥 NEW IN v1.2.2:\n\n🔹 Fixed slowdown and input latency at higher rendering resolutions.\n\n🔹 Improved adaptive frame rates and reduced CPU usage.\n\n🔹 Fixed window freezing and translation-related display issues.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux\n\n⚠️ Online multiplayer and an integrated English translation are not currently included. Requires your own Japanese PS2 game files, version 1.04.\n\n🤖 AI USAGE: The developer confirms that both the decompilation and native port were developed with assistance from Anthropic's Claude.\n\n💻 SOURCE CODE:\nhttps://github.com/Batenkaitos-dev/openmh2\n\n📥 DOWNLOAD v1.2.2:\nhttps://github.com/Batenkaitos-dev/openmh2/releases/tag/v1.2.2",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Monster Hunter",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5734-5d50a859442709cc.webp",
+    "date_added": "2027-01-01",
+    "id": 5734,
+    "page_slug": "monster-hunter-2-dos-pc-port"
   }
 ]
