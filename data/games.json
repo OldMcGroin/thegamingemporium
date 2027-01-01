@@ -114913,5 +114913,36 @@
     "date_added": "2027-01-01",
     "id": 5745,
     "page_slug": "resident-evil-4-macos-port"
+  },
+  {
+    "title": "Ultima 9: Ascension Decompilation",
+    "category": "decompilations-recompilations",
+    "platform": "Windows",
+    "genre1": "rpg",
+    "genre2": "",
+    "link": "https://github.com/KarlClinckspoor/u9_decomp",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "⚔️ ULTIMA IX: ASCENSION — Decompilation v1.0 resurrects the classic RPG with native Linux support, 33 optional bug fixes and extensive modding capabilities!\n\nDeveloped by KarlClinckspoor, this unofficial decompilation of Origin Systems' 1999 Windows RPG reconstructs the original C++ source code, achieving byte-matching builds across five original game versions.\n\n🔥 FEATURES:\n\n✅ MATCHING DECOMPILATION — Reconstructs game versions 1.03, 1.05, 1.07, 1.18 and 1.19f.\n\n✅ NATIVE LINUX PORT — Runs through SDL2 and OpenGL without requiring Wine.\n\n✅ IMPROVED STABILITY — Numerous fixes addressing crashes, corrupted saves, loading failures and gameplay softlocks.\n\n✅ GAMEPLAY IMPROVEMENTS — Optional corrections to combat, magic, enemy behaviour and shield mechanics.\n\n✅ MODERN SETTINGS MENU — Integrated resolution, graphics, draw distance, audio and keyboard configuration options.\n\n✅ EXTENSIVE MODDING — Customisable dialogue, game data, gameplay mechanics and additional scripted content.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Individually toggleable bug fixes.\n\n🔹 Restored developer cheats and testing functions.\n\n🔹 Original executable remains unmodified.\n\n💻 Available natively for:\n\n🔹 Linux\n🔹 Windows (Beta — currently tested through Wine only)\n\n⚠️ Requires your own GOG copy of Ultima IX or original CD installation with unofficial patch 1.19f. Some original save-game bugs remain.\n\n🤖 AI USAGE: The developer confirms that the majority of the reconstructed source code was generated using Anthropic's Claude, under human direction and verified against the original executable.\n\n💻 SOURCE CODE:\nhttps://github.com/KarlClinckspoor/u9_decomp\n\n📥 DOWNLOAD v1.0:\nhttps://github.com/KarlClinckspoor/u9_decomp/releases/tag/v1.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Ultima",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5746-6430dd96832a3b4f.webp",
+    "date_added": "2027-01-01",
+    "id": 5746,
+    "page_slug": "ultima-9-ascension-decompilation"
   }
 ]
