@@ -115288,5 +115288,43 @@
     "date_added": "2027-01-01",
     "id": 5756,
     "page_slug": "ultima-1-2-pc-port"
+  },
+  {
+    "title": "Hydro Thunder Hurricane Recompilation 2",
+    "category": "decompilations-recompilations",
+    "platform": "Xbox 360",
+    "genre1": "arcade-racing",
+    "genre2": "",
+    "link": "https://github.com/monscriser/HydroThunderPORT",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🚤 HYDRO THUNDER HURRICANE — HydroThunderPORT v2.0.0 Reworked is out now, delivering a massive overhaul with a native Vulkan renderer, enhanced water effects, custom boats, vehicle upgrades and performance exceeding 110 FPS on handheld hardware!\n\nDeveloped by monscriser, this unofficial static recompilation of Vector Unit's 2010 Xbox 360 arcade racing game utilises ReXGlue and NativeXRenderer, replacing the previous Xbox 360 graphics compatibility layer with a dedicated Vulkan renderer.\n\n🔥 NEW FEATURES & IMPROVEMENTS:\n\n✅ NATIVE VULKAN RENDERER — Redesigned graphics architecture with soft shadows, ambient occlusion, water reflections, caustics, motion blur and optional HD textures.\n\n✅ MODERN UPSCALING — AMD FSR 3.1, NVIDIA DLSS and Intel XeSS support, alongside experimental frame generation.\n\n✅ ULTRAWIDE SUPPORT — Native 16:10, 21:9 and 32:9 aspect ratios without image stretching.\n\n✅ REWORKED MODE — Completely new progression system featuring vehicle upgrades, customisable boats, championships, rewards and Insane difficulty.\n\n✅ COMMUNITY BOAT MODS — Browse, preview, rate and install community-created boats directly through the game or launcher.\n\n✅ IMPROVED PERFORMANCE — Developer testing on the ROG Ally Z1 Extreme achieved an average of 113.6 FPS across all 11 tracks at 1080p and 20W with enhanced effects disabled.\n\n🔥 ADDITIONAL IMPROVEMENTS:\n\n🔹 Four-player local split-screen support in both Original and Reworked modes.\n🔹 Free-camera photo mode with screenshots up to 8K.\n🔹 Redesigned launcher with automatic save backups, save editing and performance analysis.\n\n💿 Requires your own original Xbox 360 game files and title update 0.0.2.1, with optional DLC support.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux\n\n⚠️ Frame generation remains experimental. NVIDIA DLSS and Intel XeSS require Windows. Xbox LIVE multiplayer is not supported.\n\n🛠️ Additional credits to visibou, the ReXGlue SDK contributors, ElGuslml and Diligent Graphics.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/monscriser/HydroThunderPORT\n\n📦 FREE DOWNLOAD v2.0.0:\n\n🔗 https://github.com/monscriser/HydroThunderPORT/releases/tag/v2.0.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Hydro Thunder",
+    "collection": "hydro-thunder",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5757-ef963330eeb7c46f.webp",
+    "date_added": "2027-01-01",
+    "id": 5757,
+    "page_slug": "hydro-thunder-hurricane-recompilation-2"
   }
 ]
