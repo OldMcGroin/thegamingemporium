@@ -1451,6 +1451,134 @@ test('direct reconstruction of original source and machine code qualifies; incid
  assert.notEqual(make('as a project that reconstructs menus and music.').category,'decompilations-recompilations');
 });
 
+const goldenAxeRdaPost=`🪓 GOLDEN AXE: THE REVENGE OF DEATH ADDER — Golden Axe RDA Recomp v1.0.1 brings SEGA's legendary arcade beat 'em up to Windows with 4K resolution, ultrawide support and spectacular graphical enhancements!
+
+Developed by tworth801, this unofficial project recreates the surrounding graphics, audio and input systems of the 1992 SEGA System 32 arcade classic, with an optional static recompiler that translates the original game program into C++.
+
+🔥 FEATURES:
+
+✅ TRUE WIDESCREEN — Supports 16:9, 16:10 and 21:9 aspect ratios without stretching the original artwork.
+
+✅ ENHANCED GRAPHICS — Up to 4K resolution with xBR, ScaleFX, AMD FSR 1.0, Anime4K and SMAA.
+
+✅ SMOOTH MOTION — Frame interpolation supporting 120 FPS and higher display refresh rates.
+
+✅ ADVANCED VISUAL EFFECTS — Dynamic lighting, shadows, HDR bloom, depth of field, god rays and experimental ray-traced lighting.
+
+✅ LOCAL MULTIPLAYER — Supports up to four simultaneous players with modern controller support.
+
+✅ CUSTOMISABLE SETTINGS — Adjustable difficulty, lives, free play, graphics effects and independent audio controls.
+
+🔥 ADDITIONAL FEATURES:
+
+🔹 Instant switching between enhanced and original visuals.
+🔹 Experimental GPU particles and smoke effects.
+🔹 RecompLauncher integration with automated setup and backups.
+
+🔥 NEW IN v1.0.1:
+
+🔹 Refined GPU particle effects, restricting sparks and ash to fire, magic and combat impacts.
+
+💿 Requires your own original arcade ROM set (World, Rev B). No original game files are included.
+
+💻 Available for:
+
+🔹 Windows
+
+🛠️ The public download uses a built-in processor core. A separate native static recompilation can be built from source using your own ROM.
+
+📜 Released under the BSD 3-Clause licence, with processor and arcade hardware implementations based on MAME.
+
+⭐ Support the developer with a GitHub star!
+
+💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:
+🔗 https://github.com/tworth801/GoldenAxeRDARecomp
+
+📦 FREE DOWNLOAD:
+🔗 https://github.com/tworth801/GoldenAxeRDARecomp/releases/latest
+
+🚀 RECOMPLAUNCHER:
+🔗 https://recomplauncher.com
+
+🌐 Discover more PC ports, recompilations and fan projects:
+🔗 https://thegamingemporium.com
+
+#GoldenAxe #RevengeOfDeathAdder #SEGA #Arcade #Recompilation #RetroGaming #PCGaming #GamingEmporium`;
+
+test('Golden Axe RDA Recomp gets the recompilation category without mislabelling the processor-core download',()=>{
+ const p=parsePost(goldenAxeRdaPost);
+ assert.equal(p.title,'Golden Axe: The Revenge of Death Adder Recompilation');
+ assert.equal(p.category,'decompilations-recompilations');
+ assert.deepEqual(p.additionalCategories,[]);
+ assert.equal(p.platform,'Arcade');
+ assert.equal(p.genre1,'beat-em-up');
+ assert.equal(p.link,'https://github.com/tworth801/GoldenAxeRDARecomp');
+ assert.equal(p.mixedSourceRecompilation,true);
+ assert.deepEqual(p.release_platforms,[]);
+ assert.deepEqual(p.uncertain,['Windows']);
+ assert.ok(p.detailWarnings.some(w=>w.includes('processor core')));
+ const plan=planCategoryEntries(p,p,[p.category],[],[]);
+ assert.deepEqual(plan.entries.map(r=>[r.category,r.title,r.platform,r.release_platforms]),[
+  ['decompilations-recompilations',p.title,'Arcade',[]]
+ ]);
+ // The description itself supplies reconstruction evidence even if the
+ // abbreviated label is omitted.
+ const noLabel=parsePost(goldenAxeRdaPost.replace('Golden Axe RDA Recomp v1.0.1','Golden Axe RDA v1.0.1'));
+ assert.equal(noLabel.category,'decompilations-recompilations');
+ assert.deepEqual(noLabel.release_platforms,[]);
+});
+
+test('standalone abbreviated Recomp and Decomp labels classify game projects, not dependencies or related tools',()=>{
+ const make=(head,intro='Developed as a project based on the N64 game.',rows=['Windows'],heading='Available natively for:')=>parsePost('🎮 EXAMPLE — '+head+'\n'+intro+'\n💻 '+heading+'\n'+rows.map(s=>'🔹 '+s).join('\n')+'\nhttps://github.com/example/project');
+ for(const [head,title] of [
+  ['Example Recomp v1.0 brings improved controls','Example Recompilation'],
+  ['Example Decomp v1.0 adds improved controls','Example Decompilation'],
+  ['Example Recomp project introduces support','Example Recompilation'],
+  ['Example Recomp supports improved controls','Example Recompilation']
+ ]){
+  const p=make(head);
+  assert.equal(p.category,'decompilations-recompilations',head);
+  assert.equal(p.title,title,head);
+ }
+ const androidOnly=make('Example Recomp v1.0','Developed as a project based on the N64 game.',['Android']);
+ assert.equal(androidOnly.category,'android-ports');
+ assert.equal(androidOnly.title,'Example for Android');
+ assert.deepEqual(androidOnly.additionalCategories,[]);
+ const multi=make('Example Recomp v1.0','Developed as a project based on the N64 game.',['Windows','Android']);
+ assert.equal(multi.category,'decompilations-recompilations');
+ assert.deepEqual(multi.additionalCategories,['android-ports']);
+ for(const [head,intro,category] of [
+  ['Mod for Example Recomp v1.0','Developed as a modification of the original game.','mods'],
+  ['Example Recomp v1.0','Developed as a standalone utility for game developers.','utility'],
+  ['Example Recomp v1.0','Developed as a fan game inspired by the N64 game.','fan-games'],
+  ['Example Recomp v1.0','Developed as an open-source engine reimplementation of the N64 game.','open-source'],
+  ['RecompLauncher v1.0','Developed as a launcher for multiple projects.','utility'],
+  ['Example Recomp support','Developed as a utility for managing game files.','utility'],
+  ['Example is not a Recomp v1.0','Developed as an open-source engine recreation.','open-source']
+ ])assert.equal(make(head,intro).category,category,head);
+ // A category label alone is insufficient to confirm native downloadable
+ // builds under a generic platform availability heading.
+ const generic=make('Example Recomp v1.0','Developed as a project based on the N64 game.',['Windows'],'Available for:');
+ assert.equal(generic.category,'decompilations-recompilations');
+ assert.deepEqual(generic.release_platforms,[]);
+});
+
+test('mixed processor-core and native source-build projects retain separately stated native release evidence',()=>{
+ const exact=parsePost(goldenAxeRdaPost);
+ assert.deepEqual(exact.release_platforms,[]);
+ const nativeList=parsePost(goldenAxeRdaPost.replace('Available for:','Available natively for:'));
+ assert.deepEqual(nativeList.release_platforms,[]);
+ assert.deepEqual(nativeList.uncertain,['Windows']);
+ const standalone=parsePost(goldenAxeRdaPost.replace('📜 Released','💻 Windows — Native build available for download.\n\n📜 Released'));
+ assert.deepEqual(standalone.release_platforms.map(r=>r.label),['Windows']);
+ const noCore=parsePost(goldenAxeRdaPost.replace('The public download uses a built-in processor core.','The public download uses the native compiled game program.'));
+ assert.equal(noCore.mixedSourceRecompilation,false);
+ assert.deepEqual(noCore.release_platforms.map(r=>r.label),['Windows']);
+ const negatedCore=parsePost(goldenAxeRdaPost.replace('uses a built-in processor core','runs without a built-in processor core'));
+ assert.equal(negatedCore.mixedSourceRecompilation,false);
+ assert.deepEqual(negatedCore.release_platforms.map(r=>r.label),['Windows']);
+});
+
 test('Ghost of Yōtei emulator-based PC port recognises Windows as host, not native recompilation',()=>{
  const post=`⚔️ GHOST OF YŌTEI — Unofficial PC Port v0.5.1 is now available, featuring NVIDIA DLSS, hardware ray tracing and frame generation!
 
@@ -1979,6 +2107,157 @@ test('native build headings and engine reimplementations support Android with or
  assert.deepEqual(parsePost(originalAndroid).additionalCategories,[]);
  const licenceOnly=tested.replace('unofficial engine reimplementation','open-source adaptation');
  assert.deepEqual(parsePost(licenceOnly).additionalCategories,[]);
+});
+
+const burroughsPost=`⚔️ SHIN MEGAMI TENSEI IV — Burroughs brings Atlus' acclaimed RPG to PC and Android through a completely recreated game engine, featuring enhanced graphics, higher frame rates and modern controls!
+
+Developed by Delfioh, this unofficial open-source engine reimplementation of the 2013 Nintendo 3DS RPG is built using C# and Godot. Rather than recompiling or emulating the original executable, it recreates the game's internal logic while interpreting its original scripts and assets.
+
+🔥 FEATURES:
+
+✅ ENHANCED PERFORMANCE — Supports 30 FPS, 60 FPS and display refresh rate options without altering the original gameplay timing.
+
+✅ IMPROVED GRAPHICS — Animation interpolation, improved texture filtering, dynamic resolution scaling and up to 4x MSAA.
+
+✅ WIDESCREEN SUPPORT — Expanded field of view with a redesigned single-screen interface.
+
+✅ RECREATED COMBAT — Press Turn battles, demon negotiation, fusion, skill inheritance and enemy AI.
+
+✅ STORY PROGRESSION — Automated testing has reached all four endings and completed all 114 side quests.
+
+✅ MODERN CONTROLS — Keyboard, controller and touchscreen support, including right-stick camera movement.
+
+🔥 ADDITIONAL FEATURES:
+
+🔹 Quick saves and automatic saving.
+🔹 New Game+ support.
+🔹 NativeAOT Android compilation.
+
+🚧 DEVELOPMENT STATUS — Approximately 97% of the original game's features have been implemented, according to the developer. Extensive human playtesting is still required.
+
+⚠️ StreetPass, Digital Devil Service and DLC are not currently supported.
+
+💿 Requires your own decrypted USA copy of Shin Megami Tensei IV. No original game assets are included.
+
+💻 Native platforms supported through source builds:
+
+🔹 Windows
+🔹 Linux
+🔹 Android
+
+🛠️ Building from source is currently required. Android requires version 11 or later and a 64-bit device.
+
+🤖 AI DISCLOSURE — The developer confirms that Claude assisted extensively with coding, testing and documentation.
+
+📜 Released under the MIT licence.
+
+⭐ Support the developer with a GitHub star!
+
+💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:
+🔗 https://github.com/Delfioh/Burroughs
+
+🌐 Discover more PC ports, recompilations and fan projects:
+🔗 https://thegamingemporium.com
+
+#ShinMegamiTenseiIV #SMTIV #Burroughs #Godot #Nintendo3DS #PCGaming #AndroidGaming #OpenSource #GamingEmporium`;
+
+test('Burroughs source-build native platform list prepares Open Source and Android Ports without inventing releases',()=>{
+ const p=parsePost(burroughsPost);
+ assert.equal(p.title,'Shin Megami Tensei IV');
+ assert.equal(p.category,'open-source');
+ assert.deepEqual(p.additionalCategories,['android-ports']);
+ assert.equal(p.categoryTitles['android-ports'],'Shin Megami Tensei IV for Android');
+ assert.equal(p.platform,'Nintendo 3DS');
+ assert.equal(p.link,'https://github.com/Delfioh/Burroughs');
+ assert.equal(p.emulatorBased,false);
+ assert.deepEqual(p.sourceBuildTargets,['Windows','Linux','Android']);
+ assert.deepEqual(p.release_platforms,[]);
+ assert.deepEqual(p.uncertain,['Windows','Linux','Android']);
+ const plan=planCategoryEntries(p,p,[p.category,...p.additionalCategories],[],[]);
+ assert.deepEqual(plan.entries.map(r=>[r.category,r.title,r.platform,r.release_platforms]),[
+  ['open-source','Shin Megami Tensei IV','',[]],
+  ['android-ports','Shin Megami Tensei IV for Android','',[]]
+ ]);
+});
+
+test('native platform headings recognise supported platforms, source-build qualifiers and alternative list markers',()=>{
+ const heading='Native platforms supported through source builds:';
+ const noGlobalNote=burroughsPost.replace('🛠️ Building from source is currently required. Android requires version 11 or later and a 64-bit device.','');
+ for(const variant of [
+  heading,'Native platforms supported via source builds:','Supported native platforms (source builds):',
+  'Native platforms (build from source):','Native source builds available for:',
+  'Platforms supported natively through source builds:','Supported platforms via source compilation:'
+ ]){
+  const p=parsePost(noGlobalNote.replace(heading,variant));
+  assert.deepEqual(p.additionalCategories,['android-ports'],variant);
+  assert.deepEqual(p.sourceBuildTargets,['Windows','Linux','Android'],variant);
+  assert.deepEqual(p.release_platforms,[],variant);
+ }
+ for(const variant of [
+  'Native platforms:','Native platforms supported:','Supported native platforms:',
+  'Native release platforms:','Platforms supported natively:','Native platform support:','Supported platforms:'
+ ]){
+  const p=parsePost(noGlobalNote.replace(heading,variant));
+  assert.deepEqual(p.additionalCategories,['android-ports'],variant);
+  assert.deepEqual(p.release_platforms.map(r=>r.label),['Windows','Linux','Android'],variant);
+  assert.deepEqual(p.sourceBuildTargets,[],variant);
+  // A separate global build requirement should not turn into a download.
+  const source=parsePost(burroughsPost.replace(heading,variant));
+  assert.deepEqual(source.additionalCategories,['android-ports'],variant);
+  assert.deepEqual(source.sourceBuildTargets,['Windows','Linux','Android'],variant);
+  assert.deepEqual(source.release_platforms,[],variant);
+ }
+ for(const marker of ['🔸 ','• ','* ','- ','▪️ ','']){
+  const p=parsePost(noGlobalNote.replace(/🔹 (Windows|Linux|Android)(?=\n)/g,marker+'$1'));
+  assert.deepEqual(p.sourceBuildTargets,['Windows','Linux','Android'],marker);
+  assert.deepEqual(p.additionalCategories,['android-ports'],marker);
+ }
+ const annotated=parsePost(noGlobalNote.replace('🔹 Android\n\n','🔹 Android (build from source)\n\n'));
+ assert.deepEqual(annotated.sourceBuildTargets,['Windows','Linux','Android']);
+});
+
+test('source-build support and downloadable release sections are independent',()=>{
+ const p=parsePost(burroughsPost.replace('💻 Native platforms supported through source builds:\n\n🔹 Windows\n🔹 Linux\n🔹 Android',
+  '💻 Native builds available for:\n🔹 Windows\n🔹 Linux\n\n💻 Native platforms supported through source builds:\n🔹 Android')
+  .replace('🛠️ Building from source is currently required. Android requires version 11 or later and a 64-bit device.',''));
+ assert.deepEqual(p.release_platforms.map(r=>r.label),['Windows','Linux']);
+ assert.deepEqual(p.sourceBuildTargets,['Android']);
+ assert.deepEqual(p.additionalCategories,['android-ports']);
+ const explicitDownload=parsePost(burroughsPost.replace('🤖 AI DISCLOSURE','📱 Android — Native APK available for download.\n\n🤖 AI DISCLOSURE'));
+ assert.deepEqual(explicitDownload.release_platforms.map(r=>r.label),['Android']);
+ assert.deepEqual(explicitDownload.sourceBuildTargets,['Windows','Linux']);
+});
+
+test('source-build platform support does not promote planned, unsupported or incidental Android mentions',()=>{
+ for(const heading of ['Planned native platforms:','Future native platforms supported through source builds:','Platforms not yet supported:','Native platforms planned:','Controller support:']){
+  const p=parsePost(burroughsPost.replace('Native platforms supported through source builds:',heading));
+  assert.deepEqual(p.additionalCategories,[],heading);
+  assert.ok(!p.sourceBuildTargets.includes('Android'),heading);
+ }
+ for(const row of ['Android (planned)','Android (unsupported)','Android (source-only)','Android (not available)','Android (untested)','Android (experimental)','Android (emulator)','Android (Proton)','Android (not playable)']){
+  const p=parsePost(burroughsPost.replace('🔹 Android\n','🔹 '+row+'\n'));
+  assert.deepEqual(p.additionalCategories,[],row);
+  assert.ok(!p.sourceBuildTargets.includes('Android'),row);
+ }
+ for(const caveat of ['Android support is planned.','Android is not yet supported.','Android builds are unplayable.','Android builds work through an emulator.','Android builds remain untested.']){
+  const p=parsePost(burroughsPost.replace('🤖 AI DISCLOSURE','⚠️ '+caveat+'\n🤖 AI DISCLOSURE'));
+  assert.deepEqual(p.additionalCategories,[],caveat);
+  assert.ok(!p.sourceBuildTargets.includes('Android'),caveat);
+ }
+ const unfamiliar=parsePost(burroughsPost.replace('Native platforms supported through source builds:', 'Native platforms with a special build process:'));
+ assert.ok(unfamiliar.detailWarnings.some(w=>w.includes('unrecognised platform-list heading')));
+ assert.deepEqual(unfamiliar.additionalCategories,[]);
+ const incidental=parsePost(burroughsPost.replace('🔹 Android\n',''));
+ assert.deepEqual(incidental.additionalCategories,[]);
+ const original=parsePost(burroughsPost.replace('2013 Nintendo 3DS RPG','2018 Android RPG'));
+ assert.deepEqual(original.additionalCategories,[]);
+ const explicitOriginal=parsePost(burroughsPost.replace('2013 Nintendo 3DS RPG','2018 Android RPG').replace('your own decrypted USA copy','your own Android copy'));
+ assert.equal(explicitOriginal.platform,'Android');
+ assert.deepEqual(explicitOriginal.additionalCategories,[]);
+ const wrapper=parsePost(burroughsPost.replace(/this unofficial open-source engine reimplementation[^\n]+/,'this emulator-based port of the 2013 Nintendo 3DS RPG runs through an emulator.'));
+ assert.equal(wrapper.emulatorBased,true);
+ assert.deepEqual(wrapper.sourceBuildTargets,[]);
+ assert.deepEqual(wrapper.additionalCategories,[]);
 });
 
 test('developer-untested availability does not override planned, source-only, incompatible or unavailable Android releases',()=>{
