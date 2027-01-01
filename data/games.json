@@ -115172,5 +115172,36 @@
     "date_added": "2027-01-01",
     "id": 5753,
     "page_slug": "top-gear-2-pc-port"
+  },
+  {
+    "title": "Grabbed By the Ghoulies PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "Xbox",
+    "genre1": "beat-em-up",
+    "genre2": "adventure",
+    "link": "https://github.com/skeezixmccat-coder/Grabbed-by-the-Ghoulies-windows-port",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "👻 GRABBED BY THE GHOULIES — Ghoulies Remastered v1.0.7 is out now, bringing Rare's spooky Xbox classic to PC with optional ray tracing, upscaled HD textures and frame rates up to 240 FPS!\n\nDeveloped by skeezixmccat-coder, this unofficial native Windows port of Rare's 2003 Xbox beat 'em up action-adventure uses a custom runtime to execute the original game code with modern OpenGL rendering.\n\n🔥 FEATURES:\n\n✅ ENHANCED GRAPHICS — Up to 12 times the original rendering resolution, 16:9 widescreen, anti-aliasing, bloom and sharpening.\n\n✅ RAY TRACING — Optional ray-traced shadows and indirect lighting, alongside ambient occlusion and soft shadows.\n\n✅ HIGH FRAME RATES — Configurable frame rates from 30 to 240 FPS, with automatic refresh rate matching.\n\n✅ HD TEXTURES — Integrated GPU-powered texture upscaling capable of generating approximately 12,000 enhanced textures from your original disc.\n\n✅ CAMERA ENHANCEMENTS — Adjustable field of view, experimental first-person gameplay and a free-camera photo mode.\n\n✅ ENHANCED AUDIO — Stereo, 5.1 surround sound and spatial headphone audio with environmental reverberation.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Customisable keyboard, mouse and controller controls.\n🔹 Shader precompilation to reduce gameplay stuttering.\n🔹 Optional original Xbox visual settings.\n\n💿 Requires your own original US Xbox disc image of Grabbed by the Ghoulies. No original game files are included.\n\n💻 Available natively for:\n\n🔹 Windows\n\n⚙️ Requires 64-bit Windows 10/11 and OpenGL 4.5.\n\n⚠️ Currently tested on a single Windows 11 PC with an NVIDIA RTX 5070 Ti. AMD and Intel graphics, Windows 10 and Steam Deck remain untested.\n\n🤖 AI DISCLOSURE — Optional HD texture upscaling utilises neural network models to enhance original game textures.\n\n🛠️ Includes adapted rendering technology from Cxbx-Reloaded, XQEMU and xemu.\n\n📜 Original project code released under the GPL-2.0-only licence.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/skeezixmccat-coder/Grabbed-by-the-Ghoulies-windows-port\n\n📦 FREE DOWNLOAD v1.0.7:\n\n🔗 https://github.com/skeezixmccat-coder/Grabbed-by-the-Ghoulies-windows-port/releases/tag/v1.0.7",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Grabbed by the Ghoulies",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5754-1cc8242328429be7.webp",
+    "date_added": "2027-01-01",
+    "id": 5754,
+    "page_slug": "grabbed-by-the-ghoulies-pc-port"
   }
 ]
