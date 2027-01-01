@@ -114418,5 +114418,43 @@
     "date_added": "2027-01-01",
     "id": 5732,
     "page_slug": "aidyn-chronicles-the-first-mage-pc-port"
+  },
+  {
+    "title": "Baroque: Yuganda Mousou PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "PlayStation",
+    "genre1": "rpg",
+    "genre2": "",
+    "link": "https://github.com/PerdueEgg/sephirah",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "⚔️ BAROQUE: YUGANDA MOUSOU — Sephirah v0.9.8 brings the cult dungeon-crawling RPG natively to PC, combining features from its PlayStation and Sega Saturn releases!\n\nDeveloped by PerdueEgg, this unofficial native PC port of Sting's 1999 PlayStation RPG is built upon a decompilation of the original game, combining its additional content with restored Saturn features and modern enhancements.\n\n🔥 FEATURES:\n\n✅ ENHANCED GRAPHICS — High-resolution rendering, ultrawide support, anti-aliasing, extended draw distances and selectable original graphics.\n\n✅ SMOOTHER GAMEPLAY — Frame interpolation to match your display's refresh rate without altering gameplay speed.\n\n✅ MODERNISED CONTROLS — Mouse and keyboard support, dual-stick camera controls and fully remappable inputs.\n\n✅ SATURN RESTORATIONS — Optional original Saturn lighting, gameplay balancing, dungeon layouts and training content.\n\n✅ ENGLISH LANGUAGE SUPPORT — Fan and official translations, alongside optional English and Japanese voice acting sourced from the PS2 release.\n\n✅ RESTORED CONTENT — Eight unused items, multiple save slots and fixes for bugs present in the original game.\n\n🔥 NEW IN v0.9.8:\n\n🔹 Corrected opening cinematic subtitle synchronisation.\n\n🔹 Restored the opening cinematic's correct 4:3 aspect ratio.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux\n\n⚠️ Currently a test release. All areas and endings are implemented, but a complete playthrough has yet to be confirmed. Native Linux support remains lightly tested, with Steam Deck compatibility unconfirmed.\n\nRequires your own original PlayStation game files. Additional Saturn and PS2 content requires the corresponding game discs.\n\n🤖 AI USAGE: The developer describes Sephirah as an AI-driven project.\n\n💻 SOURCE CODE:\nhttps://github.com/PerdueEgg/sephirah\n\n📥 DOWNLOAD v0.9.8:\nhttps://github.com/PerdueEgg/sephirah/releases/tag/v0.9.8",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5733-2bf9b406733a9451.webp",
+    "date_added": "2027-01-01",
+    "id": 5733,
+    "page_slug": "baroque-yuganda-mousou-pc-port"
   }
 ]
