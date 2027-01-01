@@ -1786,5 +1786,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/grabbed-by-the-ghoulies-collection.webp"
+  },
+  {
+    "name": "Hydro Thunder Hurricane",
+    "slug": "hydro-thunder-hurricane",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/hydro-thunder-hurricane-collection.webp"
   }
 ]
