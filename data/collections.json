@@ -1765,5 +1765,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/the-mark-of-kri-collection.webp"
+  },
+  {
+    "name": "Odin Sphere Leifthrasir",
+    "slug": "odin-sphere-leifthrasir",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/odin-sphere-leifthrasir-collection.webp"
   }
 ]
