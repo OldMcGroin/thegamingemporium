@@ -114387,5 +114387,36 @@
     "date_added": "2027-01-01",
     "id": 5731,
     "page_slug": "alter-echo-recompilation"
+  },
+  {
+    "title": "Aidyn Chronicles: The First Mage PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "Nintendo 64",
+    "genre1": "rpg",
+    "genre2": "",
+    "link": "https://github.com/JeremyMarkWilcox/Ship-Of-Amann",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "⚔️ AIDYN CHRONICLES: THE FIRST MAGE — Ship of Amann v0.9.0 brings the Nintendo 64 RPG natively to PC with 60 FPS, widescreen support and 98 original game bug fixes!\n\nDeveloped by Jeremy Wilcox, this unofficial native PC port of the 2001 Nintendo 64 RPG builds upon the decompilation work of Ken (TallGaming) and blackgamma7, utilising the libultraship framework.\n\n🔥 FEATURES:\n\n✅ ENHANCED GRAPHICS — Native display resolutions, widescreen rendering and 60 FPS support.\n\n✅ EXTENSIVE BUG FIXES — Resolves 98 original game issues, including crashes, corrupted saves, frozen battles and broken quests.\n\n✅ MODERNISED CONTROLS — Free camera, keyboard and mouse support, controller compatibility and remappable inputs.\n\n✅ IMPROVED COMBAT — Optional turn-order indicators, hit probabilities, detailed combat feedback and faster enemy turns.\n\n✅ QUALITY-OF-LIFE IMPROVEMENTS — Optional quest markers, fast travel between towns, equipment comparisons and improved inventory management.\n\n✅ ENHANCED SAVE SYSTEM — Expanded from four to 16 save slots, with autosaves and automatic backups.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Modding support for custom maps, models and textures.\n\n🔹 Redrawn menu artwork.\n\n🔹 More than 20 optional improvements, with original gameplay settings retained.\n\n💻 Available natively for:\n\n🔹 Windows\n\n⚠️ First public playtest release. The complete story is playable from beginning to credits, although bugs may remain. Requires your own US Nintendo 64 ROM, revision 1.1.\n\n💻 SOURCE CODE:\nhttps://github.com/JeremyMarkWilcox/Ship-Of-Amann\n\n📥 DOWNLOAD v0.9.0:\nhttps://github.com/JeremyMarkWilcox/Ship-Of-Amann/releases/tag/v0.9.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Aidyn Chronicles The First Mage",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5732-5f507ac3e8a63b3a.webp",
+    "date_added": "2027-01-01",
+    "id": 5732,
+    "page_slug": "aidyn-chronicles-the-first-mage-pc-port"
   }
 ]
