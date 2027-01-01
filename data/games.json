@@ -114944,5 +114944,36 @@
     "date_added": "2027-01-01",
     "id": 5746,
     "page_slug": "ultima-9-ascension-decompilation"
+  },
+  {
+    "title": "Speed Racer: The Videogame PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "PlayStation 2",
+    "genre1": "racing",
+    "genre2": "",
+    "link": "https://github.com/InsaneCallum/Speed-Racer-Native",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🏎️ SPEED RACER: THE VIDEOGAME — Speed Racer Native v1.0.0 brings the futuristic arcade racer natively to PC with unlocked frame rates, enhanced graphics and local multiplayer!\n\nDeveloped by InsaneCallum, this unofficial native PC port of the 2008 PlayStation 2 racing game is built upon reconstructed C++ source code, with 99.8% of the original game's functions assessed against the original executable.\n\n🔥 FEATURES:\n\n✅ NATIVE PC EXECUTION — Reconstructed game code running directly on Windows without emulation.\n\n✅ ENHANCED GRAPHICS — Native display resolutions, adjustable aspect ratios, anti-aliasing and DirectX 12 or Vulkan rendering.\n\n✅ UNLOCKED FRAME RATES — Smooth frame interpolation while preserving the original 30 FPS physics and vehicle handling.\n\n✅ LOCAL MULTIPLAYER — Two-player racing with keyboard and gamepad support.\n\n✅ ORIGINAL GAMEPLAY — Championships, tutorials, replays and the signature Car-Fu combat mechanics.\n\n✅ MODERNISED CONTROLS — Fully remappable keyboard and controller inputs, configurable display settings and an integrated FPS counter.\n\n💻 Available natively for:\n\n🔹 Windows\n\n⚠️ This is the first public release, with limited hardware testing. Requires your own European PAL PlayStation 2 game disc, version 1.01 (SLES-55075).\n\n🤖 AI USAGE: The developer confirms that AI assistance was used during development.\n\n💻 SOURCE CODE:\nhttps://github.com/InsaneCallum/Speed-Racer-Native\n\n📥 DOWNLOAD v1.0.0:\nhttps://github.com/InsaneCallum/Speed-Racer-Native/releases/tag/1.0.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Speed Racer",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5747-409b0402285595fb.webp",
+    "date_added": "2027-01-01",
+    "id": 5747,
+    "page_slug": "speed-racer-the-videogame-pc-port"
   }
 ]
