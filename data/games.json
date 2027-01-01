@@ -72073,7 +72073,10 @@
         "verification": "verified",
         "evidence_url": "https://github.com/visibou/htrecomp/releases/download/2.2.0/HydroThunderHurricane-Recompiled-v2.2.0.zip"
       }
-    ]
+    ],
+    "series": "Hydro Thunder",
+    "show_in_recent": true,
+    "page_slug": "hydro-thunder-hurricane-recompilation"
   },
   {
     "id": 4278,
