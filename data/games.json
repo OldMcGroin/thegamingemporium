@@ -114975,5 +114975,28 @@
     "date_added": "2027-01-01",
     "id": 5747,
     "page_slug": "speed-racer-the-videogame-pc-port"
+  },
+  {
+    "title": "Pro Evolution Soccer 6 for Android",
+    "category": "android-ports",
+    "platform": "",
+    "genre1": "sports",
+    "genre2": "",
+    "link": "https://github.com/Yotakon/PES6-RECOMP-PSP",
+    "video_link": "https://www.youtube.com/@yotakkon",
+    "release_platforms": [],
+    "notes": "⚽ PRO EVOLUTION SOCCER 6 — PES6-Recomp v1.1.110 Beta brings the classic football game natively to Android with Vulkan rendering, wireless multiplayer and enhanced gameplay mechanics!\n\nDeveloped by Yotakon (@yotakkon on YouTube), this unofficial Android port of Konami's 2006 PlayStation Portable football game utilises static recompilation and builds upon haveniiii's PES6ANDROIDPORT project.\n\n🔥 FEATURES:\n\n✅ NATIVE ANDROID EXECUTION — ARM64 recompilation with Vulkan 1.1 rendering, without requiring an emulator.\n\n✅ ORIGINAL PES EXPERIENCE — Retains the original PSP teams, leagues, audio and camera presentation.\n\n✅ WIRELESS MULTIPLAYER — Local multiplayer through Wi-Fi and Wi-Fi Direct.\n\n✅ ENHANCED MASTER LEAGUE — Player development mechanics adapted from the PlayStation 2 version.\n\n✅ IMPROVED GAMEPLAY — Enhanced referee logic and additional skill moves inspired by PES 2021.\n\n✅ CUSTOM ASSET SUPPORT — Personalised kits, player models, faces, boots, footballs and stadiums.\n\n🔥 NEW IN v1.1.110 BETA:\n\n🔹 Improved skill move animations and ball control.\n\n🔹 Fixed a Vulkan shader compilation crash affecting Mali GPUs.\n\n🔹 Updated Android and Vulkan compatibility requirements.\n\n💻 Available natively for:\n\n🔹 Android\n\n⚠️ Currently in beta. Requires Android 10 or later, Vulkan 1.1 support and your own European PSP game files (ULES00476).\n\n💻 SOURCE CODE:\nhttps://github.com/Yotakon/PES6-RECOMP-PSP\n\n📥 DOWNLOAD v1.1.110 BETA:\nhttps://github.com/Yotakon/PES6-RECOMP-PSP/releases/tag/v1.1.110-beta\n\n📺 DEVELOPER'S YOUTUBE:\nhttps://www.youtube.com/@yotakkon",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Pro Evolution Soccer",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5748-e493b1599ee3422b.webp",
+    "date_added": "2027-01-01",
+    "id": 5748,
+    "page_slug": "pro-evolution-soccer-6-for-android"
   }
 ]
