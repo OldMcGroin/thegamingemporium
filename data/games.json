@@ -115548,5 +115548,28 @@
     "date_added": "2027-01-01",
     "id": 5763,
     "page_slug": "golden-axe-the-revenge-of-death-adder-port"
+  },
+  {
+    "title": "Rhythm Heaven Fever",
+    "category": "fan-games",
+    "platform": "",
+    "genre1": "rhythm-based",
+    "genre2": "",
+    "link": "https://github.com/CorrieDivitt/Air-Rally-For-Two",
+    "video_link": "",
+    "release_platforms": [],
+    "notes": "🏸 RHYTHM HEAVEN FEVER — Air Rally for Two brings the beloved rhythm-based badminton minigame to PC with cooperative, competitive and online multiplayer!\n\nDeveloped by CorrieDivitt, this unofficial standalone fan game recreates Air Rally from the 2011 Nintendo Wii rhythm game using C++ and SDL3, importing the original assets from your own game disc.\n\n🔥 FEATURES:\n\n✅ LOCAL MULTIPLAYER — Play cooperatively or competitively with a friend on the same PC.\n\n✅ NETWORK MULTIPLAYER — Supports LAN connections and experimental peer-to-peer online play.\n\n✅ SINGLE PLAYER — Compete against computer-controlled opponents across five difficulty settings.\n\n✅ EXPANDED GAMEPLAY — Cooperative, competitive, challenge and experimental Copycat and Two Shuttles modes.\n\n✅ CUSTOM VOICE RECORDINGS — Record and replace character sound effects with your own voice.\n\n✅ CUSTOMISABLE CONTROLS — Remappable keyboard and controller inputs with automatic and manual latency calibration.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Integrated multiplayer text and voice chat.\n🔹 Adjustable gameplay speed and metronome assistance.\n🔹 Optional sabotage mechanics during competitive matches.\n\n⚠️ Online multiplayer, Copycat and Two Shuttles are currently experimental.\n\n💿 Requires your own Rhythm Heaven Fever (USA) Wii disc image. No original game assets are included.\n\n💻 Available natively for:\n\n🔹 Windows\n\n📜 Released under the GPL-3.0-or-later licence.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n🔗 https://github.com/CorrieDivitt/Air-Rally-For-Two\n\n📦 FREE DOWNLOAD:\n🔗 https://github.com/CorrieDivitt/Air-Rally-For-Two/releases",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5764-aa8480026d55beb5.webp",
+    "date_added": "2027-01-01",
+    "id": 5764,
+    "page_slug": "rhythm-heaven-fever"
   }
 ]
