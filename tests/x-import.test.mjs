@@ -1451,6 +1451,134 @@ test('direct reconstruction of original source and machine code qualifies; incid
  assert.notEqual(make('as a project that reconstructs menus and music.').category,'decompilations-recompilations');
 });
 
+const goldenAxeRdaPost=`🪓 GOLDEN AXE: THE REVENGE OF DEATH ADDER — Golden Axe RDA Recomp v1.0.1 brings SEGA's legendary arcade beat 'em up to Windows with 4K resolution, ultrawide support and spectacular graphical enhancements!
+
+Developed by tworth801, this unofficial project recreates the surrounding graphics, audio and input systems of the 1992 SEGA System 32 arcade classic, with an optional static recompiler that translates the original game program into C++.
+
+🔥 FEATURES:
+
+✅ TRUE WIDESCREEN — Supports 16:9, 16:10 and 21:9 aspect ratios without stretching the original artwork.
+
+✅ ENHANCED GRAPHICS — Up to 4K resolution with xBR, ScaleFX, AMD FSR 1.0, Anime4K and SMAA.
+
+✅ SMOOTH MOTION — Frame interpolation supporting 120 FPS and higher display refresh rates.
+
+✅ ADVANCED VISUAL EFFECTS — Dynamic lighting, shadows, HDR bloom, depth of field, god rays and experimental ray-traced lighting.
+
+✅ LOCAL MULTIPLAYER — Supports up to four simultaneous players with modern controller support.
+
+✅ CUSTOMISABLE SETTINGS — Adjustable difficulty, lives, free play, graphics effects and independent audio controls.
+
+🔥 ADDITIONAL FEATURES:
+
+🔹 Instant switching between enhanced and original visuals.
+🔹 Experimental GPU particles and smoke effects.
+🔹 RecompLauncher integration with automated setup and backups.
+
+🔥 NEW IN v1.0.1:
+
+🔹 Refined GPU particle effects, restricting sparks and ash to fire, magic and combat impacts.
+
+💿 Requires your own original arcade ROM set (World, Rev B). No original game files are included.
+
+💻 Available for:
+
+🔹 Windows
+
+🛠️ The public download uses a built-in processor core. A separate native static recompilation can be built from source using your own ROM.
+
+📜 Released under the BSD 3-Clause licence, with processor and arcade hardware implementations based on MAME.
+
+⭐ Support the developer with a GitHub star!
+
+💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:
+🔗 https://github.com/tworth801/GoldenAxeRDARecomp
+
+📦 FREE DOWNLOAD:
+🔗 https://github.com/tworth801/GoldenAxeRDARecomp/releases/latest
+
+🚀 RECOMPLAUNCHER:
+🔗 https://recomplauncher.com
+
+🌐 Discover more PC ports, recompilations and fan projects:
+🔗 https://thegamingemporium.com
+
+#GoldenAxe #RevengeOfDeathAdder #SEGA #Arcade #Recompilation #RetroGaming #PCGaming #GamingEmporium`;
+
+test('Golden Axe RDA Recomp gets the recompilation category without mislabelling the processor-core download',()=>{
+ const p=parsePost(goldenAxeRdaPost);
+ assert.equal(p.title,'Golden Axe: The Revenge of Death Adder Recompilation');
+ assert.equal(p.category,'decompilations-recompilations');
+ assert.deepEqual(p.additionalCategories,[]);
+ assert.equal(p.platform,'Arcade');
+ assert.equal(p.genre1,'beat-em-up');
+ assert.equal(p.link,'https://github.com/tworth801/GoldenAxeRDARecomp');
+ assert.equal(p.mixedSourceRecompilation,true);
+ assert.deepEqual(p.release_platforms,[]);
+ assert.deepEqual(p.uncertain,['Windows']);
+ assert.ok(p.detailWarnings.some(w=>w.includes('processor core')));
+ const plan=planCategoryEntries(p,p,[p.category],[],[]);
+ assert.deepEqual(plan.entries.map(r=>[r.category,r.title,r.platform,r.release_platforms]),[
+  ['decompilations-recompilations',p.title,'Arcade',[]]
+ ]);
+ // The description itself supplies reconstruction evidence even if the
+ // abbreviated label is omitted.
+ const noLabel=parsePost(goldenAxeRdaPost.replace('Golden Axe RDA Recomp v1.0.1','Golden Axe RDA v1.0.1'));
+ assert.equal(noLabel.category,'decompilations-recompilations');
+ assert.deepEqual(noLabel.release_platforms,[]);
+});
+
+test('standalone abbreviated Recomp and Decomp labels classify game projects, not dependencies or related tools',()=>{
+ const make=(head,intro='Developed as a project based on the N64 game.',rows=['Windows'],heading='Available natively for:')=>parsePost('🎮 EXAMPLE — '+head+'\n'+intro+'\n💻 '+heading+'\n'+rows.map(s=>'🔹 '+s).join('\n')+'\nhttps://github.com/example/project');
+ for(const [head,title] of [
+  ['Example Recomp v1.0 brings improved controls','Example Recompilation'],
+  ['Example Decomp v1.0 adds improved controls','Example Decompilation'],
+  ['Example Recomp project introduces support','Example Recompilation'],
+  ['Example Recomp supports improved controls','Example Recompilation']
+ ]){
+  const p=make(head);
+  assert.equal(p.category,'decompilations-recompilations',head);
+  assert.equal(p.title,title,head);
+ }
+ const androidOnly=make('Example Recomp v1.0','Developed as a project based on the N64 game.',['Android']);
+ assert.equal(androidOnly.category,'android-ports');
+ assert.equal(androidOnly.title,'Example for Android');
+ assert.deepEqual(androidOnly.additionalCategories,[]);
+ const multi=make('Example Recomp v1.0','Developed as a project based on the N64 game.',['Windows','Android']);
+ assert.equal(multi.category,'decompilations-recompilations');
+ assert.deepEqual(multi.additionalCategories,['android-ports']);
+ for(const [head,intro,category] of [
+  ['Mod for Example Recomp v1.0','Developed as a modification of the original game.','mods'],
+  ['Example Recomp v1.0','Developed as a standalone utility for game developers.','utility'],
+  ['Example Recomp v1.0','Developed as a fan game inspired by the N64 game.','fan-games'],
+  ['Example Recomp v1.0','Developed as an open-source engine reimplementation of the N64 game.','open-source'],
+  ['RecompLauncher v1.0','Developed as a launcher for multiple projects.','utility'],
+  ['Example Recomp support','Developed as a utility for managing game files.','utility'],
+  ['Example is not a Recomp v1.0','Developed as an open-source engine recreation.','open-source']
+ ])assert.equal(make(head,intro).category,category,head);
+ // A category label alone is insufficient to confirm native downloadable
+ // builds under a generic platform availability heading.
+ const generic=make('Example Recomp v1.0','Developed as a project based on the N64 game.',['Windows'],'Available for:');
+ assert.equal(generic.category,'decompilations-recompilations');
+ assert.deepEqual(generic.release_platforms,[]);
+});
+
+test('mixed processor-core and native source-build projects retain separately stated native release evidence',()=>{
+ const exact=parsePost(goldenAxeRdaPost);
+ assert.deepEqual(exact.release_platforms,[]);
+ const nativeList=parsePost(goldenAxeRdaPost.replace('Available for:','Available natively for:'));
+ assert.deepEqual(nativeList.release_platforms,[]);
+ assert.deepEqual(nativeList.uncertain,['Windows']);
+ const standalone=parsePost(goldenAxeRdaPost.replace('📜 Released','💻 Windows — Native build available for download.\n\n📜 Released'));
+ assert.deepEqual(standalone.release_platforms.map(r=>r.label),['Windows']);
+ const noCore=parsePost(goldenAxeRdaPost.replace('The public download uses a built-in processor core.','The public download uses the native compiled game program.'));
+ assert.equal(noCore.mixedSourceRecompilation,false);
+ assert.deepEqual(noCore.release_platforms.map(r=>r.label),['Windows']);
+ const negatedCore=parsePost(goldenAxeRdaPost.replace('uses a built-in processor core','runs without a built-in processor core'));
+ assert.equal(negatedCore.mixedSourceRecompilation,false);
+ assert.deepEqual(negatedCore.release_platforms.map(r=>r.label),['Windows']);
+});
+
 test('Ghost of Yōtei emulator-based PC port recognises Windows as host, not native recompilation',()=>{
  const post=`⚔️ GHOST OF YŌTEI — Unofficial PC Port v0.5.1 is now available, featuring NVIDIA DLSS, hardware ray tracing and frame generation!
 
