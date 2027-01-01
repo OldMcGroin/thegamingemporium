@@ -2279,11 +2279,74 @@ test('Android-exclusive rule uses current native releases rather than future pla
  }
 });
 
+const hadesAndroid=`🔥 HADES — PlutoAndroid v0.1.1 brings Supergiant Games' acclaimed roguelite action RPG natively to Android with custom touchscreen controls, ultrawide support and up to 120 FPS options!
+
+Developed by MatiasGBT, this unofficial Android port of the 2020 Nintendo Switch release utilises ARM64 static recompilation and Vulkan rendering, converting the original game directly on your phone without requiring a PC or emulator.
+
+🔥 FEATURES:
+
+✅ NATIVE ANDROID EXECUTION — Automated on-device recompilation with background processing and resumable installation.
+
+✅ TOUCHSCREEN CONTROLS — Customisable button positioning, sizing, opacity and directional attack aiming.
+
+✅ ENHANCED GRAPHICS — Up to 2400×1080 resolution, native ultrawide support and selectable 30, 60, 90 and 120 FPS modes.
+
+✅ CONTROLLER SUPPORT — Compatible with Bluetooth Xbox, DualShock, DualSense and generic controllers.
+
+✅ CUSTOMISABLE HUD — Adjustable interface elements, including health, objectives and boons.
+
+✅ OFFLINE EXPERIENCE — No advertisements, accounts, analytics or required internet connection.
+
+🔥 NEW IN v0.1.1:
+
+🔹 Save files accessible through Android's file manager.
+
+🔹 RecompLauncher cloud save integration, currently untested.
+
+💻 Available natively for:
+
+🔹 Android
+
+⚠️ Early release, tested at 60 FPS on a Motorola Edge 40. Requires Android 10 or later, Vulkan 1.1 and your own extracted Nintendo Switch game files, version 1.0.38233. A complete playthrough remains unverified.
+
+🤖 AI USAGE: Development commits identify Anthropic's Claude as a contributing coding assistant.
+
+💻 SOURCE CODE:
+https://github.com/MatiasGBT/PlutoAndroid
+
+📥 DOWNLOAD v0.1.1:
+https://github.com/MatiasGBT/PlutoAndroid/releases/tag/v0.1.1
+
+🌐 Discover more Android ports at The Gaming Emporium:
+https://www.thegamingemporium.com/
+
+#Hades #PlutoAndroid #SupergiantGames #AndroidPorts #AndroidGaming #Recompilation #Roguelite #TheGamingEmporium`;
+
+test('Hades PlutoAndroid imports only Android Ports despite coordinated negated requirements',()=>{
+ const p=parsePost(hadesAndroid);
+ assert.equal(p.category,'android-ports');
+ assert.equal(p.title,'Hades for Android');
+ assert.equal(p.link,'https://github.com/MatiasGBT/PlutoAndroid');
+ assert.equal(p.platform,'Nintendo Switch');
+ assert.deepEqual(p.additionalCategories,[]);
+ assert.deepEqual(p.release_platforms.map(r=>r.label),['Android']);
+ assert.deepEqual(p.uncertain,[]);
+ assert.equal(p.emulatorBased,false);
+ const plan=planCategoryEntries(p,p,[p.category,...p.additionalCategories],[],[]);
+ assert.deepEqual(plan.entries.map(r=>[r.category,r.title,r.platform,r.release_platforms]),[['android-ports','Hades for Android','',[]]]);
+ const multi=parsePost(hadesAndroid.replace('🔹 Android\n\n⚠️','🔹 Android\n🔹 Windows\n\n⚠️'));
+ assert.equal(multi.category,'decompilations-recompilations');
+ assert.deepEqual(multi.additionalCategories,['android-ports']);
+});
+
 test('Android native build status distinguishes negated emulation requirements from real dependencies',()=>{
  const make=claim=>parsePost(bioshockAndroid.replace('✅ NATIVE ANDROID EXECUTION — Builds playable versions directly on your device without requiring a traditional Nintendo Switch emulator.',claim));
  for(const claim of [
   '✅ NATIVE ANDROID EXECUTION — Builds playable versions directly on your device without requiring a traditional Nintendo Switch emulator.',
   'Android builds run natively without using an emulator.',
+  'Android builds run natively without requiring a PC or emulator.',
+  'Android builds run natively without Wine, Proton or an emulator.',
+  'Android builds run natively without a computer or an emulator.',
   'Android builds run natively; no emulator is required.',
   'Android builds run natively without Wine; Proton is not required.',
   'Android builds run natively with no need for a compatibility layer.',
@@ -2293,6 +2356,8 @@ test('Android native build status distinguishes negated emulation requirements f
  }
  for(const claim of [
   'Android builds require a Nintendo Switch emulator.',
+  'Android builds require a PC or emulator.',
+  'Android builds run without a PC but require an emulator.',
   'Android builds use Proton.',
   'Android builds run without Wine but rely on Proton.',
   'Android builds run without requiring a Nintendo Switch emulator but require a compatibility layer.',
