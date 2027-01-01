@@ -115089,5 +115089,50 @@
     "date_added": "2027-01-01",
     "id": 5751,
     "page_slug": "cel-damage-for-android"
+  },
+  {
+    "title": "Fire Emblem: Path of Radiance PC Port 2",
+    "category": "decompilations-recompilations",
+    "platform": "GameCube",
+    "genre1": "rpg",
+    "genre2": "",
+    "link": "https://github.com/Cenzo239/radiant-path-the-mad-king",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "⚔️ FIRE EMBLEM: PATH OF RADIANCE — Radiant Path: The Mad King v1.0.0 brings the GameCube classic natively to PC with remastered 4K graphics, widescreen support and extensive quality-of-life improvements!\n\nDeveloped by Cenzo239, this unofficial native port of Intelligent Systems' 2005 tactical RPG utilises the game's decompilation alongside the Aurora framework and SDL3, with the entire campaign playable from start to finish.\n\n🔥 FEATURES:\n\n✅ REMASTERED GRAPHICS — Rebuilt maps, battle arenas and menus with resolutions up to 4K, native 16:9 widescreen and sharper fonts.\n\n✅ ENHANCED CHARACTER MODELS — Optional detailed character models extracted from the original game's battle animations.\n\n✅ REWIND & CHECKPOINTS — Reverse individual actions or entire turns and create checkpoints during your turn.\n\n✅ MODERNISED CONTROLS — Customisable keyboard, mouse and controller support, including mouse-only gameplay.\n\n✅ TURBO MODE — Accelerated battles, enemy phases, level-ups and instant text options.\n\n✅ TEXTURE MOD SUPPORT — Customisable graphics with support for Dolphin-format texture packs and an optional CRT filter.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Import and export original GameCube save files.\n🔹 Integrated mod menu and automatic update functionality.\n🔹 Optional enemy danger zones, weapon selection during battle forecasts and alternative level-up systems.\n\n💿 Requires your own original US GameCube copy of Fire Emblem: Path of Radiance (GFEE01). No original game data is distributed.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux\n🔹 macOS (Apple Silicon)\n\n⚠️ Remastered character animations remain a work in progress. All non-original enhancements can be disabled.\n\n🤖 AI DISCLOSURE — The developer confirms extensive AI assistance in development, with optional remastered maps, objects and textures combining AI-generated and freely available assets. Character models are sourced from the original game rather than AI-generated.\n\n🛠️ Additional credits to encounter, KronoFox, ATMachine/Forerunner and EagleEye.\n\n📜 Project code released under CC0 1.0.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/Cenzo239/radiant-path-the-mad-king\n\n📦 FREE DOWNLOAD:\n\n🔗 https://github.com/Cenzo239/radiant-path-the-mad-king/releases/latest",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Fire Emblem",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5752-a10b4e57c8c733cd.webp",
+    "date_added": "2027-01-01",
+    "id": 5752,
+    "page_slug": "fire-emblem-path-of-radiance-pc-port-2"
   }
 ]
