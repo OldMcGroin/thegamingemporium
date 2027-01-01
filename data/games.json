@@ -115243,5 +115243,50 @@
     "date_added": "2027-01-01",
     "id": 5755,
     "page_slug": "the-dungeons-of-moria-pc-port"
+  },
+  {
+    "title": "Ultima 1 & 2 PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "DOS",
+    "genre1": "rpg",
+    "genre2": "",
+    "link": "https://github.com/PureKrome/WorldDomination.Ultima",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "⚔️ ULTIMA I & II — WorldDomination.Ultima v1.0.0 brings two legendary RPG classics natively to modern computers with enhanced display options, integrated maps and quality-of-life improvements!\n\nDeveloped by PureKrome, this unofficial project reverse engineers the original 1980s DOS editions of Richard Garriott's classic role-playing games, reconstructing them in modern C# and .NET without requiring DOSBox or an external emulator.\n\n🔥 FEATURES:\n\n✅ NATIVE EXECUTION — Faithful recreations of Ultima I: The First Age of Darkness and Ultima II: The Revenge of the Enchantress.\n\n✅ UNIFIED LAUNCHER — Automatically detects installed games and provides convenient access to individual game settings.\n\n✅ ENHANCED DISPLAY OPTIONS — Resizable windows, fullscreen support, integer scaling and original 4:3 presentation.\n\n✅ CHARACTER MANAGEMENT — Enhanced character creation information and save-game editing tools.\n\n✅ IMPROVED EXPLORATION — Optional world and dungeon maps that record previously explored areas.\n\n✅ QUALITY-OF-LIFE IMPROVEMENTS — Original gameplay bug fixes, optional enhancements and additional on-screen information.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Ultima II conversation history.\n🔹 Optional time-period and game-speed indicators.\n🔹 Self-contained executables requiring no separate .NET installation.\n\n💿 Requires your own original copies of the games. No original game assets are distributed.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux\n🔹 macOS (Intel & Apple Silicon)\n\n🚧 Native ports of Ultima III: Exodus and Ultima IV: Quest of the Avatar are planned.\n\n📜 Open-source project code under the GPL-3.0 licence.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/PureKrome/WorldDomination.Ultima\n\n📦 FREE DOWNLOAD v1.0.0:\n\n🔗 https://github.com/PureKrome/WorldDomination.Ultima/releases/tag/v1.0.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Ultima",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5756-421bdf98c38ffc65.webp",
+    "date_added": "2027-01-01",
+    "id": 5756,
+    "page_slug": "ultima-1-2-pc-port"
   }
 ]
