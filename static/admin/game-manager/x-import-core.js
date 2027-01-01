@@ -813,7 +813,12 @@ const PLAYABLE_RELEASE_EVIDENCE=/\b(?:playable|successfully\s+tested|(?:fully|th
 function releaseUsesCompatibility(text){
   return [...text.matchAll(new RegExp(RELEASE_COMPATIBILITY.source,'gi'))].some(match=>{
     const before=text.slice(0,match.index),after=text.slice(match.index+match[0].length);
-    const negated=/\b(?:without\s+(?:(?:requiring|needing|using|relying\s+on|the\s+need\s+for)\s+)?|(?:does\s+not|do\s+not|doesn['’]t|don['’]t)\s+(?:require|need|use)\s+|no\s+(?:need\s+for\s+)?)((?:(?:a|an|the|traditional|conventional|external|separate|additional|original|Nintendo|Switch|PlayStation|PS[1-5]|Xbox|360|Windows|Linux|PC)\s+)*)$/i.test(before)
+    // Negation applies to coordinated requirements too: "without requiring
+    // a PC or emulator", "without Wine, Proton or an emulator". Strip only
+    // directly coordinated dependency nouns; don't cross a positive clause
+    // such as "without Wine but relies on Proton".
+    const scopedBefore=before.replace(/(?:\b(?:(?:a|an|the)\s+)?(?:PCs?|computers?|emulators?|emulation|Proton|Wine|compatibility[ -]layers?)\s*(?:,\s*(?:(?:and|or|nor)\s+)?|\s+(?:and|or|nor)\s+))+(?:(?:a|an|the)\s+)?$/i,'');
+    const negated=/\b(?:without\s+(?:(?:requiring|needing|using|relying\s+on|the\s+need\s+for)\s+)?|(?:does\s+not|do\s+not|doesn['’]t|don['’]t)\s+(?:require|need|use)\s+|no\s+(?:need\s+for\s+)?)((?:(?:a|an|the|traditional|conventional|external|separate|additional|original|Nintendo|Switch|PlayStation|PS[1-5]|Xbox|360|Windows|Linux|PC)\s+)*)$/i.test(scopedBefore)
       ||/^\s+(?:(?:is|are)\s+)?(?:not\s+(?:required|needed|used|necessary)|unnecessary)\b/i.test(after);
     return !negated;
   });
