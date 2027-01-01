@@ -115449,5 +115449,50 @@
     "date_added": "2027-01-01",
     "id": 5760,
     "page_slug": "metal-storm-pc-port"
+  },
+  {
+    "title": "Shin Megami Tensei 4 Port",
+    "category": "decompilations-recompilations",
+    "platform": "Nintendo 3DS",
+    "genre1": "rpg",
+    "genre2": "",
+    "link": "https://github.com/Delfioh/Burroughs",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "⚔️ SHIN MEGAMI TENSEI IV — Burroughs brings Atlus' acclaimed RPG to PC and Android through a completely recreated game engine, featuring enhanced graphics, higher frame rates and modern controls!\n\nDeveloped by Delfioh, this unofficial open-source engine reimplementation of the 2013 Nintendo 3DS RPG is built using C# and Godot. Rather than recompiling or emulating the original executable, it recreates the game's internal logic while interpreting its original scripts and assets.\n\n🔥 FEATURES:\n\n✅ ENHANCED PERFORMANCE — Supports 30 FPS, 60 FPS and display refresh rate options without altering the original gameplay timing.\n\n✅ IMPROVED GRAPHICS — Animation interpolation, improved texture filtering, dynamic resolution scaling and up to 4x MSAA.\n\n✅ WIDESCREEN SUPPORT — Expanded field of view with a redesigned single-screen interface.\n\n✅ RECREATED COMBAT — Press Turn battles, demon negotiation, fusion, skill inheritance and enemy AI.\n\n✅ STORY PROGRESSION — Automated testing has reached all four endings and completed all 114 side quests.\n\n✅ MODERN CONTROLS — Keyboard, controller and touchscreen support, including right-stick camera movement.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Quick saves and automatic saving.\n🔹 New Game+ support.\n🔹 NativeAOT Android compilation.\n\n🚧 DEVELOPMENT STATUS — Approximately 97% of the original game's features have been implemented, according to the developer. Extensive human playtesting is still required.\n\n⚠️ StreetPass, Digital Devil Service and DLC are not currently supported.\n\n💿 Requires your own decrypted USA copy of Shin Megami Tensei IV. No original game assets are included.\n\n💻 Native platforms supported through source builds:\n\n🔹 Windows\n🔹 Linux\n🔹 Android\n\n🛠️ Building from source is currently required. Android requires version 11 or later and a 64-bit device.\n\n🤖 AI DISCLOSURE — The developer confirms that Claude assisted extensively with coding, testing and documentation.\n\n📜 Released under the MIT licence.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n🔗 https://github.com/Delfioh/Burroughs",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Shin Megami Tensei",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5761-ae1a5b9956bfb5df.webp",
+    "date_added": "2027-01-01",
+    "id": 5761,
+    "page_slug": "shin-megami-tensei-4-port"
   }
 ]
