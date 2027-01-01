@@ -114655,5 +114655,36 @@
     "date_added": "2027-01-01",
     "id": 5738,
     "page_slug": "killzone-2-recompilation"
+  },
+  {
+    "title": "Radiata Stories PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "PlayStation 2",
+    "genre1": "rpg",
+    "genre2": "action",
+    "link": "https://github.com/Spadira/radiata-godot",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "⚔️ RADIATA STORIES — Rad Godot Stories v0.54.0 brings the classic PlayStation 2 RPG natively to PC through a Godot engine rebuild, with expanded gameplay mechanics and extensive modding support!\n\nDeveloped by Spadira, this unofficial native PC port of tri-Ace's 2005 action RPG reimplements the original game's mechanics in Godot 4, using research from its accompanying decompilation and PS2Recomp-based recompilation projects.\n\n🔥 FEATURES:\n\n✅ COMPLETE ADVENTURE — The main story and branching routes are implemented, with the game reportedly playable from beginning to end.\n\n✅ EXPANDED COMBAT — Direct control of companions, additional combos, healing abilities and expanded magic mechanics.\n\n✅ QUALITY OF LIFE — Turbo mode, automatic battles, skippable cutscenes and adjustable rendering resolution.\n\n✅ IMPROVED SAVE SYSTEM — 36 save slots, save-anywhere functionality, automatic saves and original PS2 save importing.\n\n✅ DUAL-LANGUAGE VOICE ACTING — English voices with optional Japanese voice acting sourced from your own Japanese game disc.\n\n✅ EXTENSIVE MODDING — Customisable environments, character models, textures, gameplay rules and other game content.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Keyboard and gamepad support.\n\n🔹 Automated installation and asset conversion.\n\n🔹 Browser-based story and scene mapping tools for modders.\n\n💻 Available natively for:\n\n🔹 Windows\n\n⚠️ Currently a work in progress, with extensive community playtesting still required. Requires your own American PlayStation 2 disc image. No original game assets are included.\n\n🤖 AI USAGE: Development commits identify Anthropic's Claude as a contributing coding assistant.\n\n💻 SOURCE CODE:\nhttps://github.com/Spadira/radiata-godot\n\n📥 DOWNLOAD v0.54.0:\nhttps://github.com/Spadira/radiata-godot/releases/tag/v0.54.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Radiata Stories",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5739-d36ef1d35affc8d0.webp",
+    "date_added": "2027-01-01",
+    "id": 5739,
+    "page_slug": "radiata-stories-pc-port"
   }
 ]
