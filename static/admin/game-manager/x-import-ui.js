@@ -415,6 +415,7 @@ export function mountXImporter(bridge){
    const label=make('label'),check=make('input');check.type='checkbox';check.value=name;check.checked=selected.has(releaseId(name));label.append(check,document.createTextNode(' '+name));field(card,'Platforms').append(label);
   }
   field(card,'Caveat').textContent=[
+   parsed.mixedSourceRecompilation?'The public download uses a processor core; the separate native recompilation is built from source. Verify native playable releases before selecting any platforms.':'',
    parsed.testedExperimental.length?'Experimental release with reported gameplay testing: '+parsed.testedExperimental.join(', ')+'. Selected for review; development limitations still apply.':'',
    parsed.experimentalConsoleBuilds?.length?'Experimental native console release selected for review: '+parsed.experimentalConsoleBuilds.join(', ')+'. Availability is reported, but gameplay is not independently confirmed. Untick if the project does not have a playable release.':'',
    parsed.uncertain.length?'Requires manual verification: '+parsed.uncertain.join(', ')+'. Check only if you have confirmed a playable release.':'Check that the listed release platforms are correct.'
