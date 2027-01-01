@@ -2645,3 +2645,102 @@ test('native adaptations and old PC-port signals map to active category without 
  const conflict=make('as a native remaster of the original game.','Native remaster',['Windows','Android'],'Requires your own PlayStation 3 or PlayStation 4 game files.\n🎮 GAME DETAILS:\n🔹 Additional categories: None');
  assert.deepEqual(conflict.additionalCategories,[]);
 });
+
+const reprimedPost=`🚀 METROID PRIME REMASTERED — Reprimed v1.0.0, formerly PrimeRecomp, introduces decompiled game code, major performance improvements and enhanced native PC and Android support!
+
+Developed by gminustwo, with research from the PrimeDecomp project, this unofficial native port of the 2023 Nintendo Switch first-person Metroidvania combines decompilation and recompilation techniques to deliver improved performance across modern platforms.
+
+🔥 FEATURES:
+
+✅ ENHANCED GRAPHICS — Up to 8K resolution, ultrawide support, HDR, improved model detail and AMD FSR upscaling.
+
+✅ HIGH FRAME RATES — Supports up to 240 FPS or automatically matches your display's refresh rate.
+
+✅ MODERNISED CONTROLS — Native mouse aiming, fully remappable inputs, gyro aiming and Wii Remote and GameCube controller support.
+
+✅ STEREOSCOPIC 3D — Adjustable side-by-side 3D rendering for compatible displays and headsets.
+
+✅ EXPANDED MODDING — Texture packs, downloadable gameplay modifications and custom suit colours.
+
+✅ QUALITY OF LIFE — Save-anywhere functionality, skippable cutscenes, adjustable scanning speed and 62 RetroAchievements.
+
+🔥 NEW IN v1.0.0:
+
+🔹 Transition to decompiled C++ game code, significantly reducing CPU processing requirements on compatible PCs and Steam Deck.
+
+🔹 Twelve additional costumes sourced from your own copies of other Metroid Prime games.
+
+🔹 Redesigned widescreen menus, integrated mod downloads and standalone Android installation.
+
+💻 Available natively for:
+
+🔹 Windows
+🔹 Linux (x86-64 & ARM64, including Steam Deck)
+🔹 macOS (Apple Silicon)
+
+📱 Android — Experimental native release available, tested on a Samsung Galaxy S23+ at approximately 58–60 FPS in tested areas. Requires an external controller.
+
+⚠️ Full VR support remains in development. Requires your own Metroid Prime Remastered Nintendo Switch game files, version 1.0.0.
+
+🤖 AI USAGE: Development commits identify Anthropic's Claude as a contributing coding assistant.
+
+💻 SOURCE CODE:
+https://github.com/gminustwo/reprimed
+
+📥 DOWNLOAD v1.0.0:
+https://github.com/gminustwo/reprimed/releases/tag/v1.0.0
+
+🌐 Discover more decompilations and native ports at The Gaming Emporium:
+https://www.thegamingemporium.com/
+
+#MetroidPrime #MetroidPrimeRemastered #Reprimed #PrimeRecomp #Decompilation #SteamDeck #AndroidGaming #PCGaming #TheGamingEmporium`;
+const reprimedAndroidStatus='📱 Android — Experimental native release available, tested on a Samsung Galaxy S23+ at approximately 58–60 FPS in tested areas. Requires an external controller.';
+test('Reprimed supplied post includes separately formatted tested Android release and both category entries',()=>{
+ for(const options of [{},liveImportOptions]){
+  const p=parsePost(reprimedPost,'',options);
+  assert.equal(p.category,'decompilations-recompilations');
+  assert.deepEqual(p.additionalCategories,['android-ports']);
+  assert.equal(p.categoryTitles['android-ports'],'Metroid Prime Remastered for Android');
+  assert.equal(p.platform,'Nintendo Switch');
+  assert.deepEqual(p.release_platforms.map(r=>r.id),['windows','linux','macos','android']);
+  assert.deepEqual(p.testedExperimental,['Android']);
+  assert.deepEqual(p.uncertain,[]);
+  assert.equal(p.link,'https://github.com/gminustwo/reprimed');
+ }
+});
+test('explicit standalone release status works with different prefixes and separators and beyond the main list',()=>{
+ for(const status of [
+  reprimedAndroidStatus.replace('📱 ',''),
+  reprimedAndroidStatus.replace('📱 ','🧪 '),
+  reprimedAndroidStatus.replace(' — ',': '),
+  reprimedAndroidStatus.replace(' — ',' – '),
+  'Android — Native APK available for download.'
+ ]){
+  const p=parsePost(reprimedPost.replace(reprimedAndroidStatus,'').replace('🤖 AI USAGE:',status+'\n\n🤖 AI USAGE:'));
+  assert.deepEqual(p.additionalCategories,['android-ports'],status);
+  assert.deepEqual(p.release_platforms.map(r=>r.label),['Windows','Linux','macOS','Android'],status);
+ }
+ const scoped=parsePost(reprimedPost.replace(reprimedAndroidStatus,'Android — Native APK available for download. Requires Nintendo Switch game files.'));
+ assert.deepEqual(scoped.release_platforms.map(r=>r.label),['Windows','Linux','macOS','Android']);
+});
+test('standalone experimental platform claims still require playable testing and do not infer Android from features',()=>{
+ for(const status of [
+  '',
+  '📱 Android — Experimental native release available.',
+  '📱 Android — Experimental native release available, not tested on physical hardware.',
+  '📱 Android — Native release planned for the future.',
+  '📱 Android — No native release available.',
+  '📱 Android — Native release no longer available.',
+  '📱 Android — Native APK available soon.',
+  '📱 Android — Native APK available, untested.',
+  '📱 Android — Native build available (source-only).',
+  '📱 Android — Experimental native release available through emulation.',
+  '📱 Android — Experimental native release available, tested on PC at 60 FPS.',
+  '📱 Android — Native build available, but not available for download.',
+  '📱 Android touchscreen controls — available in the PC release.'
+ ]){
+  const p=parsePost(reprimedPost.replace(reprimedAndroidStatus,status));
+  assert.deepEqual(p.additionalCategories,[],status);
+  assert.deepEqual(p.release_platforms.map(r=>r.label),['Windows','Linux','macOS'],status);
+ }
+});
