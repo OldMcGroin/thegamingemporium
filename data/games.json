@@ -114844,5 +114844,43 @@
     "date_added": "2027-01-01",
     "id": 5743,
     "page_slug": "metroid-prime-remastered-for-android"
+  },
+  {
+    "title": "Pokémon Legends: Arceus Recompilation 3",
+    "category": "decompilations-recompilations",
+    "platform": "Nintendo Switch",
+    "genre1": "rpg",
+    "genre2": "creature-collector",
+    "link": "https://github.com/retropcp/PokeLA-Victor",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "⚡ POKÉMON LEGENDS: ARCEUS — PokeLA-Victor v1.1.3 brings the action RPG natively to PC with improved performance, enhanced graphics and frame generation!\n\nMaintained by zenderman2 (RetroPCP), this unofficial static recompilation of the 2022 Nintendo Switch game is a performance-focused fork of fabioschmidt01's PokeL-ARecomp, building upon LAS Recomp and PokeZ-ARecomp.\n\n🔥 FEATURES:\n\n✅ SMOOTHER GAMEPLAY — 30 and 60 FPS gameplay modes with optional frame generation delivering up to 120 displayed FPS.\n\n✅ ENHANCED GRAPHICS — Up to 4x internal resolution scaling, HDR, improved shadows, reflections and experimental ultrawide support.\n\n✅ MODERN UPSCALING — Intel XeSS, AMD FSR 1, FSR 2 and experimental FSR 3.1 temporal anti-aliasing.\n\n✅ PERFORMANCE OPTIMISATIONS — Reduced stuttering, improved shader caching, faster asset streaming and optimised character rendering.\n\n✅ MODDING SUPPORT — Integrated LayeredFS mod manager, HD texture packs and experimental Atmosphère cheat compatibility.\n\n✅ HANDHELD OPTIMISATION — Dedicated Steam Deck LCD and OLED detection, Steam Machine support and automatic performance settings.\n\n🔥 NEW IN v1.1.3:\n\n🔹 Fixed Vulkan rendering errors and an AMD Radeon RX 7900 XTX driver timeout.\n\n🔹 Improved shader reuse and performance during camera movement.\n\n🔹 Fixed HUD rendering issues affecting HDR, anti-aliasing and frame generation.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux\n\n⚠️ Requires your own Pokémon Legends: Arceus Nintendo Switch game files with update v1.1.1.\n\n🤖 AI USAGE: The developers confirm AI assistance was used for coding, debugging, testing and documentation.\n\n💻 SOURCE CODE:\nhttps://github.com/retropcp/PokeLA-Victor\n\n📥 DOWNLOAD v1.1.3:\nhttps://github.com/retropcp/PokeLA-Victor/releases/tag/v1.1.3",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Pokemon",
+    "collection": "pokemon-legends-arceus",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5744-d56df51324c3e1b7.webp",
+    "date_added": "2027-01-01",
+    "id": 5744,
+    "page_slug": "pokemon-legends-arceus-recompilation-3"
   }
 ]
