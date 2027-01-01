@@ -324,10 +324,11 @@ export function mountXImporter(bridge){
   const show=categoryUsesPlatforms(categoryOf(card));
   for(const name of ['PlatformField','ReleaseField','Caveat'])field(card,name).hidden=!show;
   const hint=field(card,'BuildHint');
+  const androidSourceBuild=categoryOf(card)==='android-ports'&&parsed.sourceBuildTargets?.includes('Android');
   const androidReview=categoryOf(card)==='android-ports'&&parsed.availableUntested.includes('Android');
   const consoleReview=categoryOf(card)==='console-ports'&&parsed.reviewConsoleTargets?.length;
-  hint.hidden=!androidReview&&!consoleReview;
-  hint.textContent=androidReview?'Android is listed as an available native build, but the developer has not tested or verified it. Check the release before publishing.':
+  hint.hidden=!androidSourceBuild&&!androidReview&&!consoleReview;
+  hint.textContent=androidSourceBuild?'Android is explicitly supported through source builds. Building from source and checking playability are required; a ready-to-download native release is not confirmed.':androidReview?'Android is listed as an available native build, but the developer has not tested or verified it. Check the release before publishing.':
    consoleReview?'Experimental or unverified native console builds: '+parsed.reviewConsoleTargets.join(', ')+'. Listed as available; playability is not confirmed. Check the releases before publishing.':'';
  }
  function createCard(category,isPrimary){
