@@ -114724,5 +114724,50 @@
     "date_added": "2027-01-01",
     "id": 5740,
     "page_slug": "gintama-rumble-pc-port"
+  },
+  {
+    "title": "Propeller Arena PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "Sega Dreamcast",
+    "genre1": "air-combat-simulator",
+    "genre2": "",
+    "link": "https://github.com/Arial-Bold/Jumping-Take-Off",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "✈️ PROPELLER ARENA — Jumping Take Off v1.1 brings SEGA's cancelled Dreamcast aerial combat game natively to PC and Mac with ray tracing, 120 FPS and cross-platform online multiplayer!\n\nDeveloped by Arial-Bold, this unofficial enhanced native port of the unreleased 2001 arcade flight combat game builds upon decompiled C source code from the Preflight project.\n\n🔥 FEATURES:\n\n✅ ENHANCED GRAPHICS — Ray-traced shadows and reflections, widescreen, ultrawide and HDR support on compatible hardware.\n\n✅ HIGH FRAME RATES — Supports up to 120 FPS.\n\n✅ ONLINE CROSS-PLAY — Multiplayer compatibility with Dreamcast and GameCube players.\n\n✅ RESTORED TEXTURES — 4x upscaled textures, restored colours and redesigned interface elements faithful to the original.\n\n✅ EXPANDED CONTENT — Enhanced secret characters and an entirely new team, Wunderwaffle.\n\n✅ RETRO MODE — Switch back to the original Dreamcast visual presentation.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 5.1 surround sound.\n\n🔹 Mouse and keyboard support with adaptive controller button prompts.\n\n🔹 Integrated cross-platform game builder.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux (including Steam Deck)\n🔹 macOS (Intel & Apple Silicon)\n\n⚠️ Requires your own complete Propeller Arena V1.006 game files from the unreleased Dreamcast build. The original game disc and soundtrack are not included.\n\n🤖 AI USAGE: AI-assisted texture upscaling was used during the graphical restoration process.\n\n💻 PROJECT REPOSITORY:\nhttps://github.com/Arial-Bold/Jumping-Take-Off\n\n📥 DOWNLOAD v1.1:\nhttps://github.com/Arial-Bold/Jumping-Take-Off/releases/tag/v1.1",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Propeller Arena",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5741-cb9aa8dbdf890647.webp",
+    "date_added": "2027-01-01",
+    "id": 5741,
+    "page_slug": "propeller-arena-pc-port"
   }
 ]
