@@ -287,7 +287,7 @@ function affirmativeMatch(text,re){
   return [...text.matchAll(pattern)].find(m=>!(/\b(?:not|no|without|rather than|instead of|as opposed to)\s+(?:(?:an?|the|any|actual|unofficial|manual|native|static|dynamic|true|full|source.level|use|using)\s+)*$/i.test(text.slice(Math.max(0,m.index-90),m.index))))||null;
 }
 const ENGINE_REIMPLEMENTATION=/\b(?:engine reimplementation|reimplementation of|engine recreation|open[ -]source engine|clean[ -]room reimplementation)\b/i;
-const NATIVE_PORT=/\b(?:native\s+(?:PC\s+|Windows\s+|Linux\s+|macOS\s+)?(?:port|rebuild|implementation|execution|gameplay)|natively\s+(?:to|on|for)|runs?\s+natively)\b/i;
+const NATIVE_PORT=/\b(?:native\s+(?:(?:PC|Windows|Linux|macOS|Android|game)\s+)*(?:port|rebuild|remaster|recreation|implementation|execution|gameplay)|natively\s+(?:to|on|for)|runs?\s+natively)\b/i;
 const EMULATION_WRAPPER=/\b(?:(?:emulator|emulation)[ -]based(?:\s+(?:PC|console))?\s+(?:port|wrapper)|(?:emulator|emulation)\s+(?:port|wrapper)|compatibility wrapper)\b/i;
 function usesEmulator(text){
   if(affirmativeMatch(text,EMULATION_WRAPPER))return true;
@@ -322,7 +322,7 @@ function reconstructionEvidence(text){
 }
 
 
-function inferCategory(original,detail,intro,raw,release,hostPlatforms=[]){
+function inferCategory(original,detail,intro,raw,release,hostPlatforms=[],knownSource=false){
   // Headlines put the project type before the version and the feature summary.
   const typeHeadline=detail.split(/\b(?:v?\d+\.\d+(?:\.\d+)*|version\s+\d|brings|adds|introduces|delivers|improves|released|features|now supports)\b/i)[0];
   const head=original+' '+typeHeadline;
@@ -346,7 +346,14 @@ function inferCategory(original,detail,intro,raw,release,hostPlatforms=[]){
     return 'decompilations-recompilations';
   }
   if(fromHead==='console-ports'||fromIntro==='console-ports')return 'console-ports';
-  if(fromHead==='console-to-pc-port'||fromIntro==='console-to-pc-port'||hostPlatforms.some(p=>['Windows','Linux','macOS'].includes(p))){
+  // Explicit native ports/remasters may omit a literal "PC port" label.
+  // A known original edition and current native target(s) establish an
+  // adaptation even where the old Console to PC category matcher missed it.
+  // Do not override a more specific recognised project type.
+  const adaptationDescription=detail+' '+intro,adaptationClaim=affirmativeMatch(adaptationDescription,NATIVE_PORT);
+  const pendingAdaptation=adaptationClaim&&/\b(?:planned|future|proposed|aims? to|plans? to|hopes? to|will)\s+(?:(?:be|build|create|make|develop|an?|the|unofficial)\s+)*$/i.test(adaptationDescription.slice(0,adaptationClaim.index));
+  const nativeAdaptation=!fromHead&&!fromIntro&&knownSource&&release.length>0&&Boolean(adaptationClaim&&!pendingAdaptation);
+  if(fromHead==='console-to-pc-port'||fromIntro==='console-to-pc-port'||nativeAdaptation||hostPlatforms.some(p=>['Windows','Linux','macOS'].includes(p))){
     if(release.length===1&&release[0].label==='Android')return 'android-ports';
     if(release.length===1&&release[0].label==='Browser')return 'browser-based';
     if(release.length===1&&release[0].label==='Meta Quest')return 'vr-ports';
@@ -575,12 +582,14 @@ const RPG_ALIASES=Object.fromEntries([
  'wrpg','wrpgs','w rpg','w rpgs','western rpg','western role playing game',
  'arpg','arpgs','a rpg','a rpgs'
 ].map(name=>[name,'rpg']));
+// The catalogue's Party Game label already includes the noun "game".
+const PARTY_GAME=/\bparty[\s\u2010-\u2015-]+games?\b(?![\s\u2010-\u2015-]+(?:controls?|elements?|mechanics|style|inspired|features?|modes?|minigames?|support)\b)/i;
 const GENRES=[
  ['top-down-shooter',TOP_DOWN_SHOOTER],['run-and-gun',RUN_AND_GUN],['rail-shooter',RAIL_SHOOTER],
  ['first-person-shooter',/\b(?:first.person shooter|FPS)\b/i],['third-person-shooter',/\bthird.person shooter\b/i],
  ['racing',/\b(?:racing|racer)\b/i],['survival-horror',/\bsurvival horror\b/i],['metroidvania',/\bmetroidvania\b/i],
  ['beat-em-up',/\bbeat[\s'’‘ʼ-]*em[\s-]+ups?\b/i],['shoot-em-up',/\bshoot[\s'’‘ʼ-]*em[\s-]+ups?\b/i],['platformer',/\bplatform(?:er|ing)\b/i],
- ['rpg',RPG_GENRE],['fighting',/\bfighting games?\b/i],['sports',/\bsports\b/i],
+ ['rpg',RPG_GENRE],['fighting',/\bfighting games?\b/i],['party-game',PARTY_GAME],['sports',/\bsports\b/i],
  ['real-time-strategy',/\b(?:real.time strategy|RTS)\b/i],['strategy',/\bstrategy\b/i],['puzzle',/\bpuzzle\b/i],
  ['sandbox',/\bsandbox\b/i],['rhythm-based',/\brhythm\b/i],['adventure',/\badventure\b/i],['action',/\baction\b/i]
 ];
@@ -641,6 +650,9 @@ function resolveDetail(raw,kind,available){
     const alias=detailAliases[kind][key];
     return alias?choices.find(o=>collectionKey(o.value)===alias||collectionKey(o.label)===alias)?.value||'':'';
   };
+  if(kind==='genre'&&['party game','party games'].includes(key)){
+    return choices.find(o=>collectionKey(o.value)==='party game')?.value||match('party game')||match('party games');
+  }
   if(kind==='genre'&&Object.hasOwn(RPG_ALIASES,key)){
     const rpg=match('rpg');
     if(rpg)return rpg;
@@ -701,7 +713,7 @@ function sourcePlatformMentions(text){
   }
   return picked;
 }
-function sourceFromHeadlineAndFiles(detail,lines,available){
+function sourceCandidatesFromHeadlineAndFiles(detail,lines){
   const labels=new Set();
   // Only the source side of a directional statement is relevant. A console
   // immediately preceding "Port"/"Recompilation" may instead be the target.
@@ -731,8 +743,11 @@ function sourceFromHeadlineAndFiles(detail,lines,available){
     for(let i=mentions.length-1;i>0;i--)if(relevant.has(i)&&/^\s*(?:,\s*(?:and|or)?|and|or|\/|&)\s*$/i.test(clause.slice(mentions[i-1].index+mentions[i-1].length,mentions[i].index)))relevant.add(i-1);
     for(const i of relevant)labels.add(mentions[i].label);
   }
-  if(!labels.size)return null;
-  if(labels.size!==1)return '';
+  return [...labels];
+}
+function sourceFromHeadlineAndFiles(labels,available){
+  if(!labels.length)return null;
+  if(labels.length!==1)return '';
   const [label]=labels;
   return resolveDetail(label==='PlayStation 1'?'PlayStation':label,'platform',available)||resolveDetail(label,'platform',available)||'';
 }
@@ -747,11 +762,11 @@ function naturalGameGenres(intro,available){
   const pattern=known.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
   const context=collectionKey(intro.replace(/\b\d+(?:[.,]\d+)?\s*FPS\b/gi,''));
   const re=new RegExp('(?:^| )('+pattern+')(?: (?:game|title|classic)(?: with ('+pattern+') elements)?| with ('+pattern+') elements)(?= |$)','gu');
-  const pairs=[...context.matchAll(re)].filter(m=>resolveDetail(m[1],'genre',available)!=='rail-shooter'||affirmativeMatch(intro,RAIL_SHOOTER)).map(m=>[resolveDetail(m[1],'genre',available),(m[2]||m[3])?resolveDetail(m[2]||m[3],'genre',available):'']);
+  const pairs=[...context.matchAll(re)].filter(m=>{const genre=resolveDetail(m[1],'genre',available);return (genre!=='rail-shooter'||affirmativeMatch(intro,RAIL_SHOOTER))&&(!['party game','party games'].includes(collectionKey(genre))||affirmativeMatch(intro,PARTY_GAME));}).map(m=>[resolveDetail(m[1],'genre',available),(m[2]||m[3])?resolveDetail(m[2]||m[3],'genre',available):'']);
   // The genre noun can stand on its own (e.g. "1999 top-down run-and-gun
   // shooter, combining ...") without a redundant "game" or "classic".
   if(!pairs.length){
-    const distinctive=TOP_DOWN_SHOOTER.test(intro)?'top-down-shooter':RUN_AND_GUN.test(intro)?'run-and-gun':affirmativeMatch(intro,RAIL_SHOOTER)?'rail-shooter':'';
+    const distinctive=TOP_DOWN_SHOOTER.test(intro)?'top-down-shooter':RUN_AND_GUN.test(intro)?'run-and-gun':affirmativeMatch(intro,RAIL_SHOOTER)?'rail-shooter':affirmativeMatch(intro,PARTY_GAME)?'party-game':'';
     const value=resolveDetail(distinctive,'genre',available);
     if(value)pairs.push([value,'']);
   }
@@ -761,7 +776,7 @@ function naturalGameGenres(intro,available){
   return {genre1:primary.length===1?primary[0]:'',genre2:primary.length===1&&secondary.length===1&&secondary[0]!==primary[0]?secondary[0]:'',conflicting:primary.length>1||secondary.length>1};
 }
 export const RELEASE = [
- ['Windows',/\bWindows\b/i],['Linux',/\bLinux\b/i],['macOS',/\b(?:macOS|Mac OS)\b/i],['Android',/\bAndroid\b/i],
+ ['Windows',/\bWindows\b(?!\s+Subsystem\s+for\s+Linux)/i],['Linux',/\bLinux\b/i],['macOS',/\b(?:macOS|Mac OS)\b/i],['Android',/\bAndroid\b/i],
  ['iOS',/\biOS\b/i],['Nintendo Switch 2',/\b(?:Nintendo )?Switch 2\b/i],['Nintendo Switch',/\b(?:Nintendo )?Switch(?! 2)\b/i],
  ['PS Vita',/\b(?:PS Vita|PlayStation Vita)\b/i],['PSP',/\b(?:PSP|PlayStation Portable)\b/i],['PlayStation 4',/\b(?:PlayStation 4|PS4)\b/i],
  ['PlayStation 5',/\b(?:PlayStation 5|PS5)\b/i],['PlayStation 3',/\b(?:PlayStation 3|PS3)\b/i],['PlayStation 1',/\b(?:PlayStation 1|PS1|PSX)\b/i],
@@ -788,12 +803,16 @@ function releaseUsesCompatibility(text){
     return !negated;
   });
 }
+const WSL_MENTION=/\b(?:WSL(?:\s*2)?|Windows Subsystem for Linux)\b/i;
+const WSL_LIMITED_TEST=/\b(?:(?:only|exclusively)\s+(?:been\s+)?(?:tested|verified|run|played)|(?:tested|verified|run|played)\s+(?:only|exclusively))\s+(?:through|via|on|in|under|using|with)\s+(?:WSL(?:\s*2)?|Windows Subsystem for Linux)\b|\b(?:tested|verified|run|played)\s+(?:through|via|on|in|under|using|with)\s+(?:WSL(?:\s*2)?|Windows Subsystem for Linux)\s+only\b|\btesting\s+(?:has\s+been\s+|is\s+|was\s+)?limited\s+to\s+(?:WSL(?:\s*2)?|Windows Subsystem for Linux)\b/i;
 function releaseBuildCaveats(lines){
   const developerUntested=/^(?:(?:not|never)\s+(?:yet\s+|been\s+)*(?:tested|verified)|untested|unverified)\s+by\s+(?:the\s+)?developers?\s*$/i;
   return lines.filter(line=>!/^#|https?:\/\//i.test(line))
-    .flatMap(line=>line.split(/[.!?;](?:\s+|$)/))
+    .flatMap(line=>line.split(/[.!?;](?:\s+|$)|,\s*(?:while|whereas|but)\s+(?=(?:native\s+)?(?:Linux|Windows|Android|macOS|iOS|PS[1-5]|PlayStation|Xbox|Nintendo|Steam Deck)\b)/i))
     .map(clause=>clause.replace(/^[^\p{L}\p{N}]+/u,'').trim())
     .flatMap(clause=>{
+      if(/^(?:native\s+)?Linux\b/i.test(clause)&&WSL_LIMITED_TEST.test(clause))
+        return [{subject:'Linux',developerUntested:false}];
       const match=clause.match(/^(.{1,110}?)\s+(?:native\s+)?(?:builds?|releases?|versions?|ports?)\s+(?:(?:have|has|had|is|are|was|were|remain|remains|will be)\s+)?(.+)$/i);
       if(!match||!RELEASE_NOT_CONFIRMED.test(match[2])&&!releaseUsesCompatibility(match[2]))return [];
       return [{subject:match[1],developerUntested:developerUntested.test(match[2].trim())}];
@@ -918,18 +937,20 @@ export function parsePost(text, url, catalogueOptions={}) {
   };
   const naturalPlatform=naturalSourcePlatform(intro,catalogueOptions.platform);
   const sourceConsole=consoleSource(intro,catalogueOptions.platform);
-  const sourcePlatform=naturalPlatform??sourceConsole??sourceFromHeadlineAndFiles(detail,lines,catalogueOptions.platform);
+  const sourceCandidates=sourceCandidatesFromHeadlineAndFiles(detail,lines);
+  const sourcePlatform=naturalPlatform??sourceConsole??sourceFromHeadlineAndFiles(sourceCandidates,catalogueOptions.platform);
   if(!Object.hasOwn(fields,'original platform')&&sourcePlatform==='')detailWarnings.push('conflicting original platform descriptions');
   const platform=explicit('original platform','platform',sourcePlatform??(ORIGINAL.find(([,r])=>r.test(intro))?.[0]||''));
   const originalConsole=consoleIdentity(platform);
   // Frame-rate claims such as 120 FPS are not first-person shooter genres.
   const genreContext=(intro+' '+detail).replace(/\b\d+(?:[.,]\d+)?\s*FPS\b/gi,'');
   const genres=GENRES.filter(([g,r])=>r.test(genreContext)&&
-    (!['top-down-shooter','run-and-gun','rail-shooter'].includes(g)||resolveDetail(g,'genre',catalogueOptions.genre))&&
+    (!['top-down-shooter','run-and-gun','rail-shooter','party-game'].includes(g)||resolveDetail(g,'genre',catalogueOptions.genre))&&
     (g!=='rail-shooter'||affirmativeMatch(genreContext,RAIL_SHOOTER))&&
-    (g!=='run-and-gun'||!TOP_DOWN_SHOOTER.test(genreContext))).map(([g])=>g);
+    (g!=='party-game'||affirmativeMatch(genreContext,PARTY_GAME))&&
+    (g!=='run-and-gun'||!TOP_DOWN_SHOOTER.test(genreContext))).map(([g])=>g==='party-game'?resolveDetail(g,'genre',catalogueOptions.genre):g);
   const nativeHeading=/^[^\p{L}\p{N}]*(?:currently\s+)?(?:available\s+natively|native\s+(?:builds?|releases?)\s+(?:currently\s+)?available|available\s+native\s+(?:builds?|releases?))\s+(?:for|on)\s*:\s*$/iu;
-  const availabilityHeading=/^[^\p{L}\p{N}]*(?:currently\s+)?available\s+(?:for|on)\s*:\s*$/iu;
+  const availabilityHeading=/^[^\p{L}\p{N}]*(?:currently\s+)?available\s+(?:for|on|(?:release\s+)?platforms?)\s*:\s*$/iu;
   const nativeIndex=lines.findIndex(x=>nativeHeading.test(x));
   const releaseIndex=nativeIndex>=0?nativeIndex:lines.findIndex(x=>availabilityHeading.test(x));
   const projectDescription=[fields['project type'],detail,intro].filter(Boolean).join(' ');
@@ -949,7 +970,8 @@ export function parsePost(text, url, catalogueOptions={}) {
     const row=releaseLines.find(s=>consoleLabels.has(label)?releaseConsoles.get(s).has(label):re.test(s));
     if(!row||/\b(?:planned|coming soon|unsupported|not available|proton|wine|source.only|build from source)\b/i.test(row))continue;
     const experimental=/\bexperimental\b/i.test(row);
-    const needsReview=RELEASE_NOT_CONFIRMED.test(row)||experimental;
+    const wslReview=label==='Linux'&&WSL_MENTION.test(row);
+    const needsReview=RELEASE_NOT_CONFIRMED.test(row)||experimental||wslReview;
     if(emulatorBased){
       if(!needsReview)hostPlatforms.push(label);
       continue;
@@ -974,7 +996,7 @@ export function parsePost(text, url, catalogueOptions={}) {
     const tested=experimental&&!contradictoryConsole&&testedExperimentalRelease(label,re,row,lines,nativeIndex>=0);
     const availableConsole=consoleExperimental&&!tested&&!contradictoryConsole&&label!==originalConsole&&
       availableExperimentalConsole(label,row,lines.filter(line=>!releaseLines.includes(line)),nativeIndex>=0);
-    if(!nativeEvidence||RELEASE_NOT_CONFIRMED.test(row)||(experimental&&!tested&&!availableConsole)) {
+    if(!nativeEvidence||wslReview||RELEASE_NOT_CONFIRMED.test(row)||(experimental&&!tested&&!availableConsole)) {
       uncertain.push(label);
       continue;
     }
@@ -982,7 +1004,8 @@ export function parsePost(text, url, catalogueOptions={}) {
     else if(availableConsole)experimentalConsoleBuilds.push(label);
     release_platforms.push({id:releaseId(label),label,classification:label==='Browser'?'hosted':'downloadable',verification:'manual',evidence_url:source});
   }
-  let category=explicit('category','category',inferCategory(original,fields['project type']||detail,intro,raw,release_platforms,hostPlatforms));
+  const knownSource=Boolean(platform||sourceCandidates.length||sourcePlatform==='');
+  let category=explicit('category','category',inferCategory(original,fields['project type']||detail,intro,raw,release_platforms,hostPlatforms,knownSource));
   // The retired slug is only an internal inference signal; never publish it.
   if(category==='console-to-pc-port')category='decompilations-recompilations';
   const categoryChoices=(catalogueOptions.category??detailDefaults.category).filter(o=>(typeof o==='string'?o:o.value)!=='console-to-pc-port');
@@ -992,9 +1015,17 @@ export function parsePost(text, url, catalogueOptions={}) {
   // Explicitly developer-untested builds may merit category entries,
   // but remain unchecked as release platforms.
   const androidAvailable=targets.has('Android')||availableUntested.includes('Android');
+  const typedPort=['decompilations-recompilations','console-ports','in-the-works'].includes(category);
   const portProject=/\b(?:port(?:s|ed|ing)?|recompil(?:ation|ed)|decompil(?:ation|ed))\b/i.test(projectDescription)
-    ||(['decompilations-recompilations','console-to-pc-port','console-ports','in-the-works'].includes(category)&&Boolean(reconstructionEvidence(projectDescription)));
+    ||(typedPort&&Boolean(reconstructionEvidence(projectDescription)||nativeEvidence&&affirmativeMatch(projectDescription,NATIVE_PORT)));
   const originalKey=collectionKey(platform);
+  // A single-valued original-platform field may need review when the
+  // project supports multiple source versions. Independent target choices
+  // still work. Do not infer an Android port if Android may be a source.
+  const androidSource=originalKey==='android'||(!platform&&(
+    sourceCandidates.includes('Android')||/\bAndroid\b/i.test(fields['original platform']||'')||
+    /\b(?:originally (?:released|launched|published) (?:on|for)|the original|(?:recompilation|port|rewrite|remaster) of|based on|from)\s+(?:(?:the|an?|original|\d{4})\s+)*Android(?:\s+(?:game|release|version|edition|copy|build|port|ROM)\b|\s*[,.;]|$)/i.test(intro)));
+
   const sameOriginal=label=>collectionKey(label)===originalKey||Boolean(originalConsole&&originalConsole===label);
   const playableConsoleTargets=release_platforms.filter(r=>consoleLabels.has(r.label)&&!sameOriginal(r.label)).map(r=>r.label);
   const reviewConsoleTargets=[...new Set([...experimentalConsoleBuilds,...availableUntested])].filter(label=>consoleLabels.has(label)&&!sameOriginal(label)&&
@@ -1021,7 +1052,7 @@ export function parsePost(text, url, catalogueOptions={}) {
   // Distinct available desktop/console/other builds preserve multi-category
   // imports; engine reimplementations, mods and fan games keep their own type.
   const androidCategory=resolveDetail('android-ports','category',categoryChoices);
-  const androidOnly=portProject&&nativeEvidence&&androidAvailable&&originalKey!=='android'&&
+  const androidOnly=portProject&&nativeEvidence&&androidAvailable&&!androidSource&&
     [...targets,...availableUntested,...hostPlatforms].every(label=>label==='Android');
   if(androidCategory&&androidOnly&&portClassification)category=androidCategory;
   const titleConsoleTargets=category===consoleCategory?destinationConsoles:consoleCategoryTargets;
@@ -1038,7 +1069,7 @@ export function parsePost(text, url, catalogueOptions={}) {
       // Do not automatically tick a contradictory platform classification.
       // Users can still select any category after checking the project.
       if(((consoleOnly&&category===consoleCategory)||(androidOnly&&category===androidCategory))&&matched==='decompilations-recompilations')continue;
-      if((matched==='android-ports'&&(!androidAvailable||originalKey==='android'))||
+      if((matched==='android-ports'&&(!androidAvailable||androidSource))||
          (matched==='browser-based'&&!targets.has('Browser'))||
          (matched==='console-ports'&&!consoleTarget)){
         if(matched!==category)detailWarnings.push('verify playable release for '+label);
@@ -1052,7 +1083,7 @@ export function parsePost(text, url, catalogueOptions={}) {
   // Non-platform categories must be explicitly classified or hand-selected;
   // an open-source licence/mod support alone does not make a new category.
   if(!noExtras){
-    if((portProject&&platform||implementationProject)&&originalKey!=='android'&&androidAvailable)
+    if((portProject&&(platform||typedPort&&nativeEvidence)||implementationProject)&&!androidSource&&androidAvailable)
       addCategory(resolveDetail('android-ports','category',categoryChoices));
     if((platform||implementationProject)&&originalKey!=='browser'&&targets.has('Browser'))
       addCategory(resolveDetail('browser-based','category',categoryChoices));
@@ -1063,7 +1094,7 @@ export function parsePost(text, url, catalogueOptions={}) {
   const naturalGenres=naturalGameGenres(intro,catalogueOptions.genre);
   if(!Object.hasOwn(fields,'genre')&&naturalGenres?.conflicting)detailWarnings.push('conflicting genre descriptions');
   const genre1=explicit('genre','genre',naturalGenres?naturalGenres.genre1:genres[0]||'');
-  const second=explicit('secondary genre','genre',Object.hasOwn(fields,'genre')?'':naturalGenres?naturalGenres.genre2: ['run-and-gun','top-down-shooter','rail-shooter'].includes(genre1)?'':genres[1]||'');
+  const second=explicit('secondary genre','genre',Object.hasOwn(fields,'genre')?'':naturalGenres?naturalGenres.genre2: ['run-and-gun','top-down-shooter','rail-shooter','party-game','party-games'].includes(genre1)?'':genres[1]||'');
   const genre2=second===genre1?'':second;
   const title=parts.length>1?formatTitle(original,detail,intro,category,platform,release_platforms,fields['project type'],titleConsoleTargets,requirement):'';
   const categoryTitles=Object.fromEntries(categoryChoices.map(o=>typeof o==='string'?o:o.value).filter(Boolean).map(c=>[c,parts.length>1?formatTitle(original,detail,intro,c,platform,release_platforms,fields['project type'],titleConsoleTargets,requirement):'']));

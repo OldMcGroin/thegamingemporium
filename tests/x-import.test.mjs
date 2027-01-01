@@ -2442,3 +2442,206 @@ test('game rewrite evidence must describe the game itself, not tools, dependenci
  assert.equal(make('as a fan game based on a native rewrite of the original SNES game.').category,'fan-games');
  assert.equal(make('as an open-source engine reimplementation of the SNES game.').category,'open-source');
 });
+
+const overcookedPost=`🍳 OVERCOOKED! ALL YOU CAN EAT — Overcooked Recomp v1.2.0 brings cross-platform cooperative cooking chaos to Windows, Linux and Android!
+
+Developed by Pedro Cavalcanti (PedroCavalcanti-coder), this unofficial port of the cooperative cooking party game targets the Nintendo Switch release, utilising dynamic recompilation through Dynarmic on PC and direct ARM64 execution on Android, with Vulkan rendering.
+
+🔥 FEATURES:
+
+✅ FOUR-PLAYER MULTIPLAYER — Local cooperative gameplay, LAN multiplayer and experimental internet connectivity.
+
+✅ CROSS-PLATFORM PLAY — PC and Android players can join the same multiplayer session.
+
+✅ ENHANCED GRAPHICS — Adjustable rendering resolution, frame rate limits and VSync.
+
+✅ TOUCHSCREEN CONTROLS — Customisable on-screen buttons with adjustable positions and sizes.
+
+✅ MULTILINGUAL SUPPORT — All 11 original game languages supported.
+
+✅ CUSTOM LEVEL CREATION — Browser-based level editor included with the source code.
+
+🔥 NEW IN v1.2.0:
+
+🔹 PC-to-Android multiplayer and internet-based invitations.
+
+🔹 Improved mobile performance and reduced memory consumption.
+
+🔹 Automatic shader compilation directly on Android devices.
+
+💻 Available platforms:
+
+🔹 Windows
+🔹 Linux
+🔹 Android
+
+⚠️ Early release. Linux has only been tested through WSL, while Android testing has been conducted on a Samsung Galaxy A54. Requires your own extracted Nintendo Switch game files, version 1.0.10.
+
+🤖 AI USAGE — AI-assisted development confirmed through GitHub commit records crediting Claude.
+
+💻 SOURCE CODE:
+https://github.com/PedroCavalcanti-coder/Overcooked_Recomp
+
+📥 DOWNLOAD v1.2.0:
+https://github.com/PedroCavalcanti-coder/Overcooked_Recomp/releases/tag/v1.2.0
+
+🌐 Discover more recompilations and Android ports at The Gaming Emporium:
+https://www.thegamingemporium.com/
+
+#Overcooked #OvercookedAllYouCanEat #Recompilation #AndroidGaming #PCGaming #CoOpGaming #TheGamingEmporium`;
+
+const odinSpherePost=`⚔️ ODIN SPHERE LEIFTHRASIR — Psypher v0.9.1 brings Vanillaware's acclaimed action RPG natively to PC, Mac and Android with enhanced visuals, ultrawide support and unlocked frame rates!
+
+Developed by Roman215, this unofficial native remaster of the 2016 action RPG rebuilds the PlayStation 3 and PlayStation 4 versions using Unreal Engine 5, alongside a lightweight SDL/Vulkan implementation for additional platforms.
+
+🔥 FEATURES:
+
+✅ COMPLETE GAME — Includes both Refined and Classic modes, covering all five character stories and their endings.
+
+✅ ENHANCED GRAPHICS — High-resolution artwork, ultrawide support and high-refresh-rate rendering without altering gameplay speed.
+
+✅ EXPANDED SAVE SYSTEM — Up to 100 save slots per mode, quick saves, autosaves and PS3/PS4 save importing.
+
+✅ CUSTOMISABLE GAMEPLAY — Adjustable experience, money, item drops, health bonuses and inventory capacity.
+
+✅ MODERN CONTROLS — Fully remappable controller, keyboard and mouse inputs, alongside Android touchscreen controls.
+
+✅ ACHIEVEMENTS — Original trophies, 48 additional Classic Mode trophies and RetroAchievements integration.
+
+🔥 ADDITIONAL FEATURES:
+
+🔹 Custom artwork, audio, voice and text mods.
+
+🔹 Optional fixes for original game bugs.
+
+🔹 Multilingual support based on your game files.
+
+🔥 NEW IN v0.9.1:
+
+🔹 Fixed Classic Mode inventory softlocks.
+
+🔹 Corrected interface and tutorial issues.
+
+🔹 Improved RecompLauncher integration.
+
+💻 Available natively for:
+
+🔹 Windows
+🔹 Linux
+🔹 macOS
+🔹 Android
+
+⚠️ Both game modes are implemented, although playtesting remains limited. Native Linux and macOS builds are available but remain largely untested on physical hardware.
+
+Requires your own supported PlayStation 3 or PlayStation 4 game files.
+
+💻 SOURCE CODE:
+https://github.com/Roman215/Psypher
+
+📥 DOWNLOAD v0.9.1:
+https://github.com/Roman215/Psypher/releases/tag/v0.9.1
+
+🌐 Discover more native ports and fan remasters at The Gaming Emporium:
+https://www.thegamingemporium.com/
+
+#OdinSphere #OdinSphereLeifthrasir #Psypher #Vanillaware #PS3 #PS4 #PCGaming #AndroidGaming #ActionRPG #TheGamingEmporium`;
+
+const liveImportOptions={category:['decompilations-recompilations','android-ports','console-ports','open-source','mods','fan-games','utility','in-the-works','browser-based'],platform:['Nintendo Switch','PlayStation 3','PlayStation 4','Android','Windows','SNES','Nintendo 64'],genre:[{value:'party-game',label:'Party Game'},{value:'rpg',label:'RPG'},'action','cooking-simulator','puzzle','racing']};
+test('Overcooked supplied write-up detects Party Game, available platforms, and both category entries',()=>{
+ for(const options of [{},liveImportOptions]){
+  const p=parsePost(overcookedPost,'',options);
+  assert.equal(p.title,'Overcooked! All You Can Eat PC Port');
+  assert.equal(p.category,'decompilations-recompilations');
+  assert.deepEqual(p.additionalCategories,['android-ports']);
+  assert.equal(p.categoryTitles['android-ports'],'Overcooked! All You Can Eat for Android');
+  assert.equal(p.genre1,'party-game');
+  assert.equal(p.genre2,'');
+  assert.equal(p.platform,'Nintendo Switch');
+  assert.deepEqual(p.release_platforms.map(r=>r.id),['windows','android']);
+  assert.deepEqual(p.uncertain,['Linux']);
+  assert.equal(p.link,'https://github.com/PedroCavalcanti-coder/Overcooked_Recomp');
+ }
+});
+test('Party Game uses the existing singular or legacy genre option, and not incidental party-game modes',()=>{
+ const make=(desc,genre)=>parsePost('🎮 EXAMPLE — Native PC Port\nDeveloped as a native port of '+desc+'.\n💻 Available platforms:\n🔹 Windows','',{genre});
+ assert.equal(make('the original SNES party game',['party-game','rpg']).genre1,'party-game');
+ assert.equal(make('the original SNES party game',['party-games','rpg']).genre1,'party-games');
+ assert.equal(make('the original SNES party game',['rpg']).genre1,'');
+ assert.equal(make('the SNES racing game with party-game modes',['party-game','racing']).genre1,'racing');
+ assert.equal(make('the original SNES game, not a party game',['party-game','rpg']).genre1,'');
+ const explicit=overcookedPost.replace('🔥 FEATURES:','🎮 GAME DETAILS:\n🔹 Genre: Party Games\n\n🔥 FEATURES:');
+ assert.equal(parsePost(explicit,'',liveImportOptions).genre1,'party-game');
+});
+test('generic available platforms list still requires affirmative native evidence; WSL-only testing is Linux-specific',()=>{
+ for(const heading of ['Available platforms:','Currently available platforms:','Available release platforms:']){
+  const p=parsePost(overcookedPost.replace('Available platforms:',heading));
+  assert.deepEqual(p.release_platforms.map(r=>r.label),['Windows','Android']);
+ }
+ for(const warning of ['Linux has only been tested through WSL','Linux has been tested only on WSL2','Linux builds have been tested through WSL only','Linux testing has been limited to Windows Subsystem for Linux']){
+  const p=parsePost(overcookedPost.replace('Linux has only been tested through WSL',warning));
+  assert.deepEqual(p.release_platforms.map(r=>r.label),['Windows','Android'],warning);
+  assert.deepEqual(p.uncertain,['Linux'],warning);
+ }
+ const native=parsePost(overcookedPost.replace('Linux has only been tested through WSL','Linux has been tested on physical hardware; WSL was used for development'));
+ assert.deepEqual(native.release_platforms.map(r=>r.label),['Windows','Linux','Android']);
+ const row=parsePost(overcookedPost.replace('🔹 Linux','🔹 Linux (Windows Subsystem for Linux only)').replace('🔹 Windows\n','').replace('Linux has only been tested through WSL, ',''));
+ assert.deepEqual(row.release_platforms.map(r=>r.label),['Android']);
+ assert.deepEqual(row.uncertain,['Linux']);
+ const plain=parsePost('🎮 EXAMPLE — PC Port\nDeveloped as a PC port of the SNES game.\n💻 Available platforms:\n🔹 Windows\n🔹 Linux (Proton)');
+ assert.equal(plain.category,'decompilations-recompilations');
+ assert.deepEqual(plain.release_platforms,[]);
+ assert.deepEqual(plain.uncertain,['Windows']);
+});
+test('Odin Sphere supplied native remaster prepares PC and Android entries despite multiple possible original systems',()=>{
+ for(const options of [{},liveImportOptions]){
+  const p=parsePost(odinSpherePost,'',options);
+  assert.equal(p.category,'decompilations-recompilations');
+  assert.deepEqual(p.additionalCategories,['android-ports']);
+  assert.equal(p.title,'Odin Sphere Leifthrasir PC Port');
+  assert.equal(p.categoryTitles['android-ports'],'Odin Sphere Leifthrasir for Android');
+  assert.equal(p.platform,'');
+  assert.ok(p.detailWarnings.includes('conflicting original platform descriptions'));
+  assert.equal(p.genre1,'rpg');
+  assert.deepEqual(p.release_platforms.map(r=>r.id),['windows','android']);
+  assert.deepEqual(p.uncertain,['Linux','macOS']);
+  assert.equal(p.link,'https://github.com/Roman215/Psypher');
+  assert.ok(!Object.hasOwn(p.categoryTitles,'console-to-pc-port'));
+ }
+});
+test('native adaptations and old PC-port signals map to active category without overriding other project types',()=>{
+ const make=(intro,head='Project v1.0 brings the original game natively to PC and Android',rows=['Windows','Android'],requirements='Requires your own N64 ROM.')=>parsePost('🎮 EXAMPLE — '+head+'\nDeveloped '+intro+'\n💻 Available natively for:\n'+rows.map(s=>'🔹 '+s).join('\n')+'\n'+requirements,'',liveImportOptions);
+ for(const intro of [
+  'as a native remaster of the original N64 game.',
+  'as a native rebuild of the original N64 game.',
+  'as an unofficial project recreating the original N64 game.',
+  'as a native PC port of the N64 game.',
+  'as a native remaster of the original game.'
+ ]){
+  const p=make(intro);
+  assert.equal(p.category,'decompilations-recompilations',intro);
+  assert.deepEqual(p.additionalCategories,['android-ports'],intro);
+ }
+ const mobile=make('as a native remaster of the original N64 game.','Native remaster',['Android']);
+ assert.equal(mobile.category,'android-ports');assert.deepEqual(mobile.additionalCategories,[]);
+ const unknown=make('as a static recompilation of the original game.','Static Recompilation',['Windows','Android'],'');
+ assert.equal(unknown.platform,'');assert.deepEqual(unknown.additionalCategories,['android-ports']);
+ const legacy=make('as a PC port of the N64 game.','PC Port',['Windows']);
+ assert.equal(legacy.category,'decompilations-recompilations');
+ const explicit=make('as a native remaster of the N64 game.','Project v1.0',['Windows','Android'],'Requires your own N64 ROM.\n🎮 GAME DETAILS:\n🔹 Category: Console To PC Port');
+ assert.equal(explicit.category,'decompilations-recompilations');assert.deepEqual(explicit.additionalCategories,['android-ports']);
+ for(const [intro,expected] of [
+  ['as a mod for a native remaster of the N64 game.','mods'],
+  ['as an open-source engine reimplementation of the N64 game.','open-source'],
+  ['as a fan game inspired by the N64 game.','fan-games'],
+  ['as a launcher for a native remaster of the N64 game.','utility']
+ ])assert.equal(make(intro).category,expected,intro);
+ for(const row of ['Android (planned)','Android (unsupported)','Android (source-only)','Android (Proton)','Android (untested)','Android (emulator)']){
+  assert.deepEqual(make('as a native remaster of the N64 game.','Native remaster',['Windows',row]).additionalCategories,[],row);
+ }
+ const androidOriginal=make('as a native remaster of the original Android game.','Native remaster',['Windows','Android'],'Requires your own Android game files.');
+ assert.equal(androidOriginal.platform,'Android');assert.deepEqual(androidOriginal.additionalCategories,[]);
+ const ambiguous=make('as a native remaster of the original game.','Native remaster',['Windows','Android'],'Requires your own N64 or Android game files.');
+ assert.equal(ambiguous.platform,'');assert.deepEqual(ambiguous.additionalCategories,[]);
+ const conflict=make('as a native remaster of the original game.','Native remaster',['Windows','Android'],'Requires your own PlayStation 3 or PlayStation 4 game files.\n🎮 GAME DETAILS:\n🔹 Additional categories: None');
+ assert.deepEqual(conflict.additionalCategories,[]);
+});
