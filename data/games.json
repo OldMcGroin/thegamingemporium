@@ -115134,5 +115134,43 @@
     "date_added": "2027-01-01",
     "id": 5752,
     "page_slug": "fire-emblem-path-of-radiance-pc-port-2"
+  },
+  {
+    "title": "Top Gear 2 PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "SNES",
+    "genre1": "arcade-racing",
+    "genre2": "",
+    "link": "https://github.com/Undeon/tg2-recomp",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🏎️ TOP GEAR 2 — Top Gear 2 Recomp v0.2.0 brings the classic SNES racer natively to PC with true widescreen support, modern controller compatibility and save states!\n\nDeveloped by Undeon, this unofficial native reimplementation of Gremlin Interactive's 1993 SNES arcade racing game has been rewritten from scratch in C# using .NET 10 Native AOT, without requiring an external emulator.\n\n🔥 FEATURES:\n\n✅ NATIVE WIDESCREEN — True 16:9 presentation at an internal resolution of 400×224 without stretching the original image.\n\n✅ ENHANCED DISPLAY OPTIONS — Fullscreen mode, integer scaling, classic 4:3 presentation and 4K CRT-style bezels.\n\n✅ SAVE STATES — Ten dedicated save slots with quick-save and quick-load functionality.\n\n✅ LOCAL MULTIPLAYER — Supports single-player and two-player racing.\n\n✅ MODERN CONTROLLER SUPPORT — SDL3-powered gamepad compatibility with hot-plug support.\n\n✅ FAITHFUL DRIVING PHYSICS — Refined steering, cornering, drifting, off-road friction and collision behaviour based on the original SNES game.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Enhanced wheel particle and tyre smoke effects.\n🔹 English and Brazilian Portuguese language support.\n🔹 No advertisements, telemetry or internet connection required.\n\n💿 Requires your own clean, headerless US Top Gear 2 SNES ROM. No original ROM or game assets are distributed.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux\n\n🚧 Online multiplayer is planned for a future release.\n\n🤖 AI DISCLOSURE — Development utilises Google's Gemini for AI-assisted code generation, with human-led architecture, debugging and extensive validation against original SNES gameplay.\n\n📜 Closed-source project, permanently free to download and use.\n\n⭐ Support the developer with a GitHub star!\n\n💻 PROJECT REPOSITORY & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/Undeon/tg2-recomp\n\n📦 FREE DOWNLOAD v0.2.0:\n\n🔗 https://github.com/Undeon/tg2-recomp/releases/tag/v0.2.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5753-31b6078d187dc7da.webp",
+    "date_added": "2027-01-01",
+    "id": 5753,
+    "page_slug": "top-gear-2-pc-port"
   }
 ]
