@@ -114257,5 +114257,43 @@
     "date_added": "2027-01-01",
     "id": 5727,
     "page_slug": "overcooked-all-you-can-eat-for-android"
+  },
+  {
+    "title": "The Legend of Zelda: Ocarina of Time 3D & Majora's Mask 3D Recompilation",
+    "category": "decompilations-recompilations",
+    "platform": "Nintendo 3DS",
+    "genre1": "adventure",
+    "genre2": "rpg",
+    "link": "https://github.com/joeconsorti/Zelda-3DS-Recompiled",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🗡️ THE LEGEND OF ZELDA: OCARINA OF TIME 3D & MAJORA'S MASK 3D — Zelda 3DS Recompiled v0.1.4 Alpha brings both adventures natively to Windows and Android!\n\nDeveloped by Joe Consorti (@joeconsorti on GitHub), these unofficial static recompilations of the 2011 and 2015 Nintendo 3DS action-adventure games build upon tgacquin's SariaUI and DekUI projects, with native code execution and Vulkan rendering.\n\n🔥 FEATURES:\n\n✅ ENHANCED GRAPHICS — Up to 6x rendering resolution, dynamic shadows, ambient occlusion, bloom, 3D grass and ground mist.\n\n✅ SMOOTHER GAMEPLAY — Optional frame interpolation and adjustable draw distances.\n\n✅ SINGLE-SCREEN INTERFACE — Redesigned inventories, equipment menus, HD dialogue and interactive world maps.\n\n✅ MODERN CONTROLS — Free camera, remappable keyboard and controller inputs, touchscreen controls and motion aiming.\n\n✅ QUALITY-OF-LIFE IMPROVEMENTS — Adjustable movement speeds, faster dialogue, manual jumping and customisable HUD elements.\n\n✅ CUSTOM CHALLENGES — Adjustable damage multipliers, healing restrictions and item drop settings.\n\n🔥 NEW IN v0.1.4:\n\n🔹 Enhanced grass rendering with improved performance.\n\n🔹 Support for converted Citra/Azahar texture packs and compatible LayeredFS modifications.\n\n🔹 Experimental chest reward randomiser and integrated launcher update checks.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Android\n\n⚠️ Early alpha releases. Requires your own compatible Nintendo 3DS game dumps and Vulkan-capable hardware.\n\n💻 SOURCE CODE:\nhttps://github.com/joeconsorti/Zelda-3DS-Recompiled\n\n📥 DOWNLOAD v0.1.4 Alpha:\nhttps://github.com/joeconsorti/Zelda-3DS-Recompiled/releases/tag/v0.1.4-alpha",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "The Legend of Zelda",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5728-fe24a5ff078941ce.webp",
+    "date_added": "2027-01-01",
+    "id": 5728,
+    "page_slug": "the-legend-of-zelda-ocarina-of-time-3d-majora-s-mask-3d-recompilation"
   }
 ]
