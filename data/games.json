@@ -114821,5 +114821,28 @@
     "date_added": "2027-01-01",
     "id": 5742,
     "page_slug": "metroid-prime-remastered-pc-port"
+  },
+  {
+    "title": "Metroid Prime Remastered for Android",
+    "category": "android-ports",
+    "platform": "",
+    "genre1": "metroidvania",
+    "genre2": "",
+    "link": "https://github.com/gminustwo/reprimed",
+    "video_link": "",
+    "release_platforms": [],
+    "notes": "🚀 METROID PRIME REMASTERED — Reprimed v1.0.0, formerly PrimeRecomp, introduces decompiled game code, major performance improvements and enhanced native PC and Android support!\n\nDeveloped by gminustwo, with research from the PrimeDecomp project, this unofficial native port of the 2023 Nintendo Switch first-person Metroidvania combines decompilation and recompilation techniques to deliver improved performance across modern platforms.\n\n🔥 FEATURES:\n\n✅ ENHANCED GRAPHICS — Up to 8K resolution, ultrawide support, HDR, improved model detail and AMD FSR upscaling.\n\n✅ HIGH FRAME RATES — Supports up to 240 FPS or automatically matches your display's refresh rate.\n\n✅ MODERNISED CONTROLS — Native mouse aiming, fully remappable inputs, gyro aiming and Wii Remote and GameCube controller support.\n\n✅ STEREOSCOPIC 3D — Adjustable side-by-side 3D rendering for compatible displays and headsets.\n\n✅ EXPANDED MODDING — Texture packs, downloadable gameplay modifications and custom suit colours.\n\n✅ QUALITY OF LIFE — Save-anywhere functionality, skippable cutscenes, adjustable scanning speed and 62 RetroAchievements.\n\n🔥 NEW IN v1.0.0:\n\n🔹 Transition to decompiled C++ game code, significantly reducing CPU processing requirements on compatible PCs and Steam Deck.\n\n🔹 Twelve additional costumes sourced from your own copies of other Metroid Prime games.\n\n🔹 Redesigned widescreen menus, integrated mod downloads and standalone Android installation.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux (x86-64 & ARM64, including Steam Deck)\n🔹 macOS (Apple Silicon)\n\n📱 Android — Experimental native release available, tested on a Samsung Galaxy S23+ at approximately 58–60 FPS in tested areas. Requires an external controller.\n\n⚠️ Full VR support remains in development. Requires your own Metroid Prime Remastered Nintendo Switch game files, version 1.0.0.\n\n🤖 AI USAGE: Development commits identify Anthropic's Claude as a contributing coding assistant.\n\n💻 SOURCE CODE:\nhttps://github.com/gminustwo/reprimed\n\n📥 DOWNLOAD v1.0.0:\nhttps://github.com/gminustwo/reprimed/releases/tag/v1.0.0",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Metroid",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5743-be10faf90f7309d6.webp",
+    "date_added": "2027-01-01",
+    "id": 5743,
+    "page_slug": "metroid-prime-remastered-for-android"
   }
 ]
