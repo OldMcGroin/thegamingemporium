@@ -115021,5 +115021,50 @@
     "date_added": "2027-01-01",
     "id": 5749,
     "page_slug": "hades-for-android"
+  },
+  {
+    "title": "Cel Damage PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "Xbox",
+    "genre1": "vehicular-combat",
+    "genre2": "",
+    "link": "https://github.com/FridiNaTor1/ReRun",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🚗 CEL DAMAGE — ReRun v1.0.3 brings the chaotic cartoon vehicle combat classic to modern platforms with ultrawide support, uncapped frame rates and online multiplayer for up to 64 players!\n\nDeveloped by FridiNaTor1, this unofficial native engine recreation of Pseudo Interactive's 2001 vehicular combat game, originally released for Xbox, has been rewritten in C++ with Vulkan rendering and supports the GameCube, PlayStation 2 and PlayStation 3 editions.\n\n🔥 FEATURES:\n\n✅ ENHANCED GRAPHICS — Uncapped rendering frame rates, adjustable resolutions and ultrawide support up to 32:9.\n\n✅ ONLINE MULTIPLAYER — Cross-platform matches for up to 64 players using the WarriorSpy multiplayer service, with tournaments, teams, parties and AI opponents.\n\n✅ LOCAL MULTIPLAYER — Four-player split-screen support.\n\n✅ CLASSIC & OVERDRIVE RULES — Switch between the original Xbox gameplay and enhanced mechanics featuring stunts, dodging and turbo boosts.\n\n✅ RESTORED GAME MODES — Includes 52 Pickup, Team Gate Relay and Team Smack Attack.\n\n✅ MODERNISED CONTROLS — Customisable keyboard, mouse, gamepad and touchscreen controls.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Match recording and replay system.\n🔹 HD-style visuals and achievements.\n🔹 Menu support for 15 languages.\n\n💿 Requires your own original copy of Cel Damage for Xbox, GameCube, PlayStation 2 or PlayStation 3. No original game files are included.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux (Steam Deck supported)\n🔹 Android\n\n🍎 A macOS Apple Silicon build is also available but remains untested in gameplay.\n\n⚠️ Android multiplayer is limited to 16-player rooms. Windows and Android have undergone limited testing.\n\n📜 Open-source project code under the MIT licence.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n\n🔗 https://github.com/FridiNaTor1/ReRun\n\n📦 FREE DOWNLOAD:\n\n🔗 https://github.com/FridiNaTor1/ReRun/releases/latest",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Cel Damage",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5750-ba3df5a39d485ed9.webp",
+    "date_added": "2027-01-01",
+    "id": 5750,
+    "page_slug": "cel-damage-pc-port"
   }
 ]
