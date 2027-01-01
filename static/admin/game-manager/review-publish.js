@@ -437,5 +437,113 @@
     const status=el('p',statusMessage,'muted');status.style.marginTop='12px';content.append(status);
     panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'start'});
   }
+  // Collections are displayed in sorted order without reordering the backing
+  // array: the editor and draft machinery still use the original indices.
+  const collectionList=$id('collectionList');
+  const collectionToolbar=$id('collections')?.querySelector('.toolbar');
+  if(collectionList&&collectionToolbar){
+    const search=el('input');search.id='collectionSearch';search.type='search';
+    search.placeholder='Search collections…';search.setAttribute('aria-label','Search collections');
+    collectionToolbar.prepend(search);
+    const count=el('div',undefined,'stats');count.setAttribute('role','status');
+    collectionList.before(count);
+    let deleting=false;
+    const storageKey='tge_manager_stage1_drafts';
+    const getDrafts=()=>{
+      const raw=JSON.parse(localStorage.getItem(storageKey)||'{}');
+      if(!raw||typeof raw!=='object'||Array.isArray(raw)||
+          (raw.games&&!Array.isArray(raw.games))||(raw.collections&&!Array.isArray(raw.collections)))
+        throw Error('Invalid local drafts. Export and review them before deleting.');
+      return raw;
+    };
+    window.renderCollections=function(){
+      const query=search.value.trim().toLocaleLowerCase('en');
+      const items=collections.map((c,index)=>({c,index}))
+        .filter(({c})=>[c.name,c.slug].some(v=>String(v||'').toLocaleLowerCase('en').includes(query)))
+        .sort((a,b)=>String(a.c.name||a.c.slug).localeCompare(String(b.c.name||b.c.slug),'en',{numeric:true,sensitivity:'base'})||
+          String(a.c.slug).localeCompare(String(b.c.slug),'en'));
+      count.textContent=items.length+' matching collections · '+collections.length+' total';
+      collectionList.replaceChildren();
+      for(const {c,index} of items){
+        const card=el('div',undefined,'collection');
+        const members=games.filter(g=>g.collection===c.slug);
+        card.append(el('b',c.name||c.slug),el('div',c.slug+' · '+members.length+' games · '+(c.enabled!==false?'Visible':'Hidden'),'meta'));
+        const actions=el('div');actions.style.cssText='display:flex;flex-wrap:wrap;gap:8px';
+        const edit=el('button','Edit');edit.type='button';edit.disabled=deleting;
+        edit.onclick=()=>openCollection(index);
+        const remove=el('button','Delete Collection');remove.type='button';remove.disabled=deleting;
+        remove.style.cssText='background:#732525;border-color:#b94b4b';
+        remove.onclick=()=>deleteCollection(c.slug);
+        actions.append(edit,remove);card.append(actions);collectionList.append(card);
+      }
+      if(!items.length)collectionList.append(el('p','No matching collections.','muted'));
+    };
+    search.addEventListener('input',()=>renderCollections());
+    async function deleteCollection(slug){
+      if(deleting)return;
+      const c=collections.find(v=>v.slug===slug);
+      if(!c)return;
+      const original=baselineCollections.find(v=>v.slug===slug);
+      const originalMembers=baseline.filter(g=>g.collection===slug);
+      const affectedIds=new Set(originalMembers.map(g=>Number(g.id)));
+      const assigned=games.filter(g=>g.collection===slug);
+      const related=g=>g.collection===slug||affectedIds.has(Number(g.id));
+      let stored, snapshot;
+      try{
+        stored=getDrafts();
+        snapshot=canonicalRecord(stored);
+        if(publishedThisSession.has('Collection:'+slug))
+          throw Error('This collection was published in this session. Wait for deployment and reload before deleting.');
+        if(original){
+          const originals=new Map(originalMembers.map(g=>[Number(g.id),g]));
+          if((stored.games||[]).some(related)||games.some(g=>related(g)&&!eq(originals.get(Number(g.id)),g)))
+            throw Error('Affected games have local drafts. Publish or discard those edits and reload before deleting.');
+        }else if((stored.games||[]).some(g=>related(g)&&!games.some(v=>Number(v.id)===Number(g.id)&&canonicalRecord(v)===canonicalRecord(g)))){
+          throw Error('Affected drafts changed in another tab. Reload before deleting.');
+        }
+      }catch(error){alert('Collection not deleted: '+error.message);return;}
+      if(!confirm((original?'Permanently delete published collection "':'Delete local collection draft "')+c.name+'"?\n\n'+assigned.length+
+        ' game(s) will be unassigned. No game, rating or review will be deleted.\n\n'+
+        (original?'This publishes the deletion directly to GitHub.':'Only local drafts will be changed.')))return;
+      deleting=true;renderCollections();
+      let committed=false;
+      try{
+        if(original){
+          await getPublishStatus();
+          if(!publishEnabled)throw Error(statusMessage);
+          if(canonicalRecord(getDrafts())!==snapshot)throw Error('Local drafts changed while verifying. Reload and retry.');
+          const response=await fetch('/admin/game-manager/publish',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({type:'collection',action:'delete',before:original,expectedGameIds:originalMembers.map(g=>g.id)})});
+          const result=await response.json();
+          if(!response.ok||!result.ok)throw Error(result.message||'Deletion failed.');
+          committed=true;
+        }
+        // Re-read storage after the request so unrelated drafts made in another
+        // tab survive. Do not silently overwrite a new edit to affected records.
+        const current=getDrafts();
+        if(original&&((current.games||[]).some(related)||
+           canonicalRecord((current.collections||[]).filter(v=>v.slug===slug))!==canonicalRecord((stored.collections||[]).filter(v=>v.slug===slug))))
+          throw Error('GitHub deletion succeeded, but affected drafts changed in another tab. Export those drafts and reload after deployment.');
+        const next={...current,collections:(current.collections||[]).filter(v=>v.slug!==slug),
+          games:(current.games||[]).map(g=>g.collection===slug?{...g,collection:''}:g)};
+        localStorage.setItem(storageKey,JSON.stringify(next));
+        // Update the baseline too, so Review & Publish and later saves do not
+        // propose republishing the just-unassigned games as unrelated changes.
+        if(original){
+          baselineCollections.splice(baselineCollections.indexOf(original),1);
+          for(const g of originalMembers)g.collection='';
+        }
+        for(const g of assigned)g.collection='';
+        collections.splice(collections.findIndex(v=>v.slug===slug),1);
+        if(c.image&&window.tgeClearPendingImage)try{await window.tgeClearPendingImage(c.image)}catch(e){console.warn('Collection artwork draft cleanup failed',e)}
+        refreshOptions();render();
+        panel.hidden=true;
+        alert(original?'Collection deleted on GitHub. All games preserved. Wait for deployment before reloading the Manager.':'Local collection draft deleted. All games preserved.');
+      }catch(error){
+        alert(committed?'Collection deleted on GitHub, but local cleanup could not finish: '+error.message:'Collection not deleted: '+error.message);
+      }finally{deleting=false;renderCollections();}
+    }
+    renderCollections();
+  }
   button.addEventListener('click',review);
 })();
