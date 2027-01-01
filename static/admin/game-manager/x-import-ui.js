@@ -1,5 +1,5 @@
 const version=new URL(import.meta.url).searchParams.get('v')||'1';
-const {parsePost,postId,projectKey,importProjectURL,isSourceRepositoryURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,releaseId,matchCollection,findRelatedProjects,nextCollectionGameTitle,planReviewedEntries,categoryUsesPlatforms,publishPreparedEntries,seriesNameKey,importSeriesChoices,searchImportSeries,suggestImportSeries,suggestImportGenre}=await import('./x-import-core.js?v='+encodeURIComponent(version));
+const {parsePost,postId,projectKey,importProjectURL,isSourceRepositoryURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,releaseId,matchCollection,findRelatedProjects,nextCollectionGameTitle,planReviewedEntries,categoryUsesPlatforms,publishPreparedEntries,seriesNameKey,importSeriesChoices,searchImportSeries,suggestImportSeries,suggestImportGenre,franchiseGenreDefaults}=await import('./x-import-core.js?v='+encodeURIComponent(version));
 const $=id=>document.getElementById(id);
 const make=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el};
 const publisher='/admin/game-manager/publish';
@@ -211,7 +211,16 @@ export function mountXImporter(bridge){
   field(card,'SeriesSearch').value=name;
   field(card,'SeriesHint').textContent=name?(automatic?'Existing series automatically selected: '+name+'. You can change or remove it.':'Selected: '+name):'No series selected.';
   field(card,'SeriesMatches').hidden=true;
-  if(refresh)refreshPlan();
+  if(refresh){
+   // Choosing either franchise explicitly applies the requested genre pair.
+   const genre=franchiseGenreDefaults({series:name},[...field(card,'Genre').options].filter(o=>o.value).map(o=>({value:o.value,label:o.textContent})));
+   if(genre&&[...field(card,'Genre2').options].some(o=>o.value===genre.genre2)){
+    field(card,'Genre').value=genre.genre1;field(card,'Genre2').value=genre.genre2;
+    field(card,'GenreHint').hidden=false;
+    field(card,'GenreHint').textContent='Selected RPG and Creature Collector using the franchise rule. Review or change if needed.';
+   }
+   refreshPlan();
+  }
  }
  function applySeriesSuggestion(card,suggestion){
   assignSeries(card,suggestion?.selected||'',true,false);
@@ -362,11 +371,12 @@ export function mountXImporter(bridge){
   const genreHint=field(card,'GenreHint');
   if(parsed.genreSuggestion?.reason&&field(card,'Genre').value){
    genreHint.hidden=false;
-   genreHint.textContent='Selected from existing catalogue entries ('+parsed.genreSuggestion.reason+'). Review or change if needed.';
+   genreHint.textContent=parsed.genreSuggestion.reason==='franchise rule'?'Selected RPG and Creature Collector using the franchise rule. Review or change if needed.':'Selected from existing catalogue entries ('+parsed.genreSuggestion.reason+'). Review or change if needed.';
   }
   field(card,'Genre').addEventListener('change',()=>{genreHint.hidden=true;});
 
   options(field(card,'Genre2'),'f_genre2',parsed.genre2);
+  field(card,'Genre2').addEventListener('change',()=>{genreHint.hidden=true;});
   field(card,'Project').value=parsed.link;field(card,'Video').value=parsed.video_link;field(card,'Notes').value=parsed.notes;
   field(card,'Links').replaceChildren(...parsed.projectLinks.map(link=>new Option(link,link)));
   field(card,'LinkHint').textContent=parsed.knownSourceSuggested
@@ -535,8 +545,9 @@ export function mountXImporter(bridge){
    verifiedGames=latest;verifiedCollections=collections;verifiedDrafts=bridge.localDraftRecords();verifiedRecords=[...latest,...bridge.localRecords()];
    const duplicate=findDuplicate(verifiedRecords,entry),possible=findTruncatedProjectMatches(verifiedRecords,entry);
    const suggestion=suggestKnownGithubSource(entry,latest);
-   const genreSuggestion=suggestImportGenre(entry,latest,choices('f_genre1'));
-   show({...suggestion,genre1:entry.genre1||genreSuggestion.genre1,genreSuggestion});setBusy(true);publishState=await publishingStatus();
+   const seriesSuggestion=suggestImportSeries(entry.originalTitle||entry.title,importSeriesChoices(bridge.seriesChoices?.()||[],latest,verifiedDrafts),latest,verifiedDrafts);
+   const genreSuggestion=suggestImportGenre({...entry,series:seriesSuggestion.selected},latest,choices('f_genre1'));
+   show({...suggestion,genre1:genreSuggestion.genre1||entry.genre1,genre2:genreSuggestion.genre2??entry.genre2,genreSuggestion});setBusy(true);publishState=await publishingStatus();
    status(duplicate?'Already listed: '+duplicate.title+' (ID '+duplicate.id+'). That category will be skipped. Other selected categories can still be prepared.':
     possible.length?'Possible duplicate: a shortened GitHub link matches '+possible.map(g=>g.title+' (ID '+g.id+')').slice(0,5).join(', ')+(suggestion.knownSourceSuggested?'. Its full GitHub source address has been filled in from the catalogue. If this is a different project, paste its distinct complete GitHub URL before saving.':'. Paste the complete GitHub project URL to confirm it is a distinct project before saving.'):
     'Fields extracted. Review each category’s game details and artwork.'+

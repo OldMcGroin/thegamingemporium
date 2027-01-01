@@ -786,6 +786,21 @@ export const RELEASE = [
  ['Wii',/\bWii(?! U)\b/i],['GameCube',/\bGameCube\b/i],['Nintendo DS',/\bNintendo DS\b/i],
  ...consoles.filter(([label])=>!['Nintendo Switch 2','Nintendo Switch','PS Vita','PSP','PlayStation 4','PlayStation 5','PlayStation 3','PlayStation 1','Xbox 360','Xbox Series X|S','Xbox','Nintendo 64','Nintendo 3DS','Wii U','Wii','GameCube','Nintendo DS'].includes(label))
 ];
+// A separately formatted platform status is not necessarily a bullet in
+// the main availability list (e.g. "📱 Android — Experimental native release
+// available, tested ..."). Require a platform label and explicit current
+// release/build availability, rather than scanning feature or requirements
+// prose for incidental platform mentions. Keep the claim scoped to its label.
+function standaloneReleaseStatus(line){
+  const match=line.replace(/^[^\p{L}\p{N}]+/u,'').match(/^(.{1,40}?)(?:\s+[—–-]\s+|:\s+)(.+)$/u);
+  if(!match)return null;
+  const [,name,status]=match;
+  const consoleName=consoleMentions(name).find(m=>m.index===0&&m.length===name.length)?.label;
+  const label=consoleName||RELEASE.find(([,re])=>new RegExp('^(?:'+re.source+')$','i').test(name))?.[0];
+  if(!label||!RELEASE.some(([value])=>value===label))return null;
+  const available=/^(?:(?:experimental|current|new|early|playable|standalone|homebrew)\s+)*(?:(?:native\s+)?(?:releases?|builds?|ports?|installers?|APKs?|kits?)\s+(?:(?:is|are|now|currently|has been|have been)\s+)*(?:available|downloadable|published|released)\b|(?:available\s+natively|(?:available|downloadable|published|released)\s+(?:(?:an?|the|now|currently|experimental|native|homebrew)\s+)*(?:releases?|builds?|ports?|installers?|APKs?|kits?))\b)/i;
+  return available.test(status)&&!futureTarget.test(status)&&!/\b(?:no longer\s+(?:available|supported)|available\s+(?:soon|later|in the future)|unreleased|cancelled|canceled|no\s+(?:native\s+)?(?:release|build|port|APK)|not\s+(?:yet\s+)?available)\b/i.test(status)?label:null;
+}
 // Experimental is a maturity warning, not necessarily a lack of a release.
 // Select a listed target with positive gameplay evidence, or an explicitly
 // available native experimental console build as a reviewable suggestion.
@@ -869,6 +884,9 @@ function testedExperimentalRelease(label,re,row,lines,nativeList){
   return clauses.some(clause=>{
     if(!(direct(clause)||(deckEvidence&&deck.test(clause)))||RELEASE_NOT_CONFIRMED.test(clause)||RELEASE_COMPATIBILITY.test(clause)||!PLAYABLE_RELEASE_EVIDENCE.test(clause))return false;
     // Do not attribute a test of another platform to an experimental one.
+    // Generic PC test descriptions are desktop evidence, not proof of a
+    // working native mobile/console build.
+    if(!['Windows','Linux','macOS'].includes(label)&&/\b(?:tested|verified|played|run|runs|running)\b[^.!?;]{0,40}\b(?:on|via|through|using|under)\s+(?:(?:a|the|desktop)\s+)*PCs?\b/i.test(clause))return false;
     return !RELEASE.some(([other,pattern])=>other!==label&&mentions(other,pattern,clause));
   });
 }
@@ -958,16 +976,20 @@ export function parsePost(text, url, catalogueOptions={}) {
   const engineImplementation=Boolean(affirmativeMatch(projectDescription,ENGINE_REIMPLEMENTATION));
   const nativeEvidence=!emulatorBased&&(nativeIndex>=0||engineImplementation||Boolean(affirmativeMatch(projectDescription,decompType)||reconstructionEvidence(projectDescription)||affirmativeMatch(projectDescription,NATIVE_PORT)));
   const releaseLines=[];
+  const standaloneStatuses=new Map(lines.slice(1).map(line=>[line,standaloneReleaseStatus(line)]).filter(([,label])=>label));
   if(releaseIndex>=0)for(let i=releaseIndex+1;i<lines.length;i++){
-    if(!/^🔹|^[-•]\s/u.test(lines[i]))break;
+    if(!/^🔹|^[-•]\s/u.test(lines[i])&&!standaloneStatuses.has(lines[i]))break;
     releaseLines.push(lines[i]);
   }
+  // Also accept explicit platform-specific release statements after a
+  // separate section or caveat, regardless of the emoji or list marker.
+  for(const row of standaloneStatuses.keys())if(!releaseLines.includes(row))releaseLines.push(row);
   const uncertain=[],hostPlatforms=[],testedExperimental=[],availableUntested=[],experimentalConsoleBuilds=[];
   const caveats=releaseBuildCaveats(lines.filter(line=>!releaseLines.includes(line)));
   const release_platforms=[];
   const releaseConsoles=new Map(releaseLines.map(row=>[row,new Set(consoleMentions(row).map(m=>m.label))]));
   for(const [label,re] of RELEASE){
-    const row=releaseLines.find(s=>consoleLabels.has(label)?releaseConsoles.get(s).has(label):re.test(s));
+    const row=releaseLines.find(s=>standaloneStatuses.has(s)?standaloneStatuses.get(s)===label:consoleLabels.has(label)?releaseConsoles.get(s).has(label):re.test(s));
     if(!row||/\b(?:planned|coming soon|unsupported|not available|proton|wine|source.only|build from source)\b/i.test(row))continue;
     const experimental=/\bexperimental\b/i.test(row);
     const wslReview=label==='Linux'&&WSL_MENTION.test(row);
@@ -1190,15 +1212,34 @@ export function suggestImportSeries(originalTitle,choices,published=[],drafts=[]
   return none;
 }
 
+// Administrator's explicit franchise taxonomy: Pokémon and Digimon use
+// these two genres even for spin-offs. A deliberate different series wins
+// over title text; incidental mentions of these franchises never qualify.
+export function franchiseGenreDefaults(entry,available){
+  const series=seriesLabelKey(entry.series);
+  const title=seriesGameKey(entry.originalTitle||entry.title);
+  const family=series?['pokemon','digimon'].includes(series):
+    /^(?:pokemon|digimon|pocket monsters|pokerogue|pokemmo|pokepark)(?: |$)/.test(title)&&
+    !/^(?:pokemon|digimon) (?:inspired|like|style|clone)\b/.test(title);
+  if(!family)return null;
+  const genre1=resolveDetail('rpg','genre',available);
+  const genre2=resolveDetail('creature-collector','genre',available??[...detailDefaults.genre,'creature-collector']);
+  if(!genre1||!genre2||genre1===genre2)return null;
+  return {genre1,genre2,reason:'franchise rule'};
+}
+
 // Fall back to already published metadata only when the post provides no
 // primary genre. Exact game names outrank franchise-wide evidence; never
 // guess from a single series member for an unrelated sequel or spin-off.
 export function suggestImportGenre(entry,published=[],available){
   const none={genre1:'',reason:''};
-  if(entry.genre1||entry.detailWarnings?.some(w=>/genre/i.test(w)))return none;
   const title=seriesGameKey(entry.originalTitle||entry.title);
   if(!title)return none;
   const games=published.filter(g=>g&&!g.hidden&&typeof g.title==='string');
+  const exactSeries=[...new Set(games.filter(g=>seriesGameKey(g.title)===title&&g.series).map(g=>seriesLabelKey(g.series)))];
+  const franchise=franchiseGenreDefaults({...entry,series:entry.series||(exactSeries.length===1?exactSeries[0]:'')},available);
+  if(franchise&&(!exactSeries.length||exactSeries.length===1||entry.series))return franchise;
+  if(entry.genre1||entry.detailWarnings?.some(w=>/genre/i.test(w)))return none;
   const agreed=(records,reason,min=1)=>{
     const classified=records.filter(g=>String(g.genre1||'').trim());
     if(new Set(classified.map(g=>seriesGameKey(g.title))).size<min)return none;

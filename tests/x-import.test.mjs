@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-import {parsePost,postId,canonicalProject,importProjectURL,projectKey,isSourceRepositoryURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,uniqueGameTitle,matchCollection,findRelatedProjects,nextCollectionGameTitle,planCategoryEntries,planReviewedEntries,categoryUsesPlatforms,publishPreparedEntries,releaseId,seriesNameKey,importSeriesChoices,searchImportSeries,suggestImportSeries,suggestImportGenre} from '../static/admin/game-manager/x-import-core.js';
+import {parsePost,postId,canonicalProject,importProjectURL,projectKey,isSourceRepositoryURL,findDuplicate,findTruncatedProjectMatches,suggestKnownGithubSource,uniqueGameTitle,matchCollection,findRelatedProjects,nextCollectionGameTitle,planCategoryEntries,planReviewedEntries,categoryUsesPlatforms,publishPreparedEntries,releaseId,seriesNameKey,importSeriesChoices,searchImportSeries,suggestImportSeries,suggestImportGenre,franchiseGenreDefaults} from '../static/admin/game-manager/x-import-core.js';
 const url='https://x.com/TheEmporium83/status/2137235403518136813?s=19';
 const sample=`🏁 FLATOUT — FlatOut SDL v0.2.2 brings the classic destruction racer to modern platforms with uncapped frame rates, enhanced graphics, ultrawide support and restored four-player split-screen multiplayer!
 
@@ -1249,13 +1249,15 @@ test('each X import card has an independent optional series picker and saves onl
   const fields={Title:element('Test '+category),Project:element('https://example.test/series-port'),Category:element(category),
    Platform:element('Windows'),Genre:element('action'),Genre2:element(),Video:element(),Collection:element(),
    Notes:element('Test notes'),Recent:{checked:true},Platforms:element(),Series:element(),SeriesSearch:element(),SeriesHint:element(),SeriesMatches:element()};
+  fields.Genre.options=fields.Genre2.options=['action','rpg','creature-collector'].map(value=>({value,textContent:value}));
+  fields.GenreHint=element();
   return {fields};
  };
  const pc=card('decompilations-recompilations'),android=card('android-ports');
  const text={value:'Test post'},url={value:''};
  const ctx={field:(c,n)=>c.fields[n],bridge:{seriesChoices:()=>['Halo','Metal Slug','Halo Wars']},
   verifiedGames:[{series:'Fresh Series'}],verifiedDrafts:[{series:'Draft Series'}],
-  seriesNameKey,importSeriesChoices,searchImportSeries,make,refreshPlan(){},categoryLabel:v=>v,categoryUsesPlatforms,projectKey,importProjectURL,releaseId,
+  seriesNameKey,importSeriesChoices,searchImportSeries,franchiseGenreDefaults,make,refreshPlan(){},categoryLabel:v=>v,categoryUsesPlatforms,projectKey,importProjectURL,releaseId,
   $:id=>id==='tgeXText'?text:url,parsed:{source_x_post:''},loadedText:'Test post',loadedUrl:''};
  vm.createContext(ctx);
  vm.runInContext(extract(' function availableSeries(){',' function relatedTo(card){')+
@@ -1292,6 +1294,10 @@ test('each X import card has an independent optional series picker and saves onl
  search(pc,'fate');choose(pc,'Fate');
  assert.equal(ctx.readCard(pc).series,'Fate');
  assert.equal(pc.fields.SeriesMatches.children.some(x=>x.textContent==='Use new series: fate'),false);
+ const franchiseCard=card('android-ports');ctx.initSeriesPicker(franchiseCard);
+ search(franchiseCard,'Pokémon');choose(franchiseCard,'Use new series: Pokémon');
+ assert.equal(ctx.readCard(franchiseCard).genre1,'rpg');assert.equal(ctx.readCard(franchiseCard).genre2,'creature-collector');
+ assert.equal(ctx.readCard(pc).genre1,'action');assert.equal(ctx.readCard(android).genre1,'action');
  const newSeriesRecords=planReviewedEntries([pc,android].map(c=>({record:ctx.readCard(c),automaticTitle:false})),[]).entries.map((r,i)=>({...r,id:i+2}));
  const newSeriesBridge=await draftBridge();
  await newSeriesBridge.bridge.stageMany(newSeriesRecords,[null,null]);
@@ -2135,13 +2141,15 @@ test('Project Chaldea: unresolved Fate search focuses the exact field and retain
   // experimentally available PS5 release. Only the recompilation card
   // should retain these values when staged/published.
   fields.Platforms.querySelectorAll=selector=>selector==='input:checked'?parsed.release_platforms.map(r=>({value:r.label})):[];
+  fields.Genre.options=fields.Genre2.options=['action','rpg','creature-collector'].map(value=>({value,textContent:value}));
+  fields.GenreHint=element();
   fields.Artwork.files=[{name:'fixture-'+i+'.png'}];return {fields,titleEdited:true};
  });
  const [pc,consolePort]=cards,staged=[],writes=[],statuses=[];
  const elements={tgeXText:element(projectChaldea),tgeXUrl:element(),tgeXFields:element()};
  const ctx={field:(c,n)=>c.fields[n],bridge:{seriesChoices:()=>['Threads of Fate'],localRecords:()=>[],localDraftRecords:()=>[],latestPublished:async()=>[],latestCollections:async()=>[],stageMany:async(records,files)=>staged.push({records,files})},
   verifiedGames:[],verifiedDrafts:[],verifiedRecords:[],verifiedCollections:[],parsed,loadedText:projectChaldea,loadedUrl:'',busy:false,active:consolePort,
-  $:id=>elements[id],make:(tag,label)=>({...element(),textContent:label}),seriesNameKey,importSeriesChoices,searchImportSeries,suggestImportSeries,
+  $:id=>elements[id],make:(tag,label)=>({...element(),textContent:label}),seriesNameKey,importSeriesChoices,searchImportSeries,suggestImportSeries,franchiseGenreDefaults,
   categoryLabel:v=>v,categoryUsesPlatforms,projectKey,importProjectURL,releaseId,planReviewedEntries,findTruncatedProjectMatches,isSourceRepositoryURL,findDuplicate,publishPreparedEntries,
   refreshPlan(){},selectedCards:()=>cards,allCards:()=>cards,baseTitle:c=>c.fields.Title.value,renderNavigation(){},revealActionStatus(){},
   setBusy(b){ctx.busy=b;},saveStatus:(message,error)=>statuses.push({message,error}),publishingStatus:async()=>({enabled:true}),relatedSignature:()=>'',collectionReminder:()=>'',confirm:()=>true,publisher:'/fixture',window:{},
@@ -2644,4 +2652,130 @@ test('native adaptations and old PC-port signals map to active category without 
  assert.equal(ambiguous.platform,'');assert.deepEqual(ambiguous.additionalCategories,[]);
  const conflict=make('as a native remaster of the original game.','Native remaster',['Windows','Android'],'Requires your own PlayStation 3 or PlayStation 4 game files.\n🎮 GAME DETAILS:\n🔹 Additional categories: None');
  assert.deepEqual(conflict.additionalCategories,[]);
+});
+
+const reprimedPost=`🚀 METROID PRIME REMASTERED — Reprimed v1.0.0, formerly PrimeRecomp, introduces decompiled game code, major performance improvements and enhanced native PC and Android support!
+
+Developed by gminustwo, with research from the PrimeDecomp project, this unofficial native port of the 2023 Nintendo Switch first-person Metroidvania combines decompilation and recompilation techniques to deliver improved performance across modern platforms.
+
+🔥 FEATURES:
+
+✅ ENHANCED GRAPHICS — Up to 8K resolution, ultrawide support, HDR, improved model detail and AMD FSR upscaling.
+
+✅ HIGH FRAME RATES — Supports up to 240 FPS or automatically matches your display's refresh rate.
+
+✅ MODERNISED CONTROLS — Native mouse aiming, fully remappable inputs, gyro aiming and Wii Remote and GameCube controller support.
+
+✅ STEREOSCOPIC 3D — Adjustable side-by-side 3D rendering for compatible displays and headsets.
+
+✅ EXPANDED MODDING — Texture packs, downloadable gameplay modifications and custom suit colours.
+
+✅ QUALITY OF LIFE — Save-anywhere functionality, skippable cutscenes, adjustable scanning speed and 62 RetroAchievements.
+
+🔥 NEW IN v1.0.0:
+
+🔹 Transition to decompiled C++ game code, significantly reducing CPU processing requirements on compatible PCs and Steam Deck.
+
+🔹 Twelve additional costumes sourced from your own copies of other Metroid Prime games.
+
+🔹 Redesigned widescreen menus, integrated mod downloads and standalone Android installation.
+
+💻 Available natively for:
+
+🔹 Windows
+🔹 Linux (x86-64 & ARM64, including Steam Deck)
+🔹 macOS (Apple Silicon)
+
+📱 Android — Experimental native release available, tested on a Samsung Galaxy S23+ at approximately 58–60 FPS in tested areas. Requires an external controller.
+
+⚠️ Full VR support remains in development. Requires your own Metroid Prime Remastered Nintendo Switch game files, version 1.0.0.
+
+🤖 AI USAGE: Development commits identify Anthropic's Claude as a contributing coding assistant.
+
+💻 SOURCE CODE:
+https://github.com/gminustwo/reprimed
+
+📥 DOWNLOAD v1.0.0:
+https://github.com/gminustwo/reprimed/releases/tag/v1.0.0
+
+🌐 Discover more decompilations and native ports at The Gaming Emporium:
+https://www.thegamingemporium.com/
+
+#MetroidPrime #MetroidPrimeRemastered #Reprimed #PrimeRecomp #Decompilation #SteamDeck #AndroidGaming #PCGaming #TheGamingEmporium`;
+const reprimedAndroidStatus='📱 Android — Experimental native release available, tested on a Samsung Galaxy S23+ at approximately 58–60 FPS in tested areas. Requires an external controller.';
+test('Reprimed supplied post includes separately formatted tested Android release and both category entries',()=>{
+ for(const options of [{},liveImportOptions]){
+  const p=parsePost(reprimedPost,'',options);
+  assert.equal(p.category,'decompilations-recompilations');
+  assert.deepEqual(p.additionalCategories,['android-ports']);
+  assert.equal(p.categoryTitles['android-ports'],'Metroid Prime Remastered for Android');
+  assert.equal(p.platform,'Nintendo Switch');
+  assert.deepEqual(p.release_platforms.map(r=>r.id),['windows','linux','macos','android']);
+  assert.deepEqual(p.testedExperimental,['Android']);
+  assert.deepEqual(p.uncertain,[]);
+  assert.equal(p.link,'https://github.com/gminustwo/reprimed');
+ }
+});
+test('explicit standalone release status works with different prefixes and separators and beyond the main list',()=>{
+ for(const status of [
+  reprimedAndroidStatus.replace('📱 ',''),
+  reprimedAndroidStatus.replace('📱 ','🧪 '),
+  reprimedAndroidStatus.replace(' — ',': '),
+  reprimedAndroidStatus.replace(' — ',' – '),
+  'Android — Native APK available for download.'
+ ]){
+  const p=parsePost(reprimedPost.replace(reprimedAndroidStatus,'').replace('🤖 AI USAGE:',status+'\n\n🤖 AI USAGE:'));
+  assert.deepEqual(p.additionalCategories,['android-ports'],status);
+  assert.deepEqual(p.release_platforms.map(r=>r.label),['Windows','Linux','macOS','Android'],status);
+ }
+ const scoped=parsePost(reprimedPost.replace(reprimedAndroidStatus,'Android — Native APK available for download. Requires Nintendo Switch game files.'));
+ assert.deepEqual(scoped.release_platforms.map(r=>r.label),['Windows','Linux','macOS','Android']);
+});
+test('standalone experimental platform claims still require playable testing and do not infer Android from features',()=>{
+ for(const status of [
+  '',
+  '📱 Android — Experimental native release available.',
+  '📱 Android — Experimental native release available, not tested on physical hardware.',
+  '📱 Android — Native release planned for the future.',
+  '📱 Android — No native release available.',
+  '📱 Android — Native release no longer available.',
+  '📱 Android — Native APK available soon.',
+  '📱 Android — Native APK available, untested.',
+  '📱 Android — Native build available (source-only).',
+  '📱 Android — Experimental native release available through emulation.',
+  '📱 Android — Experimental native release available, tested on PC at 60 FPS.',
+  '📱 Android — Native build available, but not available for download.',
+  '📱 Android touchscreen controls — available in the PC release.'
+ ]){
+  const p=parsePost(reprimedPost.replace(reprimedAndroidStatus,status));
+  assert.deepEqual(p.additionalCategories,[],status);
+  assert.deepEqual(p.release_platforms.map(r=>r.label),['Windows','Linux','macOS'],status);
+ }
+});
+
+test('Pokémon and Digimon franchise convention selects both existing genre options, even for spin-offs',()=>{
+ const expected={genre1:'rpg',genre2:'creature-collector',reason:'franchise rule'};
+ const options=[{value:'rpg',label:'RPG'},{value:'creature-collector',label:'Creature Collector'},'pinball','puzzle','action'];
+ for(const title of ['Pokémon Legends: Arceus Recompilation','POKEMON SNAP','Digimon World','Pocket Monsters Green','PokéRogue for Android','PokeMMO','PokePark Wii']){
+  assert.deepEqual(suggestImportGenre({originalTitle:title,genre1:'pinball',genre2:'action'},[],options),expected,title);
+ }
+ assert.deepEqual(franchiseGenreDefaults({series:'Pokémon'},options),expected);
+ assert.deepEqual(franchiseGenreDefaults({series:'Digimon'},options),expected);
+ assert.deepEqual(suggestImportGenre({title:'Mystery Adventure PC Port',genre1:'puzzle'},[{title:'Mystery Adventure Recompilation',series:'Digimon',genre1:'action'}],options),expected);
+ assert.deepEqual(suggestImportGenre({title:'Unknown title',series:'Pokemon',genre1:'action'},[],options),expected);
+ assert.equal(franchiseGenreDefaults({series:'Pokemon'},['rpg']),null);
+});
+test('franchise genre defaults do not apply to incidental mentions, unrelated series or other monster games',()=>{
+ for(const entry of [
+  {title:'Red Dead Redemption 2 - Blurbs Pokemon RPG',series:'Red Dead Redemption'},
+  {title:'Pokemon-themed example',series:'Other Franchise'},
+  {title:'Pokémon-inspired game'},
+  {title:'Digimon-like game'},
+  {title:'Poker Night'},
+  {title:'Digital Devil Saga'},
+  {title:'Example',notes:'Inspired by Pokémon'},
+  {title:'Palworld'}
+ ])assert.equal(franchiseGenreDefaults(entry),null,entry.title);
+ const result=suggestImportGenre({title:'Pokemon crossover',genre1:'action'},[{title:'Pokemon crossover',series:'Different franchise'}]);
+ assert.deepEqual(result,{genre1:'',reason:''});
 });
