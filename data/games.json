@@ -114686,5 +114686,43 @@
     "date_added": "2027-01-01",
     "id": 5739,
     "page_slug": "radiata-stories-pc-port"
+  },
+  {
+    "title": "Gintama Rumble PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "PlayStation 4",
+    "genre1": "action",
+    "genre2": "",
+    "link": "https://github.com/kagefortysix/gintamarecomp",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "⚔️ GINTAMA RUMBLE — GintamaRecomp v0.3.3 brings the anime-inspired hack-and-slash action game natively to PC with 4K graphics, modern upscaling and frame generation!\n\nDeveloped by kagefortysix, this unofficial native PC port of Tamsoft's 2018 PlayStation 4 game utilises the bbport compatibility runtime, executing the original x86-64 game code directly on PC hardware alongside a Vulkan graphics translation layer.\n\n🔥 FEATURES:\n\n✅ ENHANCED GRAPHICS — Up to 4K resolution, ultrawide support, adjustable field of view and customisable frame rate limits.\n\n✅ MODERN UPSCALING — AMD FSR 1.0, 3.1 and 4, NVIDIA DLSS, frame generation and latency reduction technologies on compatible hardware.\n\n✅ MODERNISED CONTROLS — Remappable keyboard, mouse and controller inputs with dynamic button prompts.\n\n✅ IN-GAME OVERLAY — Adjust graphics, frame rates, camera settings, motion blur and cheats during gameplay.\n\n✅ MODDING SUPPORT — Integrated mod manager, custom file replacements and GoldHEN cheat compatibility.\n\n✅ EXPANDED LAUNCHER — Built-in package installer, save management, automatic update checking and all 50 original trophies.\n\n🔥 NEW IN v0.3.3:\n\n🔹 Fixed Windows startup crashes caused by graphics drivers and overlays.\n\n🔹 Improved crash reporting and diagnostic logging.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux\n\n⚠️ All three supported PlayStation 4 regional editions have been tested, although a complete playthrough has not been confirmed.\n\nRequires your own decrypted PlayStation 4 game files.\n\n💻 SOURCE CODE:\nhttps://github.com/kagefortysix/gintamarecomp\n\n📥 DOWNLOAD v0.3.3:\nhttps://github.com/kagefortysix/gintamarecomp/releases/tag/v0.3.3",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Gintama Rumble",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5740-15a845a727515dbe.webp",
+    "date_added": "2027-01-01",
+    "id": 5740,
+    "page_slug": "gintama-rumble-pc-port"
   }
 ]
