@@ -115404,5 +115404,50 @@
     "date_added": "2027-01-01",
     "id": 5759,
     "page_slug": "super-mario-world-2-yoshi-s-island-for-android"
+  },
+  {
+    "title": "Metal Storm PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "NES",
+    "genre1": "platformer",
+    "genre2": "action",
+    "link": "https://github.com/HahahahWhataStory/Metal-Drizzle",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🤖 METAL STORM — Metal Drizzle brings the NES classic natively to PC with widescreen support, enhanced visuals and three additional game modes!\n\nDeveloped by HahahahWhataStory, this unofficial native port of the 1991 NES action platformer is written in Rust, utilising Vulkan on Windows and Linux and Metal on macOS.\n\n🔥 FEATURES:\n\n✅ WIDESCREEN SUPPORT — Optional expanded gameplay area supporting aspect ratios up to 16:9.\n\n✅ IMPROVED VISUALS — Eliminates the original NES sprite flickering, with fullscreen and resizable window modes.\n\n✅ ENHANCED AUDIO — Music continues uninterrupted when sound effects are played.\n\n✅ STAGE SELECT — Jump directly to individual stages and boss encounters.\n\n✅ MODERN CONTROLS — Fully remappable keyboard and controller inputs.\n\n✅ BUILT-IN CHEATS — Invincibility, maximum power-ups, infinite lives and timer disabling.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Boss Rush featuring all 14 boss encounters.\n🔹 Mirror Mode with horizontally reversed stages.\n🔹 Local two-player competitive battle mode.\n\n💿 Requires your own original Metal Storm (USA) NES ROM. No original game assets are included.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux\n🔹 macOS (Intel & Apple Silicon)\n\n📜 Released under the MIT licence.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n🔗 https://github.com/HahahahWhataStory/Metal-Drizzle\n\n📦 FREE DOWNLOAD:\n🔗 https://github.com/HahahahWhataStory/Metal-Drizzle/releases",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5760-ed240dae6fb7e886.webp",
+    "date_added": "2027-01-01",
+    "id": 5760,
+    "page_slug": "metal-storm-pc-port"
   }
 ]
