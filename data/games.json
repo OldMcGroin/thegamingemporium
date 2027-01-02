@@ -115647,5 +115647,36 @@
     "date_added": "2027-01-02",
     "id": 5766,
     "page_slug": "new-super-mario-bros-wii-recompilation-2"
+  },
+  {
+    "title": "Sonic the Hedgehog (2006) Recompilation 2",
+    "category": "decompilations-recompilations",
+    "platform": "Xbox 360",
+    "genre1": "platformer",
+    "genre2": "action",
+    "link": "https://github.com/jacqu3xf/legend-of-soleanna",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "💨 SONIC THE HEDGEHOG (2006) — Legend of Soleanna Recompiled v0.1 Beta brings the Legacy of Solaris overhaul natively to PC with expanded gameplay, character switching and additional story episodes!\n\nDeveloped by SlickTVO (jacqu3xf), this unofficial static recompilation fork of Sonic Team's 2006 Xbox 360 action platformer builds upon Marathon Recompiled, integrating several community-developed gameplay and physics modifications.\n\n🔥 FEATURES:\n\n✅ LEGACY OF SOLARIS — Integrates the extensive gameplay overhaul alongside Khronos, Complete Physics Overhaul and Physics Companion.\n\n✅ CHARACTER SWITCHING — Seamlessly switch between available companion characters during gameplay.\n\n✅ EXPANDED STORY CONTENT — Unlock additional episodes featuring Tails, Knuckles, Amy, Rouge, Omega and Blaze, alongside boss rush challenges.\n\n✅ ENHANCED GRAPHICS — Higher resolutions and frame rates, ultrawide support, anti-aliasing and improved shadows.\n\n✅ DEBUG MENU — Model swapping, enemy spawning, free camera, cheats and animation controls.\n\n✅ LEVEL SELECT — Access individual stages, boss battles, hub worlds and missions with your chosen character.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Character-specific HUD colours.\n🔹 Four independent save slots.\n🔹 Customisable gameplay and camera settings through the Game Room menu.\n\n🚧 BETA STATUS — Extensive gameplay testing is still required. HD textures and multiplayer are planned.\n\n💿 Requires your own original Xbox 360 disc image and the necessary community mods. No game or mod files are included.\n\n💻 Available natively for:\n\n🔹 Windows\n\n🐧 Linux compatibility through Proton remains experimental and untested.\n\n🤖 AI DISCLOSURE — The developer confirms that the fork's code was written using AI-assisted development tools.\n\n🛠️ Built upon Marathon Recompiled, with contributions from JotaroPowered, Lost Legacy Team and GordinRamsay through their respective projects.\n\n📜 Released under the GPL-3.0 licence.\n\n⭐ Support the developers with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n🔗 https://github.com/jacqu3xf/legend-of-soleanna\n\n📦 FREE DOWNLOAD:\n🔗 https://github.com/jacqu3xf/legend-of-soleanna/releases/latest",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Sonic the Hedgehog",
+    "collection": "sonic-the-hedgehog-06",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5767-363ac7912cb4d34d.webp",
+    "date_added": "2027-01-02",
+    "id": 5767,
+    "page_slug": "sonic-the-hedgehog-2006-recompilation-2"
   }
 ]
