@@ -1793,5 +1793,12 @@
     "weight": 0,
     "enabled": true,
     "image": "/Images/Games/hydro-thunder-hurricane-collection.webp"
+  },
+  {
+    "name": "New Super Mario Bros. Wi",
+    "slug": "new-super-mario-bros-wi",
+    "weight": 0,
+    "enabled": true,
+    "image": "/Images/Games/new-super-mario-bros-wi-collection.webp"
   }
 ]
