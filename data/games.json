@@ -115616,5 +115616,36 @@
     "date_added": "2027-01-02",
     "id": 5765,
     "page_slug": "icewind-dale-2-pc-port"
+  },
+  {
+    "title": "New Super Mario Bros. Wii Recompilation 2",
+    "category": "decompilations-recompilations",
+    "platform": "Wii",
+    "genre1": "platformer",
+    "genre2": "",
+    "link": "https://github.com/iluvfrootloops/NSMB-Wii-Recompilation-Online",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🍄 NEW SUPER MARIO BROS. WII — Online Recompilation introduces eight-player online multiplayer with independent cameras, synchronised gameplay and Newer Super Mario Bros. Wii compatibility!\n\nDeveloped by iluvfrootloops, this unofficial multiplayer fork of WitherBlitz's static recompilation of Nintendo's 2009 Wii platformer introduces dedicated server-based networking to the native PC port.\n\n🔥 FEATURES:\n\n✅ EIGHT-PLAYER MULTIPLAYER — Play together over the internet or a local network.\n\n✅ INDEPENDENT CAMERAS — Every player controls their own character and camera without being restricted by other players' positions.\n\n✅ SYNCHRONISED GAMEPLAY — Shared enemies, bosses, platforms, blocks, items and level events.\n\n✅ PLAYER INTERACTIONS — Pick up, throw, bounce on and ground-pound other players, just like local cooperative multiplayer.\n\n✅ NEWER COMPATIBILITY — Supports both the original game and Newer Super Mario Bros. Wii v1.30.\n\n✅ DEDICATED SERVERS — Host multiplayer rooms, select courses and join sessions already in progress.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Synchronised Yoshi riding and power-up projectiles.\n🔹 Individual player deaths and respawns.\n🔹 Multiplayer character name displays.\n\n🚧 DEVELOPMENT STATUS — Larger multiplayer sessions and high-latency connections require further testing.\n\n💿 Requires your own New Super Mario Bros. Wii (USA, revision 1) or compatible Newer Super Mario Bros. Wii v1.30 game files.\n\n💻 Available natively for:\n\n🔹 Windows\n\n🐧 A native Linux build exists but remains untested on physical hardware.\n\n🤖 AI DISCLOSURE — The original recompilation was coded using Claude, with the new online multiplayer functionality also developed primarily using Claude.\n\n🛠️ Based on WitherBlitz's NSMB Wii Recompilation and WiiCompiled.\n\n📜 Released under the GNU GPL v3 licence.\n\n⭐ Support the developer with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n🔗 https://github.com/iluvfrootloops/NSMB-Wii-Recompilation-Online\n\n📦 FREE DOWNLOAD:\n🔗 https://github.com/iluvfrootloops/NSMB-Wii-Recompilation-Online/releases",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Super Mario",
+    "collection": "new-super-mario-bros-wii",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5766-0a5301748a5c12a2.webp",
+    "date_added": "2027-01-02",
+    "id": 5766,
+    "page_slug": "new-super-mario-bros-wii-recompilation-2"
   }
 ]
