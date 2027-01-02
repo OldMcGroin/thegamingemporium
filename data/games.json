@@ -115571,5 +115571,50 @@
     "date_added": "2027-01-01",
     "id": 5764,
     "page_slug": "rhythm-heaven-fever"
+  },
+  {
+    "title": "Icewind Dale 2 PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "Windows",
+    "genre1": "rpg",
+    "genre2": "",
+    "link": "https://github.com/thierbig/iwd2r",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "macos",
+        "label": "macOS",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "⚔️ ICEWIND DALE II — Resurrected v0.1.6 brings the legendary RPG back to life with a reconstructed game engine, HD graphics, modern resolutions and native multi-platform support!\n\nDeveloped by thierbig and contributors, this unofficial C++ decompilation project reconstructs the original engine of Black Isle Studios' 2002 Windows RPG, whose original source code was famously lost.\n\n🔥 FEATURES:\n\n✅ ENGINE RECONSTRUCTION — Over 95% of the original executable's code has been recovered, preserving its original gameplay mechanics and rules.\n\n✅ HD GRAPHICS — Optional remastered environments, portraits, interface elements, cinematics and creature sprites.\n\n✅ CLASSIC GRAPHICS TOGGLE — Instantly switch between original and enhanced visuals during gameplay.\n\n✅ MODERN DISPLAY SUPPORT — Native display resolutions, independently scalable interface elements and improved fonts.\n\n✅ CAMERA ZOOM — Adjustable zoom using the mouse wheel.\n\n✅ MOD SUPPORT — Integrated support for Icewind Dale II: Enhanced Edition and compatible WeiDU mods.\n\n🔥 ADDITIONAL FEATURES:\n\n🔹 Existing save game support.\n🔹 Integrated installer, updater and repair utility.\n🔹 Improved memory safety and stability.\n\n🚧 BETA STATUS — Playable from the prologue to the ending, although bugs may remain.\n\n⚠️ Multiplayer has been permanently removed.\n\n💿 Requires your own original English copy of Icewind Dale II v2.01.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux\n🔹 macOS (Apple Silicon)\n\n🤖 AI DISCLOSURE — The developers confirm extensive AI-assisted coding and AI-enhanced artwork within the optional HD pack.\n\n🛠️ Based on alexbatalov's iwd2-re decompilation, with contributions from bartschneider, WillScarlettOhara, Deoroot and the IWD2EE team.\n\n📜 Released under the Sustainable Use License 1.0, with designated MIT-licensed components.\n\n⭐ Support the developers with a GitHub star!\n\n💻 SOURCE CODE & INSTALLATION INSTRUCTIONS:\n🔗 https://github.com/thierbig/iwd2r\n\n📦 FREE DOWNLOAD:\n🔗 https://github.com/thierbig/iwd2r/releases/latest\n\n🎨 OPTIONAL HD PACK:\n🔗 https://github.com/thierbig/iwd2r-hd-pack",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Icewind Dale",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5765-556ab79cc27c1ecd.webp",
+    "date_added": "2027-01-02",
+    "id": 5765,
+    "page_slug": "icewind-dale-2-pc-port"
   }
 ]
