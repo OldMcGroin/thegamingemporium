@@ -115701,5 +115701,50 @@
     "date_added": "2027-01-02",
     "id": 5768,
     "page_slug": "hogwarts-legacy-mod"
+  },
+  {
+    "title": "Sneaky Sasquatch PC Port",
+    "category": "decompilations-recompilations",
+    "platform": "Apple Arcade",
+    "genre1": "adventure",
+    "genre2": "",
+    "link": "https://github.com/ethembeldagli/projectcampground-byo",
+    "video_link": "",
+    "release_platforms": [
+      {
+        "id": "android",
+        "label": "Android",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "linux",
+        "label": "Linux",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      },
+      {
+        "id": "windows",
+        "label": "Windows",
+        "classification": "downloadable",
+        "verification": "manual",
+        "evidence_url": ""
+      }
+    ],
+    "notes": "🏕️ SNEAKY SASQUATCH — Project Campground v1.0.1 brings the popular Apple Arcade adventure game natively to Windows, Linux and Android!\n\nDeveloped by imnothomeless, this unofficial decompilation-based port of RAC7's 2019 adventure game reconstructs the macOS version's Unity IL2CPP code into C#, bringing the previously Apple-exclusive experience to additional platforms.\n\n🔥 FEATURES:\n\n✅ NATIVE PC PORT — Play on Windows and Linux.\n\n✅ NATIVE ANDROID PORT — Dedicated APK release for Android devices.\n\n✅ RECONSTRUCTED GAME CODE — Based on version 2.2 of the original game.\n\n✅ INTEGRATED CHEATS — Accessible via F7 on PC or a three-finger touchscreen gesture on Android.\n\n🔥 NEW IN v1.0.1:\n\n🔹 Fixed a story progression bug involving the retrieval of a duck's hat.\n\n⚠️ Story progression, golfing and bus transportation still have known issues.\n\n💻 Available natively for:\n\n🔹 Windows\n🔹 Linux\n🔹 Android\n\n💻 PROJECT REPOSITORY:\n🔗 https://git.stanojevic.dev/imnothomeless/projectcampground\n\n📦 FREE RELEASES:\n🔗 https://git.stanojevic.dev/imnothomeless/projectcampground/releases\n\n💿 BRING YOUR OWN GAME EDITION:\n🔗 https://github.com/ethembeldagli/projectcampground-byo",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Sneaky Sasquatch",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5769-61816c44d101c4f1.webp",
+    "date_added": "2027-01-02",
+    "id": 5769,
+    "page_slug": "sneaky-sasquatch-pc-port"
   }
 ]
