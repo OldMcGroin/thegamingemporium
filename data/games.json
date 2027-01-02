@@ -115678,5 +115678,28 @@
     "date_added": "2027-01-02",
     "id": 5767,
     "page_slug": "sonic-the-hedgehog-2006-recompilation-2"
+  },
+  {
+    "title": "Hogwarts Legacy Mod",
+    "category": "mods",
+    "platform": "",
+    "genre1": "rpg",
+    "genre2": "sandbox",
+    "link": "https://arcane.mp/",
+    "video_link": "",
+    "release_platforms": [],
+    "notes": "🪄 HOGWARTS LEGACY — ArcaneMP v1.20.1 transforms the Wizarding World into a multiplayer sandbox supporting up to 1,024 players per server!\n\nDeveloped by the ArcaneMP team, formerly known as HogwartsMP, this unofficial free multiplayer mod for Avalanche Software's 2023 open-world action RPG allows players to explore Hogwarts and its surrounding regions together.\n\n🔥 FEATURES:\n\n✅ MASSIVE MULTIPLAYER — Dedicated servers supporting 128 players by default, expandable to 1,024.\n\n✅ SYNCHRONISED CHARACTERS — Shared exploration with synchronised character appearances, outfits, spells and animations.\n\n✅ MULTIPLAYER FLIGHT — Fly alongside friends using broomsticks and creature mounts.\n\n✅ PROXIMITY VOICE CHAT — Communicate with nearby players using positional voice communication.\n\n✅ PVP & DUELLING — Server-configurable combat, duelling and team-based gameplay.\n\n✅ CUSTOM SERVERS — JavaScript scripting support for custom spells, NPCs, creatures, roleplaying systems and gameplay mechanics.\n\n🔥 NEW IN v1.20.1:\n\n🔹 Increased maximum server capacity from 512 to 1,024 players.\n🔹 Added support for server-distributed Creator Kit characters and maps.\n🔹 Fixed synchronisation issues affecting Protego shields.\n\n🚧 DEVELOPMENT STATUS — Currently in public pre-release testing.\n\n⚠️ Cooperative campaign progression is not yet supported.\n\n💿 Requires your own copy of Hogwarts Legacy from Steam or Epic Games Store. PC Game Pass support is experimental.\n\n💻 Windows support, with Linux compatibility through Proton.",
+    "source_x_post": "",
+    "source_import": "x-text",
+    "series": "Harry Potter",
+    "collection": "",
+    "ai_usage": "",
+    "weight": "",
+    "hidden": false,
+    "show_in_recent": true,
+    "image": "/Images/Games/manager-5768-093ca724e2b9b065.webp",
+    "date_added": "2027-01-02",
+    "id": 5768,
+    "page_slug": "hogwarts-legacy-mod"
   }
 ]
